@@ -314,7 +314,7 @@ class GlacierClient extends AwsClient
                     if (!$command['checksum']) {
                         $body = new HashingStream(
                             $body, new TreeHash(),
-                            function ($result) use (&$request) {
+                            function ($result) use (&$request): void {
                                 $request = $request->withHeader(
                                     'x-amz-sha256-tree-hash',
                                     bin2hex($result)
@@ -327,7 +327,7 @@ class GlacierClient extends AwsClient
                     if (!$command['ContentSHA256']) {
                         $body = new HashingStream(
                             $body, new PhpHash('sha256'),
-                            function ($result) use ($command) {
+                            function ($result) use ($command): void {
                                 $command['ContentSHA256'] = bin2hex($result);
                             }
                         );
@@ -361,7 +361,7 @@ class GlacierClient extends AwsClient
     private function getApiVersionMiddleware()
     {
         $apiVersion = $this->getApi()->getMetadata('apiVersion');
-        return static function (callable $handler) use ($apiVersion)  {
+        return static function (callable $handler) use ($apiVersion): \Closure {
             return static function (
                 CommandInterface $command,
                 ?RequestInterface $request = null

@@ -100,13 +100,13 @@ class MultipartContext implements Context, SnippetAcceptingContext
         $uploader = new S3MultipartUploader($client, $this->stream, [
             'bucket' => self::getResourceName(),
             'key' => get_class($this->stream) . $checksumAlgorithm,
-            'before_initiate' => function (CommandInterface $command) use ($checksumAlgorithm) {
+            'before_initiate' => function (CommandInterface $command) use ($checksumAlgorithm): void {
                 $command['ChecksumAlgorithm'] = $checksumAlgorithm;
             },
-            'before_upload' => function (CommandInterface $command) use ($checksumAlgorithm) {
+            'before_upload' => function (CommandInterface $command) use ($checksumAlgorithm): void {
                 $command['ChecksumAlgorithm'] = $checksumAlgorithm;
             },
-            'before_complete' => function (CommandInterface $command) use ($checksumAlgorithm) {
+            'before_complete' => function (CommandInterface $command) use ($checksumAlgorithm): void {
                 $command['ChecksumAlgorithm'] = $checksumAlgorithm;
             },
         ]);
@@ -1029,7 +1029,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
      */
     private function normalizeTagSet(array $tagSet): array
     {
-        usort($tagSet, fn ($a, $b) => strcmp($a['Key'], $b['Key']));
+        usort($tagSet, fn ($a, $b): int => strcmp($a['Key'], $b['Key']));
         return $tagSet;
     }
 

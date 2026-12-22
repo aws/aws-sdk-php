@@ -21,7 +21,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -46,11 +46,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
@@ -90,14 +90,14 @@ class RequestCompressionMiddlewareTest extends TestCase
         $list->before(
             'request-compression',
             'getBodySize',
-            Middleware::tap(function($cmd, $req) use ($minSize, $expectedBodySize) {
+            Middleware::tap(function($cmd, $req) use ($minSize, $expectedBodySize): void {
                 $bodySize = $req->getBody()->getSize();
                 $this->assertEquals($expectedBodySize, $bodySize);
                 $this->assertGreaterThanOrEqual($minSize, $bodySize);
             })
         );
 
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -119,7 +119,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(1);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertNotFalse(gzdecode($body));
             $this->assertEquals(
@@ -141,11 +141,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
@@ -169,11 +169,11 @@ class RequestCompressionMiddlewareTest extends TestCase
         $metricData = self::getMockMetricData(40);
 
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $body = $req->getBody()->getContents();
             $this->assertEmpty($req->getHeader('content-encoding'));
             $this->expectException(\RuntimeException::class);
-            set_error_handler(function ($errno, $errstr) {
+            set_error_handler(function ($errno, $errstr): void {
                 throw new \RuntimeException($errstr, $errno);
             });
             gzdecode($body);
@@ -243,7 +243,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $this->expectExceptionMessage(
             'The minimum request compression size must be a non-negative integer value between 0 and 10485760 bytes, inclusive.'
         );
-        $nextHandler = function () {return 'foo';};
+        $nextHandler = function (): string {return 'foo';};
         $middleware = new RequestCompressionMiddleware(
             $nextHandler,
             ['request_min_compression_size_bytes' => $minRequestSize]
@@ -267,7 +267,7 @@ class RequestCompressionMiddlewareTest extends TestCase
                     'region' => 'us-east-1',
                     'version' => 'latest',
                     'credentials' => false,
-                    'http_handler' => function () {
+                    'http_handler' => function (): FulfilledPromise {
                         return new FulfilledPromise(new Response(200, [], self::generateXml()));
                     }
                 ],
@@ -281,7 +281,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $cloudwatchCompressionModel = require(__DIR__ . '/fixtures/api-2.json.php');
         return new Service(
             $cloudwatchCompressionModel,
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 

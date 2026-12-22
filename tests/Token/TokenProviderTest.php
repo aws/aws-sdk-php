@@ -14,6 +14,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 require_once __DIR__ . '/../Token/token_hack.php';
 
@@ -115,7 +116,7 @@ EOT;
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());
 
-        $explodingProvider = function () {
+        $explodingProvider = function (): void {
             throw new \BadFunctionCallException('This should never be called');
         };
 
@@ -331,7 +332,7 @@ EOT;
             );
             $saved = [
                 'token' => $token,
-                'refreshMethod' => function () use ($ssoTokenProvider) {
+                'refreshMethod' => function () use ($ssoTokenProvider): SsoToken {
                     return SsoToken::fromTokenData(
                         $ssoTokenProvider->refresh()
                     );
@@ -411,7 +412,7 @@ EOT;
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());
 
-        $explodingProvider = function () {
+        $explodingProvider = function (): void {
             throw new \BadFunctionCallException('This should never be called');
         };
 
@@ -430,7 +431,7 @@ EOT;
         $token = new Token('test-token', strtotime('+1 hour'));
         $providerCallCount = 0;
 
-        $provider = function () use ($token, &$providerCallCount) {
+        $provider = function () use ($token, &$providerCallCount): PromiseInterface {
             $providerCallCount++;
             return Promise\Create::promiseFor($token);
         };

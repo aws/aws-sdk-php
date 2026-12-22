@@ -53,7 +53,7 @@ class MultiRegionClient implements AwsClientInterface
                         . ' client.',
                     'required' => true,
                     'internal' => true,
-                    'default' => function (array $args) {
+                    'default' => function (array $args): \Closure {
                         $namespace = manifest($args['service'])['namespace'];
                         $klass = "Aws\\{$namespace}\\{$namespace}Client";
                         $region = isset($args['region']) ? $args['region'] : null;
@@ -78,7 +78,7 @@ class MultiRegionClient implements AwsClientInterface
                         return PartitionEndpointProvider::defaultProvider()
                             ->getPartition($region, $args['service']);
                     },
-                    'fn'      => function ($value, array &$args) {
+                    'fn'      => function ($value, array &$args): void {
                         if (is_string($value)) {
                             $value = PartitionEndpointProvider::defaultProvider()
                                 ->getPartitionByName($value);

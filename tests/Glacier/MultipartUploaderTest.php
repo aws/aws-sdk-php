@@ -78,7 +78,7 @@ class MultipartUploaderTest extends TestCase
                 ['part_size' => 1] + $defaults,
                 Psr7\FnStream::decorate(
                     Psr7\Utils::streamFor($data), [
-                        'getSize' => function () {return null;}
+                        'getSize' => function (): null {return null;}
                     ]
                 ),
                 'InvalidArgumentException'

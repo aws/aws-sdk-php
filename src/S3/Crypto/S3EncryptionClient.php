@@ -140,7 +140,7 @@ class S3EncryptionClient extends AbstractCryptoClient
             $provider,
             $envelope
         ))->then(
-            function ($encryptedBodyStream) use ($args) {
+            function ($encryptedBodyStream) use ($args): array {
                 $hash = new PhpHash('sha256');
                 $hashingEncryptedBodyStream = new HashingStream(
                     $encryptedBodyStream,
@@ -170,7 +170,7 @@ class S3EncryptionClient extends AbstractCryptoClient
 
     private static function getContentShaDecorator(&$args)
     {
-        return function ($hash) use (&$args) {
+        return function ($hash) use (&$args): void {
             $args['ContentSHA256'] = bin2hex($hash);
         };
     }

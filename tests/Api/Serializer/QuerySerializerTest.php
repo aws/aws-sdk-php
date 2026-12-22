@@ -39,7 +39,7 @@ class QuerySerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $q = new QuerySerializer($service, 'http://foo.com');
@@ -75,7 +75,7 @@ class QuerySerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $q = new QuerySerializer($service, 'http://foo.com');
@@ -110,7 +110,7 @@ class QuerySerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $q = new QuerySerializer($service, 'http://foo.com');

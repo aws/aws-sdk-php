@@ -144,7 +144,7 @@ trait S3ClientTrait
         $iter = $this->getIterator('ListObjects', $params);
 
         if ($regex) {
-            $iter = \Aws\filter($iter, function ($c) use ($regex) {
+            $iter = \Aws\filter($iter, function ($c) use ($regex): int|false {
                 return preg_match($regex, $c['Key']);
             });
         }

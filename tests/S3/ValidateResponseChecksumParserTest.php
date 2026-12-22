@@ -26,7 +26,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
         $s3->getApi());
@@ -59,7 +59,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
             $s3->getApi()
@@ -81,7 +81,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
             $s3->getApi()
@@ -105,7 +105,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
             $s3->getApi()
@@ -124,7 +124,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
             $s3->getApi()
@@ -144,7 +144,7 @@ class ValidateResponseChecksumParserTest extends TestCase
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
         );
-        $parser = new ValidateResponseChecksumParser(function () {
+        $parser = new ValidateResponseChecksumParser(function (): Result {
             return new Result();
         },
             $s3->getApi()

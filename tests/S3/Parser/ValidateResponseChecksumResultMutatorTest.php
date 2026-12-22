@@ -19,6 +19,7 @@ use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * The tests defined here are similar to the tests
@@ -459,7 +460,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
                 $compressed,
                 $checksum,
                 &$decodeContent
-            ) {
+            ): PromiseInterface {
                 $decodeContent = $options['decode_content'] ?? null;
 
                 return Promise\Create::promiseFor(new Response(
@@ -486,7 +487,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function () {
+            'http_handler' => function (): PromiseInterface {
                 return Promise\Create::promiseFor(new Response(
                     200,
                     [

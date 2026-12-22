@@ -1346,7 +1346,7 @@ class LambdaClient extends AwsClient
      */
     public function getDefaultCurlOptionsMiddleware()
     {
-        return Middleware::mapCommand(function (CommandInterface $cmd) {
+        return Middleware::mapCommand(function (CommandInterface $cmd): CommandInterface {
             if (!empty($cmd['@http']['stream'])) {
                 return $cmd;
             }

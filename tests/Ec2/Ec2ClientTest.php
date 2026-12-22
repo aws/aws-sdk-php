@@ -24,7 +24,7 @@ class Ec2ClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertNotNull($command['PresignedUrl']);
                 $this->assertSame('us-east-1', $command['DestinationRegion']);
                 return new Result();
@@ -48,7 +48,7 @@ class Ec2ClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertNull($command['ClientToken']);
                 return new Result();
             }
@@ -74,7 +74,7 @@ class Ec2ClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertSame('foo', $command['ClientToken']);
                 return new Result();
             }
@@ -96,7 +96,7 @@ class Ec2ClientTest extends TestCase
     {
         $ec2Client = new Ec2Client([
             'region' => 'us-east-1',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $testResponse = <<<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <DescribeFleetsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">

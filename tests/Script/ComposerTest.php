@@ -121,7 +121,7 @@ class ComposerTest extends TestCase
         $calls = 0;
         $filesystem
             ->method('remove')
-            ->willReturnCallback(function () use ($success, &$writeCalls, &$calls) {
+            ->willReturnCallback(function () use ($success, &$writeCalls, &$calls): bool {
                 if ($success && $calls >= ($writeCalls - 1)) {
                     return true;
                 }

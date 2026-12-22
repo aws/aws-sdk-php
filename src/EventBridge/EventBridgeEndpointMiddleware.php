@@ -31,7 +31,7 @@ class EventBridgeEndpointMiddleware
             $config,
             $endpointProvider,
             $isCustomEndpoint
-        ) {
+        ): self {
             return new self(
                 $handler,
                 $region,

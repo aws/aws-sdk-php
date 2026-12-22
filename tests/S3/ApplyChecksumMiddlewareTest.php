@@ -31,7 +31,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         }
 
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($cmd, $request) use ($headerAdded, $headerValue, $commandArgs) {
+        $nextHandler = function ($cmd, $request) use ($headerAdded, $headerValue, $commandArgs): void {
             $checksumName = $commandArgs['ChecksumAlgorithm'] ?? "crc32";
             if ($headerAdded) {
                 $this->assertTrue( $request->hasHeader("x-amz-checksum-{$checksumName}"));
@@ -200,7 +200,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testAddsContentSHA256($operation, $args, $hashAdded, $hashValue)
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($cmd, $request) use ($hashAdded, $hashValue) {
+        $nextHandler = function ($cmd, $request) use ($hashAdded, $hashValue): void {
             $this->assertSame($hashAdded, $request->hasHeader('x-amz-content-sha256'));
             $this->assertEquals($hashValue, $request->getHeaderLine('x-amz-content-sha256'));
         };
@@ -243,14 +243,14 @@ class ApplyChecksumMiddlewareTest extends TestCase
 
     public function testAddContentMd5EmitsDeprecationWarning()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('S3 no longer supports MD5 checksums.');
         try {
             $client = $this->getTestClient('s3');
-            $nextHandler = function ($cmd, $request) {
+            $nextHandler = function ($cmd, $request): void {
                 $this->assertTrue($request->hasHeader('x-amz-checksum-crc32'));
             };
             $service = $client->getApi();
@@ -271,7 +271,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
             'Unsupported algorithm supplied for input variable ChecksumAlgorithm'
         );
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($cmd, $request) {
+        $nextHandler = function ($cmd, $request): void {
             $this->assertTrue($request->hasHeader('x-amz-checksum-crc32'));
         };
         $service = $client->getApi();
@@ -285,7 +285,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testDoesNotCalculateChecksumIfHeaderProvided()
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($cmd, $request) {
+        $nextHandler = function ($cmd, $request): void {
             $this->assertTrue($request->hasHeader('x-amz-checksum-crc32c'));
             $this->assertEquals('foo', $request->getHeaderLine('x-amz-checksum-crc32c'));
         };
@@ -300,7 +300,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testEnablesModeledResponseChecksumValidationByDefault()
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertSame('ENABLED', $command['ChecksumMode']);
             $this->assertSame(
                 'ENABLED',
@@ -325,7 +325,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testDoesNotEnableResponseChecksumValidationWhenRequired()
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertNull($command['ChecksumMode']);
             $this->assertFalse(
                 $request->hasHeader('x-amz-checksum-mode')
@@ -350,7 +350,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testPreservesExplicitResponseChecksumValidationMode()
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertSame('enabled', $command['ChecksumMode']);
             $this->assertSame(
                 'enabled',
@@ -384,7 +384,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         ];
         $client->getApi()->setDefinition($definition);
 
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertNull($command['ChecksumMode']);
             $this->assertFalse(
                 $request->hasHeader('x-amz-checksum-mode')
@@ -410,7 +410,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         string $header
     ) {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertSame(
                 'NSRBwg==',
                 $request->getHeaderLine('x-amz-checksum-crc32')
@@ -447,7 +447,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     public function testUnknownChecksumHeaderSuppressesCalculation()
     {
         $client = $this->getTestClient('s3');
-        $nextHandler = function ($command, $request) {
+        $nextHandler = function ($command, $request): void {
             $this->assertSame(
                 'custom-value',
                 $request->getHeaderLine('x-amz-checksum-emoji')

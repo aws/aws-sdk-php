@@ -21,8 +21,8 @@ class AmbiguousSuccessParserTest extends TestCase
 
     public function set_up()
     {
-        $parser = function () {};
-        $errorParser = function () {
+        $parser = function (): void {};
+        $errorParser = function (): array {
             return ['code' => 'InternalError', 'message' => 'Sorry!'];
         };
 
@@ -73,7 +73,7 @@ class AmbiguousSuccessParserTest extends TestCase
     {
         $this->expectExceptionMessage("An error connecting to the service occurred while performing the");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
-        $parser = function() {};
+        $parser = function(): void {};
         $errorParser = new XmlErrorParser();
         $instance = new AmbiguousSuccessParser(
             $parser,
@@ -100,7 +100,7 @@ class AmbiguousSuccessParserTest extends TestCase
     {
         $provider = ApiProvider::defaultProvider();
         return array_map(
-            function ($op) { return [$op]; },
+            function ($op): array { return [$op]; },
             array_diff(
                 array_keys($provider('api', 's3', 'latest')['operations']),
                 array_map(

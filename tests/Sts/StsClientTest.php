@@ -17,6 +17,7 @@ use GuzzleHttp\Psr7\Uri;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(StsClient::class)]
 class StsClientTest extends TestCase
@@ -246,7 +247,7 @@ class StsClientTest extends TestCase
             return $stsClient->assumeRoleWithSAMLAsync($params)
                 -> then(function (Result $result) use ($stsClient) {
                     return $stsClient->createCredentials($result);
-                }) -> otherwise(function (\RuntimeException $exception) {
+                }) -> otherwise(function (\RuntimeException $exception): void {
                     throw new CredentialsException(
                         "Error in retrieving assume role credentials.",
                         0,
@@ -355,7 +356,7 @@ class StsClientTest extends TestCase
             return $stsClient->getFederationTokenAsync($params)
                 -> then(function (Result $result) use ($stsClient) {
                     return $stsClient->createCredentials($result);
-                }) -> otherwise(function (\RuntimeException $exception) {
+                }) -> otherwise(function (\RuntimeException $exception): void {
                     throw new CredentialsException(
                         "Error in retrieving assume role credentials.",
                         0,
@@ -423,7 +424,7 @@ class StsClientTest extends TestCase
             -> onlyMethods(['__call'])
             -> getMock();
         $stsClient->method('__call')
-            -> willReturnCallback(function ($callOperation) use ($operation, $response) {
+            -> willReturnCallback(function ($callOperation) use ($operation, $response): PromiseInterface|Result|null {
                 if (($callOperation === $operation . 'Async')) {
                     return Create::promiseFor(
                         new Result(

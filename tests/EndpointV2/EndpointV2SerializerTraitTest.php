@@ -34,7 +34,7 @@ class EndpointV2SerializerTraitTest extends TestCase
             ]
         );
         $list = $client->getHandlerList();
-        $list->appendSign(Middleware::tap(function($cmd, $req) {
+        $list->appendSign(Middleware::tap(function($cmd, $req): void {
             $this->assertStringContainsString(
                 'foo.com',
                 $req->getUri()->getHost()

@@ -441,7 +441,7 @@ final class MetricsBuilder
         if (!$handlerList->hasMiddleware($middlewareName)) {
             $handlerList->appendBuild(
                 Middleware::tap(
-                    function (CommandInterface $command) use ($metric) {
+                    function (CommandInterface $command) use ($metric): void {
                         self::fromCommand($command)->append(
                             $metric
                         );

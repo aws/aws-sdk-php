@@ -143,7 +143,7 @@ class S3EncryptionMultipartUploader extends MultipartUploader
 
     private function getEncryptingDataPreparer()
     {
-        return function() {
+        return function (): void {
             // Defer encryption work until promise is executed
             $envelope = new MetadataEnvelope();
 
@@ -153,7 +153,7 @@ class S3EncryptionMultipartUploader extends MultipartUploader
                 $this->provider,
                 $envelope
             ))->then(
-                function ($bodyStream) use ($envelope) {
+                function ($bodyStream) use ($envelope): array {
                     $params = $this->strategy->save(
                         $envelope,
                         $this->config['params']

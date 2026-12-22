@@ -12,6 +12,7 @@ use Psr\Http\Message\StreamInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(MultipartUploader::class)]
 class MultipartUploaderTest extends TestCase
@@ -85,7 +86,7 @@ class MultipartUploaderTest extends TestCase
                 ['part_size' => 1] + $defaults,
                 Psr7\FnStream::decorate(
                     Psr7\Utils::streamFor($data), [
-                        'getSize' => function () {return null;}
+                        'getSize' => function (): null {return null;}
                     ]
                 ),
                 'InvalidArgumentException'
@@ -163,14 +164,14 @@ class MultipartUploaderTest extends TestCase
                 'RequestPayer'  => 'test',
                 'ContentLength' => $size
             ],
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) use ($size) {
+            'before_upload'   => function($command) use ($size): void {
                 $this->assertLessThan($size, $command['ContentLength']);
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             }
         ];
@@ -234,7 +235,7 @@ class MultipartUploaderTest extends TestCase
             'bucket'          => 'foo',
             'key'             => 'bar',
             'params'          => $params,
-            'before_initiate' => function($command) use ($expectedContentType) {
+            'before_initiate' => function($command) use ($expectedContentType): void {
                 $this->assertEquals(
                     $expectedContentType,
                     $command['ContentType']
@@ -264,7 +265,7 @@ class MultipartUploaderTest extends TestCase
         $this->expectException(\Aws\S3\Exception\S3MultipartUploadException::class);
         $counter = 0;
 
-        $httpHandler = function ($request, array $options) use (&$counter) {
+        $httpHandler = function ($request, array $options) use (&$counter): PromiseInterface {
             if ($counter < 1) {
                 $body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?><OperationNameResponse><UploadId>baz</UploadId></OperationNameResponse>";
             } else {
@@ -309,16 +310,16 @@ class MultipartUploaderTest extends TestCase
                 'RequestPayer'  => 'test',
                 'ChecksumAlgorithm' => 'Sha256'
             ],
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
                 $this->assertSame('Sha256', $command['ChecksumAlgorithm']);
             },
-            'before_upload'   => function($command) use ($size) {
+            'before_upload'   => function($command) use ($size): void {
                 $this->assertLessThan($size, $command['ContentLength']);
                 $this->assertSame('test', $command['RequestPayer']);
                 $this->assertSame('Sha256', $command['ChecksumAlgorithm']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
                 $this->assertSame('Sha256', $command['ChecksumAlgorithm']);
             }
@@ -343,7 +344,7 @@ class MultipartUploaderTest extends TestCase
 
     public function testAddContentMd5EmitsDeprecationNotice()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
@@ -427,7 +428,7 @@ class MultipartUploaderTest extends TestCase
         $this->expectException(\Aws\S3\Exception\S3MultipartUploadException::class);
         $counter = 0;
 
-        $httpHandler = function ($request, array $options) use (&$counter) {
+        $httpHandler = function ($request, array $options) use (&$counter): PromiseInterface {
             if ($counter < 4) {
                 $body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" .
                      "<OperationNameResponse><UploadId>baz</UploadId></OperationNameResponse>";

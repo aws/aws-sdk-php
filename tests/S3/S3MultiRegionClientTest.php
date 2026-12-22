@@ -19,6 +19,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(S3MultiRegionClient::class)]
 class S3MultiRegionClientTest extends TestCase
@@ -94,7 +95,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -122,7 +123,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -145,7 +146,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -167,7 +168,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -197,7 +198,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.amazonaws.com') {
                     return Promise\Create::promiseFor(new Response(301, ['X-Amz-Bucket-Region' => 'us-west-2']));
                 }
@@ -221,7 +222,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -243,7 +244,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.amazonaws.com') {
                     return Promise\Create::promiseFor(new Response(301, ['X-Amz-Bucket-Region' => 'us-west-2']));
                 }
@@ -263,7 +264,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -287,7 +288,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -310,7 +311,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     return new RejectedPromise([
                         'exception' => $this->createMock(RequestException::class),
@@ -332,7 +333,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) use (&$redirected) {
+            'http_handler' => function (RequestInterface $request) use (&$redirected): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.amazonaws.com') {
                     if (!$redirected) {
                         $redirected = true;
@@ -358,7 +359,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.amazonaws.com') {
                     return Promise\Create::promiseFor(new Response(301, [
                         'X-Amz-Bucket-Region' => 'us-west-2',
@@ -387,7 +388,7 @@ EOXML;
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
             'bucket_region_cache' => $cache,
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.amazonaws.com') {
                     $this->fail('The us-east-1 endpoint should never have been called.');
                 }
@@ -412,7 +413,7 @@ EOXML;
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
             'bucket_region_cache' => $cache,
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.amazonaws.com') {
                     $this->fail('The us-east-1 endpoint should never have been called.');
                 }
@@ -435,7 +436,7 @@ EOXML;
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
             'bucket_region_cache' => $cache,
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 'foo.s3.us-west-2.amazonaws.com') {
                     return Promise\Create::promiseFor(new Response(200, [], 'object!'));
                 }
@@ -461,7 +462,7 @@ EOXML;
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
             'bucket_region_cache' => $cache,
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 if ($request->getUri()->getHost() === 's3.us-west-2.amazonaws.com') {
                     return Promise\Create::promiseFor(new Response(200, [], 'object!'));
                 }
@@ -504,7 +505,7 @@ EOXML;
                     ],
                 ],
             ]),
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 $this->assertSame('https', $request->getUri()->getScheme());
                 $this->assertSame('foo.s3.foo-region.amazonaws.com', $request->getUri()->getHost());
                 return Promise\Create::promiseFor(new Response(200, [], 'object!'));
@@ -541,7 +542,7 @@ EOXML;
                     ],
                 ],
             ]),
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 $this->assertSame('https', $request->getUri()->getScheme());
                 $this->assertSame('s3.foo-region.amazonaws.com', $request->getUri()->getHost());
                 return Promise\Create::promiseFor(new Response(200, [], 'object!'));
@@ -560,7 +561,7 @@ EOXML;
         $client = new S3MultiRegionClient([
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 return Promise\Create::promiseFor(new Response(200, [], 'object!'));
             },
         ]);
@@ -570,9 +571,9 @@ EOXML;
             'Key' => 'key',
         ] + ($regionalized ? ['@region' => 'us-east-1'] : []));
         $command->getHandlerList()
-            ->appendSign(function (callable $handler) {
+            ->appendSign(function (callable $handler): \Closure {
                 return function (CommandInterface $c) use ($handler) {
-                    return $handler($c)->then(function (ResultInterface $result) {
+                    return $handler($c)->then(function (ResultInterface $result): ResultInterface {
                         $result['Body'] = Psr7\Utils::streamFor(str_repeat($result['Body'], 2));
                         return $result;
                     });

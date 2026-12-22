@@ -33,6 +33,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Aws\Exception\UnresolvedEndpointException;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(S3Client::class)]
 #[CoversClass(S3ClientTrait::class)]
@@ -244,7 +245,7 @@ class S3ClientTest extends TestCase
             'region' => 'us-east-1',
             'version' => 'latest',
             'credentials' => ['key' => 'foo', 'secret'  => 'bar'],
-            'http_handler' => function (RequestInterface $request) use (&$sent) {
+            'http_handler' => function (RequestInterface $request) use (&$sent): PromiseInterface {
                 $sent = true;
                 foreach (['X-Amz-Date', 'Authorization'] as $signatureHeader) {
                     $this->assertTrue($request->hasHeader($signatureHeader));
@@ -509,7 +510,7 @@ class S3ClientTest extends TestCase
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3');
-        $client->getHandlerList()->setHandler(function ($c, $r) {
+        $client->getHandlerList()->setHandler(function ($c, $r): PromiseInterface {
             $this->assertSame('bucket', $c['Bucket']);
             return Promise\Create::promiseFor(new Result([
                 'IsTruncated' => false,
@@ -527,7 +528,7 @@ class S3ClientTest extends TestCase
 
         $agg = [];
         $client->deleteMatchingObjects('bucket', 'foo/bar/', '/^foo\/bar\/[a-z]+$/', [
-            'before' => function ($cmd) use (&$agg) {
+            'before' => function ($cmd) use (&$agg): void {
                 foreach ($cmd['Delete']['Objects'] as $k) {
                     $agg[] = $k['Key'];
                 }
@@ -638,7 +639,7 @@ class S3ClientTest extends TestCase
     public function testSaveAsParamAddsSink()
     {
         $client = $this->getTestClient('S3', [
-            'http_handler' => function ($request, array $options) {
+            'http_handler' => function ($request, array $options): PromiseInterface {
                 $this->assertArrayHasKey('sink', $options);
                 return Promise\Create::promiseFor(
                     new Psr7\Response(200, [], 'sink=' . $options['sink'])
@@ -659,7 +660,7 @@ class S3ClientTest extends TestCase
     {
         $key = 'aaa:bbb';
         $s3 = $this->getTestClient('S3', [
-            'http_handler' => function (RequestInterface $request) use ($key) {
+            'http_handler' => function (RequestInterface $request) use ($key): PromiseInterface {
                 $this->assertStringContainsString(
                     urlencode($key),
                     (string) $request->getUri()
@@ -687,7 +688,7 @@ class S3ClientTest extends TestCase
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () use (&$retries) {
+            'http_handler' => function () use (&$retries): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response);
                 }
@@ -742,7 +743,7 @@ class S3ClientTest extends TestCase
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retryOptions,
-            'http_handler' => function () use (&$retries) {
+            'http_handler' => function () use (&$retries): FulfilledPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response(
                         200,
@@ -840,7 +841,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () {
+            'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => $this->createMock(RequestException::class),
@@ -884,7 +885,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () use (&$retries, $networkingError) {
+            'http_handler' => function () use (&$retries, $networkingError): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response);
                 }
@@ -924,7 +925,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () use (&$retries, $networkingError) {
+            'http_handler' => function () use (&$retries, $networkingError): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response);
                 }
@@ -963,7 +964,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () use (&$retries, $networkingError) {
+            'http_handler' => function () use (&$retries, $networkingError): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response);
                 }
@@ -991,7 +992,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'retries' => $retrySettings,
-            'http_handler' => function () use (&$retryCount) {
+            'http_handler' => function () use (&$retryCount): RejectedPromise {
                 $retryCount++;
                 return new RejectedPromise([
                     'connection_error' => false,
@@ -1003,7 +1004,7 @@ EOXML;
         $client->getObjectAsync([
             'Bucket' => 'bucket',
             'Key' => 'key'
-        ])->otherwise(function () {})->wait();
+        ])->otherwise(function (): void {})->wait();
 
         $this->assertSame(1, $retryCount);
     }
@@ -1013,7 +1014,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): FulfilledPromise {
                 $query = Psr7\Query::parse($request->getUri()->getQuery());
                 $this->assertArrayHasKey('encoding-type', $query);
                 $this->assertSame('url', $query['encoding-type']);
@@ -1030,7 +1031,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function () {
+            'http_handler' => function (): FulfilledPromise {
                 return new FulfilledPromise(new Response(200, [], $this->getUrlEncodedListObjectsResponse()));
             },
         ]);
@@ -1050,7 +1051,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function () use ($listObjects) {
+            'http_handler' => function () use ($listObjects): FulfilledPromise {
                 return new FulfilledPromise(new Response(200, [], $listObjects));
             },
         ]);
@@ -1065,7 +1066,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function () use ($listObjects) {
+            'http_handler' => function () use ($listObjects): FulfilledPromise {
                 return new FulfilledPromise(new Response(200, [], $listObjects));
             },
         ]);
@@ -1079,7 +1080,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function () {
+            'http_handler' => function (): FulfilledPromise {
                 return new FulfilledPromise(new Response(200, [], $this->getUrlEncodedListObjectsResponse()));
             },
         ]);
@@ -1122,7 +1123,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function (RequestInterface $r, array $opts = []) {
+            'http_handler' => function (RequestInterface $r, array $opts = []): PromiseInterface {
                 $this->assertArrayHasKey('decode_content', $opts);
                 $this->assertFalse($opts['decode_content']);
 
@@ -1139,7 +1140,7 @@ EOXML;
             'version' => 'latest',
             'region' => 'us-west-2',
             'http' => ['decode_content' => false],
-            'http_handler' => function (RequestInterface $r, array $opts = []) {
+            'http_handler' => function (RequestInterface $r, array $opts = []): PromiseInterface {
                 $this->assertArrayHasKey('decode_content', $opts);
                 $this->assertFalse($opts['decode_content']);
 
@@ -1155,7 +1156,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
-            'http_handler' => function (RequestInterface $r, array $opts = []) {
+            'http_handler' => function (RequestInterface $r, array $opts = []): PromiseInterface {
                 $this->assertArrayHasKey('decode_content', $opts);
                 $this->assertFalse($opts['decode_content']);
 
@@ -1174,7 +1175,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-1',
-            's3_express_identity_provider' => function ($command) {
+            's3_express_identity_provider' => function ($command): PromiseInterface {
                 $identity = new S3ExpressIdentity(
                     'foo',
                     'bar',
@@ -1183,7 +1184,7 @@ EOXML;
                 );
                 return Promise\Create::promiseFor($identity);
             },
-            'http_handler' => function (RequestInterface $r) {
+            'http_handler' => function (RequestInterface $r): PromiseInterface {
                 $this->assertSame('baz', $r->getHeaderLine('x-amz-s3session-token'));
                 $this->assertEmpty($r->getHeaderLine('X-Amz-Security-Token'));
                 return Promise\Create::promiseFor(new Response);
@@ -1208,7 +1209,7 @@ EOXML;
                 'secret' => 'bar',
             ],
             'disable_express_session_auth' => true,
-            'http_handler' => function (RequestInterface $r, array $opts = []) {
+            'http_handler' => function (RequestInterface $r, array $opts = []): PromiseInterface {
                 $this->assertEmpty($r->getHeaderLine('x-amz-s3session-token'));
                 $this->assertSame('Bar', $r->getHeaderLine('X-Amz-Security-Token'));
                 return Promise\Create::promiseFor(new Response);
@@ -1249,7 +1250,7 @@ EOXML;
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-east-1',
-            's3_express_identity_provider' => function ($command) {
+            's3_express_identity_provider' => function ($command): PromiseInterface {
                 $identity = new S3ExpressIdentity(
                     'foo',
                     'bar',
@@ -1282,7 +1283,7 @@ EOXML;
             's3_express_identity_provider' => function (
                 $command,
                 $credentials = null
-            ) use (&$received) {
+            ) use (&$received): PromiseInterface {
                 $received[] = $credentials;
                 return Promise\Create::promiseFor(new S3ExpressIdentity(
                     'foo',
@@ -1291,7 +1292,7 @@ EOXML;
                     time() + 4000
                 ));
             },
-            'http_handler' => function (RequestInterface $r) {
+            'http_handler' => function (RequestInterface $r): PromiseInterface {
                 $this->assertSame('baz', $r->getHeaderLine('x-amz-s3session-token'));
                 return Promise\Create::promiseFor(new Response);
             }
@@ -1320,7 +1321,7 @@ EOXML;
             'region' => 'us-east-1',
             'credentials' => ['key' => 'ALICE', 'secret' => 's'],
             'retries' => ['mode' => 'standard', 'max_attempts' => 3],
-            's3_express_identity_provider' => function ($command) use (&$calls) {
+            's3_express_identity_provider' => function ($command) use (&$calls): void {
                 $calls++;
                 throw new S3Exception(
                     'slow',
@@ -1328,7 +1329,7 @@ EOXML;
                     ['code' => 'SlowDown', 'response' => new Response(503)]
                 );
             },
-            'http_handler' => function (RequestInterface $r) {
+            'http_handler' => function (RequestInterface $r): void {
                 $this->fail('No request should be sent');
             }
         ]);
@@ -1346,7 +1347,7 @@ EOXML;
         $client = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function () {
+            'http_handler' => function (): FulfilledPromise {
                 return new FulfilledPromise(new Response(301, [
                     'X-Amz-Bucket-Region' => 'alderaan-north-1',
                 ]));
@@ -1357,7 +1358,7 @@ EOXML;
         $client = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function() {
+            'http_handler' => function(): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => $this->createMock(AwsException::class),
@@ -1376,7 +1377,7 @@ EOXML;
         $client = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'http_handler' => function() {
+            'http_handler' => function(): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
                     'exception' => $this->createMock(AwsException::class),
@@ -1390,7 +1391,7 @@ EOXML;
     public function testAppliesS3EndpointMiddlewareDualstackAccelerate()
     {
         // test applies s3-accelerate.dualstack for valid operations
-        $handler = function (RequestInterface $req) {
+        $handler = function (RequestInterface $req): PromiseInterface {
             $this->assertSame(
                 'bucket.s3-accelerate.dualstack.amazonaws.com',
                 $req->getUri()->getHost()
@@ -1430,7 +1431,7 @@ EOXML;
     public function testAppliesS3EndpointMiddlewareAccelerate()
     {
         // test applies s3-accelerate for valid operations
-        $handler = function (RequestInterface $req) {
+        $handler = function (RequestInterface $req): PromiseInterface {
             $this->assertSame(
                 'bucket.s3-accelerate.amazonaws.com',
                 $req->getUri()->getHost()
@@ -1464,7 +1465,7 @@ EOXML;
     public function testAppliesS3EndpointMiddlewareDualstack()
     {
         // test applies dualstack
-        $handler = function (RequestInterface $req) {
+        $handler = function (RequestInterface $req): PromiseInterface {
             $this->assertSame(
                 'bucket.s3.dualstack.us-west-2.amazonaws.com',
                 $req->getUri()->getHost()
@@ -1500,7 +1501,7 @@ EOXML;
     public function testAppliesS3EndpointMiddlewareDualstackWithPathStyle()
     {
         // test applies dualstack with path style
-        $handler = function (RequestInterface $req) {
+        $handler = function (RequestInterface $req): PromiseInterface {
             $this->assertSame(
                 's3.dualstack.us-west-2.amazonaws.com',
                 $req->getUri()->getHost()
@@ -1557,7 +1558,7 @@ EOXML;
             'region' => 'us-east-1',
             'version' => 'latest',
             'use_arn_region' => $cache,
-            'handler' => function (CommandInterface $cmd, RequestInterface $req) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $req): Result {
                 $this->assertSame(
                     'myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                     $req->getUri()->getHost()
@@ -1585,7 +1586,7 @@ EOXML;
         $client = new S3Client([
             'region' => 'us-west-2',
             'version' => 'latest',
-            'handler' => function (CommandInterface $cmd, RequestInterface $req) {
+            'handler' => function (CommandInterface $cmd, RequestInterface $req): Result {
                 $this->assertSame(
                     'myendpoint-123456789012.s3-accesspoint.us-west-2.amazonaws.com',
                     $req->getUri()->getHost()
@@ -1655,7 +1656,7 @@ EOXML;
     {
         $client = new S3Client($options);
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($host) {
+            Middleware::tap(function ($cmd, $req) use ($host): void {
                 $this->assertEquals($host, $req->getUri()->getHost());
             })
         );
@@ -1664,7 +1665,7 @@ EOXML;
 
     public static function optionsToEndpointsCases()
     {
-        $handler = function ($cmd, $req) {
+        $handler = function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result([]));
         };
         $data = json_decode(
@@ -1731,7 +1732,7 @@ EOXML;
     {
         $this->expectExceptionMessage("Error parsing response for CopyObject: AWS parsing error: Error parsing XML: String could not be parsed as XML");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
-        $httpHandler = function ($request, array $options) {
+        $httpHandler = function ($request, array $options): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Psr7\Response(200, [], "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n\n")
             );
@@ -1753,7 +1754,7 @@ EOXML;
     public function testRetriesAmbiguousSuccesses()
     {
         $counter = 0;
-        $httpHandler = function ($request, array $options) use (&$counter) {
+        $httpHandler = function ($request, array $options) use (&$counter): PromiseInterface {
             if ($counter < 2) {
                 $body = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\n\n";
             } else {
@@ -1812,7 +1813,7 @@ EOXML;
             'version' => 'latest',
             'disable_multiregion_access_points' => $disableMraps,
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint, $expectedHeaders) {
+            use ($expectedEndpoint, $expectedHeaders): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     $req->getUri()->getHost()
@@ -2057,7 +2058,7 @@ EOXML;
             'handler' => function (
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) use ($key, $expectedUri) {
+            ) use ($key, $expectedUri): PromiseInterface {
                 $this->assertEquals($expectedUri . '/' . $key, trim($req->getUri(), '/'));
                 return Promise\Create::promiseFor(new Result());
             },
@@ -2084,7 +2085,7 @@ EOXML;
             'use_arn_region' => $useArnRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint) {
+            use ($expectedEndpoint): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     $req->getUri()->getHost()
@@ -2148,7 +2149,7 @@ EOXML;
             'use_arn_region' => $useArnRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedException) {
+            use ($expectedException): Result {
                 $this->assertSame(
                     $expectedException,
                     $req->getUri()->getHost()
@@ -2266,7 +2267,7 @@ EOXML;
             'region' => $clientRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint) {
+            use ($expectedEndpoint): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     $req->getUri()->getHost()
@@ -2302,7 +2303,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjects', ['Bucket' => 'foo', 'Prefix' => '/']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/?prefix=%2F&encoding-type=url', $req->getRequestTarget());
             })
@@ -2316,7 +2317,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjects', ['Bucket' => 'foo', 'Prefix' => '/']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.test.com', $req->getUri()->getHost());
                 $this->assertSame('/?prefix=%2F&encoding-type=url', $req->getRequestTarget());
             })
@@ -2330,7 +2331,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('listObjectsV2', ['Bucket' => 'foo']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('/', $req->getUri()->getPath());
                 $this->assertSame('list-type=2', $req->getUri()->getQuery());
             })
@@ -2360,7 +2361,7 @@ EOXML;
     #[DataProvider('addMD5Provider')]
     public function testAddContentMd5EmitsDeprecationNotice($options, $operation)
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
@@ -2383,7 +2384,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('getObject', ['Bucket' => 'foo', 'Key' => $key]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expectedUri) {
+            Middleware::tap(function ($cmd, $req) use ($expectedUri): void {
                 $this->assertSame($expectedUri, (string) $req->getUri());
             })
         );
@@ -2408,7 +2409,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('getObject', ['Bucket' => 'bucket', 'Key' => $key]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expectedUri) {
+            Middleware::tap(function ($cmd, $req) use ($expectedUri): void {
                 $this->assertSame($expectedUri, (string) $req->getUri());
             })
         );
@@ -2452,7 +2453,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-1',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): PromiseInterface {
                 return Promise\Create::promiseFor(new Response(
                     200,
                     ['expires' => '1989-08-05']
@@ -2466,7 +2467,7 @@ EOXML;
 
     public function testEmitsWarningWhenExpiresUnparseable()
     {
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         });
         $this->expectException(\RuntimeException::class);
@@ -2479,7 +2480,7 @@ EOXML;
         try {
             $client = new S3Client([
                 'region' => 'us-east-1',
-                'http_handler' => function (RequestInterface $request) {
+                'http_handler' => function (RequestInterface $request): PromiseInterface {
                     return Promise\Create::promiseFor(new Response(
                         200,
                         ['expires' => 'this-is-not-a-timestamp']
@@ -2496,7 +2497,7 @@ EOXML;
     public function testExpiresRemainsTimestamp() {
         //S3 will be changing `Expires` type from `timestamp` to `string`
         // soon.  This test ensures backward compatibility
-        $apiProvider = static function () {
+        $apiProvider = static function (): array {
             return [
                 'metadata' => [
                     'signatureVersion' => 'v4',
@@ -2557,7 +2558,7 @@ EOXML;
             'region' => 'us-east-2',
             'version' => 'latest',
             'retries' => $retrySettings,
-            'http_handler' => function (RequestInterface $req) use (&$retries) {
+            'http_handler' => function (RequestInterface $req) use (&$retries): Response {
                 if (0 === --$retries) {
                     return new Response(200, [], $this->getWellFormedXml());
                 }
@@ -2603,7 +2604,7 @@ EOXML;
             'Policy' => 'policy'
         ]);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) {
+            Middleware::tap(function ($cmd, RequestInterface $request): void {
                 $this->assertFalse($request->hasHeader('Content-MD5'));
                 $this->assertSame('8H0FFg==', $request->getHeaderLine('x-amz-checksum-crc32'));
             })
@@ -2618,7 +2619,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand($operation, $args);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) use ($hashAdded, $hashValue) {
+            Middleware::tap(function ($cmd, RequestInterface $request) use ($hashAdded, $hashValue): void {
                 $this->assertSame($hashAdded, $request->hasHeader('x-amz-content-sha256'));
                 $this->assertEquals($hashValue, $request->getHeaderLine('x-amz-content-sha256'));
             })
@@ -2668,7 +2669,7 @@ EOXML;
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand($operation, $operationArgs);
         $command->getHandlerList()->appendBuild(
-            Middleware::tap(function ($cmd, RequestInterface $request) use ($headerAdded, $headerValue, $operationArgs) {
+            Middleware::tap(function ($cmd, RequestInterface $request) use ($headerAdded, $headerValue, $operationArgs): void {
                 $checksumName = $operationArgs['ChecksumAlgorithm'] ?? "crc32";
                 if ($headerAdded) {
                     $this->assertTrue($request->hasHeader("x-amz-checksum-{$checksumName}"));
@@ -2812,7 +2813,7 @@ EOXML;
             $checksumAlgorithm,
             $checksumValues,
             $expectedMode
-        ) {
+        ): PromiseInterface {
             $this->assertSame(
                 $expectedMode ?? '',
                 $request->getHeaderLine('x-amz-checksum-mode')
@@ -3043,7 +3044,7 @@ EOXML;
                 &$checksumMiddlewareCalls,
                 $checksumHeader,
                 $checksumValue
-            ) {
+            ): void {
                 $this->assertTrue($req->hasHeader($checksumHeader));
                 $this->assertEquals($checksumValue, $req->getHeaderLine($checksumHeader));
                 $checksumMiddlewareCalls++;
@@ -3134,7 +3135,7 @@ EOXML;
     public function testEmptyPayloadIsAlwaysDeserializedAsStream()
     {
         $client = $this->getTestClient('S3', [
-            'http_handler' => function ($request, array $options) {
+            'http_handler' => function ($request, array $options): PromiseInterface {
                 // Return a response with an empty body
                 return Promise\Create::promiseFor(
                     new Psr7\Response(200, [], '')

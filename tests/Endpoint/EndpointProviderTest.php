@@ -13,13 +13,13 @@ class EndpointProviderTest extends TestCase
     public function testThrowsWhenUnresolved()
     {
         $this->expectException(\Aws\Exception\UnresolvedEndpointException::class);
-        EndpointProvider::resolve(function() {}, []);
+        EndpointProvider::resolve(function(): void {}, []);
     }
 
     public function testThrowsWhenNotArray()
     {
         $this->expectException(\Aws\Exception\UnresolvedEndpointException::class);
-        EndpointProvider::resolve(function() { return 'foo'; }, []);
+        EndpointProvider::resolve(function(): string { return 'foo'; }, []);
     }
 
     public function testCreatesDefaultProvider()

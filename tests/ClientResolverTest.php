@@ -25,6 +25,7 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ClientResolver::class)]
 class ClientResolverTest extends TestCase
@@ -100,7 +101,7 @@ class ClientResolverTest extends TestCase
     public function testAppliesApiProvider()
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
-        $provider = function () {
+        $provider = function (): array {
             return ['metadata' => ['protocol' => 'query']];
         };
         $conf = $r->resolve([
@@ -121,7 +122,7 @@ class ClientResolverTest extends TestCase
         $conf = $r->resolve([
             'service' => 'dynamodb',
             'region' => 'x',
-            'api_provider' => function () use ($signingName) {
+            'api_provider' => function () use ($signingName): array {
                 return ['metadata' => [
                     'protocol' => 'query',
                     'signingName' => $signingName,
@@ -182,13 +183,13 @@ class ClientResolverTest extends TestCase
         $conf = $r->resolve([
             'service' => 'dynamodb',
             'region' => 'x',
-            'api_provider' => function () use ($signingName) {
+            'api_provider' => function () use ($signingName): array {
                 return ['metadata' => [
                     'protocol' => 'query',
                     'signingName' => $signingName,
                 ]];
             },
-            'endpoint_provider' => function () use ($signingName) {
+            'endpoint_provider' => function () use ($signingName): array {
                 return [
                     'endpoint' => 'https://www.amazon.com',
                     'signingName' => "not_$signingName",
@@ -231,7 +232,7 @@ class ClientResolverTest extends TestCase
             'foo' => [
                 'type' => 'value',
                 'valid' => ['string'],
-                'default' => function () {
+                'default' => function (): string {
                     return 'callable_test';
                 }
             ]
@@ -406,7 +407,7 @@ class ClientResolverTest extends TestCase
         $conf = $r->resolve([
             'service' => 'sqs',
             'region' => 'x',
-            'credentials' => function () use ($c) {
+            'credentials' => function () use ($c): PromiseInterface {
                 return \GuzzleHttp\Promise\Create::promiseFor($c);
             },
             'version' => 'latest'
@@ -541,7 +542,7 @@ EOT;
 
     public function testCanUseCustomEndpointProviderWithExtraData()
     {
-        $p = function () {
+        $p = function (): array {
             return [
                 'endpoint' => 'http://foo.com',
                 'signatureVersion' => 'v4'
@@ -771,7 +772,7 @@ EOT;
             'service' => 'sqs',
             'region' => 'x',
             'version' => 'latest',
-            'http_handler' => function () {},
+            'http_handler' => function (): void {},
             'transport_sharing' => 'handler_require',
         ], new HandlerList());
     }
@@ -784,7 +785,7 @@ EOT;
             'service' => 'sqs',
             'region' => 'x',
             'version' => 'latest',
-            'http_handler' => function () {},
+            'http_handler' => function (): void {},
             'transport_sharing' => 'persistent_prefer',
         ], new HandlerList());
     }
@@ -890,7 +891,7 @@ EOT;
             'region' => 'x',
             'credentials' => ['key' => 'a', 'secret' => 'b'],
             'version' => 'latest',
-            'debug' => ['logfn' => function ($value) use (&$str) {
+            'debug' => ['logfn' => function ($value) use (&$str): void {
                 $str .= $value;
             }]
         ], $list);
@@ -1079,7 +1080,7 @@ EOT;
     )
     {
         $args = [
-            'api' => new Service([], function () {
+            'api' => new Service([], function (): array {
                 return [];
             }),
         ];
@@ -1097,7 +1098,7 @@ EOT;
             [false, false],
             ['truthy', false],
             ['openssl_random_pseudo_bytes', true],
-            [function ($length) {
+            [function ($length): string {
                 return 'foo';
             }, true],
         ];
@@ -1150,7 +1151,7 @@ EOT;
         return [
             ['foo'],
             [ 1 ],
-            [function () {return 'nothing';}]
+            [function (): string {return 'nothing';}]
         ];
     }
 
@@ -1191,7 +1192,7 @@ EOT;
         return [
             [ true ],
             [ 'foo' ],
-            [function () {return 'nothing';}],
+            [function (): string {return 'nothing';}],
             [ 99999999 ],
             [ -1 ]
         ];
@@ -1386,7 +1387,7 @@ EOT;
         $s3 = new S3Client([
             'region' => 'us-east-1',
             'app_id' => $appId,
-            'http_handler' => function (RequestInterface $request) use ($appId) {
+            'http_handler' => function (RequestInterface $request) use ($appId): Response {
                 $userAgentValues = explode(' ', $request->getHeader('user-agent')[0]);
                 $expectedHeader = "app/$appId";
                 $idx = array_search($expectedHeader, $userAgentValues);
@@ -1402,7 +1403,7 @@ EOT;
     public function testResolvesAppIdSourcedFromEnv()
     {
         $currentAppIdFromEnv = getenv('AWS_SDK_UA_APP_ID');
-        $deferTask = function () use ($currentAppIdFromEnv) {
+        $deferTask = function () use ($currentAppIdFromEnv): void {
             if (!empty($currentAppIdFromEnv)) {
                 putenv("AWS_SDK_UA_APP_ID=$currentAppIdFromEnv");
             }
@@ -1413,7 +1414,7 @@ EOT;
             putenv("AWS_SDK_UA_APP_ID=$appId");
             $s3 = new S3Client([
                 'region' => 'us-east-1',
-                'http_handler' => function (RequestInterface $request) use ($appId) {
+                'http_handler' => function (RequestInterface $request) use ($appId): Response {
                     $userAgentValues = explode(' ', $request->getHeader('user-agent')[0]);
                     $expectedHeader = "app/$appId";
                     $idx = array_search($expectedHeader, $userAgentValues);
@@ -1433,7 +1434,7 @@ EOT;
     {
         $tempIniConfigFile = sys_get_temp_dir() . '/.aws/config';
         $currentAwsConfigFileFromEnv = getenv('AWS_CONFIG_FILE');
-        $deferTask = function () use ($tempIniConfigFile, $currentAwsConfigFileFromEnv) {
+        $deferTask = function () use ($tempIniConfigFile, $currentAwsConfigFileFromEnv): void {
             unlink($tempIniConfigFile);
             if (!empty($currentAwsConfigFileFromEnv)) {
                 putenv("AWS_CONFIG_FILE=$currentAwsConfigFileFromEnv");
@@ -1449,7 +1450,7 @@ EOF;
         try {
             $s3 = new S3Client([
                 'region' => 'us-east-1',
-                'http_handler' => function (RequestInterface $request) use ($appId) {
+                'http_handler' => function (RequestInterface $request) use ($appId): Response {
                     $userAgentValues = explode(' ', $request->getHeader('user-agent')[0]);
                     $expectedHeader = "app/$appId";
                     $idx = array_search($expectedHeader, $userAgentValues);
@@ -1553,7 +1554,7 @@ EOF;
                 $configKey => [
                     'type' => 'value',
                     'valid' => ['string'],
-                    'fn' => function ($value, array &$args) use ($configKey) {
+                    'fn' => function ($value, array &$args) use ($configKey): void {
                         if (empty($value)) {
                             $args[$configKey] = null;
 

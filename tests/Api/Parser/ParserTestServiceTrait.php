@@ -31,7 +31,7 @@ trait ParserTestServiceTrait
                     },
                     'region' => 'us-east-1',
                     'version' => 'latest',
-                    'http_handler' => function () use ($content) {
+                    'http_handler' => function () use ($content): FulfilledPromise {
                         return new FulfilledPromise(new Response(200, [], $content));
                     },
                     'credentials' => [
@@ -181,7 +181,7 @@ trait ParserTestServiceTrait
                     ],
                 ],
             ],
-            function () {
+            function (): array {
                 return [];
             }
         );

@@ -14,6 +14,7 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(RestJsonSerializer::class)]
 class RestJsonSerializerTest extends TestCase
@@ -235,7 +236,7 @@ class RestJsonSerializerTest extends TestCase
                     'PathSegmentShape'  => ['type' => 'string'],
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 
@@ -988,7 +989,7 @@ class RestJsonSerializerTest extends TestCase
             'version' => 'latest',
             'endpoint' => 'https://abcd1234.data.mediastore.us-east-1.amazonaws.com',
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
-            'http_handler' => function (RequestInterface $request) use (&$captured) {
+            'http_handler' => function (RequestInterface $request) use (&$captured): PromiseInterface {
                 $captured = $request;
                 return \GuzzleHttp\Promise\Create::promiseFor(
                     new \GuzzleHttp\Psr7\Response(200)
@@ -1073,7 +1074,7 @@ class RestJsonSerializerTest extends TestCase
         $this->addMockResults($client, [new Result([])]);
 
         $client->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($expected, $description) {
+            Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
                 $this->assertEquals(
                     $expected,
                     $req->getRequestTarget(),
@@ -1206,7 +1207,7 @@ class RestJsonSerializerTest extends TestCase
                     ]
                 ]
             ],
-            function () {}
+            function (): void {}
         );
     }
 
@@ -1276,7 +1277,7 @@ class RestJsonSerializerTest extends TestCase
                     'String' => ['type' => 'string']
                 ]
             ],
-            function () {
+            function (): void {
             }
         );
     }
@@ -1328,7 +1329,7 @@ class RestJsonSerializerTest extends TestCase
                     'Timestamp' => ['type' => 'timestamp'],
                 ]
             ],
-            function () {}
+            function (): void {}
         );
 
         $serializer = new RestJsonSerializer($service, 'https://foo.com');

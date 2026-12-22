@@ -132,7 +132,7 @@ class CommandTest extends TestCase
             'Aws\Command::getAuthSchemes is deprecated.  Auth schemes resolved using the service'
         .' `auth` trait or via endpoint resolution can now be found in the command `@context` property.'
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {
@@ -151,7 +151,7 @@ class CommandTest extends TestCase
             .' `auth` trait or via endpoint resolution are now set in the command `@context` property.'
         );
 
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {

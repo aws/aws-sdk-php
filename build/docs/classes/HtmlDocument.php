@@ -24,7 +24,7 @@ class HtmlDocument
 
     public function render($baseTabLevel = 0)
     {
-        return implode("\n", array_map(function ($line) use ($baseTabLevel) {
+        return implode("\n", array_map(function ($line) use ($baseTabLevel): string {
             return str_repeat("\t", $baseTabLevel) . $line;
         }, $this->lines));
     }

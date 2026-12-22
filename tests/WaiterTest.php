@@ -75,7 +75,7 @@ class WaiterTest extends TestCase
             'http_handler' => function (
                 RequestInterface $request,
                 array $options
-            ) use (&$retries) {
+            ) use (&$retries): FulfilledPromise|RejectedPromise {
                 if (0 === --$retries) {
                     return new FulfilledPromise(new Response(200, [],
                         Psr7\Utils::streamFor('{"Table":{"TableStatus":"ACTIVE"}}')
@@ -113,7 +113,7 @@ class WaiterTest extends TestCase
         $statusQueue = ['CREATING', 'CREATING', 'CREATING', 'ACTIVE'];
         $handler = static function (Request $request, array $options) use (
             $statusQueue, &$waitTime, &$iteration
-        ) {
+        ): Promise\PromiseInterface {
             $waitTime += $options['delay'];
 
             $promise = new Promise\Promise();
@@ -174,7 +174,7 @@ class WaiterTest extends TestCase
                 'TableName' => 'WhoCares',
                 '@waiter'    => [
                     'before' => function (CommandInterface $cmd, $attempt)
-                    use (&$actualAttempt) {
+                    use (&$actualAttempt): void {
                         $actualAttempt = $attempt;
                     }
                 ]
@@ -236,7 +236,7 @@ class WaiterTest extends TestCase
 
     private function getApiProvider()
     {
-        return function ($type) {
+        return function ($type): array {
             if ($type == 'api') {
                 return [
                     'operations' => ['DescribeTable' => ['input' => []]],
@@ -476,7 +476,7 @@ class WaiterTest extends TestCase
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $_) {
+            'http_handler' => function (RequestInterface $_): Response {
                 $responseBody = <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?><Operation></Operation>
 EOXML;
@@ -501,7 +501,7 @@ EOXML;
             $client
         );
         $waiter->promise()
-            ->then(function (CommandInterface $_) {
+            ->then(function (CommandInterface $_): void {
                 $this->assertTrue(true); // Waiter succeeded
             })->wait();
     }
@@ -514,7 +514,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): RejectedPromise {
                 $responseBody = <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?><Operation></Operation>
 EOXML;
@@ -547,7 +547,7 @@ EOXML;
             $client
         );
         $waiter->promise()
-            ->then(function (CommandInterface $_) {
+            ->then(function (CommandInterface $_): void {
                 $this->assertTrue(true); // Waiter succeeded
             })->wait();
     }
@@ -556,7 +556,7 @@ EOXML;
     {
         $client = new S3Client([
             'region' => 'us-east-2',
-            'http_handler' => function (RequestInterface $request) {
+            'http_handler' => function (RequestInterface $request): Response {
                 $this->assertContainsEquals(MetricsBuilder::WAITER, $this->getMetricsAsArray($request));
 
                 return new Response();

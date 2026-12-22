@@ -50,7 +50,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->addMockResults(
             $this->client,
             [
-                function ($cmd, $request) {
+                function ($cmd, $request): S3Exception {
                     return new S3Exception(
                         '404',
                         $cmd,
@@ -121,7 +121,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
 
         $this->client->getHandlerList()->appendSign(
             Middleware::tap(
-                function (CommandInterface $cmd, RequestInterface $req) {
+                function (CommandInterface $cmd, RequestInterface $req): void {
                     $this->assertSame(
                         'myaccess-123456789012.s3-accesspoint.us-east-1.amazonaws.com',
                         $req->getUri()->getHost()
@@ -160,7 +160,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
 
         $this->client->getHandlerList()->appendSign(
             Middleware::tap(
-                function (CommandInterface $cmd, RequestInterface $req) {
+                function (CommandInterface $cmd, RequestInterface $req): void {
                     $this->assertSame(
                         'myaccess-123456789012.s3-accesspoint.us-east-1.amazonaws.com',
                         $req->getUri()->getHost()
@@ -240,12 +240,12 @@ class StreamWrapperV2ExistenceTest extends TestCase
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('403 Forbidden');
-        set_error_handler(function ($err, $message) {
+        set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $req) { return new S3Exception('403 Forbidden', $cmd); }
+                function ($cmd, $req): S3Exception { return new S3Exception('403 Forbidden', $cmd); }
             ]);
             $s = fopen('s3://bucket/key', 'w');
             fwrite($s, 'test');
@@ -288,7 +288,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
     public function testCanOpenAppendStreamsWithMissingFile()
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception('err', $cmd); },
+            function ($cmd, $r): S3Exception { return new S3Exception('err', $cmd); },
             new Result(['@metadata' => ['statusCode' => 204, 'effectiveUri' => 'http://foo.com']])
         ]);
 
@@ -317,12 +317,12 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('403 Forbidden');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $r) { return new S3Exception('403 Forbidden', $cmd); },
+                function ($cmd, $r): S3Exception { return new S3Exception('403 Forbidden', $cmd); },
             ]);
             $this->assertFalse(unlink('s3://bucket/key'));
         } finally {
@@ -340,7 +340,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Bucket already exists: s3://already-existing-bucket');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -356,7 +356,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Subfolder already exists: s3://already-existing-bucket/key');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -373,19 +373,19 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
 
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
             );},
             new Result(),
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
             );},
             new Result(),
-            function ($cmd, $r) {return new S3Exception(
+            function ($cmd, $r): S3Exception {return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
@@ -418,7 +418,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
 
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
@@ -440,7 +440,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('specify a bucket');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -455,12 +455,12 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('403 Forbidden');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $r) { return new S3Exception('403 Forbidden', $cmd); },
+                function ($cmd, $r): S3Exception { return new S3Exception('403 Forbidden', $cmd); },
             ]);
             rmdir('s3://bucket');
         } finally {
@@ -533,7 +533,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('rename(): Cannot rename a file across wrapper types');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_WARNING);
         try {
@@ -549,7 +549,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('The Amazon S3 stream wrapper only supports copying objects');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
@@ -564,13 +564,13 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Forbidden');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
 
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $r) { return new S3Exception('403 Forbidden', $cmd); },
+                function ($cmd, $r): S3Exception { return new S3Exception('403 Forbidden', $cmd); },
             ]);
             rename('s3://foo/bar', 's3://baz/bar');
         } finally {
@@ -674,14 +674,14 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('Forbidden');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             // Sends one request for HeadObject, then another for ListObjects
             $this->addMockResults($this->client, [
-                function ($cmd, $r) { return new S3Exception('403 Forbidden', $cmd); },
-                function ($cmd, $r) { return new S3Exception('403 Forbidden', $cmd); }
+                function ($cmd, $r): S3Exception { return new S3Exception('403 Forbidden', $cmd); },
+                function ($cmd, $r): S3Exception { return new S3Exception('403 Forbidden', $cmd); }
             ]);
             clearstatcache('s3://bucket/key');
             stat('s3://bucket/key');
@@ -695,12 +695,12 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('File or directory not found: s3://bucket');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $r) {
+                function ($cmd, $r): S3Exception {
                     return new S3Exception(
                         '404',
                         $cmd,
@@ -734,7 +734,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
     public function testCanStatPrefix()
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
@@ -758,12 +758,12 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage('File or directory not found: s3://bucket/prefix');
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
         try {
             $this->addMockResults($this->client, [
-                function ($cmd, $r) { return new S3Exception(
+                function ($cmd, $r): S3Exception { return new S3Exception(
                     '404',
                     $cmd,
                     ['response' => new Response(404)]
@@ -783,7 +783,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
      */
     public static function fileTypeProvider(): array
     {
-        $err = function ($cmd, $r) { return new S3Exception(
+        $err = function ($cmd, $r): S3Exception { return new S3Exception(
             '404',
             $cmd,
             ['response' => new Response(404)]
@@ -832,7 +832,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         clearstatcache();
         if ($result == 'error') {
             $err = false;
-            set_error_handler(function ($e) use (&$err) { $err = true; });
+            set_error_handler(function ($e) use (&$err): void { $err = true; });
             $actual = filetype($uri);
             restore_error_handler();
             $this->assertFalse($actual);
@@ -850,7 +850,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->expectExceptionMessage('No stream arrays were passed');
         $this->expectException(\ValueError::class);
 
-        set_error_handler(function ($err, $message){
+        set_error_handler(function ($err, $message): void{
             throw new \RuntimeException($message);
         }, E_USER_WARNING);
 
@@ -870,7 +870,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
     public function testDoesNotErrorOnIsLink()
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
@@ -882,7 +882,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
     public function testDoesNotErrorOnFileExists()
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r) { return new S3Exception(
+            function ($cmd, $r): S3Exception { return new S3Exception(
                 '404',
                 $cmd,
                 ['response' => new Response(404)]
@@ -946,7 +946,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         $this->addMockResults($this->client, array_merge($results, $results));
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('/', $c['Delimiter']);
                 $this->assertSame('key/', $c['Prefix']);
@@ -989,7 +989,7 @@ class StreamWrapperV2ExistenceTest extends TestCase
         ]);
 
         $this->client->getHandlerList()->appendBuild(
-            Middleware::tap(function (CommandInterface $c, $req) {
+            Middleware::tap(function (CommandInterface $c, $req): void {
                 $this->assertSame('bucket', $c['Bucket']);
                 $this->assertSame('', $c['Delimiter']);
                 $this->assertSame('', $c['Prefix']);

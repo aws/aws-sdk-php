@@ -191,7 +191,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
             yield Each::ofLimitAll(
                 $partsDownloadPromises,
                 $concurrency,
-            )->then(function () {
+            )->then(function (): PromiseInterface {
                 // Transfer completed
                 $this->downloadComplete();
 
@@ -199,7 +199,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
                     $this->downloadHandler->getHandlerResult(),
                     $this->initialRequestResult,
                 ));
-            })->otherwise(function (Throwable $e) {
+            })->otherwise(function (Throwable $e): void {
                 $this->downloadFailed($e);
 
                 throw $e;
@@ -217,7 +217,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
         $this->downloadInitiated($command->toArray());
 
         return $this->s3Client->executeAsync($command)
-            ->then(function (ResultInterface $result) use ($command) {
+            ->then(function (ResultInterface $result) use ($command): void {
                 // Compute object dimensions such as parts count and object size
                 $this->computeObjectDimensions($result);
 
@@ -248,7 +248,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
                     $result->toArray(),
                     $command->toArray()
                 );
-            })->otherwise(function ($reason)  {
+            })->otherwise(function ($reason): void {
                 $this->partDownloadFailed($reason);
 
                 throw $reason;

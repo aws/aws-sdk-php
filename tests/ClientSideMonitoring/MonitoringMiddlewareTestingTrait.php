@@ -7,6 +7,7 @@ use Aws\MonitoringEventsInterface;
 use Aws\Result;
 use DMS\PHPUnitExtensions\ArraySubset\ArraySubsetAsserts;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Yoast\PHPUnitPolyfills\Polyfills\AssertIsType;
 
@@ -37,7 +38,7 @@ trait MonitoringMiddlewareTestingTrait
             $result,
             $isResultException,
             &$called
-        ) {
+        ): PromiseInterface {
             $called = true;
             if ($isResultException) {
                 return Promise\Create::rejectionFor($result);

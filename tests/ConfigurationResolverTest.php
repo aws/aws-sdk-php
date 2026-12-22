@@ -355,7 +355,7 @@ EOT;
         putenv('HOME=' . dirname($dir));
         file_put_contents($dir . '/config', $this->stringIniFile);
 
-        $results = ConfigurationResolver::withIniCache(function () use ($dir) {
+        $results = ConfigurationResolver::withIniCache(function () use ($dir): array {
             $first = ConfigurationResolver::ini(self::$configurationKey, 'string');
             unlink($dir . '/config');
             $second = ConfigurationResolver::ini(self::$configurationKey, 'string');
@@ -375,7 +375,7 @@ EOT;
         file_put_contents($dir . '/string_config', $this->stringIniFile);
         file_put_contents($dir . '/int_config', $this->intIniFile);
 
-        $results = ConfigurationResolver::withIniCache(function () use ($dir) {
+        $results = ConfigurationResolver::withIniCache(function () use ($dir): array {
             return [
                 ConfigurationResolver::ini(
                     self::$configurationKey,
@@ -425,7 +425,7 @@ EOT;
         file_put_contents($dir . '/config', $this->stringIniFile);
 
         try {
-            ConfigurationResolver::withIniCache(function () {
+            ConfigurationResolver::withIniCache(function (): void {
                 ConfigurationResolver::ini(self::$configurationKey, 'string');
                 throw new \RuntimeException('boom');
             });

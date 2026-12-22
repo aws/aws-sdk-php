@@ -74,7 +74,7 @@ class StandardSessionConnectionTest extends TestCase
             ]]),
         ]);
         
-        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command) {
+        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command): void {
             $this->assertEquals(
                 ['sessionid' => ['S' => 'session1']],
                 $command['Key']
@@ -108,7 +108,7 @@ class StandardSessionConnectionTest extends TestCase
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [new Result([])]);
-        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command) {
+        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command): void {
             $updates = $command['AttributeUpdates'];
             $this->assertArrayHasKey('expires', $updates);
             $this->assertArrayHasKey('lock', $updates);
@@ -124,7 +124,7 @@ class StandardSessionConnectionTest extends TestCase
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [new Result([])]);
-        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command) {
+        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command): void {
             $updates = $command['AttributeUpdates'];
             $this->assertArrayHasKey('data', $updates);
             $this->assertArrayHasKey('B', $updates['data']['Value']);
@@ -142,7 +142,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->addMockResults($client, [
             $this->createMockAwsException('ERROR', DynamoDbException::class)
         ]);
-        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command) {
+        $client->getHandlerList()->appendBuild(Middleware::tap(function ($command): void {
             $this->assertEquals(
                 ['Action' => 'DELETE'],
                 $command['AttributeUpdates']['data']
@@ -157,7 +157,7 @@ class StandardSessionConnectionTest extends TestCase
     public function testWriteTriggersWarningOnFailure()
     {
         $this->expectException(\RuntimeException::class);
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {
@@ -165,7 +165,7 @@ class StandardSessionConnectionTest extends TestCase
             $this->addMockResults($client, [
                 $this->createMockAwsException('ERROR', DynamoDbException::class)
             ]);
-            $client->getHandlerList()->appendBuild(Middleware::tap(function ($command) {
+            $client->getHandlerList()->appendBuild(Middleware::tap(function ($command): void {
                 $this->assertEquals(
                     ['Action' => 'DELETE'],
                     $command['AttributeUpdates']['data']
@@ -198,7 +198,7 @@ class StandardSessionConnectionTest extends TestCase
     public function testDeleteTriggersWarningOnFailure()
     {
         $this->expectException(\RuntimeException::class);
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {
@@ -234,7 +234,7 @@ class StandardSessionConnectionTest extends TestCase
 
         $commands = [];
         $client->getHandlerList()->appendBuild(Middleware::tap(
-            function (CommandInterface $command) use (&$commands) {
+            function (CommandInterface $command) use (&$commands): void {
                 $commands[] = $command->getName();
             })
         );

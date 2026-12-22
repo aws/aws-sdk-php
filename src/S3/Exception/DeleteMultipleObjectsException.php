@@ -38,7 +38,7 @@ class DeleteMultipleObjectsException extends \Exception implements
      */
     public static function createMessageFromErrors(array $errors)
     {
-        return "\n- " . implode("\n- ", array_map(function ($key) {
+        return "\n- " . implode("\n- ", array_map(function ($key): string|false {
             return json_encode($key);
         }, $errors));
     }

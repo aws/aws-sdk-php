@@ -35,7 +35,7 @@ class RdsClientTest extends TestCase
         ]);
 
         $mock = new MockHandler([
-            function ($command, $request) {
+            function ($command, $request): Result {
                 $this->assertNotNull($command['PreSignedUrl']);
                 $this->assertStringContainsString('us-west-2', $command['PreSignedUrl']);
                 $this->assertSame('us-east-1', $command['DestinationRegion']);
@@ -87,7 +87,7 @@ class RdsClientTest extends TestCase
             'handler' => function (
                 CommandInterface $cmd,
                 RequestInterface $r
-            ) use ($expectedUrl, $expectedSignature)
+            ) use ($expectedUrl, $expectedSignature): Result
             {
                 $url = $cmd['PreSignedUrl'];
                 if (!empty($expectedUrl)) {

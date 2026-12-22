@@ -15,6 +15,7 @@ use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(S3EndpointMiddleware::class)]
 class S3EndpointMiddlewareTest extends TestCase
@@ -33,7 +34,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -89,7 +90,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -119,7 +120,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -175,7 +176,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -225,7 +226,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -247,7 +248,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -270,7 +271,7 @@ class S3EndpointMiddlewareTest extends TestCase
             unset($s3Operations[$excludedOperation]);
         }
 
-        $commands = array_map(function ($commandName) {
+        $commands = array_map(function (int|string $commandName): Command {
             return new Command($commandName, ['Bucket' => 'bucket']);
         }, array_keys($s3Operations));
 
@@ -373,7 +374,7 @@ class S3EndpointMiddlewareTest extends TestCase
 
     public function testApplyingEndpointWhenEndpointOptionAndPathStyleAreSet()
     {
-        $nextHandler = function ($command, Request $request) {
+        $nextHandler = function ($command, Request $request): void {
             $uri = $request->getUri();
             $this->assertEquals($expectedHost = 'my-endpoint', $uri->getHost());
             $this->assertEquals($expectedScheme = 'http', $uri->getScheme());
@@ -390,7 +391,7 @@ class S3EndpointMiddlewareTest extends TestCase
 
     public static function excludedCommandProvider(): array
     {
-        return array_map(function ($commandName) {
+        return array_map(function ($commandName): array {
             return [new Command($commandName, ['Bucket' => 'bucket'])];
         }, self::$excludedOperations);
     }
@@ -415,7 +416,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $toHandle,
             RequestInterface $req
-        ) use ($command, $pattern) {
+        ) use ($command, $pattern): void {
             $this->assertStringNotContainsString($pattern, (string)$req->getUri());
             $this->assertStringContainsString($command['Bucket'], $req->getUri()->getHost());
         };
@@ -426,7 +427,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $toHandle,
             RequestInterface $req
-        ) use ($command, $pattern) {
+        ) use ($command, $pattern): void {
             $this->assertSame(
                 "{$command['Bucket']}.{$pattern}.amazonaws.com",
                 $req->getUri()->getHost()
@@ -440,7 +441,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "bucket.s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -455,7 +456,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -470,7 +471,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "s3.dualstack.us-west-2.amazonaws.com",
                 $req->getUri()->getHost()
@@ -485,7 +486,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertStringNotContainsString('s3.dualstack', (string)$req->getUri());
             $this->assertStringContainsString($command['Bucket'], $req->getUri()->getHost());
             $this->assertStringContainsString('key=query', $req->getUri()->getQuery());
@@ -497,7 +498,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return function (
             CommandInterface $cmd,
             RequestInterface $req
-        ) use ($command) {
+        ) use ($command): void {
             $this->assertSame(
                 "127.250.250.250",
                 $req->getUri()->getHost()
@@ -535,7 +536,7 @@ class S3EndpointMiddlewareTest extends TestCase
             'handler' => function (
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) use ($key, $expectedUri) {
+            ) use ($key, $expectedUri): PromiseInterface {
                 $this->assertEquals($expectedUri . '/' . $key, trim($req->getUri(), '/'));
                 return Promise\Create::promiseFor(new Result());
             },
@@ -562,7 +563,7 @@ class S3EndpointMiddlewareTest extends TestCase
             'use_arn_region' => $useArnRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint) {
+            use ($expectedEndpoint): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     $req->getUri()->getHost()
@@ -626,7 +627,7 @@ class S3EndpointMiddlewareTest extends TestCase
             'use_arn_region' => $useArnRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedException) {
+            use ($expectedException): Result {
                 $this->assertSame(
                     $expectedException,
                     $req->getUri()->getHost()
@@ -742,7 +743,7 @@ class S3EndpointMiddlewareTest extends TestCase
             'region' => $clientRegion,
             'version' => 'latest',
             'handler' => function (CommandInterface $cmd, RequestInterface $req)
-            use ($expectedEndpoint) {
+            use ($expectedEndpoint): Result {
                 $this->assertSame(
                     $expectedEndpoint,
                     $req->getUri()->getHost()

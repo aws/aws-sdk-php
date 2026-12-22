@@ -6,6 +6,7 @@ use Aws\CacheInterface;
 use Aws\ConfigurationProviderInterface;
 use Aws\Endpoint\UseFipsEndpoint\Exception\ConfigurationException;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * A configuration provider is a function that returns a promise that is
@@ -163,7 +164,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback($region)
     {
-        return function () use ($region) {
+        return function () use ($region): PromiseInterface {
             $isFipsPseudoRegion = strpos($region, 'fips-') !== false
                 || strpos($region, '-fips') !== false;
             if ($isFipsPseudoRegion){

@@ -38,7 +38,7 @@ class IdempotencyTokenMiddleware
         Service $service,
         ?callable $bytesGenerator = null
     ) {
-        return function (callable $handler) use ($service, $bytesGenerator) {
+        return function (callable $handler) use ($service, $bytesGenerator): self {
             return new self($handler, $service, $bytesGenerator);
         };
     }

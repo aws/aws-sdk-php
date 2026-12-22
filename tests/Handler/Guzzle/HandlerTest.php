@@ -53,7 +53,7 @@ class HandlerTest extends TestCase
         $handler = new GuzzleHandler($client);
 
         $promise = $handler(new Request('PUT', 'http://example.com'));
-        $promise->then(null, function (array $error) use (&$wasRejected) {
+        $promise->then(null, function (array $error) use (&$wasRejected): void {
             $wasRejected = true;
         });
 
@@ -177,7 +177,7 @@ class HandlerTest extends TestCase
         $request = new Request('PUT', 'http://example.com');
         $wasCalled = false;
         $options = [
-            'http_stats_receiver' => function (array $stats) use (&$wasCalled) {
+            'http_stats_receiver' => function (array $stats) use (&$wasCalled): void {
                 $this->assertArrayHasKey('total_time', $stats);
                 $wasCalled = true;
             },
@@ -196,8 +196,8 @@ class HandlerTest extends TestCase
         $request = new Request('PUT', 'http://example.com');
         $wasCalled = false;
         $options = [
-            'http_stats_receiver' => function () {},
-            'on_stats' => function (TransferStats $stats) use (&$wasCalled) {
+            'http_stats_receiver' => function (): void {},
+            'on_stats' => function (TransferStats $stats) use (&$wasCalled): void {
                 $wasCalled = true;
             },
         ];

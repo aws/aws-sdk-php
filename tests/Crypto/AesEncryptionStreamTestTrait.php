@@ -55,7 +55,7 @@ trait AesEncryptionStreamTestTrait
 
     public static function seekableCipherMethodProvider(): array
     {
-        $data = array_filter(self::cipherMethodProvider(), function (array $args) {
+        $data = array_filter(self::cipherMethodProvider(), function (array $args): bool {
             return !($args[0] instanceof Cbc);
         });
 
@@ -65,7 +65,7 @@ trait AesEncryptionStreamTestTrait
             ];
         }
 
-        return array_map(function ($entry) {
+        return array_map(function ($entry): array {
             return [$entry[0], false];
         }, $data);
     }

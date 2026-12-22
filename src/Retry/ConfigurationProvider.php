@@ -73,7 +73,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function defaultProvider(array $config = [])
     {
-        $memo = self::memoize(function () use ($config) {
+        $memo = self::memoize(function () use ($config): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(
                     self::resolveMode($config),
@@ -126,7 +126,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
      */
     public static function fallback()
     {
-        return function () {
+        return function (): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(self::getDefaultMode(), self::DEFAULT_MAX_ATTEMPTS)
             );

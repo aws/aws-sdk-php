@@ -170,7 +170,7 @@ class SessionHandlerTest extends TestCase
         $this->addMockResults($client, [new Result($result)]);
         $commands = [];
         $client->getHandlerList()->appendBuild(Middleware::tap(
-            function ($command) use (&$commands) {
+            function ($command) use (&$commands): void {
                 $commands[] = $command->toArray() + ['@name' => $command->getName()];
             }
         ));

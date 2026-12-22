@@ -42,7 +42,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         ) use (
             $expectedHeaders,
             $expectedNonHeaders
-        ) {
+        ): Result {
             $this->assertArraySubset($expectedHeaders, $request->getHeaders());
             foreach ($expectedNonHeaders as $header) {
                 $this->assertArrayNotHasKey($header, $request->getHeaders());
@@ -115,7 +115,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
             ]
         );
         $middleware = StreamRequestPayloadMiddleware::wrap($service);
-        $invokable = $middleware(function($cmd, $req) {});
+        $invokable = $middleware(function($cmd, $req): void {});
 
         // Mock a request with a body whose size returns null
         $filestream = tmpfile();
@@ -277,7 +277,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
                     ],
                 ],
             ],
-            function () { return []; }
+            function (): array { return []; }
         );
     }
 }

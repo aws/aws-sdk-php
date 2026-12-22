@@ -36,7 +36,7 @@ class EndpointDiscoveryMiddleware
             $client,
             $args,
             $config
-        ) {
+        ): static {
             return new static(
                 $handler,
                 $client,

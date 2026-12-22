@@ -84,7 +84,7 @@ class ComplianceTest extends TestCase
                     ];
                     $service = new Service(
                         $serviceData,
-                        function () { return []; }
+                        function (): array { return []; }
                     );
 
                     $id = $case['id'] ?? $case['description'] ?? $suite['protocol'] . uniqid();
@@ -125,7 +125,7 @@ class ComplianceTest extends TestCase
             'serializer'   => Service::createSerializer($service, $ep),
             'version'      => 'latest',
             'validate'     => false,
-            'idempotency_auto_fill' => function ($length) {
+            'idempotency_auto_fill' => function ($length): string {
                 return str_repeat(chr(0x00), $length);
             }
         ]);

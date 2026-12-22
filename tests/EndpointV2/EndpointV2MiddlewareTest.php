@@ -26,7 +26,7 @@ class EndpointV2MiddlewareTest extends TestCase
         $expectedUri
     )
     {
-        $nextHandler = function ($command, $endpoint) use ($service, $expectedUri) {
+        $nextHandler = function ($command, $endpoint) use ($service, $expectedUri): void {
             $this->assertInstanceOf(RulesetEndpoint::class, $endpoint);
             $this->assertEquals($expectedUri, $endpoint->getUrl());
         };
@@ -93,7 +93,7 @@ class EndpointV2MiddlewareTest extends TestCase
     public function testInvalidAuthSchemeThrows()
     {
         $middleware = new EndpointV2Middleware(
-            function ($command, $endpoint) {},
+            function ($command, $endpoint): void {},
             $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
@@ -119,7 +119,7 @@ class EndpointV2MiddlewareTest extends TestCase
         }
 
         $middleware = new EndpointV2Middleware(
-            function ($command, $endpoint) {},
+            function ($command, $endpoint): void {},
             $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
@@ -157,7 +157,7 @@ class EndpointV2MiddlewareTest extends TestCase
         );
 
         $middleware = new EndpointV2Middleware(
-            function ($command, $endpoint) {},
+            function ($command, $endpoint): void {},
             $this->createMock(EndpointProviderV2::class),
             $this->createMock(Service::class),
             []
@@ -200,19 +200,19 @@ class EndpointV2MiddlewareTest extends TestCase
                 []
             ],
             'Invalid endpointProvider' => [
-                function ($command, $endpoint) {},
+                function ($command, $endpoint): void {},
                 false,
                 true,
                 []
             ],
             'Invalid api' => [
-                function ($command, $endpoint) {},
+                function ($command, $endpoint): void {},
                 true,
                 false,
                 []
             ],
             'Invalid array' => [
-                function ($command, $endpoint) {},
+                function ($command, $endpoint): void {},
                 true,
                 true,
                 'not_an_array'
@@ -224,7 +224,7 @@ class EndpointV2MiddlewareTest extends TestCase
     {
         $this->expectException(\TypeError::class);
 
-        $nextHandler = function ($command, $endpoint) {};
+        $nextHandler = function ($command, $endpoint): void {};
         $args = [];
 
         $middleware = new EndpointV2Middleware($nextHandler, $this->createMock(EndpointProviderV2::class), $this->createMock(Service::class), $args);

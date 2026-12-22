@@ -11,6 +11,7 @@ use Aws\Signature\S3ExpressSignature;
 use Aws\Token\TokenAuthorization;
 use Aws\Token\TokenInterface;
 use GuzzleHttp\Promise;
+use GuzzleHttp\Promise\PromiseInterface;
 use GuzzleHttp\Psr7;
 use GuzzleHttp\Psr7\LazyOpenStream;
 use Psr\Http\Message\RequestInterface;
@@ -35,7 +36,7 @@ final class Middleware
             $api,
             $bodyParameter,
             $sourceParameter
-        ) {
+        ): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null)
@@ -65,7 +66,7 @@ final class Middleware
 
                                 return $result;
                             }
-                        )->otherwise(function (\Throwable $e) use ($lazyOpenStream) {
+                        )->otherwise(function (\Throwable $e) use ($lazyOpenStream): void {
                             $lazyOpenStream->close();
 
                             throw $e;
@@ -96,7 +97,7 @@ final class Middleware
                 $api->getProvider()
             );
         }
-        return function (callable $handler) use ($api, $validator) {
+        return function (callable $handler) use ($api, $validator): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -123,7 +124,7 @@ final class Middleware
      */
     public static function requestBuilder($serializer)
     {
-        return function (callable $handler) use ($serializer) {
+        return function (callable $handler) use ($serializer): \Closure {
             return function (CommandInterface $command, $endpoint = null) use ($serializer, $handler) {
                 return $handler($command, $serializer($command, $endpoint));
             };
@@ -148,7 +149,7 @@ final class Middleware
         $tokenProvider = null,
         $config = []
     ) {
-        return function (callable $handler) use ($signatureFunction, $credProvider, $tokenProvider, $config) {
+        return function (callable $handler) use ($signatureFunction, $credProvider, $tokenProvider, $config): \Closure {
             return function (
                 CommandInterface $command,
                 RequestInterface $request
@@ -210,7 +211,7 @@ final class Middleware
      */
     public static function tap(callable $fn)
     {
-        return function (callable $handler) use ($fn) {
+        return function (callable $handler) use ($fn): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -246,7 +247,7 @@ final class Middleware
         $decider = $decider ?: RetryMiddleware::createDefaultDecider();
         $delay = $delay ?: [RetryMiddleware::class, 'exponentialDelay'];
 
-        return function (callable $handler) use ($decider, $delay, $stats) {
+        return function (callable $handler) use ($decider, $delay, $stats): RetryMiddleware {
             return new RetryMiddleware($decider, $delay, $handler, $stats);
         };
     }
@@ -261,7 +262,7 @@ final class Middleware
      */
     public static function invocationId()
     {
-        return function (callable $handler) {
+        return function (callable $handler): \Closure {
             return function (
                 CommandInterface $command,
                 RequestInterface $request
@@ -285,7 +286,7 @@ final class Middleware
      */
     public static function contentType(array $operations)
     {
-        return function (callable $handler) use ($operations) {
+        return function (callable $handler) use ($operations): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -315,7 +316,7 @@ final class Middleware
      */
     public static function recursionDetection()
     {
-        return function (callable $handler) {
+        return function (callable $handler): \Closure {
             return function (
                 CommandInterface $command,
                 RequestInterface $request
@@ -354,7 +355,7 @@ final class Middleware
      */
     public static function history(History $history)
     {
-        return function (callable $handler) use ($history) {
+        return function (callable $handler) use ($history): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -366,7 +367,7 @@ final class Middleware
                             $history->finish($ticket, $result);
                             return $result;
                         },
-                        function ($reason) use ($history, $ticket) {
+                        function ($reason) use ($history, $ticket): PromiseInterface {
                             $history->finish($ticket, $reason);
                             return Promise\Create::rejectionFor($reason);
                         }
@@ -386,7 +387,7 @@ final class Middleware
      */
     public static function mapRequest(callable $f)
     {
-        return static function (callable $handler) use ($f) {
+        return static function (callable $handler) use ($f): \Closure {
             return static function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -407,7 +408,7 @@ final class Middleware
      */
     public static function mapCommand(callable $f)
     {
-        return function (callable $handler) use ($f) {
+        return function (callable $handler) use ($f): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -427,7 +428,7 @@ final class Middleware
      */
     public static function mapResult(callable $f)
     {
-        return function (callable $handler) use ($f) {
+        return function (callable $handler) use ($f): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -439,7 +440,7 @@ final class Middleware
 
     public static function timer()
     {
-        return function (callable $handler) {
+        return function (callable $handler): \Closure {
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
@@ -447,7 +448,7 @@ final class Middleware
                 $start = microtime(true);
                 return $handler($command, $request)
                     ->then(
-                        function (ResultInterface $res) use ($start) {
+                        function (ResultInterface $res) use ($start): ResultInterface {
                             if (!isset($res['@metadata'])) {
                                 $res['@metadata'] = [];
                             }
@@ -460,7 +461,7 @@ final class Middleware
 
                             return $res;
                         },
-                        function ($err) use ($start) {
+                        function ($err) use ($start): PromiseInterface {
                             if ($err instanceof AwsException) {
                                 $err->setTransferInfo([
                                     'total_time' => microtime(true) - $start,

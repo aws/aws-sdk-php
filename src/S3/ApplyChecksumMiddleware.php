@@ -59,7 +59,7 @@ class ApplyChecksumMiddleware
      */
     public static function wrap(Service $api, array $config = [])
     {
-        return function (callable $handler) use ($api, $config) {
+        return function (callable $handler) use ($api, $config): self {
             return new self($handler, $api, $config);
         };
     }

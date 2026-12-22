@@ -17,7 +17,7 @@ class JsonBodyTest extends TestCase
 
     public function testUsesEmptyHashByDefault(): void
     {
-        $j = new JsonBody(new Service([], function() { return []; }));
+        $j = new JsonBody(new Service([], function(): array { return []; }));
         $this->assertSame(
             '{}',
             $j->build(new Shape([], new ShapeMap([])), [])
@@ -173,7 +173,7 @@ class JsonBodyTest extends TestCase
     #[DataProvider('formatProvider')]
     public function testFormatsJson(array $def, array $args, string $result): void
     {
-        $j = new JsonBody(new Service([], function() { return []; }));
+        $j = new JsonBody(new Service([], function(): array { return []; }));
         $shape = Shape::create($def, new ShapeMap([]));
         $this->assertEquals($result, $j->build($shape, $args));
     }
@@ -223,7 +223,7 @@ class JsonBodyTest extends TestCase
         string $result
     ): void
     {
-        $j = new JsonBody(new Service([], function() { return []; }));
+        $j = new JsonBody(new Service([], function(): array { return []; }));
         $shape = Shape::create($def, new ShapeMap([]));
         $builtShape = $j->build($shape, $args);
         $this->assertEquals($result, $builtShape);
@@ -236,7 +236,7 @@ class JsonBodyTest extends TestCase
     #[DataProvider('buildsDocTypesProvider')]
     public function testBuildsDocTypes(string|array $args, string $expected): void
     {
-        $j = new JsonBody(new Service([], function() { return []; }));
+        $j = new JsonBody(new Service([], function(): array { return []; }));
         $shape = Shape::create(
             [
                 'type' => 'structure',

@@ -9,6 +9,7 @@ use TypeError;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(AuthTokenGenerator::class)]
 class AuthTokenGeneratorTest extends TestCase
@@ -36,7 +37,7 @@ class AuthTokenGeneratorTest extends TestCase
         $accessKeyId = 'AKID';
         $secretKeyId = 'SECRET';
         $credentials = new Credentials($accessKeyId, $secretKeyId);
-        $credentialProvider = static function () use ($accessKeyId, $secretKeyId) {
+        $credentialProvider = static function () use ($accessKeyId, $secretKeyId): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Credentials($accessKeyId, $secretKeyId)
             );

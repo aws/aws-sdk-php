@@ -14,6 +14,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ObjectCopier::class)]
 class ObjectCopierTest extends TestCase
@@ -70,7 +71,7 @@ class ObjectCopierTest extends TestCase
             'region' => 'us-west-2'
         ]);
         $client->getHandlerList()->appendSign(Middleware::tap(
-            function (CommandInterface $cmd, RequestInterface $req) {
+            function (CommandInterface $cmd, RequestInterface $req): PromiseInterface {
 
                 switch($cmd->getName()) {
                     case 'UploadPartCopy':
@@ -297,10 +298,10 @@ class ObjectCopierTest extends TestCase
         $client = $this->getTestClient('s3');
         $copyOptions = [
             'params'          => ['RequestPayer' => 'test'],
-            'before_lookup'   => function($command) {
+            'before_lookup'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
         ];
@@ -331,16 +332,16 @@ class ObjectCopierTest extends TestCase
         $copyOptions = [
             'mup_threshold'   => MultipartUploader::PART_MIN_SIZE,
             'params'          => ['RequestPayer' => 'test'],
-            'before_lookup'   => function($command) {
+            'before_lookup'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_initiate' => function($command) {
+            'before_initiate' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_upload'   => function($command) {
+            'before_upload'   => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             },
-            'before_complete' => function($command) {
+            'before_complete' => function($command): void {
                 $this->assertSame('test', $command['RequestPayer']);
             }
         ];

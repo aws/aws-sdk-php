@@ -144,7 +144,7 @@ class ConfigurationProvider extends AbstractConfigurationProvider
             }
         }
 
-        return function () use ($enabled) {
+        return function () use ($enabled): PromiseInterface {
             return Promise\Create::promiseFor(
                 new Configuration(
                     $enabled,

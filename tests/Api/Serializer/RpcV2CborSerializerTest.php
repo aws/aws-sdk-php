@@ -174,7 +174,7 @@ class RpcV2CborSerializerTest extends TestCase
                     ],
                 ],
             ],
-            function () {
+            function (): void {
             }
         );
     }
@@ -617,7 +617,7 @@ class RpcV2CborSerializerTest extends TestCase
                     'StringShape' => ['type' => 'string'],
                 ],
             ],
-            function () {
+            function (): void {
             }
         );
         $serializer = new RpcV2CborSerializer($service, 'http://example.com');

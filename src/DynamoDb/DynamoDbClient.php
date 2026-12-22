@@ -13,6 +13,7 @@ use Aws\Retry\ConfigurationProvider as RetryConfigurationProvider;
 use Aws\Retry\V3\RetryMiddleware as RetryV3Middleware;
 use Aws\RetryMiddleware;
 use GuzzleHttp\Promise\Create;
+use GuzzleHttp\Promise\PromiseInterface;
 
 /**
  * This client is used to interact with the **Amazon DynamoDB** service.
@@ -1523,7 +1524,7 @@ class DynamoDbClient extends AwsClient
      */
     public static function _defaultRetries(array $args = [])
     {
-        return function () use ($args) {
+        return function () use ($args): PromiseInterface {
             $mode = RetryConfigurationProvider::resolveMode($args);
             $maxAttempts = RetryConfigurationProvider::resolveMaxAttempts($args)
                 ?? ($mode === 'legacy'

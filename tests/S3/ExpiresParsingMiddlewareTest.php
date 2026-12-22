@@ -9,6 +9,7 @@ use GuzzleHttp\Promise;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(ExpiresParsingMiddleware::class)]
 class ExpiresParsingMiddlewareTest extends TestCase
@@ -23,13 +24,13 @@ class ExpiresParsingMiddlewareTest extends TestCase
             . " an invalid timestamp format.\nPlease refer to `ExpiresString` "
             . "for the unparsed string format of this header.\n"
         );
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             throw new \RuntimeException($errstr, $errno);
         });
         try {
             $command = $this->createMock(CommandInterface::class);
             $request = $this->createMock(RequestInterface::class);
-            $nextHandler = function ($cmd, $request) {
+            $nextHandler = function ($cmd, $request): PromiseInterface {
                 return Promise\Create::promiseFor(new Result([
                     'ExpiresString' => 'not-a-timestamp'
                 ]));
@@ -46,7 +47,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
     {
         $command = $this->createMock(CommandInterface::class);
         $request = $this->createMock(RequestInterface::class);
-        $nextHandler = function ($cmd, $request) {
+        $nextHandler = function ($cmd, $request): PromiseInterface {
             return Promise\Create::promiseFor(new Result([
                 'ExpiresString' => 'test',
                 'Expires' => 'test'

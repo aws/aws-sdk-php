@@ -37,7 +37,7 @@ class XmlPlanInvalidationTest extends TestCase
     {
         return new XmlBody(new Service(
             ['metadata' => ['protocol' => 'rest-xml'], 'shapes' => []],
-            function () {
+            function (): array {
                 return [];
             }
         ));

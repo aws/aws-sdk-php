@@ -19,7 +19,7 @@ class BucketEndpointMiddlewareTest extends TestCase
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('GetObject', ['Bucket' => 'foo', 'Key' => 'Bar/Baz']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/Bar/Baz', $req->getRequestTarget());
             })
@@ -35,7 +35,7 @@ class BucketEndpointMiddlewareTest extends TestCase
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand('GetObject', ['Bucket' => 'foo', 'Key' => 'Bar/Baz']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/foo/Bar/Baz', $req->getRequestTarget());
             })
@@ -49,7 +49,7 @@ class BucketEndpointMiddlewareTest extends TestCase
         $this->addMockResults($s3, [['bucket_endpoint' => true]]);
         $command = $s3->getCommand('GetBucketLocation', ['Bucket' => 'foo']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('foo.s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/?location', $req->getRequestTarget());
             })
@@ -65,7 +65,7 @@ class BucketEndpointMiddlewareTest extends TestCase
         $this->addMockResults($s3, [['bucket_endpoint' => true]]);
         $command = $s3->getCommand('GetBucketLocation', ['Bucket' => 'foo']);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('s3.amazonaws.com', $req->getUri()->getHost());
                 $this->assertSame('/foo?location', $req->getRequestTarget());
             })
@@ -90,7 +90,7 @@ class BucketEndpointMiddlewareTest extends TestCase
             'Key'    => 'key'
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('custom-domain.com', $req->getUri()->getHost());
                 $this->assertSame('/key', $req->getRequestTarget());
             })
@@ -110,7 +110,7 @@ class BucketEndpointMiddlewareTest extends TestCase
             'Prefix'    => '/'
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('test.domain.com', $req->getUri()->getHost());
                 $this->assertSame('/?prefix=%2F&encoding-type=url', $req->getRequestTarget());
             })
@@ -130,7 +130,7 @@ class BucketEndpointMiddlewareTest extends TestCase
             'Bucket' => 'test',
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) {
+            Middleware::tap(function ($cmd, $req): void {
                 $this->assertSame('domain.com', $req->getUri()->getHost());
                 $this->assertSame('/test', $req->getUri()->getPath());
             })
@@ -165,7 +165,7 @@ class BucketEndpointMiddlewareTest extends TestCase
             'Key' => $key
         ]);
         $command->getHandlerList()->appendSign(
-            Middleware::tap(function ($cmd, $req) use ($key) {
+            Middleware::tap(function ($cmd, $req) use ($key): void {
                 $this->assertSame('domain.com', $req->getUri()->getHost());
                 $this->assertSame('/bucketname/' . $key, $req->getUri()->getPath());
             })

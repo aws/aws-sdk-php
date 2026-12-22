@@ -54,7 +54,7 @@ class BatchDeleteTest extends TestCase
             new \ArrayIterator($keys),
             [
                 'batch_size' => 40,
-                'before'     => function ($cmd) use (&$cmds) {
+                'before'     => function ($cmd) use (&$cmds): void {
                     $cmds[] = $cmd;
                 }
             ]
@@ -173,7 +173,7 @@ class BatchDeleteTest extends TestCase
             ['Bucket' => 'foo'],
             [
                 'batch_size' => 4,
-                'before'     => function (CommandInterface $cmd) use (&$cmds) {
+                'before'     => function (CommandInterface $cmd) use (&$cmds): void {
                     $cmds[] = $cmd;
                 }
             ]

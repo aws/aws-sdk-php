@@ -13,6 +13,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(EndpointArnMiddleware::class)]
 class EndpointArnMiddlewareTest extends TestCase
@@ -30,7 +31,7 @@ class EndpointArnMiddlewareTest extends TestCase
         $signingRegion,
         $signingService
     ) {
-        $options['http_handler'] = function($req) {
+        $options['http_handler'] = function($req): PromiseInterface {
             return Promise\Create::promiseFor(new Response());
         };
         $s3control = $this->getTestClient(
@@ -42,7 +43,7 @@ class EndpointArnMiddlewareTest extends TestCase
             Middleware::tap(function (
                 CommandInterface $cmd,
                 RequestInterface $req
-            ) use ($endpoint, $target, $headers, $signingRegion, $signingService) {
+            ) use ($endpoint, $target, $headers, $signingRegion, $signingService): void {
                 $this->assertEquals(
                     $endpoint,
                     $req->getUri()->getHost()
@@ -418,7 +419,7 @@ class EndpointArnMiddlewareTest extends TestCase
         $options,
         \Exception $expectedException
     ) {
-        $options['http_handler'] = function($req) {
+        $options['http_handler'] = function($req): PromiseInterface {
             return Promise\Create::promiseFor(new Response());
         };
         $s3control = $this->getTestClient(

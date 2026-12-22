@@ -585,7 +585,7 @@ class MultipartCopy extends AbstractUploadManager
             $names = [];
             yield $this->client
                 ->getPaginator('ListObjectAnnotations', $listParams)
-                ->each(function (ResultInterface $page) use (&$names) {
+                ->each(function (ResultInterface $page) use (&$names): void {
                     foreach ($page['Annotations'] ?? [] as $entry) {
                         if (!empty($entry['AnnotationName'])) {
                             $names[] = $entry['AnnotationName'];
@@ -610,7 +610,7 @@ class MultipartCopy extends AbstractUploadManager
                 'fulfilled' => function (
                     ResultInterface $result,
                     $iterKey
-                ) use ($names) {
+                ) use ($names): void {
                     $name    = $names[$iterKey];
                     $payload = $result['AnnotationPayload'] ?? null;
                     $body    = $payload === null ? '' : (string) $payload;
@@ -623,7 +623,7 @@ class MultipartCopy extends AbstractUploadManager
                     $reason,
                     $iterKey,
                     PromiseInterface $aggregatePromise
-                ) {
+                ): void {
                     // Abort the pool on mid-loop precondition failures.
                     $aggregatePromise->reject($reason);
                 },
@@ -748,10 +748,10 @@ class MultipartCopy extends AbstractUploadManager
                 }
 
                 yield $this->putAnnotationWithRetries($params)->then(
-                    function () use ($name, &$succeeded) {
+                    function () use ($name, &$succeeded): void {
                         $succeeded[] = $name;
                     },
-                    function ($reason) use ($name, &$failed) {
+                    function ($reason) use ($name, &$failed): void {
                         $failed[$name] = $reason;
                     }
                 );

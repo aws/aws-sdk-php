@@ -43,6 +43,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\StreamInterface;
+use GuzzleHttp\Promise\PromiseInterface;
 use function Aws\filter;
 
 #[CoversClass(S3TransferManager::class)]
@@ -90,7 +91,7 @@ EOF
 
     protected function setUp(): void
     {
-        set_error_handler(function ($errno, $errstr) {
+        set_error_handler(function ($errno, $errstr): void {
             // Ignore trigger_error logging
         });
         $this->tempDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR
@@ -366,7 +367,7 @@ EOF
             ->method('bytesTransferred');
         $expectedIncrementalPartSize = $expectedPartSize;
         $transferListener->method('bytesTransferred')
-            -> willReturnCallback(function ($context) use ($expectedPartSize, &$expectedIncrementalPartSize) {
+            -> willReturnCallback(function ($context) use ($expectedPartSize, &$expectedIncrementalPartSize): void {
                 /** @var TransferProgressSnapshot $snapshot */
                 $snapshot = $context[AbstractTransferListener::PROGRESS_SNAPSHOT_KEY];
                 $this->assertEquals($expectedIncrementalPartSize, $snapshot->getTransferredBytes());
@@ -458,7 +459,7 @@ EOF
             ->willReturnCallback(function ($context) use (
                 $expectedPartSize,
                 &$expectedIncrementalPartSize
-            ) {
+            ): bool {
                 /** @var TransferProgressSnapshot $snapshot */
                 $snapshot = $context[AbstractTransferListener::PROGRESS_SNAPSHOT_KEY];
                 $this->assertEquals($expectedIncrementalPartSize, $snapshot->getTransferredBytes());
@@ -537,7 +538,7 @@ EOF
                 array $args
             ) use (
                 $expectedChecksum
-            ) {
+            ): Command {
                 if ($commandName !== 'CompleteMultipartUpload') {
                     $this->assertEquals(
                         strtoupper($expectedChecksum),
@@ -549,7 +550,7 @@ EOF
 
                 return new Command($commandName, $args);
             },
-            'executeAsync' => function () {
+            'executeAsync' => function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             }
         ]);
@@ -687,13 +688,13 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$filesToUpload) {
+            ->willReturnCallback(function ($commandName, $args) use (&$filesToUpload): Command {
                 $objectKey = $args['Key'];
                 $filesToUpload[$objectKey] = true;
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -707,7 +708,7 @@ EOF
                 "Bucket",
                 [],
                 [
-                    'filter' => function (string $objectKey) {
+                    'filter' => function (string $objectKey): bool {
                         return str_ends_with($objectKey, ".jpg");
                     },
                 ]
@@ -761,12 +762,12 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 $objectKeys[$args["Key"]] = true;
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -826,13 +827,13 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 $objectKey = $args["Key"];
                 $objectKeys[$objectKey] = true;
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -927,14 +928,14 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 $objectKey = $args["Key"];
                 $objectKeys[$objectKey] = true;
 
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -1047,13 +1048,13 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 $objectKey = $args["Key"];
                 $objectKeys[$objectKey] = true;
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -1119,12 +1120,12 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 $objectKeys[$args["Key"]] = true;
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function () {
+            ->willReturnCallback(function (): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             });
         $client->method('getHandlerList')->willReturn(new HandlerList());
@@ -1191,11 +1192,11 @@ EOF
             ->onlyMethods(['getCommand', 'executeAsync', 'getHandlerList'])
             ->getMock();
         $client->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys) {
+            ->willReturnCallback(function ($commandName, $args) use (&$objectKeys): Command {
                 return new Command($commandName, $args);
             });
         $client->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 $this->assertEquals("Test", $command['FooParameter']);
 
                 return Create::promiseFor(new Result([]));
@@ -1213,7 +1214,7 @@ EOF
                 [
                     'upload_object_request_modifier' => function (
                         &$requestArgs
-                    ) use (&$called) {
+                    ) use (&$called): void {
                         $requestArgs["FooParameter"] = "Test";
                         $called++;
                     },
@@ -1238,7 +1239,7 @@ EOF
         }
         $client = new S3Client([
             'region' => 'us-east-2',
-            'handler' => function ($command) {
+            'handler' => function ($command): PromiseInterface {
                 if (str_contains($command['Key'], "dir-file-2.txt")) {
                     return Create::rejectionFor(
                         new Exception("Failed uploading second file")
@@ -1266,7 +1267,7 @@ EOF
                         array $uploadDirectoryRequestArgs,
                         \Throwable $reason,
                         UploadDirectoryResult $uploadDirectoryResponse
-                    ) use ($directory, &$called) {
+                    ) use ($directory, &$called): void {
                         $called = true;
                         $this->assertEquals(
                             $directory,
@@ -1402,7 +1403,7 @@ EOF
         $transferListener->expects($this->exactly(count($files)))
             ->method('transferComplete');
         $transferListener->method('bytesTransferred')
-            ->willReturnCallback(function(array $context) use (&$objectKeys) {
+            ->willReturnCallback(function(array $context) use (&$objectKeys): bool {
                 /** @var TransferProgressSnapshot $snapshot */
                 $snapshot = $context[AbstractTransferListener::PROGRESS_SNAPSHOT_KEY];
                 $objectKeys[$snapshot->getIdentifier()] = true;
@@ -1491,7 +1492,7 @@ EOF
             'executeAsync' => function(CommandInterface $command) use (
                 $sourceAsArray,
                 &$called
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 $this->assertEquals($sourceAsArray['Bucket'], $command['Bucket']);
                 $this->assertEquals($sourceAsArray['Key'], $command['Key']);
@@ -1525,7 +1526,7 @@ EOF
                 $bucket,
                 $key,
                 &$called
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 $this->assertEquals($bucket, $command['Bucket']);
                 $this->assertEquals($key, $command['Key']);
@@ -1562,7 +1563,7 @@ EOF
             'executeAsync' => function (CommandInterface $command) use (
                 $expectedChecksumMode,
                 &$called
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 if ($expectedChecksumMode) {
                     $this->assertEquals(
@@ -1676,7 +1677,7 @@ EOF
             'executeAsync' => function (CommandInterface $command) use (
                 &$calledOnce,
                 $expectedParameter
-            ) {
+            ): PromiseInterface {
                 $this->assertTrue(
                     isset($command[$expectedParameter]),
                 );
@@ -1730,7 +1731,7 @@ EOF
                 $objectSize,
                 $expectedRangeSizes,
                 &$calledTimes,
-            ) {
+            ): PromiseInterface {
                 $this->assertTrue(isset($command['Range']));
                 $range = str_replace("bytes=", "", $command['Range']);
                 $rangeParts = explode("-", $range);
@@ -1831,10 +1832,10 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             },
-            'executeAsync' => function (CommandInterface $command) {
+            'executeAsync' => function (CommandInterface $command): PromiseInterface {
                 return Create::promiseFor(new Result([]));
             }
         ]);
@@ -1868,7 +1869,7 @@ EOF
                 $expectedS3Prefix,
                 &$called,
                 &$listObjectsCalled,
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 if ($command->getName() === "ListObjectsV2") {
                     $listObjectsCalled = true;
@@ -1896,7 +1897,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -1957,7 +1958,7 @@ EOF
         $client = $this->getS3ClientMock([
             'executeAsync' => function (CommandInterface $command) use (
                 &$called,
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 return Create::promiseFor(new Result([]));
             },
@@ -1977,7 +1978,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2008,7 +2009,7 @@ EOF
         $client = $this->getS3ClientMock([
             'executeAsync' => function (CommandInterface $command) use (
                 &$called,
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 return Create::promiseFor(new Result([]));
             },
@@ -2028,7 +2029,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2055,7 +2056,7 @@ EOF
 
         $client = new S3Client([
             'region' => 'us-west-2',
-            'handler' => function (CommandInterface $command) {
+            'handler' => function (CommandInterface $command): PromiseInterface {
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
                         'Contents' => [
@@ -2095,7 +2096,7 @@ EOF
                     array $uploadDirectoryRequestArgs,
                     \Throwable $reason,
                     DownloadDirectoryResult $downloadDirectoryResponse
-                ) use ($destinationDirectory, &$called) {
+                ) use ($destinationDirectory, &$called): void {
                     $called = true;
                     $this->assertEquals(
                         $destinationDirectory,
@@ -2136,7 +2137,7 @@ EOF
                 $objectList,
                 &$called,
                 &$downloadObjectKeys
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
@@ -2168,7 +2169,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2191,7 +2192,7 @@ EOF
         );
         $dirIterator->setFlags(FilesystemIterator::SKIP_DOTS);
         // Filter just files
-        $files = filter($dirIterator, function ($file) {
+        $files = filter($dirIterator, function ($file): bool {
             return !is_dir($file);
         });
         $expectedObjectList = array_flip($expectedObjectList);
@@ -2225,7 +2226,7 @@ EOF
     {
         return [
             'filter_1' => [
-                'filter' => function (string $objectKey) {
+                'filter' => function (string $objectKey): bool {
                     return str_starts_with($objectKey, "folder_2/");
                 },
                 'object_list' => [
@@ -2248,7 +2249,7 @@ EOF
                 ]
             ],
             'filter_2' => [
-                'filter' => function (string $objectKey) {
+                'filter' => function (string $objectKey): bool {
                     return $objectKey === "folder_2/key_1.txt";
                 },
                 'object_list' => [
@@ -2270,7 +2271,7 @@ EOF
                 ]
             ],
             'filter_3' => [
-                'filter' => function (string $objectKey) {
+                'filter' => function (string $objectKey): bool {
                     return $objectKey !== "folder_2/key_1.txt";
                 },
                 'object_list' => [
@@ -2308,7 +2309,7 @@ EOF
         }
 
         $client = $this->getS3ClientMock([
-            'executeAsync' => function (CommandInterface $command) {
+            'executeAsync' => function (CommandInterface $command): PromiseInterface {
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
                         'Contents' => [],
@@ -2336,7 +2337,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2362,7 +2363,7 @@ EOF
 
         $called = false;
         $client = $this->getS3ClientMock([
-            'executeAsync' => function (CommandInterface $command) {
+            'executeAsync' => function (CommandInterface $command): PromiseInterface {
                 $listObjectsContent = [
                     [
                         'Key' => 'folder_1/key_1.txt',
@@ -2396,14 +2397,14 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
         $manager = new S3TransferManager(
             $client,
         );
-        $getObjectRequestCallback = function($requestArgs) use (&$called) {
+        $getObjectRequestCallback = function($requestArgs) use (&$called): void {
             $called = true;
             $this->assertArrayHasKey('CustomParameter', $requestArgs);
             $this->assertEquals(
@@ -2439,7 +2440,7 @@ EOF
             'executeAsync' => function (CommandInterface $command) use (
                 $listObjectsContent,
                 &$called
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
@@ -2474,7 +2475,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2552,7 +2553,7 @@ EOF
             'executeAsync' => function (CommandInterface $command) use (
                 $objects,
                 &$called
-            ) {
+            ): PromiseInterface {
                 $called = true;
                 if ($command->getName() === 'ListObjectsV2') {
                     return Create::promiseFor(new Result([
@@ -2588,7 +2589,7 @@ EOF
 
                 return $service;
             },
-            'getHandlerList' => function () {
+            'getHandlerList' => function (): HandlerList {
                 return new HandlerList();
             }
         ]);
@@ -2754,7 +2755,7 @@ EOF
         $totalPartsReceived = 0;
         // Mock client to validate expected requests
         $s3Client = $this->getS3ClientWithSequentialResponses(
-            array_map(function ($expectation) {
+            array_map(function ($expectation): array {
                 $operation = $expectation['request']['operation'];
 
                 return array_merge(
@@ -2915,7 +2916,7 @@ EOF
         $totalPartsReceived = 0;
         // Mock client to validate expected requests
         $s3Client = $this->getS3ClientWithSequentialResponses(
-            array_map(function ($expectation) {
+            array_map(function ($expectation): array {
                 $operation = $expectation['request']['operation'];
 
                 return array_merge(
@@ -3057,7 +3058,7 @@ EOF
         // Now let`s convert filter into its proper type
         if (isset($config['filter'])) {
             $filterExpression = $config['filter'];
-            $config['filter'] = function ($file) use ($filterExpression) {
+            $config['filter'] = function ($file) use ($filterExpression): bool {
                 return fnmatch($filterExpression, $file) == true;
             };
         }
@@ -3065,7 +3066,7 @@ EOF
         // Now let`s convert failure policy into is proper type
         if (isset($config['failure_policy'])) {
             if ($config['failure_policy'] === 'CONTINUE_ON_FAILURE') {
-                $config['failure_policy'] = function () {
+                $config['failure_policy'] = function (): bool {
                     return true;
                 };
             }
@@ -3115,7 +3116,7 @@ EOF
 
         // Now lets orchestrate request-response
         $s3Client = $this->getS3ClientWithSequentialResponses(
-            array_map(function ($expectation) {
+            array_map(function ($expectation): array {
                 $operation = $expectation['request']['operation'];
 
                 return array_merge(
@@ -3218,7 +3219,7 @@ EOF
         // Now let`s convert filter into its proper type
         if (isset($config['filter'])) {
             $filterExpression = $config['filter'];
-            $config['filter'] = function ($file) use ($filterExpression) {
+            $config['filter'] = function ($file) use ($filterExpression): bool {
                 return fnmatch($filterExpression, $file) == true;
             };
         }
@@ -3235,7 +3236,7 @@ EOF
         $prefix = $config['prefix'] ?? '';
         // Prepare the pool of responses
         $s3Client = $this->getS3ClientWithSequentialResponses(
-            array_map(function ($expectation) {
+            array_map(function ($expectation): array {
                 $operation = $expectation['request']['operation'];
 
                 return array_merge(
@@ -3378,7 +3379,7 @@ EOF
         return new S3Client([
             'region' => 'eu-west-1',
             'http_handler' => function (RequestInterface $request)
-            use ($bodyBuilder, $responses, &$index) {
+            use ($bodyBuilder, $responses, &$index): Response|RejectedPromise {
                 $response = $responses[$index++];
                 if ($response['status'] < 400) {
                     $headers = $response['headers'] ?? [];
@@ -3598,7 +3599,7 @@ EOF
             $methodsCallback['getCommand'] = function (
                 string $commandName,
                 array $args
-            ) {
+            ): Command {
                 return new Command($commandName, $args);
             };
         }
@@ -3606,7 +3607,7 @@ EOF
         if (isset($methodsCallback['executeAsync']) && !is_callable($methodsCallback['executeAsync'])) {
             throw new InvalidArgumentException("getObject should be callable");
         } elseif (!isset($methodsCallback['executeAsync'])) {
-            $methodsCallback['executeAsync'] = function ($command) {
+            $methodsCallback['executeAsync'] = function ($command): ?PromiseInterface {
                 return match ($command->getName()) {
                     'CreateMultipartUpload' => Create::promiseFor(new Result([
                         'UploadId' => 'FooUploadId',
@@ -3620,7 +3621,7 @@ EOF
             };
         }
 
-        $methodsCallback['getHandlerList'] = function () {
+        $methodsCallback['getHandlerList'] = function (): HandlerList {
             return new HandlerList();
         };
 
@@ -3783,14 +3784,14 @@ EOF
             ])->getMock();
         $mockClient->method('getHandlerList')->willReturn(new HandlerList());
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'ListMultipartUploads') {
                     return Create::promiseFor(new Result(['Uploads' => []]));
                 }
                 return Create::promiseFor(new Result([]));
             });
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
         $mockClient->method('getApi')->willReturnCallback(function () {
@@ -3849,7 +3850,7 @@ EOF
         $mockClient->method('getHandlerList')->willReturn(new HandlerList());
 
         $mockClient->method('__call')
-            ->willReturnCallback(function ($name, $args) {
+            ->willReturnCallback(function ($name, $args): Result {
                 if ($name === 'headObject') {
                     return new Result(['ETag' => 'new-etag']);
                 }
@@ -3898,7 +3899,7 @@ EOF
 
         $mockClient->method('getHandlerList')->willReturn(new HandlerList());
         $mockClient->method('__call')
-            ->willReturnCallback(function ($name, $args) {
+            ->willReturnCallback(function ($name, $args): Result {
                 if ($name === 'headObject') {
                     return new Result(['ETag' => 'test-etag']);
                 }
@@ -3906,7 +3907,7 @@ EOF
             });
 
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'GetObject') {
                     return Create::promiseFor(new Result([
                         'Body' => Utils::streamFor(str_repeat('b', 500)),
@@ -3918,7 +3919,7 @@ EOF
             });
 
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
 
@@ -3964,7 +3965,7 @@ EOF
 
         $mockClient->method('getHandlerList')->willReturn(new HandlerList());
         $mockClient->method('executeAsync')
-            ->willReturnCallback(function ($command) {
+            ->willReturnCallback(function ($command): PromiseInterface {
                 if ($command->getName() === 'ListMultipartUploads') {
                     return Create::promiseFor(new Result([
                         'Uploads' => [
@@ -3984,7 +3985,7 @@ EOF
                 return Create::promiseFor(new Result([]));
             });
         $mockClient->method('getCommand')
-            ->willReturnCallback(function ($commandName, $args) {
+            ->willReturnCallback(function ($commandName, $args): Command {
                 return new Command($commandName, $args);
             });
         $mockClient->method('getApi')->willReturnCallback(function () {
