@@ -1,7 +1,7 @@
 [
     {
         "type": "bugfix",
-        "category": "",
+        "category": "S3",
         "description": "Fixed the XML element names of the `SSE-KMS` and `SSE-S3` encryption members in S3 and S3 Control, for example in `PutBucketInventoryConfiguration` and `CreateJob`: requests wrote them as `SSEKMS` and `SSES3`, and responses did not read them."
     }
 ]
