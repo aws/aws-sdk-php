@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.415.6 - 2026-12-23
 
 * `Aws\Lightsail` - This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.
 * `Aws\SageMaker` - Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference.
