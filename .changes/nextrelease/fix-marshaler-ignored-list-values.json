@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "DynamoDb",
+        "description": "Fixes the DynamoDB `Marshaler` so that values dropped by the `ignore_invalid` option no longer cause a list to be marshaled as a map, or a map to be marshaled as a list."
+    }
+]
