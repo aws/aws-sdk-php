@@ -22,6 +22,7 @@ use Aws\Core\Client\InvalidateCredentialsInterceptor;
 use Aws\Core\Credentials\AwsConfigFile;
 use Aws\Core\Credentials\AwsCredentialChainContext;
 use Aws\Core\Credentials\AwsProfile;
+use Aws\Core\RecursionDetection\RecursionDetectionInterceptor;
 use Aws\Core\Retry\StandardRetryInterceptor;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Tests\Core\Client\Utils\CountingPlugin;
@@ -250,6 +251,34 @@ final class AbstractAwsClientTest extends TestCase
         $this->assertMatchesRegularExpression(
             '~^aws-sdk-php/\S+ ua/2\.1 api/client_test#\S+ ~',
             $http->getLastRequest()?->getHeaderLine('User-Agent') ?? ''
+        );
+    }
+
+    public function testRequestsInLambdaCarryTheTraceIdHeader(): void
+    {
+        $saved = [
+            'AWS_LAMBDA_FUNCTION_NAME' => \getenv('AWS_LAMBDA_FUNCTION_NAME'),
+            '_X_AMZN_TRACE_ID' => \getenv('_X_AMZN_TRACE_ID')
+        ];
+        \putenv('AWS_LAMBDA_FUNCTION_NAME=my-function');
+        \putenv('_X_AMZN_TRACE_ID=Root=1-5759e988-bd862e3fe1be46a994272793');
+        try {
+            $http = (new MockHttpClient())->fallbackResponse('{}', 200);
+            $client = new NoopAwsClient($this->configWithHttpClient($http));
+
+            $client->waitUntilPingReady();
+        } finally {
+            foreach ($saved as $name => $value) {
+                $value === false ? \putenv($name) : \putenv("{$name}={$value}");
+            }
+        }
+
+        $this->assertTrue($client->getConfig()->interceptorChain->contains(
+            RecursionDetectionInterceptor::class
+        ));
+        $this->assertSame(
+            'Root=1-5759e988-bd862e3fe1be46a994272793',
+            $http->getLastRequest()?->getHeaderLine('X-Amzn-Trace-Id')
         );
     }
 
