@@ -31,7 +31,7 @@ use PHPUnit\Framework\Attributes\{
     DataProvider
 };
 use PHPUnit\Framework\TestCase;
-use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\{RequestInterface, StreamInterface};
 use Smithy\Auth\Aws\AwsCredentials;
 use Smithy\Auth\StaticTokenProvider;
 use Smithy\Client\Endpoint\{
@@ -1106,23 +1106,28 @@ final class AwsDynamicClientTest extends TestCase
      * @param array<string, string> $headers
      */
     #[DataProvider('streamingOperations')]
-    public function testDynamicClientRejectsStreamingOperationsTheGeneratedClientRuns(
+    public function testDynamicAndGeneratedClientsStreamTheSameBody(
         string $operation,
         array $input,
         array $headers
     ): void
     {
-        $http = (new MockHttpClient())->willReturn('hello', 200, $headers);
-        $this->callGenerated('s3', $operation, $input, [], $http);
-        self::assertSame(1, $http->sendCallCount);
+        $generatedHttp = (new MockHttpClient())->willReturn('hello', 200, $headers);
+        $dynamicHttp = (new MockHttpClient())->willReturn('hello', 200, $headers);
 
-        $this->expectException(\LogicException::class);
-        $this->callDynamic(
-            's3',
-            $operation,
-            $input,
-            [],
-            (new MockHttpClient())->willReturn('hello', 200, $headers)
+        $generated = $this->callGenerated('s3', $operation, $input, [], $generatedHttp);
+        $dynamic = $this->callDynamic('s3', $operation, $input, [], $dynamicHttp);
+
+        self::assertSame(1, $generatedHttp->sendCallCount);
+        self::assertSame(1, $dynamicHttp->sendCallCount);
+        self::assertSame(
+            self::wire($generatedHttp->getLastRequest()),
+            self::wire($dynamicHttp->getLastRequest())
+        );
+        self::assertInstanceOf(SerializableStructInterface::class, $generated);
+        self::assertSame(
+            self::streamsAsText(self::structToArray($generated)),
+            self::streamsAsText(self::structToArray($dynamic->asShape($generated::class)))
         );
     }
 
@@ -1666,6 +1671,25 @@ final class AwsDynamicClientTest extends TestCase
         self::assertIsArray($array);
 
         return $array;
+    }
+
+    /**
+     * Replace each stream member with its text, so that a streamed body
+     * compares by its content.
+     *
+     * @param array<string, mixed> $members
+     *
+     * @return array<string, mixed>
+     */
+    private static function streamsAsText(array $members): array
+    {
+        foreach ($members as $name => $member) {
+            if ($member instanceof StreamInterface) {
+                $members[$name] = (string) $member;
+            }
+        }
+
+        return $members;
     }
 
     /**
