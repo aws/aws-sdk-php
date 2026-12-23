@@ -195,9 +195,21 @@ use Aws\AwsClient;
  * @method \GuzzleHttp\Promise\Promise adminRemoveUserFromGroupAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise adminRemoveUserFromGroupAsync(array{UserPoolId?: string, Username?: string, GroupName?: string, ...} $args = [])
  * @method \Aws\Result adminResetUserPassword(array $args = [])
- * @phpstan-method \Aws\Result adminResetUserPassword(array{UserPoolId?: string, Username?: string, ClientMetadata?: array<string, string>, ...} $args = [])
+ * @phpstan-method \Aws\Result adminResetUserPassword(array{
+ *     UserPoolId?: string,
+ *     Username?: string,
+ *     ClientMetadata?: array<string, string>,
+ *     MessageAction?: 'SEND'|'SUPPRESS',
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise adminResetUserPasswordAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise adminResetUserPasswordAsync(array{UserPoolId?: string, Username?: string, ClientMetadata?: array<string, string>, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise adminResetUserPasswordAsync(array{
+ *     UserPoolId?: string,
+ *     Username?: string,
+ *     ClientMetadata?: array<string, string>,
+ *     MessageAction?: 'SEND'|'SUPPRESS',
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result adminRespondToAuthChallenge(array $args = [])
  * @phpstan-method \Aws\Result adminRespondToAuthChallenge(array{
  *     UserPoolId?: string,
@@ -330,10 +342,18 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result adminUserGlobalSignOut(array{UserPoolId?: string, Username?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise adminUserGlobalSignOutAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise adminUserGlobalSignOutAsync(array{UserPoolId?: string, Username?: string, ...} $args = [])
+ * @method \Aws\Result associateManagedLoginBranding(array $args = [])
+ * @phpstan-method \Aws\Result associateManagedLoginBranding(array{UserPoolId?: string, ManagedLoginBrandingId?: string, ClientId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise associateManagedLoginBrandingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise associateManagedLoginBrandingAsync(array{UserPoolId?: string, ManagedLoginBrandingId?: string, ClientId?: string, ...} $args = [])
  * @method \Aws\Result associateSoftwareToken(array $args = [])
  * @phpstan-method \Aws\Result associateSoftwareToken(array{AccessToken?: string, Session?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise associateSoftwareTokenAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise associateSoftwareTokenAsync(array{AccessToken?: string, Session?: string, ...} $args = [])
+ * @method \Aws\Result associateTerms(array $args = [])
+ * @phpstan-method \Aws\Result associateTerms(array{UserPoolId?: string, TermsId?: string, ClientId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise associateTermsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise associateTermsAsync(array{UserPoolId?: string, TermsId?: string, ClientId?: string, ...} $args = [])
  * @method \Aws\Result cancelPointInTimeRecovery(array $args = [])
  * @phpstan-method \Aws\Result cancelPointInTimeRecovery(array{UserPoolId?: string, RestoreId?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise cancelPointInTimeRecoveryAsync(array $args = [])
@@ -460,6 +480,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result createManagedLoginBranding(array{
  *     UserPoolId?: string,
  *     ClientId?: string,
+ *     ManagedLoginBrandingName?: string,
  *     UseCognitoProvidedValues?: bool,
  *     Settings?: array,
  *     Assets?: list<array{
@@ -476,6 +497,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise createManagedLoginBrandingAsync(array{
  *     UserPoolId?: string,
  *     ClientId?: string,
+ *     ManagedLoginBrandingName?: string,
  *     UseCognitoProvidedValues?: bool,
  *     Settings?: array,
  *     Assets?: list<array{
@@ -986,6 +1008,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result describeUserPoolDomain(array{Domain?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise describeUserPoolDomainAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise describeUserPoolDomainAsync(array{Domain?: string, ...} $args = [])
+ * @method \Aws\Result disassociateManagedLoginBranding(array $args = [])
+ * @phpstan-method \Aws\Result disassociateManagedLoginBranding(array{UserPoolId?: string, ManagedLoginBrandingId?: string, ClientId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise disassociateManagedLoginBrandingAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise disassociateManagedLoginBrandingAsync(array{UserPoolId?: string, ManagedLoginBrandingId?: string, ClientId?: string, ...} $args = [])
+ * @method \Aws\Result disassociateTerms(array $args = [])
+ * @phpstan-method \Aws\Result disassociateTerms(array{UserPoolId?: string, TermsId?: string, ClientId?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise disassociateTermsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise disassociateTermsAsync(array{UserPoolId?: string, TermsId?: string, ClientId?: string, ...} $args = [])
  * @method \Aws\Result forgetDevice(array $args = [])
  * @phpstan-method \Aws\Result forgetDevice(array{AccessToken?: string, DeviceKey?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise forgetDeviceAsync(array $args = [])
@@ -1170,6 +1200,14 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listIdentityProviders(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listIdentityProvidersAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listIdentityProvidersAsync(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listManagedLoginBrandingAssociations(array $args = [])
+ * @phpstan-method \Aws\Result listManagedLoginBrandingAssociations(array{UserPoolId?: string, ManagedLoginBrandingId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listManagedLoginBrandingAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listManagedLoginBrandingAssociationsAsync(array{UserPoolId?: string, ManagedLoginBrandingId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listManagedLoginBrandings(array $args = [])
+ * @phpstan-method \Aws\Result listManagedLoginBrandings(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listManagedLoginBrandingsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listManagedLoginBrandingsAsync(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listPointInTimeRecoveries(array $args = [])
  * @phpstan-method \Aws\Result listPointInTimeRecoveries(array{UserPoolId?: string, NextToken?: string, MaxResults?: int, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listPointInTimeRecoveriesAsync(array $args = [])
@@ -1186,6 +1224,10 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result listTerms(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listTermsAsync(array $args = [])
  * @phpstan-method \GuzzleHttp\Promise\Promise listTermsAsync(array{UserPoolId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \Aws\Result listTermsAssociations(array $args = [])
+ * @phpstan-method \Aws\Result listTermsAssociations(array{UserPoolId?: string, TermsId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
+ * @method \GuzzleHttp\Promise\Promise listTermsAssociationsAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise listTermsAssociationsAsync(array{UserPoolId?: string, TermsId?: string, MaxResults?: int, NextToken?: string, ...} $args = [])
  * @method \Aws\Result listUserImportJobs(array $args = [])
  * @phpstan-method \Aws\Result listUserImportJobs(array{UserPoolId?: string, MaxResults?: int, PaginationToken?: string, ...} $args = [])
  * @method \GuzzleHttp\Promise\Promise listUserImportJobsAsync(array $args = [])
@@ -1600,6 +1642,7 @@ use Aws\AwsClient;
  * @phpstan-method \Aws\Result updateManagedLoginBranding(array{
  *     UserPoolId?: string,
  *     ManagedLoginBrandingId?: string,
+ *     ManagedLoginBrandingName?: string,
  *     UseCognitoProvidedValues?: bool,
  *     Settings?: array,
  *     Assets?: list<array{
@@ -1616,6 +1659,7 @@ use Aws\AwsClient;
  * @phpstan-method \GuzzleHttp\Promise\Promise updateManagedLoginBrandingAsync(array{
  *     UserPoolId?: string,
  *     ManagedLoginBrandingId?: string,
+ *     ManagedLoginBrandingName?: string,
  *     UseCognitoProvidedValues?: bool,
  *     Settings?: array,
  *     Assets?: list<array{

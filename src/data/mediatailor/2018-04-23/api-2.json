@@ -1305,6 +1305,31 @@
         "OriginManifestType":{"shape":"OriginManifestType"}
       }
     },
+    "DashNodeFilter":{
+      "type":"string",
+      "enum":[
+        "EVENT_SCTE_35_BINARY",
+        "EVENT_SCTE_35_SPLICE_INFO"
+      ]
+    },
+    "DashNodeFilterList":{
+      "type":"list",
+      "member":{"shape":"DashNodeFilter"},
+      "min":1
+    },
+    "DashNodeProcessorConfiguration":{
+      "type":"structure",
+      "required":[
+        "Runtime",
+        "NodeFilter"
+      ],
+      "members":{
+        "Runtime":{"shape":"RuntimeType"},
+        "Output":{"shape":"__mapOf__string"},
+        "NodeFilter":{"shape":"DashNodeFilterList"},
+        "RunCondition":{"shape":"__string"}
+      }
+    },
     "DashPlaylistSettings":{
       "type":"structure",
       "members":{
@@ -1692,6 +1717,7 @@
         "SequentialExecutorConfiguration":{"shape":"SequentialExecutorConfiguration"},
         "VastRequestConfiguration":{"shape":"VastRequestConfiguration"},
         "HlsTagProcessorConfiguration":{"shape":"HlsTagProcessorConfiguration"},
+        "DashNodeProcessorConfiguration":{"shape":"DashNodeProcessorConfiguration"},
         "Tags":{
           "shape":"__mapOf__string",
           "locationName":"tags"
@@ -1721,7 +1747,8 @@
         "CONCURRENT_EXECUTOR",
         "SEQUENTIAL_EXECUTOR",
         "VAST_REQUEST",
-        "HLS_TAG_PROCESSOR"
+        "HLS_TAG_PROCESSOR",
+        "DASH_NODE_PROCESSOR"
       ]
     },
     "GetChannelPolicyRequest":{
@@ -1807,6 +1834,7 @@
         "SequentialExecutorConfiguration":{"shape":"SequentialExecutorConfiguration"},
         "VastRequestConfiguration":{"shape":"VastRequestConfiguration"},
         "HlsTagProcessorConfiguration":{"shape":"HlsTagProcessorConfiguration"},
+        "DashNodeProcessorConfiguration":{"shape":"DashNodeProcessorConfiguration"},
         "Tags":{
           "shape":"__mapOf__string",
           "locationName":"tags"
@@ -2593,6 +2621,7 @@
         "SequentialExecutorConfiguration":{"shape":"SequentialExecutorConfiguration"},
         "VastRequestConfiguration":{"shape":"VastRequestConfiguration"},
         "HlsTagProcessorConfiguration":{"shape":"HlsTagProcessorConfiguration"},
+        "DashNodeProcessorConfiguration":{"shape":"DashNodeProcessorConfiguration"},
         "Tags":{
           "shape":"__mapOf__string",
           "locationName":"tags"
@@ -2616,6 +2645,7 @@
         "SequentialExecutorConfiguration":{"shape":"SequentialExecutorConfiguration"},
         "VastRequestConfiguration":{"shape":"VastRequestConfiguration"},
         "HlsTagProcessorConfiguration":{"shape":"HlsTagProcessorConfiguration"},
+        "DashNodeProcessorConfiguration":{"shape":"DashNodeProcessorConfiguration"},
         "Tags":{
           "shape":"__mapOf__string",
           "locationName":"tags"

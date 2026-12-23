@@ -74,6 +74,7 @@
       "refs": {
         "EmailOutboundMode$agentless": null,
         "SmsOutboundMode$agentless": null,
+        "TaskOutboundMode$agentless": null,
         "TelephonyOutboundMode$agentless": null,
         "WhatsAppOutboundMode$agentless": null
       }
@@ -132,6 +133,7 @@
       "refs": {
         "EmailChannelSubtypeParameters$templateParameters": null,
         "SmsChannelSubtypeParameters$templateParameters": null,
+        "TaskChannelSubtypeParameters$attributes": null,
         "TelephonyChannelSubtypeParameters$attributes": null,
         "WhatsAppChannelSubtypeParameters$templateParameters": null
       }
@@ -249,6 +251,7 @@
       "refs": {
         "EmailChannelSubtypeConfig$capacity": null,
         "SmsChannelSubtypeConfig$capacity": null,
+        "TaskChannelSubtypeConfig$capacity": null,
         "TelephonyChannelSubtypeConfig$capacity": null,
         "WhatsAppChannelSubtypeConfig$capacity": null
       }
@@ -375,7 +378,16 @@
     "ContactFlowId": {
       "base": "<p>The identifier of the contact flow for the outbound call.</p>",
       "refs": {
+        "TaskChannelSubtypeParameters$contactFlowId": null,
+        "TaskOutboundConfig$contactFlowId": null,
         "TelephonyOutboundConfig$connectContactFlowId": null
+      }
+    },
+    "ContactId": {
+      "base": "<p>The identifier of a Connect contact. Matches Connect's ContactId, which is a string with no UUID pattern enforced.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$previousContactId": null,
+        "TaskChannelSubtypeParameters$relatedContactId": null
       }
     },
     "CreateCampaignRequest": {
@@ -746,6 +758,12 @@
         "InstanceOnboardingJobStatus$status": null
       }
     },
+    "Integer": {
+      "base": null,
+      "refs": {
+        "SegmentAttributeValue$valueInteger": "<p>An integer value, e.g. ContactExpiry.ExpiryDuration in minutes.</p>"
+      }
+    },
     "IntegrationConfig": {
       "base": "<p>Integration config for Connect Instance</p>",
       "refs": {
@@ -1034,7 +1052,32 @@
     "QueueId": {
       "base": "<p>The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone number.</p>",
       "refs": {
+        "TaskChannelSubtypeConfig$connectQueueId": null,
         "TelephonyChannelSubtypeConfig$connectQueueId": null
+      }
+    },
+    "QuickConnectId": {
+      "base": "<p>The identifier of the quick connect used to initiate the task. Mutually exclusive with contactFlowId/taskTemplateId.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$quickConnectId": null
+      }
+    },
+    "ReferenceName": {
+      "base": "<p>Reference name</p>",
+      "refs": {
+        "TaskReferences$key": null
+      }
+    },
+    "ReferenceType": {
+      "base": "<p>Reference type</p>",
+      "refs": {
+        "TaskReference$type": null
+      }
+    },
+    "ReferenceValue": {
+      "base": "<p>Reference value</p>",
+      "refs": {
+        "TaskReference$value": null
       }
     },
     "ResourceNotFoundException": {
@@ -1083,6 +1126,31 @@
         "CampaignSummary$schedule": null,
         "CreateCampaignRequest$schedule": null,
         "UpdateCampaignScheduleRequest$schedule": null
+      }
+    },
+    "SegmentAttributeName": {
+      "base": "<p>A segment attribute key, e.g. connect:ContactExpiry.</p>",
+      "refs": {
+        "SegmentAttributes$key": null
+      }
+    },
+    "SegmentAttributeValue": {
+      "base": "<p>A segment attribute value. valueMap enables nested values such as ContactExpiry.ExpiryDuration.</p>",
+      "refs": {
+        "SegmentAttributes$value": null
+      }
+    },
+    "SegmentAttributeValueValueStringString": {
+      "base": null,
+      "refs": {
+        "SegmentAttributeValue$valueString": "<p>A string value.</p>"
+      }
+    },
+    "SegmentAttributes": {
+      "base": "<p>System-defined segment attributes passed through to StartTaskContact, e.g. connect:ContactExpiry.</p>",
+      "refs": {
+        "SegmentAttributeValue$valueMap": "<p>A nested map of segment attribute values.</p>",
+        "TaskChannelSubtypeParameters$segmentAttributes": null
       }
     },
     "ServiceLinkedRoleArn": {
@@ -1251,6 +1319,61 @@
         "AbandonmentRatePacingConfig$targetRate": null
       }
     },
+    "TaskChannelSubtypeConfig": {
+      "base": "<p>Task Channel Subtype config</p>",
+      "refs": {
+        "ChannelSubtypeConfig$task": null
+      }
+    },
+    "TaskChannelSubtypeParameters": {
+      "base": "<p>Parameters for the Task Channel Subtype</p>",
+      "refs": {
+        "ChannelSubtypeParameters$task": null
+      }
+    },
+    "TaskDescription": {
+      "base": "<p>The description of the task shown to the agent in CCP.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$taskDescription": null
+      }
+    },
+    "TaskName": {
+      "base": "<p>The name of the task shown to the agent in CCP.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$taskName": null
+      }
+    },
+    "TaskOutboundConfig": {
+      "base": "<p>Default Task Outbound config. At least one of contactFlowId or taskTemplateId must be provided at task creation time; a contact flow is not required when a task template is supplied.</p>",
+      "refs": {
+        "TaskChannelSubtypeConfig$defaultOutboundConfig": null
+      }
+    },
+    "TaskOutboundMode": {
+      "base": "<p>Task Outbound Mode</p>",
+      "refs": {
+        "TaskChannelSubtypeConfig$outboundMode": null
+      }
+    },
+    "TaskReference": {
+      "base": "<p>A reference attached to a task</p>",
+      "refs": {
+        "TaskReferences$value": null
+      }
+    },
+    "TaskReferences": {
+      "base": "<p>References attached to the task, shown in agent CCP.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$references": null
+      }
+    },
+    "TaskTemplateId": {
+      "base": "<p>The identifier of the task template.</p>",
+      "refs": {
+        "TaskChannelSubtypeParameters$taskTemplateId": null,
+        "TaskOutboundConfig$taskTemplateId": null
+      }
+    },
     "TelephonyChannelSubtypeConfig": {
       "base": "<p>Telephony Channel Subtype config</p>",
       "refs": {
@@ -1299,7 +1422,8 @@
         "OutboundRequest$expirationTime": null,
         "ProfileOutboundRequest$expirationTime": null,
         "Schedule$startTime": null,
-        "Schedule$endTime": null
+        "Schedule$endTime": null,
+        "TaskChannelSubtypeParameters$scheduledTime": null
       }
     },
     "TimeWindow": {

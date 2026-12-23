@@ -1651,6 +1651,22 @@
       "max":20,
       "min":0
     },
+    "AttributedResource":{
+      "type":"structure",
+      "required":[
+        "identifier",
+        "resourceType",
+        "awsRegion",
+        "queryCount"
+      ],
+      "members":{
+        "identifier":{"shape":"String"},
+        "resourceType":{"shape":"String"},
+        "awsRegion":{"shape":"AwsRegion"},
+        "name":{"shape":"String"},
+        "queryCount":{"shape":"Long"}
+      }
+    },
     "AvailabilitySlo":{
       "type":"structure",
       "members":{
@@ -2017,7 +2033,7 @@
     "CrossAccountRoleList":{
       "type":"list",
       "member":{"shape":"CrossAccountRole"},
-      "max":5,
+      "max":10,
       "min":0
     },
     "DataRecoveryTargets":{
@@ -2029,6 +2045,7 @@
     "DataRecoveryTargetsTimeBetweenBackupsInMinutesInteger":{
       "type":"integer",
       "box":true,
+      "max":129600,
       "min":0
     },
     "DeleteAssertionRequest":{
@@ -2322,7 +2339,9 @@
         "provider":{"shape":"String"},
         "queryRange":{"shape":"QueryRange"},
         "criticality":{"shape":"DependencyCriticality"},
-        "comment":{"shape":"String"}
+        "comment":{"shape":"String"},
+        "topAttributedResources":{"shape":"TopAttributedResourceList"},
+        "attributedResourceCount":{"shape":"Integer"}
       }
     },
     "DependencySummaryList":{
@@ -4201,11 +4220,13 @@
     "MultiAzTargetsRpoInMinutesInteger":{
       "type":"integer",
       "box":true,
+      "max":129600,
       "min":0
     },
     "MultiAzTargetsRtoInMinutesInteger":{
       "type":"integer",
       "box":true,
+      "max":129600,
       "min":0
     },
     "MultiRegionDisasterRecoveryApproach":{
@@ -4229,11 +4250,13 @@
     "MultiRegionTargetsRpoInMinutesInteger":{
       "type":"integer",
       "box":true,
+      "max":129600,
       "min":0
     },
     "MultiRegionTargetsRtoInMinutesInteger":{
       "type":"integer",
       "box":true,
+      "max":129600,
       "min":0
     },
     "NextToken":{
@@ -4525,7 +4548,8 @@
       ],
       "members":{
         "timestamp":{"shape":"Timestamp"},
-        "queryCount":{"shape":"Long"}
+        "queryCount":{"shape":"Long"},
+        "attributedResourceCount":{"shape":"Integer"}
       }
     },
     "QueryDataPointList":{
@@ -6482,6 +6506,12 @@
       "exception":true
     },
     "Timestamp":{"type":"timestamp"},
+    "TopAttributedResourceList":{
+      "type":"list",
+      "member":{"shape":"AttributedResource"},
+      "max":3,
+      "min":0
+    },
     "TopologyType":{
       "type":"string",
       "enum":[

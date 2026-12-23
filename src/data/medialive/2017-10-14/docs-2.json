@@ -7325,7 +7325,8 @@
     "__integerMin0Max3": {
       "base": null,
       "refs": {
-        "H265Settings$GopNumBFrames": "Sets the number of B-frames between reference frames.\nSet to 2 if resolution is greater than 1080p or when using tiled hevc encoding."
+        "H265Settings$GopNumBFrames": "Sets the number of B-frames between reference frames.\nSet to 2 if resolution is greater than 1080p or when using tiled hevc encoding.",
+        "AudioDescription$AribDynamicAudioTrack": "When set to a non-zero value, input audio channel selection and AAC settings will be\ndynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC.\n0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo."
       }
     },
     "__integerMin0Max40000000": {

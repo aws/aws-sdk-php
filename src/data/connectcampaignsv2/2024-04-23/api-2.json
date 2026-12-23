@@ -882,7 +882,8 @@
         "telephony":{"shape":"TelephonyChannelSubtypeConfig"},
         "sms":{"shape":"SmsChannelSubtypeConfig"},
         "email":{"shape":"EmailChannelSubtypeConfig"},
-        "whatsApp":{"shape":"WhatsAppChannelSubtypeConfig"}
+        "whatsApp":{"shape":"WhatsAppChannelSubtypeConfig"},
+        "task":{"shape":"TaskChannelSubtypeConfig"}
       }
     },
     "ChannelSubtypeList":{
@@ -895,7 +896,8 @@
         "telephony":{"shape":"TelephonyChannelSubtypeParameters"},
         "sms":{"shape":"SmsChannelSubtypeParameters"},
         "email":{"shape":"EmailChannelSubtypeParameters"},
-        "whatsApp":{"shape":"WhatsAppChannelSubtypeParameters"}
+        "whatsApp":{"shape":"WhatsAppChannelSubtypeParameters"},
+        "task":{"shape":"TaskChannelSubtypeParameters"}
       },
       "union":true
     },
@@ -1006,6 +1008,11 @@
       "type":"string",
       "max":500,
       "min":0
+    },
+    "ContactId":{
+      "type":"string",
+      "max":256,
+      "min":1
     },
     "CreateCampaignRequest":{
       "type":"structure",
@@ -1351,7 +1358,8 @@
         "Campaign-Telephony",
         "Campaign-Orchestration",
         "Campaign-WhatsApp",
-        "Campaign-WebNotification"
+        "Campaign-WebNotification",
+        "Campaign-Task"
       ]
     },
     "ExternalCampaignType":{
@@ -1583,6 +1591,10 @@
         "SUCCEEDED",
         "FAILED"
       ]
+    },
+    "Integer":{
+      "type":"integer",
+      "box":true
     },
     "IntegrationConfig":{
       "type":"structure",
@@ -2033,6 +2045,31 @@
       "max":500,
       "min":0
     },
+    "QuickConnectId":{
+      "type":"string",
+      "max":256,
+      "min":1
+    },
+    "ReferenceName":{
+      "type":"string",
+      "max":4096,
+      "min":1
+    },
+    "ReferenceType":{
+      "type":"string",
+      "enum":[
+        "URL",
+        "NUMBER",
+        "STRING",
+        "DATE",
+        "EMAIL"
+      ]
+    },
+    "ReferenceValue":{
+      "type":"string",
+      "max":4096,
+      "min":0
+    },
     "ResourceNotFoundException":{
       "type":"structure",
       "required":["message"],
@@ -2106,6 +2143,31 @@
         "endTime":{"shape":"TimeStamp"},
         "refreshFrequency":{"shape":"Iso8601Duration"}
       }
+    },
+    "SegmentAttributeName":{
+      "type":"string",
+      "max":128,
+      "min":1
+    },
+    "SegmentAttributeValue":{
+      "type":"structure",
+      "members":{
+        "valueString":{"shape":"SegmentAttributeValueValueStringString"},
+        "valueInteger":{"shape":"Integer"},
+        "valueMap":{"shape":"SegmentAttributes"}
+      }
+    },
+    "SegmentAttributeValueValueStringString":{
+      "type":"string",
+      "max":4096,
+      "min":0
+    },
+    "SegmentAttributes":{
+      "type":"map",
+      "key":{"shape":"SegmentAttributeName"},
+      "value":{"shape":"SegmentAttributeValue"},
+      "max":50,
+      "min":0
     },
     "ServiceLinkedRoleArn":{
       "type":"string",
@@ -2319,6 +2381,83 @@
       "box":true,
       "max":1.0,
       "min":0.0
+    },
+    "TaskChannelSubtypeConfig":{
+      "type":"structure",
+      "required":[
+        "outboundMode",
+        "defaultOutboundConfig"
+      ],
+      "members":{
+        "capacity":{"shape":"Capacity"},
+        "connectQueueId":{"shape":"QueueId"},
+        "outboundMode":{"shape":"TaskOutboundMode"},
+        "defaultOutboundConfig":{"shape":"TaskOutboundConfig"}
+      }
+    },
+    "TaskChannelSubtypeParameters":{
+      "type":"structure",
+      "required":["taskName"],
+      "members":{
+        "taskName":{"shape":"TaskName"},
+        "taskDescription":{"shape":"TaskDescription"},
+        "contactFlowId":{"shape":"ContactFlowId"},
+        "quickConnectId":{"shape":"QuickConnectId"},
+        "taskTemplateId":{"shape":"TaskTemplateId"},
+        "attributes":{"shape":"Attributes"},
+        "references":{"shape":"TaskReferences"},
+        "scheduledTime":{"shape":"TimeStamp"},
+        "previousContactId":{"shape":"ContactId"},
+        "relatedContactId":{"shape":"ContactId"},
+        "segmentAttributes":{"shape":"SegmentAttributes"}
+      }
+    },
+    "TaskDescription":{
+      "type":"string",
+      "max":4096,
+      "min":0
+    },
+    "TaskName":{
+      "type":"string",
+      "max":1024,
+      "min":1
+    },
+    "TaskOutboundConfig":{
+      "type":"structure",
+      "members":{
+        "contactFlowId":{"shape":"ContactFlowId"},
+        "taskTemplateId":{"shape":"TaskTemplateId"}
+      }
+    },
+    "TaskOutboundMode":{
+      "type":"structure",
+      "members":{
+        "agentless":{"shape":"AgentlessConfig"}
+      },
+      "union":true
+    },
+    "TaskReference":{
+      "type":"structure",
+      "required":[
+        "value",
+        "type"
+      ],
+      "members":{
+        "value":{"shape":"ReferenceValue"},
+        "type":{"shape":"ReferenceType"}
+      }
+    },
+    "TaskReferences":{
+      "type":"map",
+      "key":{"shape":"ReferenceName"},
+      "value":{"shape":"TaskReference"},
+      "max":100,
+      "min":0
+    },
+    "TaskTemplateId":{
+      "type":"string",
+      "max":500,
+      "min":1
     },
     "TelephonyChannelSubtypeConfig":{
       "type":"structure",

@@ -5074,7 +5074,8 @@
         "fromDiskArn":{"shape":"NonEmptyString"},
         "fromInstanceName":{"shape":"ResourceName"},
         "fromInstanceArn":{"shape":"NonEmptyString"},
-        "isFromAutoSnapshot":{"shape":"boolean"}
+        "isFromAutoSnapshot":{"shape":"boolean"},
+        "fullSnapshotSizeInBytes":{"shape":"long"}
       }
     },
     "DiskSnapshotInfo":{
@@ -6738,7 +6739,8 @@
         "fromBlueprintId":{"shape":"string"},
         "fromBundleId":{"shape":"string"},
         "isFromAutoSnapshot":{"shape":"boolean"},
-        "sizeInGb":{"shape":"integer"}
+        "sizeInGb":{"shape":"integer"},
+        "fullSnapshotSizeInBytes":{"shape":"long"}
       }
     },
     "InstanceSnapshotInfo":{

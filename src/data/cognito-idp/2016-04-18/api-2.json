@@ -653,6 +653,24 @@
         {"shape":"InternalErrorException"}
       ]
     },
+    "AssociateManagedLoginBranding":{
+      "name":"AssociateManagedLoginBranding",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateManagedLoginBrandingRequest"},
+      "output":{"shape":"AssociateManagedLoginBrandingResponse"},
+      "errors":[
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
     "AssociateSoftwareToken":{
       "name":"AssociateSoftwareToken",
       "http":{
@@ -673,6 +691,24 @@
       ],
       "authtype":"none",
       "auth":["smithy.api#noAuth"]
+    },
+    "AssociateTerms":{
+      "name":"AssociateTerms",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"AssociateTermsRequest"},
+      "output":{"shape":"AssociateTermsResponse"},
+      "errors":[
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
     },
     "CancelPointInTimeRecovery":{
       "name":"CancelPointInTimeRecovery",
@@ -1523,6 +1559,42 @@
         {"shape":"InternalErrorException"}
       ]
     },
+    "DisassociateManagedLoginBranding":{
+      "name":"DisassociateManagedLoginBranding",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateManagedLoginBrandingRequest"},
+      "output":{"shape":"DisassociateManagedLoginBrandingResponse"},
+      "errors":[
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
+    "DisassociateTerms":{
+      "name":"DisassociateTerms",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"DisassociateTermsRequest"},
+      "output":{"shape":"DisassociateTermsResponse"},
+      "errors":[
+        {"shape":"ConcurrentModificationException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
     "ForgetDevice":{
       "name":"ForgetDevice",
       "http":{
@@ -2070,6 +2142,40 @@
         {"shape":"InternalErrorException"}
       ]
     },
+    "ListManagedLoginBrandingAssociations":{
+      "name":"ListManagedLoginBrandingAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListManagedLoginBrandingAssociationsRequest"},
+      "output":{"shape":"ListManagedLoginBrandingAssociationsResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
+    "ListManagedLoginBrandings":{
+      "name":"ListManagedLoginBrandings",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListManagedLoginBrandingsRequest"},
+      "output":{"shape":"ListManagedLoginBrandingsResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
     "ListPointInTimeRecoveries":{
       "name":"ListPointInTimeRecoveries",
       "http":{
@@ -2130,6 +2236,23 @@
       },
       "input":{"shape":"ListTermsRequest"},
       "output":{"shape":"ListTermsResponse"},
+      "errors":[
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"TooManyRequestsException"},
+        {"shape":"NotAuthorizedException"},
+        {"shape":"OperationNotEnabledException"},
+        {"shape":"InternalErrorException"}
+      ]
+    },
+    "ListTermsAssociations":{
+      "name":"ListTermsAssociations",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ListTermsAssociationsRequest"},
+      "output":{"shape":"ListTermsAssociationsResponse"},
       "errors":[
         {"shape":"ResourceNotFoundException"},
         {"shape":"InvalidParameterException"},
@@ -3570,6 +3693,13 @@
         "GroupName":{"shape":"GroupNameType"}
       }
     },
+    "AdminResetUserPasswordMessageActionType":{
+      "type":"string",
+      "enum":[
+        "SEND",
+        "SUPPRESS"
+      ]
+    },
     "AdminResetUserPasswordRequest":{
       "type":"structure",
       "required":[
@@ -3579,7 +3709,8 @@
       "members":{
         "UserPoolId":{"shape":"UserPoolIdType"},
         "Username":{"shape":"UsernameType"},
-        "ClientMetadata":{"shape":"ClientMetadataType"}
+        "ClientMetadata":{"shape":"ClientMetadataType"},
+        "MessageAction":{"shape":"AdminResetUserPasswordMessageActionType"}
       }
     },
     "AdminResetUserPasswordResponse":{
@@ -3879,6 +4010,26 @@
         "ResourceId":{"shape":"ResourceIdType"}
       }
     },
+    "AssociateManagedLoginBrandingRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "ManagedLoginBrandingId",
+        "ClientId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ClientId":{"shape":"ClientIdType"}
+      }
+    },
+    "AssociateManagedLoginBrandingResponse":{
+      "type":"structure",
+      "required":["ManagedLoginBrandingAssociation"],
+      "members":{
+        "ManagedLoginBrandingAssociation":{"shape":"ManagedLoginBrandingAssociationType"}
+      }
+    },
     "AssociateSoftwareTokenRequest":{
       "type":"structure",
       "members":{
@@ -3891,6 +4042,26 @@
       "members":{
         "SecretCode":{"shape":"SecretCodeType"},
         "Session":{"shape":"SessionType"}
+      }
+    },
+    "AssociateTermsRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "TermsId",
+        "ClientId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "TermsId":{"shape":"TermsIdType"},
+        "ClientId":{"shape":"ClientIdType"}
+      }
+    },
+    "AssociateTermsResponse":{
+      "type":"structure",
+      "required":["TermsAssociation"],
+      "members":{
+        "TermsAssociation":{"shape":"TermsAssociationType"}
       }
     },
     "AttributeDataType":{
@@ -4546,13 +4717,11 @@
     },
     "CreateManagedLoginBrandingRequest":{
       "type":"structure",
-      "required":[
-        "UserPoolId",
-        "ClientId"
-      ],
+      "required":["UserPoolId"],
       "members":{
         "UserPoolId":{"shape":"UserPoolIdType"},
-        "ClientId":{"shape":"ClientIdType"},
+        "ClientId":{"shape":"OptionalClientIdType"},
+        "ManagedLoginBrandingName":{"shape":"ManagedLoginBrandingNameType"},
         "UseCognitoProvidedValues":{"shape":"BooleanType"},
         "Settings":{"shape":"Document"},
         "Assets":{"shape":"AssetListType"}
@@ -4589,14 +4758,13 @@
       "type":"structure",
       "required":[
         "UserPoolId",
-        "ClientId",
         "TermsName",
         "TermsSource",
         "Enforcement"
       ],
       "members":{
         "UserPoolId":{"shape":"UserPoolIdType"},
-        "ClientId":{"shape":"ClientIdType"},
+        "ClientId":{"shape":"OptionalClientIdType"},
         "TermsName":{"shape":"TermsNameType"},
         "TermsSource":{"shape":"TermsSourceType"},
         "Enforcement":{"shape":"TermsEnforcementType"},
@@ -5283,6 +5451,40 @@
         "DeviceLastModifiedDate":{"shape":"DateType"},
         "DeviceLastAuthenticatedDate":{"shape":"DateType"}
       }
+    },
+    "DisassociateManagedLoginBrandingRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "ManagedLoginBrandingId",
+        "ClientId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ClientId":{"shape":"ClientIdType"}
+      }
+    },
+    "DisassociateManagedLoginBrandingResponse":{
+      "type":"structure",
+      "members":{}
+    },
+    "DisassociateTermsRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "TermsId",
+        "ClientId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "TermsId":{"shape":"TermsIdType"},
+        "ClientId":{"shape":"ClientIdType"}
+      }
+    },
+    "DisassociateTermsResponse":{
+      "type":"structure",
+      "members":{}
     },
     "Document":{
       "type":"structure",
@@ -6363,6 +6565,49 @@
         "NextToken":{"shape":"PaginationKeyType"}
       }
     },
+    "ListManagedLoginBrandingAssociationsRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "ManagedLoginBrandingId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "MaxResults":{"shape":"ListMaxResultsType"},
+        "NextToken":{"shape":"StringType"}
+      }
+    },
+    "ListManagedLoginBrandingAssociationsResponse":{
+      "type":"structure",
+      "required":["ManagedLoginBrandingAssociations"],
+      "members":{
+        "ManagedLoginBrandingAssociations":{"shape":"ManagedLoginBrandingAssociationListType"},
+        "NextToken":{"shape":"StringType"}
+      }
+    },
+    "ListManagedLoginBrandingsRequest":{
+      "type":"structure",
+      "required":["UserPoolId"],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "MaxResults":{"shape":"ListMaxResultsType"},
+        "NextToken":{"shape":"StringType"}
+      }
+    },
+    "ListManagedLoginBrandingsResponse":{
+      "type":"structure",
+      "required":["ManagedLoginBrandings"],
+      "members":{
+        "ManagedLoginBrandings":{"shape":"ManagedLoginBrandingsDescriptionListType"},
+        "NextToken":{"shape":"StringType"}
+      }
+    },
+    "ListMaxResultsType":{
+      "type":"integer",
+      "max":60,
+      "min":1
+    },
     "ListOfStringTypes":{
       "type":"list",
       "member":{"shape":"StringType"}
@@ -6421,6 +6666,27 @@
       "type":"structure",
       "members":{
         "Tags":{"shape":"UserPoolTagsType"}
+      }
+    },
+    "ListTermsAssociationsRequest":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "TermsId"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "TermsId":{"shape":"TermsIdType"},
+        "MaxResults":{"shape":"ListMaxResultsType"},
+        "NextToken":{"shape":"StringType"}
+      }
+    },
+    "ListTermsAssociationsResponse":{
+      "type":"structure",
+      "required":["TermsAssociations"],
+      "members":{
+        "TermsAssociations":{"shape":"TermsAssociationListType"},
+        "NextToken":{"shape":"StringType"}
       }
     },
     "ListTermsRequest":{
@@ -6663,6 +6929,27 @@
         "AttributeName":{"shape":"AttributeNameType"}
       }
     },
+    "ManagedLoginBrandingAssociationListType":{
+      "type":"list",
+      "member":{"shape":"ManagedLoginBrandingAssociationType"},
+      "max":60,
+      "min":0
+    },
+    "ManagedLoginBrandingAssociationType":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "ManagedLoginBrandingId",
+        "ClientId",
+        "CreationDate"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ClientId":{"shape":"ClientIdType"},
+        "CreationDate":{"shape":"DateType"}
+      }
+    },
     "ManagedLoginBrandingExistsException":{
       "type":"structure",
       "members":{
@@ -6674,14 +6961,36 @@
       "type":"string",
       "pattern":"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[4][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$"
     },
+    "ManagedLoginBrandingNameType":{
+      "type":"string",
+      "max":128,
+      "min":1,
+      "pattern":"[\\w\\s+=,.@-]+"
+    },
     "ManagedLoginBrandingType":{
       "type":"structure",
       "members":{
         "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ManagedLoginBrandingName":{"shape":"ManagedLoginBrandingNameType"},
         "UserPoolId":{"shape":"UserPoolIdType"},
         "UseCognitoProvidedValues":{"shape":"BooleanType"},
         "Settings":{"shape":"Document"},
         "Assets":{"shape":"AssetListType"},
+        "CreationDate":{"shape":"DateType"},
+        "LastModifiedDate":{"shape":"DateType"}
+      }
+    },
+    "ManagedLoginBrandingsDescriptionListType":{
+      "type":"list",
+      "member":{"shape":"ManagedLoginBrandingsDescriptionType"}
+    },
+    "ManagedLoginBrandingsDescriptionType":{
+      "type":"structure",
+      "members":{
+        "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ManagedLoginBrandingName":{"shape":"ManagedLoginBrandingNameType"},
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "UseCognitoProvidedValues":{"shape":"BooleanType"},
         "CreationDate":{"shape":"DateType"},
         "LastModifiedDate":{"shape":"DateType"}
       }
@@ -6788,6 +7097,12 @@
       "max":2048,
       "min":0,
       "pattern":"(arn:[\\w+=/,.@-]+:[\\w+=/,.@-]+:([\\w+=/,.@-]*)?:[0-9]+:[\\w+=/,.@-]+(:[\\w+=/,.@-]+)?(:[\\w+=/,.@-]+)?)?"
+    },
+    "OptionalClientIdType":{
+      "type":"string",
+      "max":128,
+      "min":0,
+      "pattern":"[\\w+-]*"
     },
     "PaginationKey":{
       "type":"string",
@@ -7854,6 +8169,27 @@
       "max":365,
       "min":0
     },
+    "TermsAssociationListType":{
+      "type":"list",
+      "member":{"shape":"TermsAssociationType"},
+      "max":60,
+      "min":0
+    },
+    "TermsAssociationType":{
+      "type":"structure",
+      "required":[
+        "UserPoolId",
+        "TermsId",
+        "ClientId",
+        "CreationDate"
+      ],
+      "members":{
+        "UserPoolId":{"shape":"UserPoolIdType"},
+        "TermsId":{"shape":"TermsIdType"},
+        "ClientId":{"shape":"ClientIdType"},
+        "CreationDate":{"shape":"DateType"}
+      }
+    },
     "TermsDescriptionListType":{
       "type":"list",
       "member":{"shape":"TermsDescriptionType"}
@@ -7903,7 +8239,6 @@
       "required":[
         "TermsId",
         "UserPoolId",
-        "ClientId",
         "TermsName",
         "TermsSource",
         "Enforcement",
@@ -7914,7 +8249,7 @@
       "members":{
         "TermsId":{"shape":"TermsIdType"},
         "UserPoolId":{"shape":"UserPoolIdType"},
-        "ClientId":{"shape":"ClientIdType"},
+        "ClientId":{"shape":"OptionalClientIdType"},
         "TermsName":{"shape":"TermsNameType"},
         "TermsSource":{"shape":"TermsSourceType"},
         "Enforcement":{"shape":"TermsEnforcementType"},
@@ -8182,6 +8517,7 @@
       "members":{
         "UserPoolId":{"shape":"UserPoolIdType"},
         "ManagedLoginBrandingId":{"shape":"ManagedLoginBrandingIdType"},
+        "ManagedLoginBrandingName":{"shape":"ManagedLoginBrandingNameType"},
         "UseCognitoProvidedValues":{"shape":"BooleanType"},
         "Settings":{"shape":"Document"},
         "Assets":{"shape":"AssetListType"}

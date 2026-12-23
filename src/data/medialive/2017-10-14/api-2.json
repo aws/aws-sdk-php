@@ -4931,6 +4931,10 @@
         "DvbDashAccessibility": {
           "shape": "DvbDashAccessibility",
           "locationName": "dvbDashAccessibility"
+        },
+        "AribDynamicAudioTrack": {
+          "shape": "__integerMin0Max3",
+          "locationName": "aribDynamicAudioTrack"
         }
       },
       "required": [
