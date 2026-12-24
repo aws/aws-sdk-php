@@ -5,29 +5,17 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
 
 final class ResumableUpload extends AbstractResumableTransfer
 {
-    private readonly string $uploadId;
-
-    private array $partsCompleted;
-
-    private readonly string $source;
-
-    private readonly int $objectSize;
-
-    private readonly int $partSize;
-
-    private readonly bool $isFullObjectChecksum;
-
     public function __construct(
         string $resumeFilePath,
         array $requestArgs,
         array $config,
         array $currentSnapshot,
-        string $uploadId,
-        array $partsCompleted,
-        string $source,
-        int $objectSize,
-        int $partSize,
-        bool $isFullObjectChecksum
+        private readonly string $uploadId,
+        private array $partsCompleted,
+        private readonly string $source,
+        private readonly int $objectSize,
+        private readonly int $partSize,
+        private readonly bool $isFullObjectChecksum
     ) {
         parent::__construct(
             $resumeFilePath,
@@ -35,12 +23,6 @@ final class ResumableUpload extends AbstractResumableTransfer
             $config,
             $currentSnapshot,
         );
-        $this->uploadId = $uploadId;
-        $this->partsCompleted = $partsCompleted;
-        $this->source = $source;
-        $this->objectSize = $objectSize;
-        $this->partSize = $partSize;
-        $this->isFullObjectChecksum = $isFullObjectChecksum;
     }
 
     public function toJson(): string

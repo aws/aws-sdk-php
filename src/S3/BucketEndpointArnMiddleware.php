@@ -34,9 +34,6 @@ class BucketEndpointArnMiddleware
     /** @var array */
     private $nonArnableCommands = ['CreateBucket'];
 
-    /** @var boolean */
-    private $isUseEndpointV2;
-
     /**
      * Create a middleware wrapper function.
      *
@@ -53,19 +50,21 @@ class BucketEndpointArnMiddleware
         };
     }
 
+    /**
+     * @param boolean $isUseEndpointV2
+     */
     public function __construct(
         callable $nextHandler,
         Service $service,
         $region,
         array $config = [],
-        $isUseEndpointV2 = false
+        private $isUseEndpointV2 = false
     ) {
         $this->partitionProvider = PartitionEndpointProvider::defaultProvider();
         $this->region = $region;
         $this->service = $service;
         $this->config = $config;
         $this->nextHandler = $nextHandler;
-        $this->isUseEndpointV2 = $isUseEndpointV2;
     }
 
     public function __invoke(CommandInterface $cmd, RequestInterface $req)

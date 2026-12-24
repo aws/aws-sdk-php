@@ -17,9 +17,6 @@ class EndpointParameterMiddleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var Service */
-    private $service;
-
     /**
      * Create a middleware wrapper function
      *
@@ -33,10 +30,9 @@ class EndpointParameterMiddleware
         };
     }
 
-    public function __construct(callable $nextHandler, Service $service)
+    public function __construct(callable $nextHandler, private Service $service)
     {
         $this->nextHandler = $nextHandler;
-        $this->service = $service;
     }
 
     public function __invoke(CommandInterface $command, RequestInterface $request)

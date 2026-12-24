@@ -11,12 +11,6 @@ abstract class AbstractResumableTransfer
 
     protected string $resumeFilePath;
 
-    protected array $requestArgs;
-
-    protected array $config;
-
-    protected array $currentSnapshot;
-
     /**
      * @param array $requestArgs The request arguments used for the transfer
      * @param array $config The config used in the request
@@ -24,9 +18,9 @@ abstract class AbstractResumableTransfer
      */
     public function __construct(
         string $resumeFilePath,
-        array $requestArgs,
-        array $config,
-        array $currentSnapshot,
+        protected array $requestArgs,
+        protected array $config,
+        protected array $currentSnapshot,
     ) {
         // Resume files must end in .resume
         if (!str_ends_with($resumeFilePath, '.resume')) {
@@ -34,9 +28,6 @@ abstract class AbstractResumableTransfer
         }
 
         $this->resumeFilePath = $resumeFilePath;
-        $this->requestArgs = $requestArgs;
-        $this->config = $config;
-        $this->currentSnapshot = $currentSnapshot;
     }
 
     /**

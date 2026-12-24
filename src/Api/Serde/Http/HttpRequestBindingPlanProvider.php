@@ -27,12 +27,9 @@ final class HttpRequestBindingPlanProvider
         'glacier' => true,
     ];
 
-    /** @var Service */
-    private $api;
-
-    public function __construct(Service $api)
-    {
-        $this->api = $api;
+    public function __construct(
+        private Service $api,
+    ) {
     }
 
     public function get(Operation $operation): HttpRequestBindingPlan

@@ -39,9 +39,6 @@ class S3EncryptionClient extends AbstractCryptoClient
 
     const CRYPTO_VERSION = '1n';
 
-    private $client;
-    private $instructionFileSuffix;
-
     /**
      * @param S3Client $client The S3Client to be used for true uploading and
      *                         retrieving objects from S3 when using the
@@ -51,8 +48,8 @@ class S3EncryptionClient extends AbstractCryptoClient
      *                                           files for metadata storage.
      */
     public function __construct(
-        S3Client $client,
-        $instructionFileSuffix = null
+        private S3Client $client,
+        private $instructionFileSuffix = null
     ) {
         trigger_error(
             'S3EncryptionClient is deprecated and will be removed in a future ' .
@@ -62,8 +59,6 @@ class S3EncryptionClient extends AbstractCryptoClient
             'security.html for upgrade guidance.',
             E_USER_DEPRECATED
         );
-        $this->client = $client;
-        $this->instructionFileSuffix = $instructionFileSuffix;
         MetricsBuilder::appendMetricsCaptureMiddleware(
             $this->client->getHandlerList(),
             MetricsBuilder::S3_CRYPTO_V1N

@@ -31,12 +31,6 @@ class LogFileIterator extends \IteratorIterator
     const ACCOUNT_ID = 'account_id';
     const LOG_REGION = 'log_region';
 
-    /** @var S3Client S3 client used to perform ListObjects operations */
-    private $s3Client;
-
-    /** @var string S3 bucket that contains the log files */
-    private $s3BucketName;
-
     /**
      * Constructs a LogRecordIterator. This factory method is used if the name
      * of the S3 bucket containing your logs is not known. This factory method
@@ -101,15 +95,14 @@ class LogFileIterator extends \IteratorIterator
      *   Credentials* page. See https://console.aws.amazon.com/iam/home?#security_credential
      * - log_region: Region of the services of the log records you want to read.
      *
-     * @param string   $s3BucketName
+     * @param S3Client $s3Client     S3 client used to perform ListObjects operations
+     * @param string   $s3BucketName S3 bucket that contains the log files
      */
     public function __construct(
-        S3Client $s3Client,
-        $s3BucketName,
-        array $options = []
+        private S3Client $s3Client,
+        private $s3BucketName,
+        array $options = [],
     ) {
-        $this->s3Client = $s3Client;
-        $this->s3BucketName = $s3BucketName;
         parent::__construct($this->buildListObjectsIterator($options));
     }
 

@@ -5,12 +5,9 @@ use Doctrine\Common\Cache\Cache;
 
 class DoctrineCacheAdapter implements CacheInterface, Cache
 {
-    /** @var Cache */
-    private $cache;
-
-    public function __construct(Cache $cache)
-    {
-        $this->cache = $cache;
+    public function __construct(
+        private Cache $cache,
+    ) {
     }
 
     public function get($key)

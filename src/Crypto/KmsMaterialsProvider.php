@@ -17,9 +17,6 @@ class KmsMaterialsProvider extends MaterialsProvider implements MaterialsProvide
 {
     const WRAP_ALGORITHM_NAME = 'kms';
 
-    private $kmsClient;
-    private $kmsKeyId;
-
     /**
      * @param KmsClient $kmsClient A KMS Client for use encrypting and
      *                             decrypting keys.
@@ -27,11 +24,9 @@ class KmsMaterialsProvider extends MaterialsProvider implements MaterialsProvide
      *                         and decrypting keys.
      */
     public function __construct(
-        KmsClient $kmsClient,
-        $kmsKeyId = null
+        private KmsClient $kmsClient,
+        private $kmsKeyId = null,
     ) {
-        $this->kmsClient = $kmsClient;
-        $this->kmsKeyId = $kmsKeyId;
     }
 
     public function fromDecryptionEnvelope(MetadataEnvelope $envelope)
