@@ -620,7 +620,7 @@ class CborDecoderTest extends TestCase
         }
         if (isset($expect['bytestring'])) {
             if (is_array($expect['bytestring'])) {
-                return implode('', array_map('chr', $expect['bytestring']));
+                return implode('', array_map(chr(...), $expect['bytestring']));
             }
             return '';
         }

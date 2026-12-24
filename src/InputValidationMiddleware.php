@@ -26,7 +26,7 @@ class InputValidationMiddleware
      * @return callable     */
     public static function wrap(Service $service, $mandatoryAttributeList) {
         if (!is_array($mandatoryAttributeList) ||
-            array_filter($mandatoryAttributeList, 'is_string') !== $mandatoryAttributeList
+            array_filter($mandatoryAttributeList, is_string(...)) !== $mandatoryAttributeList
         ) {
             throw new \InvalidArgumentException(
                 "The mandatory attribute list must be an array of strings"

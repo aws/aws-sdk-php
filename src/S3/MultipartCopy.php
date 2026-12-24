@@ -342,7 +342,7 @@ class MultipartCopy extends AbstractUploadManager
             $key = implode(
                 '/',
                 array_map(
-                    'urlencode',
+                    urlencode(...),
                     explode('/', rawurldecode($key))
                 )
             );
