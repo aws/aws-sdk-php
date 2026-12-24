@@ -194,8 +194,8 @@ class MultipartCopyTest extends TestCase
 
     #[DataProvider('flexibleChecksumAlgorithms')]
     public function testCopierAddsFlexibleChecksumsFromCopyPartResult(
-        $algorithm,
-        $checksumMember
+        string $algorithm,
+        string $checksumMember
     ) {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');

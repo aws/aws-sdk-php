@@ -182,7 +182,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
     {
         $partSize = 2048;
         $downloader = new RangeGetMultipartDownloader(
-            $this->createMock(S3Client::class),
+            $this->createStub(S3Client::class),
             [
                 'Bucket' => 'TestBucket',
                 'Key' => 'TestKey',

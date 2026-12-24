@@ -20,7 +20,7 @@ class GetBucketLocationResultMutatorTest extends TestCase
      * @return void
      */
     #[DataProvider('getTestCases')]
-    public function testInjectsLocationConstraint($operationName, $responseBody, $expectedValue)
+    public function testInjectsLocationConstraint(string $operationName, string $responseBody, ?string $expectedValue)
     {
         $mutator = new GetBucketLocationResultMutator();
         $response = new Response(200, [], $responseBody);

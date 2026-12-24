@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class PartitionEndpointProviderTest extends TestCase
 {
     #[DataProvider('endpointProvider')]
-    public function testResolvesEndpoints($input, $output)
+    public function testResolvesEndpoints(array $input, array $output)
     {
         // Use the default endpoints file
         $p = EndpointProvider::defaultProvider();
@@ -157,7 +157,7 @@ class PartitionEndpointProviderTest extends TestCase
      * @param string $partition
      */
     #[DataProvider('partitionRegionProvider')]
-    public function testResolvesPartitionsByRegion($region, $service, $partition)
+    public function testResolvesPartitionsByRegion(string $region, string $service, string $partition)
     {
         // Use the default endpoints file
         $p = PartitionEndpointProvider::defaultProvider();
@@ -215,9 +215,9 @@ class PartitionEndpointProviderTest extends TestCase
     #[DataProvider('knownEndpointProvider')]
     public function testCanGenerateKnownEndpointsKnownToPatternProvider(
         PartitionEndpointProvider $provider,
-        $region,
-        $service,
-        $endpoint
+        string $region,
+        string $service,
+        string|array $endpoint
     ) {
         $data = $provider([
             'service' => $service,

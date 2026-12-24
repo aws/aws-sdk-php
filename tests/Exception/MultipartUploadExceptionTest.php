@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class MultipartUploadExceptionTest extends TestCase
 {
     #[DataProvider('getTestCases')]
-    public function testCanCreateMultipartException($commandName, $status)
+    public function testCanCreateMultipartException(string $commandName, string $status)
     {
         $msg = 'Error encountered while reticulating splines.';
         $state = new UploadState([]);

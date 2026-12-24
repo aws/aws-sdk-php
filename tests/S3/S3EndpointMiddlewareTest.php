@@ -550,12 +550,12 @@ class S3EndpointMiddlewareTest extends TestCase
 
     #[DataProvider('objectLambdasSuccessProvider')]
     public function testObjectLambdaArnSuccess(
-        $bucketFieldInput,
-        $clientRegion,
-        $additionalFlags,
-        $useArnRegion,
+        string $bucketFieldInput,
+        string $clientRegion,
+        string|array $additionalFlags,
+        bool $useArnRegion,
         $endpointUrl,
-        $expectedEndpoint)
+        string $expectedEndpoint)
     {
         //additional flags is not used yet, will be in the future if dualstack support is added
         $clientConfig = [
@@ -615,12 +615,12 @@ class S3EndpointMiddlewareTest extends TestCase
 
     #[DataProvider('objectLambdasFailureProvider')]
     public function testObjectLambdaArnFailures(
-        $bucketFieldInput,
-        $clientRegion,
-        $additionalFlags,
-        $useArnRegion,
+        string $bucketFieldInput,
+        string $clientRegion,
+        string $additionalFlags,
+        ?bool $useArnRegion,
         $endpointUrl,
-        $expectedException)
+        string $expectedException)
     {
         $clientConfig = [
             'region' => $clientRegion,
@@ -733,10 +733,10 @@ class S3EndpointMiddlewareTest extends TestCase
 
     #[DataProvider('writeGetObjectResponseProvider')]
     public function testWriteGetObjectResponse(
-        $clientRegion,
-        $route,
+        string $clientRegion,
+        string $route,
         $endpointUrl,
-        $expectedEndpoint
+        string $expectedEndpoint
     )
     {
         $clientConfig = [

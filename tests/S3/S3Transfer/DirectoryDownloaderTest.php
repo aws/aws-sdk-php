@@ -381,8 +381,8 @@ final class DirectoryDownloaderTest extends TestCase
 
         $downloader->promise()->wait();
         $this->assertInstanceOf(DirectoryTransferProgressSnapshot::class, $lastSnapshot);
-        $this->assertEquals(600, $lastSnapshot->getTotalBytes());
-        $this->assertEquals(3, $lastSnapshot->getTotalFiles());
+        $this->assertSame(600, $lastSnapshot->getTotalBytes());
+        $this->assertSame(3, $lastSnapshot->getTotalFiles());
     }
 
     public function testMixedSuccessAndFailure(): void

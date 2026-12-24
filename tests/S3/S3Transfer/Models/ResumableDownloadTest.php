@@ -64,7 +64,7 @@ final class ResumableDownloadTest extends TestCase
         $this->assertEquals(['ContentLength' => 9999], $download->getInitialRequestResult());
         $this->assertEquals([1 => true, 2 => true], $download->getPartsCompleted());
         $this->assertSame(5, $download->getTotalNumberOfParts());
-        $this->assertEquals('/tmp/dl.tmp', $download->getTemporaryFile());
+        $this->assertSame('/tmp/dl.tmp', $download->getTemporaryFile());
         $this->assertSame('"etag-val"', $download->getETag());
         $this->assertSame(9999, $download->getObjectSizeInBytes());
         $this->assertSame(2048, $download->getFixedPartSize());
