@@ -184,7 +184,7 @@ class MiddlewareTest extends TestCase
 
         try {
             $handler(new Command('foo', ['a' => 'b']), new Request('GET', 'http://foo.com'));
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             $this->fail();
         }
 

@@ -140,7 +140,7 @@ EOT;
         do {
             try {
                 $this->result = $this->client->getCallerIdentity();
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 $attempts++;
                 sleep(2);
                 continue;

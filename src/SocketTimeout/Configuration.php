@@ -133,7 +133,7 @@ final class Configuration
         try {
             $loaded = \Aws\load_compiled_json(__DIR__ . self::TIER_FILE);
             self::$tiers = is_array($loaded) ? $loaded : null;
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             self::$tiers = null;
         }
 

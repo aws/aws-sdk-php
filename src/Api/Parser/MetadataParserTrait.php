@@ -44,7 +44,7 @@ trait MetadataParserTrait
                         !empty($shape['timestampFormat']) ? $shape['timestampFormat'] : null
                     );
                     break;
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // If the value cannot be parsed, then do not add it to the
                     // output structure.
                     return;

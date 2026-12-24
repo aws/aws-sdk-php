@@ -401,7 +401,7 @@ class HttpRequestBindingPlanTest extends TestCase
         $threw = false;
         try {
             $this->serialize($api, 'Op', ['Good' => 'g', 'HL' => ['a']]);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             $threw = true;
         } finally {
             restore_error_handler();

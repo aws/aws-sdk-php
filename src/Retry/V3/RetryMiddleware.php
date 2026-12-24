@@ -300,7 +300,7 @@ class RetryMiddleware
             $max = mt_getrandmax();
             try {
                 $jitter = random_int(0, $max) / $max;
-            } catch (\Exception $_) {
+            } catch (\Exception) {
                 $jitter = mt_rand(0, $max) / $max;
             }
         }

@@ -205,7 +205,7 @@ abstract class AbstractRestParser extends AbstractParser
                         $value,
                         $binding[HttpResponseBindingPlan::H_TSFORMAT]
                     );
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // Invalid timestamps are omitted from the result.
                     return;
                 }
@@ -220,7 +220,7 @@ abstract class AbstractRestParser extends AbstractParser
                     if (!isset($value)) {
                         return;
                     }
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // Invalid JSON values are omitted from the result.
                     return;
                 }
@@ -306,7 +306,7 @@ abstract class AbstractRestParser extends AbstractParser
                         !empty($shape['timestampFormat']) ? $shape['timestampFormat'] : null
                     );
                     break;
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     // If the value cannot be parsed, then do not add it to the
                     // output structure.
                     return;
@@ -322,7 +322,7 @@ abstract class AbstractRestParser extends AbstractParser
                         return;
                     }
                     break;
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     //If the value cannot be parsed, then do not add it to the
                     //output structure.
                     return;

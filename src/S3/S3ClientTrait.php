@@ -258,7 +258,7 @@ trait S3ClientTrait
             if (!empty($element->Region)) {
                 return (string)$element->Region;
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Fallthrough on exceptions from parsing
         }
         return false;

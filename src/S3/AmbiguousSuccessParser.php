@@ -48,7 +48,7 @@ class AmbiguousSuccessParser extends AbstractParser
             $errorParser = $this->errorParser;
             try {
                 $parsed = $errorParser($response);
-            } catch (ParserException $e) {
+            } catch (ParserException) {
                 $parsed = [
                     'code' => 'ConnectionError',
                     'message' => "An error connecting to the service occurred"

@@ -277,9 +277,9 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         try {
             $provider()->wait();
             $this->fail('Expected an exception.');
-        } catch (\Aws\Exception\NonRecoverableCredentialsException $e) {
+        } catch (\Aws\Exception\NonRecoverableCredentialsException) {
             $this->assertTrue($nonRecoverable, "$code must be recoverable");
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $this->assertFalse($nonRecoverable, "$code must be non-recoverable");
         } finally {
             unlink($tokenPath);

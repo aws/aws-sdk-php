@@ -52,7 +52,7 @@ class ClientResolverTest extends TestCase
             // CreateTable requires actual input parameters.
             $c->createTable([]);
             $this->fail('Did not validate');
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
         }
     }
 

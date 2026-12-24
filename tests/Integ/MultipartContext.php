@@ -897,14 +897,14 @@ class MultipartContext implements Context, SnippetAcceptingContext
                             'Key'      => $u['Key'],
                             'UploadId' => $u['UploadId'],
                         ]);
-                    } catch (\Throwable $ignored) {
+                    } catch (\Throwable) {
                         // continue draining
                     }
                 }
                 $token   = $uploads['NextKeyMarker']      ?? null;
                 $idToken = $uploads['NextUploadIdMarker'] ?? null;
             } while (!empty($token) || !empty($idToken));
-        } catch (\Throwable $ignored) {
+        } catch (\Throwable) {
             // listing MPUs failed; proceed to version cleanup anyway
         }
 
@@ -931,13 +931,13 @@ class MultipartContext implements Context, SnippetAcceptingContext
                             'Bucket' => $bucket,
                             'Delete' => ['Objects' => $toDelete],
                         ]);
-                    } catch (\Throwable $ignored) {
+                    } catch (\Throwable) {
                         // continue with the next page
                     }
                 }
                 $token   = $page['NextKeyMarker']       ?? null;
                 $idToken = $page['NextVersionIdMarker'] ?? null;
-            } catch (\Throwable $listErr) {
+            } catch (\Throwable) {
                 // can't list further; bail to deleteBucket attempt
                 $token = null;
                 $idToken = null;
@@ -949,7 +949,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
         try {
             $client->deleteBucket(['Bucket' => $bucket]);
             $client->waitUntil('BucketNotExists', ['Bucket' => $bucket]);
-        } catch (\Throwable $first) {
+        } catch (\Throwable) {
             usleep(500_000);
             try {
                 $client->deleteBucket(['Bucket' => $bucket]);
@@ -1011,7 +1011,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
         }
         try {
             $this->s3Client->abortMultipartUpload($id);
-        } catch (\Throwable $ignored) {
+        } catch (\Throwable) {
             // best-effort
         }
     }

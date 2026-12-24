@@ -907,7 +907,7 @@ EOF;
 
         try {
             $provider();
-        } catch (\Throwable $throwable) {
+        } catch (\Throwable) {
             $this->assertSame(0, $provider->getAttempts());
         }
     }

@@ -322,7 +322,7 @@ class EndpointProviderV2Test extends TestCase
         $handler = $list->resolve();
         try {
             $handler($command)->wait();
-        } catch (CommonRuntimeException | UnresolvedAuthSchemeException $e) {
+        } catch (CommonRuntimeException | UnresolvedAuthSchemeException) {
             $this->markTestSkipped();
         }
     }

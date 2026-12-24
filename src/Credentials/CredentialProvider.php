@@ -757,7 +757,7 @@ class CredentialProvider
 
         try {
             trigger_error($message, E_USER_WARNING);
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             error_log($message);
         }
     }
@@ -1212,7 +1212,7 @@ class CredentialProvider
             if (isset($processData['Expiration'])) {
                 try {
                     $expiration = new DateTimeResult($processData['Expiration']);
-                } catch (\Exception $e) {
+                } catch (\Exception) {
                     return self::reject("credential_process returned invalid expiration");
                 }
                 $now = new DateTimeResult();
@@ -1704,7 +1704,7 @@ class CredentialProvider
         }
         try {
             $expiration = (new DateTimeResult($tokenData['expiresAt']))->getTimestamp();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return self::rejectNonRecoverable("Cached SSO credentials returned an invalid expiration");
         }
         $now = time();
