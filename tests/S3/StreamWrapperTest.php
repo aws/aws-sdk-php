@@ -1271,7 +1271,7 @@ class StreamWrapperTest extends TestCase
     {
         $reflection = new \ReflectionClass(StreamWrapper::class);
         $instance = $reflection->newInstanceWithoutConstructor();
-        $stream = $this->createMock(Psr7\Stream::class);
+        $stream = $this->createStub(Psr7\Stream::class);
 
         $this->addMockResults(
             $this->client,
@@ -1311,7 +1311,7 @@ class StreamWrapperTest extends TestCase
 
     public function testStreamTruncateReturnsFalse()
     {
-        $stream = $this->createMock(Psr7\Stream::class);
+        $stream = $this->createStub(Psr7\Stream::class);
 
         $this->addMockResults(
             $this->client,

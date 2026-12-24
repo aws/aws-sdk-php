@@ -94,8 +94,8 @@ class EndpointV2MiddlewareTest extends TestCase
     {
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint): void {},
-            $this->createMock(EndpointProviderV2::class),
-            $this->createMock(Service::class),
+            $this->createStub(EndpointProviderV2::class),
+            $this->createStub(Service::class),
             []
         );
 
@@ -120,8 +120,8 @@ class EndpointV2MiddlewareTest extends TestCase
 
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint): void {},
-            $this->createMock(EndpointProviderV2::class),
-            $this->createMock(Service::class),
+            $this->createStub(EndpointProviderV2::class),
+            $this->createStub(Service::class),
             []
         );
 
@@ -158,8 +158,8 @@ class EndpointV2MiddlewareTest extends TestCase
 
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint): void {},
-            $this->createMock(EndpointProviderV2::class),
-            $this->createMock(Service::class),
+            $this->createStub(EndpointProviderV2::class),
+            $this->createStub(Service::class),
             []
         );
 
@@ -227,7 +227,7 @@ class EndpointV2MiddlewareTest extends TestCase
         $nextHandler = function ($command, $endpoint): void {};
         $args = [];
 
-        $middleware = new EndpointV2Middleware($nextHandler, $this->createMock(EndpointProviderV2::class), $this->createMock(Service::class), $args);
+        $middleware = new EndpointV2Middleware($nextHandler, $this->createStub(EndpointProviderV2::class), $this->createStub(Service::class), $args);
         $middleware('not_a_command');
     }
 }

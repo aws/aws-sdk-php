@@ -695,7 +695,7 @@ class S3ClientTest extends TestCase
 
                 return new RejectedPromise([
                     'connection_error' => true,
-                    'exception' => $this->createMock(ConnectException::class),
+                    'exception' => $this->createStub(ConnectException::class),
                     'response' => null,
                 ]);
             },
@@ -844,7 +844,7 @@ EOXML;
             'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->createMock(RequestException::class),
+                    'exception' => $this->createStub(RequestException::class),
                     'response' => new Response(400, [], $this->getSocketTimeoutResponse()),
                 ]);
             },
@@ -996,7 +996,7 @@ EOXML;
                 $retryCount++;
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->createMock(S3Exception::class),
+                    'exception' => $this->createStub(S3Exception::class),
                     'response' => new Response(404, [], null),
                 ]);
             },
@@ -1361,7 +1361,7 @@ EOXML;
             'http_handler' => function(): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->createMock(AwsException::class),
+                    'exception' => $this->createStub(AwsException::class),
                     'response' => new Response(400, [
                         'X-Amz-Bucket-Region' => 'us-west-2',
                     ]),
@@ -1380,7 +1380,7 @@ EOXML;
             'http_handler' => function(): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->createMock(AwsException::class),
+                    'exception' => $this->createStub(AwsException::class),
                     'response' => null,
                 ]);
             },
