@@ -516,7 +516,7 @@ EOF;
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [self::class, 'getCredentialArray'],
+                    self::getCredentialArray(...),
                     $creds
                 )))
             )
@@ -590,7 +590,7 @@ EOF;
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [self::class, 'getCredentialArray'],
+                    self::getCredentialArray(...),
                     $creds
                 )))
             )
@@ -652,7 +652,7 @@ EOF;
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [self::class, 'getCredentialArray'],
+                    self::getCredentialArray(...),
                     $creds
                 )))
             )
@@ -685,7 +685,7 @@ EOF;
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [self::class, 'getCredentialArray'],
+                    self::getCredentialArray(...),
                     $creds
                 )))
             )
@@ -858,7 +858,7 @@ EOF;
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [$this, 'getCredentialArray'],
+                    $this->getCredentialArray(...),
                     $creds
                 )))
             )
@@ -941,7 +941,7 @@ EOF;
                     [],
                     Psr7\Utils::streamFor(
                         json_encode(call_user_func_array(
-                            [$this, 'getCredentialArray'],
+                            $this->getCredentialArray(...),
                             $creds
                         ))
                     )

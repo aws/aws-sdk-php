@@ -646,7 +646,7 @@ class CborDecoderTest extends TestCase
         
         // Collections
         if (isset($expect['list'])) {
-            return array_map([self::class, 'parseExpectedValue'], $expect['list']);
+            return array_map(self::parseExpectedValue(...), $expect['list']);
         }
         
         if (isset($expect['map'])) {
