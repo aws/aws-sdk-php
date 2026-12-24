@@ -50,7 +50,7 @@ class ApiCallMonitoringMiddlewareTest extends TestCase
             $this->getConfiguration(),
             'test',
             'test');
-        $prepareSocket->invokeArgs($middleware, array(true));
+        $prepareSocket->invokeArgs($middleware, [true]);
     }
 
     public static function getMonitoringDataTests(): array

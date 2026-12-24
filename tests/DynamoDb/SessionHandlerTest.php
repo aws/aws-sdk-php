@@ -39,12 +39,12 @@ class SessionHandlerTest extends TestCase
         $data = ['fizz' => 'buzz'];
         $connection = $this->getMockForAbstractClass(
             SessionConnectionInterface::class,
-            array(),
+            [],
             '',
             true,
             true,
             true,
-            array('getDataAttribute', 'getSessionLifetimeAttribute')
+            ['getDataAttribute', 'getSessionLifetimeAttribute']
         );
         $connection
             ->method('getDataAttribute')
@@ -76,12 +76,12 @@ class SessionHandlerTest extends TestCase
     {
         $connection = $this->getMockForAbstractClass(
             SessionConnectionInterface::class,
-            array(),
+            [],
             '',
             true,
             true,
             true,
-            array('getDataAttribute', 'getSessionLifetimeAttribute')
+            ['getDataAttribute', 'getSessionLifetimeAttribute']
         );
         $connection
             ->method('write')
@@ -105,12 +105,12 @@ class SessionHandlerTest extends TestCase
         $data = 'serializedData';
         $connection = $this->getMockForAbstractClass(
             SessionConnectionInterface::class,
-            array(),
+            [],
             '',
             true,
             true,
             true,
-            array('getDataAttribute', 'getSessionLifetimeAttribute')
+            ['getDataAttribute', 'getSessionLifetimeAttribute']
         );
         $connection
             ->method('getDataAttribute')

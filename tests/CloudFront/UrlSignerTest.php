@@ -87,12 +87,12 @@ class UrlSignerTest extends TestCase
             'region'  => 'us-west-2',
             'version' => 'latest'
         ]);
-        $url = $client->getSignedUrl(array(
+        $url = $client->getSignedUrl([
             'url' => 'http://abc.cloudfront.net/images/image.jpg',
             'policy' => '{}',
             'private_key' => $this->key,
             'key_pair_id' => $this->kp
-        ));
+        ]);
         $policy = (new Uri($url))->getQuery();
         $this->assertMatchesRegularExpression('/Policy=[0-9a-zA-Z-_~]+/', $policy);
     }
@@ -105,12 +105,12 @@ class UrlSignerTest extends TestCase
             'version' => 'latest'
         ]);
         $ts     = time() + 1000;
-        $url    = $client->getSignedUrl(array(
+        $url    = $client->getSignedUrl([
             'url'         => 'rtmp://foo.cloudfront.net/test.mp4?a=b',
             'expires'     => $ts,
             'private_key' => $this->key,
             'key_pair_id' => $this->kp
-        ));
+        ]);
         $this->assertStringStartsWith("test.mp4?a=b&Expires={$ts}&Signature=", $url);
         $this->assertStringContainsString("Key-Pair-Id={$this->kp}", $url);
     }
