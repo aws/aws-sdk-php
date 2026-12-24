@@ -6,13 +6,6 @@ namespace Aws\Token;
  */
 class SsoToken extends Token
 {
-    private $refreshToken;
-    private $clientId;
-    private $clientSecret;
-    private $registrationExpiresAt;
-    private $region;
-    private $startUrl;
-
     /**
      * Constructs a new SSO token object, with the specified AWS
      * token
@@ -29,20 +22,14 @@ class SsoToken extends Token
     public function __construct(
         $token,
         $expires,
-        $refreshToken = null,
-        $clientId = null,
-        $clientSecret = null,
-        $registrationExpiresAt = null,
-        $region = null,
-        $startUrl = null
+        private $refreshToken = null,
+        private $clientId = null,
+        private $clientSecret = null,
+        private $registrationExpiresAt = null,
+        private $region = null,
+        private $startUrl = null
     ) {
         parent::__construct($token, $expires);
-        $this->refreshToken = $refreshToken;
-        $this->clientId = $clientId;
-        $this->clientSecret = $clientSecret;
-        $this->registrationExpiresAt = $registrationExpiresAt;
-        $this->region = $region;
-        $this->startUrl = $startUrl;
     }
 
     /**

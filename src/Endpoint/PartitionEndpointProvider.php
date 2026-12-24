@@ -7,10 +7,6 @@ class PartitionEndpointProvider
 {
     /** @var Partition[] */
     private $partitions;
-    /** @var string */
-    private $defaultPartition;
-    /** @var array  */
-    private $options;
 
     /**
      * The 'options' parameter accepts the following arguments:
@@ -27,14 +23,12 @@ class PartitionEndpointProvider
      */
     public function __construct(
         array $partitions,
-        $defaultPartition = 'aws',
-        $options = []
+        private $defaultPartition = 'aws',
+        private $options = []
     ) {
         $this->partitions = array_map(function (array $definition): Partition {
             return new Partition($definition);
         }, array_values($partitions));
-        $this->defaultPartition = $defaultPartition;
-        $this->options = $options;
     }
 
     public function __invoke(array $args = [])

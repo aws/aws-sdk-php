@@ -59,9 +59,6 @@ class EndpointArnMiddleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var boolean */
-    private $isUseEndpointV2;
-
     /**
      * Create a middleware wrapper function.
      *
@@ -79,12 +76,15 @@ class EndpointArnMiddleware
         };
     }
 
+    /**
+     * @param boolean $isUseEndpointV2
+     */
     public function __construct(
         callable $nextHandler,
         Service  $service,
                  $region,
         array    $config = [],
-        $isUseEndpointV2 = false
+        private $isUseEndpointV2 = false
     )
     {
         $this->partitionProvider = PartitionEndpointProvider::defaultProvider();
@@ -92,7 +92,6 @@ class EndpointArnMiddleware
         $this->service = $service;
         $this->config = $config;
         $this->nextHandler = $nextHandler;
-        $this->isUseEndpointV2 = $isUseEndpointV2;
     }
 
     public function __invoke(CommandInterface $cmd, RequestInterface $req)

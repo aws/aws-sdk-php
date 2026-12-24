@@ -8,19 +8,14 @@ namespace Aws\Api;
  */
 class DocModel
 {
-    /** @var array */
-    private $docs;
-
     /**
      * @throws \RuntimeException
      */
-    public function __construct(array $docs)
+    public function __construct(private array $docs)
     {
         if (!extension_loaded('tidy')) {
             throw new \RuntimeException('The "tidy" PHP extension is required.');
         }
-
-        $this->docs = $docs;
     }
 
     /**
