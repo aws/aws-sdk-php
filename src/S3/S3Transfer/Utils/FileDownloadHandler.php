@@ -15,15 +15,15 @@ final class FileDownloadHandler extends AbstractDownloadHandler
     private const RESUME_SUFFIX = '.resume';
     private const MAX_UNIQUE_ID_ATTEMPTS = 100;
 
-    private string $destination;
+    private readonly string $destination;
 
-    private bool $failsWhenDestinationExists;
+    private readonly bool $failsWhenDestinationExists;
 
     private ?string $temporaryFilePath;
 
     private ?int $fixedPartSize;
 
-    private bool $resumeEnabled;
+    private readonly bool $resumeEnabled;
 
     /** @var mixed|null */
     private mixed $handle;

@@ -33,7 +33,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     protected readonly array $config;
 
-    private AbstractDownloadHandler $downloadHandler;
+    private readonly AbstractDownloadHandler $downloadHandler;
 
     protected int $currentPartNo;
 

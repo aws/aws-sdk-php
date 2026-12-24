@@ -10,16 +10,16 @@ use Aws\S3\S3Transfer\Exception\ProgressTrackerException;
 final class SingleProgressTracker extends AbstractTransferListener
     implements ProgressTrackerInterface
 {
-    private ProgressBarInterface $progressBar;
+    private readonly ProgressBarInterface $progressBar;
 
     /** @var resource */
-    private mixed $output;
+    private readonly mixed $output;
 
-    private bool $clear;
+    private readonly bool $clear;
 
     private ?TransferProgressSnapshot $currentSnapshot;
 
-    private bool $showProgressOnUpdate;
+    private readonly bool $showProgressOnUpdate;
 
     /**
      * @param mixed|false|resource $output

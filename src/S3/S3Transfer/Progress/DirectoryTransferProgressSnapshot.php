@@ -4,7 +4,7 @@ namespace Aws\S3\S3Transfer\Progress;
 
 use Throwable;
 
-final class DirectoryTransferProgressSnapshot
+final readonly class DirectoryTransferProgressSnapshot
 {
     private string $identifier;
 

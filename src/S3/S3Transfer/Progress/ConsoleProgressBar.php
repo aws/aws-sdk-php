@@ -8,13 +8,13 @@ final class ConsoleProgressBar implements ProgressBarInterface
     public const DEFAULT_PROGRESS_BAR_WIDTH = 50;
     public const MAX_PROGRESS_BAR_WIDTH = 50;
 
-    private string $progressBarChar;
+    private readonly string $progressBarChar;
 
-    private int $progressBarWidth;
+    private readonly int $progressBarWidth;
 
     private int $percentCompleted;
 
-    private AbstractProgressBarFormat $progressBarFormat;
+    private readonly AbstractProgressBarFormat $progressBarFormat;
 
     public function __construct(
         string                    $progressBarChar = self::DEFAULT_PROGRESS_BAR_CHAR,

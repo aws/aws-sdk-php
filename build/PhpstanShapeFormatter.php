@@ -70,7 +70,7 @@ final class PhpstanShapeFormatter
     private const EMPTY_SHAPE = 'array{...}';
 
     /** @var array<string, mixed> */
-    private array $shapes;
+    private readonly array $shapes;
 
     /**
      * Stack of shape names currently being expanded. Used for cycle detection.

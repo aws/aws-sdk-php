@@ -18,15 +18,15 @@ use Aws\Exception\UnresolvedEndpointException;
  *
  * @internal
  */
-final class BddEvaluator
+final readonly class BddEvaluator
 {
     private const TERMINAL_TRUE = 1;
     private const TERMINAL_FALSE = -1;
     private const RESULT_OFFSET = 100_000_000;
 
     public function __construct(
-        private readonly BddRuleset $ruleset,
-        private readonly BddResultResolver $resultResolver
+        private BddRuleset $ruleset,
+        private BddResultResolver $resultResolver
     ) {
     }
 

@@ -60,19 +60,19 @@ class RetryMiddleware
         504 => true,
     ];
 
-    private float $baseDelayMs;
-    private bool $collectStats;
-    private ?\Closure $customDecider;
-    private ?\Closure $delayer;
-    private ?float $exponentialBase;
-    private int $maxAttempts;
-    private int $maxBackoffMs;
+    private readonly float $baseDelayMs;
+    private readonly bool $collectStats;
+    private readonly ?\Closure $customDecider;
+    private readonly ?\Closure $delayer;
+    private readonly ?float $exponentialBase;
+    private readonly int $maxAttempts;
+    private readonly int $maxBackoffMs;
     private string $mode;
-    private \Closure $nextHandler;
-    private array $options;
-    private QuotaManager $quotaManager;
+    private readonly \Closure $nextHandler;
+    private readonly array $options;
+    private readonly QuotaManager $quotaManager;
     private ?RateLimiter $rateLimiter = null;
-    private ?string $service;
+    private readonly ?string $service;
 
     public static function wrap(ConfigurationInterface $config, array $options): \Closure
     {
