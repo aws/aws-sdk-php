@@ -177,8 +177,8 @@ class ComplianceTest extends TestCase
                         $expectedBody = $this->cborDecoder->decode(base64_decode($expectedBody));
                         $body = $this->cborDecoder->decode($body);
 
-                        array_walk_recursive($expectedBody, [$this, 'normalizeCborForComparison']);
-                        array_walk_recursive($body, [$this, 'normalizeCborForComparison']);
+                        array_walk_recursive($expectedBody, $this->normalizeCborForComparison(...));
+                        array_walk_recursive($body, $this->normalizeCborForComparison(...));
                     }
                     $this->assertEquals($expectedBody, $body);
                     break;

@@ -31,7 +31,7 @@ class BedrockTokenProvider extends TokenProvider
 
         return self::memoize(
             call_user_func_array(
-                [TokenProvider::class, 'chain'],
+                TokenProvider::chain(...),
                 array_values($defaultChain)
             )
         );

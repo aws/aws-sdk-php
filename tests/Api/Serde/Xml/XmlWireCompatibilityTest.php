@@ -296,7 +296,7 @@ class XmlWireCompatibilityTest extends TestCase
             return 'xml:' . (string) $value;
         }
         if (is_array($value)) {
-            return array_map([self::class, 'normalize'], $value);
+            return array_map(self::normalize(...), $value);
         }
         return $value;
     }
