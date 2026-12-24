@@ -21,7 +21,7 @@ class RulesetParameterTest extends TestCase
     }
 
     #[DataProvider('wrongParameterTypeProvider')]
-    public function testWrongParameterTypeThrowsException($inputParameter)
+    public function testWrongParameterTypeThrowsException(bool|int|null $inputParameter)
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage(
@@ -86,7 +86,7 @@ class RulesetParameterTest extends TestCase
 
     #[DataProvider('validTypesProvider')]
     #[DoesNotPerformAssertions]
-    public function testRulesetCreationWithValidTypes($spec)
+    public function testRulesetCreationWithValidTypes(array $spec)
     {
         new RulesetParameter('FooParam', $spec);
     }

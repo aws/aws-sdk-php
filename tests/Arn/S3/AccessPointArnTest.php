@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class AccessPointArnTest extends TestCase
 {
     #[DataProvider('invalidArnCases')]
-    public function testThrowsOnInvalidArn($string, $message)
+    public function testThrowsOnInvalidArn(string $string, $message)
     {
         try {
             new AccessPointArn($string);

@@ -118,8 +118,8 @@ class NamespaceResolverTest extends TestCase
 
     #[DataProvider('historicalNamespaces')]
     public function testDeriveMatchesHistoricalChangelogCategories(
-        $serviceId,
-        $expected
+        string $serviceId,
+        string $expected
     ): void {
         $this->assertSame(
             $expected,

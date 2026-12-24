@@ -400,7 +400,7 @@ class ObjectCopierTest extends TestCase
     }
 
     #[DataProvider('MultipartCopierProvider')]
-    public function testS3ObjectMultipartCopier($input, $expectedOutput)
+    public function testS3ObjectMultipartCopier(string $input, string $expectedOutput)
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
