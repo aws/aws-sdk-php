@@ -4,13 +4,13 @@ namespace Aws\S3\S3Transfer\Models;
 
 use Throwable;
 
-final class DownloadDirectoryResult
+final readonly class DownloadDirectoryResult
 {
-    private readonly int $objectsDownloaded;
+    private int $objectsDownloaded;
 
-    private readonly int $objectsFailed;
+    private int $objectsFailed;
 
-    private readonly ?\Throwable $reason;
+    private ?\Throwable $reason;
 
     public function __construct(
         int $objectsDownloaded,

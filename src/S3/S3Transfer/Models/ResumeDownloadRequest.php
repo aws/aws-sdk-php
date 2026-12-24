@@ -5,15 +5,15 @@ namespace Aws\S3\S3Transfer\Models;
 use Aws\S3\S3Transfer\Progress\AbstractTransferListener;
 use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
-final class ResumeDownloadRequest
+final readonly class ResumeDownloadRequest
 {
-    private readonly ResumableDownload|string $resumableDownload;
+    private ResumableDownload|string $resumableDownload;
 
-    private readonly string $downloadHandlerClass;
+    private string $downloadHandlerClass;
 
-    private readonly array $listeners;
+    private array $listeners;
 
-    private readonly ?AbstractTransferListener $progressTracker;
+    private ?AbstractTransferListener $progressTracker;
 
     public function __construct(
         string|ResumableDownload $resumableDownload,

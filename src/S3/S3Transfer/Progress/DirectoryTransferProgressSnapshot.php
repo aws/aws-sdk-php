@@ -4,21 +4,21 @@ namespace Aws\S3\S3Transfer\Progress;
 
 use Throwable;
 
-final class DirectoryTransferProgressSnapshot
+final readonly class DirectoryTransferProgressSnapshot
 {
-    private readonly string $identifier;
+    private string $identifier;
 
-    private readonly int $transferredBytes;
+    private int $transferredBytes;
 
-    private readonly int $totalBytes;
+    private int $totalBytes;
 
-    private readonly int $transferredFiles;
+    private int $transferredFiles;
 
-    private readonly int $totalFiles;
+    private int $totalFiles;
 
-    private readonly ?array $response;
+    private ?array $response;
 
-    private readonly Throwable|string|null $reason;
+    private Throwable|string|null $reason;
 
     public function __construct(
         string $identifier,

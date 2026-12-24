@@ -4,13 +4,13 @@ namespace Aws\S3\S3Transfer\Models;
 
 use Throwable;
 
-final class UploadDirectoryResult
+final readonly class UploadDirectoryResult
 {
-    private readonly int $objectsUploaded;
+    private int $objectsUploaded;
 
-    private readonly int $objectsFailed;
+    private int $objectsFailed;
 
-    private readonly ?Throwable $reason;
+    private ?Throwable $reason;
 
     public function __construct(
         int $objectsUploaded,

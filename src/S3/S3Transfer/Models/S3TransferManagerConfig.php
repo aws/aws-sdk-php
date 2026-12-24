@@ -2,7 +2,7 @@
 
 namespace Aws\S3\S3Transfer\Models;
 
-final class S3TransferManagerConfig
+final readonly class S3TransferManagerConfig
 {
     public const DEFAULT_TARGET_PART_SIZE_BYTES = 8388608; // 8MB
     public const DEFAULT_MULTIPART_UPLOAD_THRESHOLD_BYTES = 16777216; // 16MB
@@ -12,21 +12,21 @@ final class S3TransferManagerConfig
     public const DEFAULT_CONCURRENCY = 5;
     private const DEFAULT_TRACK_PROGRESS = false;
 
-    private readonly int $targetPartSizeBytes;
+    private int $targetPartSizeBytes;
 
-    private readonly int $multipartUploadThresholdBytes;
+    private int $multipartUploadThresholdBytes;
 
-    private readonly string $requestChecksumCalculation;
+    private string $requestChecksumCalculation;
 
-    private readonly string $responseChecksumValidation;
+    private string $responseChecksumValidation;
 
-    private readonly string $multipartDownloadType;
+    private string $multipartDownloadType;
 
-    private readonly int $concurrency;
+    private int $concurrency;
 
-    private readonly bool $trackProgress;
+    private bool $trackProgress;
 
-    private readonly ?string $defaultRegion;
+    private ?string $defaultRegion;
 
     public function __construct(
         int $targetPartSizeBytes,

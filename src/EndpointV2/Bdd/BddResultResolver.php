@@ -18,10 +18,10 @@ use Aws\Exception\UnresolvedEndpointException;
  *
  * @internal
  */
-final class BddResultResolver
+final readonly class BddResultResolver
 {
     public function __construct(
-        private readonly BddRuleset $ruleset
+        private BddRuleset $ruleset
     ) {
     }
 
