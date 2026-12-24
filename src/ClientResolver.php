@@ -1055,7 +1055,7 @@ class ClientResolver
             if (!is_array($inputUserAgent)) {
                 $inputUserAgent = [$inputUserAgent];
             }
-            $inputUserAgent = array_map('strval', $inputUserAgent);
+            $inputUserAgent = array_map(strval(...), $inputUserAgent);
             $userAgent = array_merge($userAgent, $inputUserAgent);
         }
 
