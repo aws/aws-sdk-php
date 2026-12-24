@@ -22,7 +22,7 @@ class AccessPointArnTest extends TestCase
         $this->assertEquals($expected['account_id'], $arn->getAccountId());
         $this->assertEquals($expected['resource'], $arn->getResource());
         $this->assertEquals($expected['accesspoint_name'], $arn->getAccesspointName());
-        $this->assertEquals($expectedString, (string) $arn);
+        $this->assertSame($expectedString, (string) $arn);
     }
 
     public static function parsedArnProvider(): array

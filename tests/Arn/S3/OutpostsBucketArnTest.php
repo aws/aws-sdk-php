@@ -27,7 +27,7 @@ class OutpostsBucketArnTest extends TestCase
         $this->assertEquals($expected['resource_type'], $arn->getResourceType());
         $this->assertEquals($expected['outpost_id'], $arn->getOutpostId());
         $this->assertEquals($expected['bucket_name'], $arn->getBucketName());
-        $this->assertEquals($expectedString, (string) $arn);
+        $this->assertSame($expectedString, (string) $arn);
     }
 
     public static function parsedArnProvider(): array
