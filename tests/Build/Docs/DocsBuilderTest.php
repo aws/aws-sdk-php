@@ -15,7 +15,7 @@ class DocsBuilderTest extends TestCase
     #[DataProvider('serviceDescriptionProvider')]
     public function testRendersServiceDescriptionWhenPresent(
         array $docs,
-        $expected
+        ?string $expected
     ) {
         $api = new Api(
             [

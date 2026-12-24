@@ -385,7 +385,7 @@ class HttpRequestBindingPlanTest extends TestCase
      *
      * @dataProvider malformedListMembers
      */
-    public function testMalformedListMemberDefersToRequestTime($definition): void
+    public function testMalformedListMemberDefersToRequestTime(array|string|int|bool $definition): void
     {
         $api = $this->unresolvableItemService($definition);
         

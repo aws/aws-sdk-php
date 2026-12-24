@@ -51,7 +51,7 @@ class DateTimeResultTest extends TestCase
     }
 
     #[DataProvider('nanosecondPrecisionProvider')]
-    public function testIso8601NanosecondPrecision($timestamp, $expected)
+    public function testIso8601NanosecondPrecision(string $timestamp, string $expected)
     {
         $parsed = DateTimeResult::fromISO8601($timestamp);
         $this->assertEquals($expected, (string) $parsed);

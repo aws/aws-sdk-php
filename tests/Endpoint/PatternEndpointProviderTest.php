@@ -73,7 +73,7 @@ class PatternEndpointProviderTest extends TestCase
     }
 
     #[DataProvider('endpointProvider')]
-    public function testResolvesEndpoints($input, $output)
+    public function testResolvesEndpoints(array $input, array $output)
     {
         $p = EndpointProvider::patterns([
             '*/*' => ['endpoint' => '{service}.{region}.amazonaws.com'],

@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class AccessPointArnTest extends TestCase
 {
     #[DataProvider('parsedArnProvider')]
-    public function testParsesArnString($string, $expected, $expectedString)
+    public function testParsesArnString(string $string, array $expected, string $expectedString)
     {
         $arn = new AccessPointArn($string);
         $this->assertEquals($expected, $arn->toArray());

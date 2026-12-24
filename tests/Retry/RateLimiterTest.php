@@ -71,7 +71,7 @@ class RateLimiterTest extends TestCase
     }
 
     #[DataProvider('cubicSuccessProvider')]
-    public function testCalculatesCubicSuccessValues($timestamp, $expectedRate)
+    public function testCalculatesCubicSuccessValues(int $timestamp, int|float $expectedRate)
     {
         $rateLimiter = new RateLimiter();
         $ref = new \ReflectionClass($rateLimiter);
