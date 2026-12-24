@@ -198,13 +198,8 @@ class RateLimiterTest extends TestCase
             }
         ]);
         $ref = new \ReflectionClass($rateLimiter);
-        $refLastMaxRate = $ref->getProperty('lastMaxRate');
-        $refLastLastThrottleTime = $ref->getProperty('lastThrottleTime');
         $refFillRate = $ref->getProperty('fillRate');
         $refTxRate = $ref->getProperty('measuredTxRate');
-        $refCalculateTimeWindow = $ref->getMethod('calculateTimeWindow');
-        $refCubicSuccess = $ref->getMethod('cubicSuccess');
-        $refCubicThrottle = $ref->getMethod('cubicThrottle');
         $cases = [
             ['timestamp' => 0.2, 'measured_tx_rate' => 0, 'new_token_bucket_rate' => 0.5, 'type' => 'success'],
             ['timestamp' => 0.4, 'measured_tx_rate' => 0, 'new_token_bucket_rate' => 0.5, 'type' => 'success'],

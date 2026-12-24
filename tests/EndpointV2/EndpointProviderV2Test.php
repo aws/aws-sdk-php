@@ -249,7 +249,7 @@ class EndpointProviderV2Test extends TestCase
         $list = $client->getHandlerList();
 
         if (!$errorCase) {
-            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected): void {
+            $list->appendSign(Middleware::tap(function($cmd, $req) use ($expected): void {
                 $expectedEndpoint = $expected['endpoint'];
                 $expectedUri = new Uri($expected['endpoint']['url']);
                 $expectedPath = $expectedUri->getPath();
@@ -322,7 +322,7 @@ class EndpointProviderV2Test extends TestCase
         $handler = $list->resolve();
         try {
             $handler($command)->wait();
-        } catch (CommonRuntimeException | UnresolvedAuthSchemeException $e) {
+        } catch (CommonRuntimeException | UnresolvedAuthSchemeException) {
             $this->markTestSkipped();
         }
     }
@@ -409,7 +409,7 @@ class EndpointProviderV2Test extends TestCase
 
         $list = $client->getHandlerList();
         if (!isset($expected['error'])) {
-            $list->appendSign(Middleware::tap(function($cmd, $req) use ($service, $expected): void {
+            $list->appendSign(Middleware::tap(function($cmd, $req) use ($expected): void {
                 $this->assertStringStartsWith(
                     $expected['endpoint']['url'],
                     (string) $req->getUri()

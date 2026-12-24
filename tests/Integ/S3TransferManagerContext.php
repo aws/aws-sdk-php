@@ -975,7 +975,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
             )->wait();
 
             Assert::fail("Not expecting to succeed");
-        } catch (S3TransferException $e) {
+        } catch (S3TransferException) {
             // Exception expected
             Assert::assertTrue(true);
         }
@@ -1085,7 +1085,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
             )->wait();
 
             Assert::fail("Not expecting to succeed");
-        } catch (S3TransferException $e) {
+        } catch (S3TransferException) {
             // Expects a failure
             Assert::assertTrue(true);
             restore_error_handler();

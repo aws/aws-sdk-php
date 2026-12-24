@@ -242,7 +242,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
             use (
                 $eTag,
                 $objectSizeInBytes,
-                $partsCount,
                 $targetPartSize,
                 &$remainingToTransfer,
                 &$firstRequestCalled
@@ -347,7 +346,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
 
         try {
             $downloader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 
@@ -403,7 +402,7 @@ final class RangeGetMultipartDownloaderTest extends TestCase
 
         try {
             $downloader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 

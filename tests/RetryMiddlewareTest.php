@@ -40,7 +40,7 @@ class RetryMiddlewareTest extends TestCase
         try {
             $retryMW(new Command('SomeCommand'), new Request('GET', ''))->wait();
             $this->fail();
-        } catch (AwsException $e) { }
+        } catch (AwsException) { }
 
         $this->assertSame(
             ['attempt=1', 'attempt=2', 'attempt=3', 'attempt=4'],

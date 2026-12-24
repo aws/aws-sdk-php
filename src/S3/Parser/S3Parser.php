@@ -104,7 +104,7 @@ final class S3Parser extends AbstractParser
         try {
             $errorParserFn = $this->errorParser;
             $parsedError = $errorParserFn($response, $command);
-        } catch (ParserException $e) {
+        } catch (ParserException) {
             // Parsing errors will be considered retryable.
             $parsedError = [
                 'code' => 'ConnectionError',
@@ -136,7 +136,7 @@ final class S3Parser extends AbstractParser
     {
         $operation = $this->api->getOperation($commandName);
         $output = $operation->getOutput();
-        foreach ($output->getMembers() as $_ => $memberProps) {
+        foreach ($output->getMembers() as $memberProps) {
             if (!empty($memberProps['eventstream']) || !empty($memberProps['streaming'])) {
                 return false;
             }

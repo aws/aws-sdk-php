@@ -232,7 +232,7 @@ final class LoginCredentialProvider
             }
 
             return $latestToken;
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return null;
         }
     }

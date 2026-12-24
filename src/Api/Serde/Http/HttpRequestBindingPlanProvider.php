@@ -197,7 +197,7 @@ final class HttpRequestBindingPlanProvider
 
         try {
             return $member->getMember();
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
             return null;
         }
     }

@@ -82,7 +82,7 @@ class TraceMiddlewareTest extends TestCase
             };
         });
         $list->appendValidate(function ($handler): \Closure {
-            return function ($cmd, $req = null) use ($handler): RejectedPromise {
+            return function ($cmd, $req = null): RejectedPromise {
                 return new RejectedPromise(new \Exception('Oh no!'));
             };
         });
@@ -114,7 +114,7 @@ class TraceMiddlewareTest extends TestCase
             };
         });
         $list->appendValidate(function ($handler): \Closure {
-            return function ($cmd, $req = null) use ($handler): RejectedPromise {
+            return function ($cmd, $req = null): RejectedPromise {
                 return new RejectedPromise(new AwsException('error', $cmd, [
                     'request'  => $req,
                     'response' => new Response(200)

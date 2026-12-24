@@ -132,7 +132,7 @@ class WrappedHttpHandlerTest extends TestCase
         $cmd = $client->getCommand('TestOperation', []);
         $e = new \Exception('a');
         $req = new Request('GET', 'http://foo.com');
-        $handler = function () use ($e, $req, $res): RejectedPromise {
+        $handler = function () use ($e, $res): RejectedPromise {
             return new RejectedPromise(['exception' => $e, 'response' => $res]);
         };
         $parser = [$this, 'fail'];

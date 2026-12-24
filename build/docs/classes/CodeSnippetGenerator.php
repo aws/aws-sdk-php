@@ -99,7 +99,7 @@ class CodeSnippetGenerator
             $comment = $this->getCommentFor($path, $comments);
             try {
                 $shapeVal = $this->visit($shape->getMember($key), $val, "{$indent}    ", $path, $comments);
-            } catch (\InvalidArgumentException $e) {
+            } catch (\InvalidArgumentException) {
                 $this->logIssue($shape->getName(), 'Example Shape Discrepancy');
                 break;
             }

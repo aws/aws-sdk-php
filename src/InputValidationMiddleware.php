@@ -54,7 +54,7 @@ class InputValidationMiddleware
             $service = $this->service->toArray();
             if (!empty($input = $service['shapes'][$op['input']['shape']])) {
                 if (!empty($input['required'])) {
-                    foreach ($input['required'] as $key => $member) {
+                    foreach ($input['required'] as $member) {
                         if (in_array($member, $this->mandatoryAttributeList)) {
                             $argument = is_string($cmd[$member]) ? trim($cmd[$member]) : $cmd[$member];
                             if ($argument === '' || $argument === null) {

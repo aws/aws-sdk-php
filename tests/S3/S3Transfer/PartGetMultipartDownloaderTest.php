@@ -307,7 +307,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
         try {
             $downloader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 
@@ -354,7 +354,7 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
         try {
             $downloader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 

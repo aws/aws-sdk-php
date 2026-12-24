@@ -411,8 +411,6 @@ class ResultPaginatorTest extends TestCase
 
         $client->getHandlerList()->setHandler($handler);
         $paginator = $client->getPaginator('ListResourceRecordSets', ['HostedZoneId' => 'id']);
-
-        $setIds = [];
         foreach ($paginator->search('a') as $b) {
 
         }
@@ -455,7 +453,7 @@ class ResultPaginatorTest extends TestCase
             "logStreamName" => 'bar',
         ]);
         // Iterate over the paginator
-        foreach ($paginator as $key => $result) {}
+        foreach ($paginator as $result) {}
         // Make sure the paginator yields the expected results
         $this->assertInstanceOf(Result::class, $result);
         $this->assertEquals(3, $requestCount);

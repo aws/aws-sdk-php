@@ -103,7 +103,7 @@ class EcsCredentialProvider
                             try {
                                 $parsedArn = new Arn($result['RoleArn']);
                                 $result['AccountId'] = $parsedArn->getAccountId();
-                            } catch (\Exception $e) {
+                            } catch (\Exception) {
                                 // AccountId will be null
                             }
                         }
