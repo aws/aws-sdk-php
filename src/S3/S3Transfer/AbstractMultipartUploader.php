@@ -85,13 +85,9 @@ abstract class AbstractMultipartUploader implements PromisorInterface
 
     protected function validateConfig(array &$config): void
     {
-        if (!isset($config['target_part_size_bytes'])) {
-            $config['target_part_size_bytes'] = S3TransferManagerConfig::DEFAULT_TARGET_PART_SIZE_BYTES;
-        }
+        $config['target_part_size_bytes'] ??= S3TransferManagerConfig::DEFAULT_TARGET_PART_SIZE_BYTES;
 
-        if (!isset($config['concurrency'])) {
-            $config['concurrency'] = S3TransferManagerConfig::DEFAULT_CONCURRENCY;
-        }
+        $config['concurrency'] ??= S3TransferManagerConfig::DEFAULT_CONCURRENCY;
 
         $partSize = $config['target_part_size_bytes'];
         if ($partSize < self::PART_MIN_SIZE || $partSize > self::PART_MAX_SIZE) {
@@ -194,13 +190,11 @@ abstract class AbstractMultipartUploader implements PromisorInterface
 
     protected function operationInitiated(array $requestArgs): void
     {
-        if ($this->currentSnapshot === null) {
-            $this->currentSnapshot = new TransferProgressSnapshot(
-                $requestArgs['Key'],
-                0,
-                $this->getTotalSize()
-            );
-        }
+        $this->currentSnapshot ??= new TransferProgressSnapshot(
+            $requestArgs['Key'],
+            0,
+            $this->getTotalSize()
+        );
 
         $this->listenerNotifier?->transferInitiated([
             AbstractTransferListener::REQUEST_ARGS_KEY => $requestArgs,
@@ -234,13 +228,11 @@ abstract class AbstractMultipartUploader implements PromisorInterface
             return;
         }
 
-        if ($this->currentSnapshot === null) {
-            $this->currentSnapshot = new TransferProgressSnapshot(
-                'Unknown',
-                0,
-                0,
-            );
-        }
+        $this->currentSnapshot ??= new TransferProgressSnapshot(
+            'Unknown',
+            0,
+            0,
+        );
 
         $this->currentSnapshot = new TransferProgressSnapshot(
             $this->currentSnapshot->getIdentifier(),

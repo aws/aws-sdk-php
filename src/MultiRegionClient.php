@@ -119,9 +119,7 @@ class MultiRegionClient implements AwsClientInterface
      */
     public function __construct(array $args = [])
     {
-        if (!isset($args['service'])) {
-            $args['service'] = $this->parseClass();
-        }
+        $args['service'] ??= $this->parseClass();
 
         $this->handlerList = new HandlerList(function (
             CommandInterface $command
@@ -232,7 +230,7 @@ class MultiRegionClient implements AwsClientInterface
      */
     protected function getClientFromPool($region = '')
     {
-        $region = $region ?? '';
+        $region ??= '';
         if (empty($this->clientPool[$region])) {
             $factory = $this->factory;
             $this->clientPool[$region] = $factory(

@@ -280,9 +280,7 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
             )->then(
                 function ($putObjectContents) use ($strategy, $envelope) {
                     list($bodyStream, $args) = $putObjectContents;
-                    if ($strategy === null) {
-                        $strategy = self::getDefaultStrategy();
-                    }
+                    $strategy ??= self::getDefaultStrategy();
                     //= ../specification/s3-encryption/data-format/metadata-strategy.md#object-metadata
                     //# By default, the S3EC MUST store content metadata in the S3 Object Metadata.
                     $updatedArgs = $strategy->save($envelope, $args);
@@ -481,12 +479,10 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
                     $keyCommitmentPolicy,
                     $args
                 ) {
-                    if ($strategy === null) {
-                        $strategy = $this->determineGetObjectStrategy(
-                            $result,
-                            $instructionFileSuffix
-                        );
-                    }
+                    $strategy ??= $this->determineGetObjectStrategy(
+                        $result,
+                        $instructionFileSuffix
+                    );
 
                     $envelope = $strategy->load($args + [
                         'Metadata' => $result['Metadata']

@@ -126,9 +126,7 @@ class S3EncryptionMultipartUploader extends MultipartUploader
             $config,
             $this->instructionFileSuffix
         );
-        if ($this->strategy === null) {
-            $this->strategy = self::getDefaultStrategy();
-        }
+        $this->strategy ??= self::getDefaultStrategy();
         unset($config['@MetadataStrategy']);
 
         $config['prepare_data_source'] = $this->getEncryptingDataPreparer();

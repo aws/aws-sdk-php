@@ -921,7 +921,7 @@ class CredentialProvider
         $filename = null,
         $config = []
     ) {
-        $filename = $filename ?? self::getConfigFileName();
+        $filename ??= self::getConfigFileName();
 
         return function () use ($ssoProfileName, $filename, $config) {
             if (!@is_readable($filename)) {
@@ -1573,10 +1573,8 @@ class CredentialProvider
      */
     public static function getCredentialsFileName($filename): string
     {
-        if (!isset($filename)) {
-            $filename = getenv(self::ENV_SHARED_CREDENTIALS_FILE) ?:
-                (self::getHomeDir() . '/.aws/credentials');
-        }
+        $filename ??= getenv(self::ENV_SHARED_CREDENTIALS_FILE) ?:
+            (self::getHomeDir() . '/.aws/credentials');
 
         return $filename;
     }

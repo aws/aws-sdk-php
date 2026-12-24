@@ -97,9 +97,7 @@ class EndpointDiscoveryMiddleware
                 );
 
                 // Check/create cache
-                if (!isset(self::$cache)) {
-                    self::$cache = new LruArrayCache($config->getCacheLimit());
-                }
+                self::$cache ??= new LruArrayCache($config->getCacheLimit());
 
                 if (empty($endpointList = self::$cache->get($cacheKey))) {
                     $endpointList = new EndpointList([]);

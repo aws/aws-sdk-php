@@ -98,9 +98,7 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
         $this->downloadRequestArgs = $downloadRequestArgs;
         $this->validateConfig($config);
         $this->config = $config;
-        if ($downloadHandler === null) {
-            $downloadHandler = new StreamDownloadHandler();
-        }
+        $downloadHandler ??= new StreamDownloadHandler();
         $this->downloadHandler = $downloadHandler;
         $this->listenerNotifier  = $listenerNotifier;
         // Always starts in 1
@@ -119,21 +117,13 @@ abstract class AbstractMultipartDownloader implements PromisorInterface
 
     private function validateConfig(array &$config): void
     {
-        if (!isset($config['target_part_size_bytes'])) {
-            $config['target_part_size_bytes'] = S3TransferManagerConfig::DEFAULT_TARGET_PART_SIZE_BYTES;
-        }
+        $config['target_part_size_bytes'] ??= S3TransferManagerConfig::DEFAULT_TARGET_PART_SIZE_BYTES;
 
-        if (!isset($config['concurrency'])) {
-            $config['concurrency'] = S3TransferManagerConfig::DEFAULT_CONCURRENCY;
-        }
+        $config['concurrency'] ??= S3TransferManagerConfig::DEFAULT_CONCURRENCY;
 
-        if (!isset($config['response_checksum_validation'])) {
-            $config['response_checksum_validation'] = S3TransferManagerConfig::DEFAULT_RESPONSE_CHECKSUM_VALIDATION;
-        }
+        $config['response_checksum_validation'] ??= S3TransferManagerConfig::DEFAULT_RESPONSE_CHECKSUM_VALIDATION;
 
-        if (!isset($config['resume_enabled'])) {
-            $config['resume_enabled'] = false;
-        }
+        $config['resume_enabled'] ??= false;
     }
 
     public function getConfig(): array

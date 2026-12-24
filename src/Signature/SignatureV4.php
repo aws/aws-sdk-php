@@ -404,7 +404,7 @@ class SignatureV4 implements SignatureInterface
         if ($dateValue instanceof \DateTimeInterface) {
             $timestamp = $dateValue->getTimestamp();
         } elseif (!is_numeric($dateValue)) {
-            $relativeTimeBase = $relativeTimeBase === null ? time() : $relativeTimeBase;
+            $relativeTimeBase ??= time();
             $timestamp = $this->addElapsedTime($dateValue, $relativeTimeBase)
                 ?? strtotime($dateValue, $relativeTimeBase);
         } else {
@@ -609,7 +609,7 @@ class SignatureV4 implements SignatureInterface
         ?SigningConfigAWS $signingConfig = null
     ){
         $this->verifyCRTLoaded();
-        $signingConfig = $signingConfig ?? new SigningConfigAWS([
+        $signingConfig ??= new SigningConfigAWS([
             'algorithm' => SigningAlgorithm::SIGv4_ASYMMETRIC,
             'signature_type' => SignatureType::HTTP_REQUEST_HEADERS,
             'credentials_provider' => $this->createCRTStaticCredentialsProvider($credentials),

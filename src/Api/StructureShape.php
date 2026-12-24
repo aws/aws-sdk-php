@@ -15,9 +15,7 @@ class StructureShape extends Shape
     {
         $definition['type'] = 'structure';
 
-        if (!isset($definition['members'])) {
-            $definition['members'] = [];
-        }
+        $definition['members'] ??= [];
 
         parent::__construct($definition, $shapeMap);
     }

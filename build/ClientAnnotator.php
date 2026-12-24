@@ -159,11 +159,9 @@ class ClientAnnotator
                     ? $this->getFormatter($latestVersion)
                         ->formatInput($inputShape)
                     : 'array{...}';
-                if ($renderedShape === null) {
-                    // Formatter returned null for an exotic shape (e.g. an
-                    // input keyed to a non-structure type).
-                    $renderedShape = 'array{...}';
-                }
+                // Formatter returned null for an exotic shape (e.g. an
+                // input keyed to a non-structure type).
+                $renderedShape ??= 'array{...}';
             }
 
             foreach ($commandMethods as $method => $returnType) {

@@ -201,9 +201,7 @@ class WriteRequestBatch
         foreach ($batches as $batch) {
             $requests = [];
             foreach ($batch as $item) {
-                if (!isset($requests[$item['table']])) {
-                    $requests[$item['table']] = [];
-                }
+                $requests[$item['table']] ??= [];
                 $requests[$item['table']][] = $item['data'];
             }
             $commands[] = $this->client->getCommand(

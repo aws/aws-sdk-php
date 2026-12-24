@@ -151,9 +151,7 @@ class S3EncryptionMultipartUploaderV3 extends MultipartUploader
             $config,
             $this->instructionFileSuffix
         );
-        if ($this->strategy === null) {
-            $this->strategy = self::getDefaultStrategy();
-        }
+        $this->strategy ??= self::getDefaultStrategy();
         unset($config['@MetadataStrategy']);
         
         $options = array_change_key_case($config);

@@ -245,12 +245,8 @@ class AwsClient implements AwsClientInterface
     public function __construct(array $args)
     {
         list($service, $exceptionClass) = $this->parseClass();
-        if (!isset($args['service'])) {
-            $args['service'] = manifest($service)['endpoint'];
-        }
-        if (!isset($args['exception_class'])) {
-            $args['exception_class'] = $exceptionClass;
-        }
+        $args['service'] ??= manifest($service)['endpoint'];
+        $args['exception_class'] ??= $exceptionClass;
         $this->handlerList = new HandlerList();
         $resolver = new ClientResolver(static::getArguments());
         $config = $resolver->resolve($args, $this->handlerList);
@@ -572,9 +568,7 @@ class AwsClient implements AwsClientInterface
     private function loadAliases($file = null)
     {
         if (!isset($this->aliases)) {
-            if (is_null($file)) {
-                $file = __DIR__ . '/data/aliases.json';
-            }
+            $file ??= __DIR__ . '/data/aliases.json';
             $aliases = \Aws\load_compiled_json($file);
             $serviceId = $this->api->getServiceId();
             $version = $this->getApi()->getApiVersion();

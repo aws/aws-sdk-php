@@ -50,9 +50,7 @@ trait JsonParserTrait
             $error_code = $this->parseErrorFromBody($parsedBody);
         }
 
-        if (!isset($error_type)) {
-            $error_type = $code[0] == '4' ? 'client' : 'server';
-        }
+        $error_type ??= $code[0] == '4' ? 'client' : 'server';
 
         return [
             'request_id'  => $response->getHeaderLine('x-amzn-requestid'),

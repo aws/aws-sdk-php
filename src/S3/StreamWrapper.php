@@ -415,9 +415,7 @@ class StreamWrapper
         $op = ['Bucket' => $params['Bucket']];
         $this->openedBucket = $params['Bucket'];
 
-        if ($delimiter === null) {
-            $delimiter = '/';
-        }
+        $delimiter ??= '/';
 
         if ($delimiter) {
             $op['Delimiter'] = $delimiter;
