@@ -1514,7 +1514,7 @@ EOT;
             JSON_THROW_ON_ERROR
         );
 
-        foreach ($testCases as $index => $testCase) {
+        foreach ($testCases as $testCase) {
             yield $testCase['documentation'] => [
                 $testCase['documentation'],
                 $testCase['configContents'],

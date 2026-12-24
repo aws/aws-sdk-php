@@ -49,7 +49,7 @@ class DecodingEventStreamIteratorTest extends TestCase
         try {
             $events = new DecodingEventStreamIterator($encodedData);
             $firstEvent = null;
-            foreach ($events as $key => $event) {
+            foreach ($events as $event) {
                 if (!$firstEvent) {
                     $firstEvent = $event;
                 }

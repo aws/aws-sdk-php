@@ -136,7 +136,7 @@ final class S3Parser extends AbstractParser
     {
         $operation = $this->api->getOperation($commandName);
         $output = $operation->getOutput();
-        foreach ($output->getMembers() as $_ => $memberProps) {
+        foreach ($output->getMembers() as $memberProps) {
             if (!empty($memberProps['eventstream']) || !empty($memberProps['streaming'])) {
                 return false;
             }
