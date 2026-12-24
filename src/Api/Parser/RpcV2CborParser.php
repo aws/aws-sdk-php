@@ -17,7 +17,7 @@ final class RpcV2CborParser extends AbstractRpcV2Parser
 {
     protected static string $smithyProtocol = 'rpc-v2-cbor';
 
-    private CborDecoder $decoder;
+    private readonly CborDecoder $decoder;
 
     use RpcV2ParserTrait;
 

@@ -57,7 +57,7 @@ final class LoginCredentialProvider
     ];
 
     /** @var string The profile name used for login session configuration */
-    private string $profileName;
+    private readonly string $profileName;
     
     /** @var SigninClient|null The Signin client for the fallback region, built when first needed */
     private ?SigninClient $client = null;
@@ -69,7 +69,7 @@ final class LoginCredentialProvider
     private array $regionalClients = [];
     
     /** @var string The file path to the cached token location */
-    private string $tokenLocation;
+    private readonly string $tokenLocation;
     
     /** @var array|null The cached token data including access token, refresh token, and DPoP key */
     private ?array $token = null;

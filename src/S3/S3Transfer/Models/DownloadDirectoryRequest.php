@@ -21,9 +21,9 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
     ];
     public const DEFAULT_MAX_CONCURRENCY = 100;
 
-    private string $sourceBucket;
+    private readonly string $sourceBucket;
 
-    private string $destinationDirectory;
+    private readonly string $destinationDirectory;
 
     private readonly array $downloadRequestArgs;
 

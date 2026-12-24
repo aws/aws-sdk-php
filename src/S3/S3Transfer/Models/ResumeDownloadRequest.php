@@ -7,13 +7,13 @@ use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
 final class ResumeDownloadRequest
 {
-    private ResumableDownload|string $resumableDownload;
+    private readonly ResumableDownload|string $resumableDownload;
 
-    private string $downloadHandlerClass;
+    private readonly string $downloadHandlerClass;
 
-    private array $listeners;
+    private readonly array $listeners;
 
-    private ?AbstractTransferListener $progressTracker;
+    private readonly ?AbstractTransferListener $progressTracker;
 
     public function __construct(
         string|ResumableDownload $resumableDownload,

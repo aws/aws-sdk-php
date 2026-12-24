@@ -5,17 +5,17 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
 
 final class ResumableUpload extends AbstractResumableTransfer
 {
-    private string $uploadId;
+    private readonly string $uploadId;
 
     private array $partsCompleted;
 
-    private string $source;
+    private readonly string $source;
 
-    private int $objectSize;
+    private readonly int $objectSize;
 
-    private int $partSize;
+    private readonly int $partSize;
 
-    private bool $isFullObjectChecksum;
+    private readonly bool $isFullObjectChecksum;
 
     public function __construct(
         string $resumeFilePath,

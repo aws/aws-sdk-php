@@ -12,8 +12,8 @@ use Aws\Kms\KmsClient;
 class KmsMaterialsProviderV3 extends MaterialsProviderV3 implements MaterialsProviderInterfaceV3
 {
     const WRAP_ALGORITHM_NAME = 'kms+context';
-    private KmsClient $kmsClient;
-    private ?string $kmsKeyId;
+    private readonly KmsClient $kmsClient;
+    private readonly ?string $kmsKeyId;
 
     /**
      * @param KmsClient $kmsClient A KMS Client for use encrypting and

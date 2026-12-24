@@ -18,7 +18,7 @@
 class NamespaceResolver
 {
     /** @var array<string, string> serviceId => namespace */
-    private array $serviceNamespaces;
+    private readonly array $serviceNamespaces;
 
     /** @var array<string, string> lowercased namespace => serviceId */
     private array $serviceIdsByNamespace = [];

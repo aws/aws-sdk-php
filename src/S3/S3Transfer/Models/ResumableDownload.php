@@ -10,19 +10,19 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
  */
 final class ResumableDownload extends AbstractResumableTransfer
 {
-    private array $initialRequestResult;
+    private readonly array $initialRequestResult;
 
     private array $partsCompleted;
 
-    private int $totalNumberOfParts;
+    private readonly int $totalNumberOfParts;
 
     private ?string $temporaryFile;
 
-    private string $eTag;
+    private readonly string $eTag;
 
-    private int $objectSizeInBytes;
+    private readonly int $objectSizeInBytes;
 
-    private int $fixedPartSize;
+    private readonly int $fixedPartSize;
 
     private string $destination;
 

@@ -18,9 +18,9 @@ final class UploadRequest extends AbstractTransferRequest
         'resume_file_path' => 'string',
     ];
 
-    private StreamInterface|string $source;
+    private readonly StreamInterface|string $source;
 
-    private array $uploadRequestArgs;
+    private readonly array $uploadRequestArgs;
 
     /**
      * @param array $uploadRequestArgs The putObject request arguments.
