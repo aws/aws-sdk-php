@@ -45,8 +45,8 @@ class ExpiresParsingMiddlewareTest extends TestCase
 
     public function testDoesNotEmitWarningWhenExpiresPresent()
     {
-        $command = $this->createMock(CommandInterface::class);
-        $request = $this->createMock(RequestInterface::class);
+        $command = $this->createStub(CommandInterface::class);
+        $request = $this->createStub(RequestInterface::class);
         $nextHandler = function ($cmd, $request): PromiseInterface {
             return Promise\Create::promiseFor(new Result([
                 'ExpiresString' => 'test',
