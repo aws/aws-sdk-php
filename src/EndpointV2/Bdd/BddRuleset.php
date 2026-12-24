@@ -16,27 +16,27 @@ use Aws\Exception\UnresolvedEndpointException;
  *
  * @internal
  */
-final class BddRuleset
+final readonly class BddRuleset
 {
     private const REQUIRED_FIELDS = [
         'conditions', 'results', 'nodes', 'root', 'nodeCount'
     ];
 
     /** @var array<string, RulesetParameter> */
-    private readonly array $parameters;
+    private array $parameters;
 
     /** @var array<int, array> */
-    private readonly array $conditions;
+    private array $conditions;
 
     /** @var array<int, array> */
-    private readonly array $results;
+    private array $results;
 
     /** @var int[] Flat triples: [condIdx, hi, lo, condIdx, hi, lo, ...] */
-    private readonly array $nodes;
+    private array $nodes;
 
-    private readonly int $root;
+    private int $root;
 
-    public readonly RulesetStandardLibrary $standardLibrary;
+    public RulesetStandardLibrary $standardLibrary;
 
     public function __construct(array $definition, array $partitions)
     {

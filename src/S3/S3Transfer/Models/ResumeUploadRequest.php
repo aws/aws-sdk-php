@@ -4,13 +4,13 @@ namespace Aws\S3\S3Transfer\Models;
 
 use Aws\S3\S3Transfer\Progress\AbstractTransferListener;
 
-final class ResumeUploadRequest
+final readonly class ResumeUploadRequest
 {
-    private readonly ResumableUpload|string $resumableUpload;
+    private ResumableUpload|string $resumableUpload;
 
-    private readonly array $listeners;
+    private array $listeners;
 
-    private readonly ?AbstractTransferListener $progressTracker;
+    private ?AbstractTransferListener $progressTracker;
 
     public function __construct(
         string|ResumableUpload $resumableUpload,

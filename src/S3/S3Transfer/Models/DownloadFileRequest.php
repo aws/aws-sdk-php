@@ -4,17 +4,17 @@ namespace Aws\S3\S3Transfer\Models;
 
 use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
-final class DownloadFileRequest
+final readonly class DownloadFileRequest
 {
-    private readonly string $destination;
+    private string $destination;
 
     /**
      * To decide whether an error should be raised
      * if the destination file exists.
      */
-    private readonly bool $failsWhenDestinationExists;
+    private bool $failsWhenDestinationExists;
 
-    private readonly DownloadRequest $downloadRequest;
+    private DownloadRequest $downloadRequest;
 
     public function __construct(
         string $destination,
