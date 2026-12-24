@@ -11,7 +11,7 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
     private array $singleProgressTrackers;
 
     /** @var resource */
-    private mixed $output;
+    private readonly mixed $output;
 
     private int $transferCount;
 

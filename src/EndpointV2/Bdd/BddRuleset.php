@@ -23,18 +23,18 @@ final class BddRuleset
     ];
 
     /** @var array<string, RulesetParameter> */
-    private array $parameters;
+    private readonly array $parameters;
 
     /** @var array<int, array> */
-    private array $conditions;
+    private readonly array $conditions;
 
     /** @var array<int, array> */
-    private array $results;
+    private readonly array $results;
 
     /** @var int[] Flat triples: [condIdx, hi, lo, condIdx, hi, lo, ...] */
-    private array $nodes;
+    private readonly array $nodes;
 
-    private int $root;
+    private readonly int $root;
 
     public readonly RulesetStandardLibrary $standardLibrary;
 

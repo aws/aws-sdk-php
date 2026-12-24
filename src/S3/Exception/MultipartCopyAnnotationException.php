@@ -12,9 +12,9 @@ use Aws\Multipart\UploadState;
 class MultipartCopyAnnotationException extends MultipartUploadException
 {
     /** @var string[] */
-    private array $succeeded;
+    private readonly array $succeeded;
     /** @var array<string,S3Exception> */
-    private array $failed;
+    private readonly array $failed;
 
     /**
      * @param array<string,S3Exception> $failed

@@ -6,11 +6,11 @@ use Throwable;
 
 final class DownloadDirectoryResult
 {
-    private int $objectsDownloaded;
+    private readonly int $objectsDownloaded;
 
-    private int $objectsFailed;
+    private readonly int $objectsFailed;
 
-    private ?\Throwable $reason;
+    private readonly ?\Throwable $reason;
 
     public function __construct(
         int $objectsDownloaded,

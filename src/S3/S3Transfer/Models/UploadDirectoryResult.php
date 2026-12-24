@@ -6,11 +6,11 @@ use Throwable;
 
 final class UploadDirectoryResult
 {
-    private int $objectsUploaded;
+    private readonly int $objectsUploaded;
 
-    private int $objectsFailed;
+    private readonly int $objectsFailed;
 
-    private ?Throwable $reason;
+    private readonly ?Throwable $reason;
 
     public function __construct(
         int $objectsUploaded,

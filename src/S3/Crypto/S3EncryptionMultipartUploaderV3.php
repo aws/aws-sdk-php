@@ -29,11 +29,11 @@ class S3EncryptionMultipartUploaderV3 extends MultipartUploader
     CONST CRYPTO_VERSION = '3.0';
 
     // MaterialsProvider to be used with this client
-    private MaterialsProviderInterfaceV3 $provider;
+    private readonly MaterialsProviderInterfaceV3 $provider;
     // Commitment Policy to use with this client
-    private string $keyCommitmentPolicy;
+    private readonly string $keyCommitmentPolicy;
     // Algorithm Suite to use with this client
-    private AlgorithmSuite $algorithmSuite;
+    private readonly AlgorithmSuite $algorithmSuite;
     // Suffix to use when using a InstructionFileMetadata strategy
     private ?string $instructionFileSuffix;
     // Metadata Strategy to use when uploading objects

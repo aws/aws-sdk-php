@@ -38,7 +38,7 @@ abstract class AbstractRpcV2Serializer
 
     protected static array $defaultHeaders;
 
-    private Service $api;
+    private readonly Service $api;
 
     private string|Uri $endpoint;
 

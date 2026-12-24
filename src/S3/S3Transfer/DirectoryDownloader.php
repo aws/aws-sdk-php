@@ -21,17 +21,17 @@ use function Aws\map;
 
 final class DirectoryDownloader implements PromisorInterface
 {
-    private S3ClientInterface $s3Client;
+    private readonly S3ClientInterface $s3Client;
 
     private array $config;
 
-    private Closure $downloadFile;
+    private readonly Closure $downloadFile;
 
     private int $objectsDownloaded = 0;
 
     private int $objectsFailed = 0;
 
-    private DownloadDirectoryRequest $downloadDirectoryRequest;
+    private readonly DownloadDirectoryRequest $downloadDirectoryRequest;
 
     /**
      * @param Closure $downloadFile A closure that receives (S3ClientInterface, DownloadFileRequest) and returns PromiseInterface

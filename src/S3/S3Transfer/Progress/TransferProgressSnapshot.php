@@ -6,15 +6,15 @@ use Throwable;
 
 final class TransferProgressSnapshot
 {
-    private string $identifier;
+    private readonly string $identifier;
 
-    private int $transferredBytes;
+    private readonly int $transferredBytes;
 
-    private int $totalBytes;
+    private readonly int $totalBytes;
 
-    private array|null $response;
+    private readonly array|null $response;
 
-    private Throwable|string|null $reason;
+    private readonly Throwable|string|null $reason;
 
     public function __construct(
         string $identifier,

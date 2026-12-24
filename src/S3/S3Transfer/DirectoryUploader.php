@@ -25,15 +25,15 @@ final class DirectoryUploader implements PromisorInterface
 {
     private array $config;
 
-    private S3ClientInterface $s3Client;
+    private readonly S3ClientInterface $s3Client;
 
-    private Closure $uploadObject;
+    private readonly Closure $uploadObject;
 
     private int $objectsUploaded = 0;
 
     private int $objectsFailed = 0;
 
-    private UploadDirectoryRequest $uploadDirectoryRequest;
+    private readonly UploadDirectoryRequest $uploadDirectoryRequest;
 
     /**
      * @param Closure $uploadObject A closure that receives
