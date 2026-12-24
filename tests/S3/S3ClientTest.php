@@ -404,7 +404,7 @@ class S3ClientTest extends TestCase
                     $this->assertSame($exists, $s3->doesBucketExist($bucket));
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $this->assertSame(-1, $exists);
         }
     }

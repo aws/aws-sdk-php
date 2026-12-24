@@ -282,7 +282,7 @@ abstract class AbstractMonitoringMiddleware
         if (!($this->options instanceof ConfigurationInterface)) {
             try {
                 $this->options = ConfigurationProvider::unwrap($this->options);
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // Errors unwrapping CSM config defaults to disabling it
                 $this->options = new Configuration(
                     false,

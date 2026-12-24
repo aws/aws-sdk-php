@@ -176,7 +176,7 @@ class SmokeContext implements
                     'destinationS3BucketName' => 'fake-bucket',
                     'snsTopicArn' => 'fake-arn',
                 ]);
-        } catch (\Exception $e) {}
+        } catch (\Exception) {}
     }
 
     /**
@@ -239,7 +239,7 @@ class SmokeContext implements
             try{
                 $this->serviceName = Aws\manifest($tag)['namespace'];
                 break;
-            } catch (\Exception $e) {
+            } catch (\Exception) {
                 // just in case an additional tag managed to sneak into the smoke tests
             }
         }

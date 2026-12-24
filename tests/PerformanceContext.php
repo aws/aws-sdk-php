@@ -150,7 +150,7 @@ class PerformanceContext implements Context, SnippetAcceptingContext
                         $this->clients[$service]->getCommand($operation)
                     );
                 }
-            } catch (DomainException $e) {
+            } catch (DomainException) {
                 // This step cannot be completed due to service constraints.
             }
         }

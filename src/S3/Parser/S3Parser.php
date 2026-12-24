@@ -104,7 +104,7 @@ final class S3Parser extends AbstractParser
         try {
             $errorParserFn = $this->errorParser;
             $parsedError = $errorParserFn($response, $command);
-        } catch (ParserException $e) {
+        } catch (ParserException) {
             // Parsing errors will be considered retryable.
             $parsedError = [
                 'code' => 'ConnectionError',

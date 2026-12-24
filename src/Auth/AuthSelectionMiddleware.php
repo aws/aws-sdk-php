@@ -96,7 +96,7 @@ class AuthSelectionMiddleware
                 if (!empty($selectedAuthScheme)) {
                     $command['@context']['signature_version'] = $selectedAuthScheme;
                 }
-            } catch (UnresolvedAuthSchemeException $ignored) {
+            } catch (UnresolvedAuthSchemeException) {
                 // There was an error resolving auth
                 // The signature version will fall back to the modeled `signatureVersion`
                 // or auth schemes resolved during endpoint resolution

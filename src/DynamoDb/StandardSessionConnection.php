@@ -27,7 +27,7 @@ class StandardSessionConnection implements SessionConnectionInterface
     {
         try {
             return $this->readWithoutLock($id);
-        } catch (DynamoDbException $e) {
+        } catch (DynamoDbException) {
             // Could not retrieve item, so return nothing.
             return [];
         }

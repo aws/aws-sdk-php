@@ -174,7 +174,7 @@ abstract class AbstractResumableTransfer
 
             // Check for required version field
             return isset($data['data']) && isset($data['signature']);
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             return false;
         }
     }
