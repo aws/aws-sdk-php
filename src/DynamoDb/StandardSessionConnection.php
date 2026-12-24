@@ -94,7 +94,7 @@ class StandardSessionConnection implements SessionConnectionInterface
                 'AttributeUpdates' => $attributes,
             ]);
         } catch (DynamoDbException $e) {
-            return $this->triggerError("Error writing session $id: {$e->getMessage()}");
+            return $this->triggerError("Error writing session: {$e->getMessage()}");
         }
     }
 
@@ -106,7 +106,7 @@ class StandardSessionConnection implements SessionConnectionInterface
                 'Key'       => $this->formatKey($id),
             ]);
         } catch (DynamoDbException $e) {
-            return $this->triggerError("Error deleting session $id: {$e->getMessage()}");
+            return $this->triggerError("Error deleting session: {$e->getMessage()}");
         }
     }
 
