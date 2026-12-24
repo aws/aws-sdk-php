@@ -22,7 +22,7 @@ class ArnTest extends TestCase
         $this->assertEquals($expected['region'], $arn->getRegion());
         $this->assertEquals($expected['account_id'], $arn->getAccountId());
         $this->assertEquals($expected['resource'], $arn->getResource());
-        $this->assertEquals($expectedString, (string) $arn);
+        $this->assertSame($expectedString, (string) $arn);
     }
 
     public static function parsedArnProvider(): array
