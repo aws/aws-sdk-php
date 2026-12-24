@@ -242,7 +242,6 @@ final class RangeGetMultipartDownloaderTest extends TestCase
             use (
                 $eTag,
                 $objectSizeInBytes,
-                $partsCount,
                 $targetPartSize,
                 &$remainingToTransfer,
                 &$firstRequestCalled

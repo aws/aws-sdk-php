@@ -3579,7 +3579,7 @@ EOT;
         $expiration = $now + 21600;
         $calls = 0;
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $expiration, $now) {
+            static function () use (&$calls, $expiration) {
                 $calls++;
                 if ($calls === 2) {
                     return Create::rejectionFor(new CredentialsException('source down'));
