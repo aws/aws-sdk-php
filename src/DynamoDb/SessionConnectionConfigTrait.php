@@ -55,7 +55,7 @@ trait SessionConnectionConfigTrait
                 $method = 'set' . str_replace('_', '', ucwords($key, '_'));
                 if(method_exists($this,$method))
                 {
-                    call_user_func_array(array($this, $method), array($value));
+                    call_user_func_array([$this, $method], [$value]);
                 }
             }
         }

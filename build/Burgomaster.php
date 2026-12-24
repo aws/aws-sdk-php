@@ -15,7 +15,7 @@ class Burgomaster
     public $projectRoot;
 
     /** @var array stack of sections */
-    private $sections = array();
+    private $sections = [];
 
     /**
      * @param string $stageDir    Staging base directory where your packaging
@@ -163,7 +163,7 @@ class Burgomaster
     function recursiveCopy(
         $sourceDir,
         $destDir,
-        $extensions = array('php', 'php.gz'),
+        $extensions = ['php', 'php.gz'],
         ?Iterator $files = null
     ) {
         if (!realpath($sourceDir)) {
@@ -241,7 +241,7 @@ class Burgomaster
      * @param string $filename Name of the autoloader file.
      * @throws \RuntimeException if the file cannot be written
      */
-    function createAutoloader($files = array(), $filename = 'autoloader.php') {
+    function createAutoloader($files = [], $filename = 'autoloader.php') {
         $sourceDir = realpath($this->stageDir);
         $iter = new \RecursiveDirectoryIterator($sourceDir);
         $iter = new \RecursiveIteratorIterator($iter);
@@ -250,7 +250,7 @@ class Burgomaster
         $this->debug('Creating classmap autoloader');
         $this->debug("Collecting valid PHP files from {$this->stageDir}");
 
-        $classMap = array();
+        $classMap = [];
         foreach ($iter as $file) {
             if ($file->getExtension() == 'php') {
                 $location = str_replace($this->stageDir . '/', '', (string) $file);
