@@ -54,7 +54,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
                 }
             )
         );
-        $result = @$client->execute($command);
+        @$client->execute($command);
     }
 
     /**

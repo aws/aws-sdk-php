@@ -5377,7 +5377,7 @@ EOT;
         $this->expectException(CredentialsException::class);
         $this->expectExceptionMessage('Unable to load configuration file');
         
-        $awsDir = $this->createAwsHome();
+        $this->createAwsHome();
         // Don't create  config file
         
         $provider = CredentialProvider::login('default', ['region' => 'us-west-2']);

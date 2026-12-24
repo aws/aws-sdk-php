@@ -67,7 +67,6 @@ trait EndpointRegionHelperTrait
 
     private function validateFipsConfigurations(ArnInterface $arn)
     {
-        $useFipsEndpoint = !empty($this->config['use_fips_endpoint']);
         if ($arn instanceof OutpostsArnInterface) {
             if (empty($this->config['use_arn_region'])
                 || !($this->config['use_arn_region']->isUseArnRegion())

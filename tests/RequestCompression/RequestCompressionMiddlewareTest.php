@@ -204,7 +204,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         $service = $this->generateTestService();
-        $client = $this->generateTestClient($service, ['disable_request_compression' => $invalidType]);
+        $this->generateTestClient($service, ['disable_request_compression' => $invalidType]);
     }
 
     public static function invalidMinRequestSizeProvider(): array
@@ -230,7 +230,7 @@ class RequestCompressionMiddlewareTest extends TestCase
 
 
         $service = $this->generateTestService();
-        $client = $this->generateTestClient(
+        $this->generateTestClient(
             $service,
             ['request_min_compression_size_bytes' => $minRequestSize]
         );
@@ -244,7 +244,7 @@ class RequestCompressionMiddlewareTest extends TestCase
             'The minimum request compression size must be a non-negative integer value between 0 and 10485760 bytes, inclusive.'
         );
         $nextHandler = function (): string {return 'foo';};
-        $middleware = new RequestCompressionMiddleware(
+        new RequestCompressionMiddleware(
             $nextHandler,
             ['request_min_compression_size_bytes' => $minRequestSize]
         );

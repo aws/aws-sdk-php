@@ -1712,9 +1712,6 @@ EOF;
             mkdir($destinationDirectory, 0777, true);
         }
         $called = false;
-        $objects = [
-
-        ];
         $s3Client = new S3Client([
             'region' => 'us-east-2',
             'http_handler' => function (

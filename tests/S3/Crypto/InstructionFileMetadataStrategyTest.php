@@ -172,7 +172,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
         // are allowed to be stored in the instruction file.
         $this->expectException(\Aws\Exception\CryptoException::class);
         $this->expectExceptionMessage("One or more reserved keys found in Instruction file when they should not be present.");
-        $envelope = $strategy->load($args);
+        $strategy->load($args);
     }
 
     #[DataProvider('getMetadataResult')]
@@ -190,7 +190,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
         // are allowed to be stored in the instruction file.
         $this->expectException(\Aws\Exception\CryptoException::class);
         $this->expectExceptionMessage("Malformed metadata envelope.");
-        $envelope = $strategy->load($args);
+        $strategy->load($args);
     }
 
     #[DataProvider('getMetadataResult')]
@@ -207,6 +207,6 @@ class InstructionFileMetadataStrategyTest extends TestCase
         // are allowed to be stored in the instruction file.
         $this->expectException(\Aws\Exception\CryptoException::class);
         $this->expectExceptionMessage("Malformed metadata envelope.");
-        $envelope = $strategy->load($args);
+        $strategy->load($args);
     }
 }

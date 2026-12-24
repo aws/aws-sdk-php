@@ -60,7 +60,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
             'Key' => $filename,
             'Body' => 'foo'
         ]);
-        $ex = $this->s3Client->getObject( [
+        $this->s3Client->getObject( [
             'Bucket' => self::getResourceName(),
             'Key' => $filename])['Body'];
     }

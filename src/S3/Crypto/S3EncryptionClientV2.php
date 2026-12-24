@@ -343,7 +343,7 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
         $provider = $this->getMaterialsProvider($args);
         unset($args['@MaterialsProvider']);
 
-        $keyCommitmentPolicy = $this->getKeyCommitmentPolicy($args);
+        $this->getKeyCommitmentPolicy($args);
 
         $instructionFileSuffix = $this->getInstructionFileSuffix($args);
         unset($args['@InstructionFileSuffix']);
