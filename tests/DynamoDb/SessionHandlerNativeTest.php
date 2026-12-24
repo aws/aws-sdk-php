@@ -91,7 +91,7 @@ class SessionHandlerNativeTest extends TestCase
                 break;
         }
 
-        foreach ($out['commands'] as list($name, $key, $consistentRead)) {
+        foreach ($out['commands'] as [$name, $key, $consistentRead]) {
             // Lookups for validation are strongly consistent, even with
             // consistent_read disabled. With locking they are the only reads.
             if ($name === 'GetItem' && $connection === 'locking') {

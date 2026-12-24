@@ -81,14 +81,14 @@ class DecodingEventStreamIterator implements Iterator
         $bytesRead = 0;
 
         while ($bytesRead < $headerBytes) {
-            list($key, $numBytes) = $this->decodeString(1);
+            [$key, $numBytes] = $this->decodeString(1);
             $bytesRead += $numBytes;
 
-            list($type, $numBytes) = $this->decodeUint8();
+            [$type, $numBytes] = $this->decodeUint8();
             $bytesRead += $numBytes;
 
             $f = self::$headerTypeMap[$type];
-            list($value, $numBytes) = $this->{$f}();
+            [$value, $numBytes] = $this->{$f}();
             $bytesRead += $numBytes;
 
             if (isset($headers[$key])) {
@@ -112,7 +112,7 @@ class DecodingEventStreamIterator implements Iterator
                 $calculatedCrc = hash_final($this->hashContext, true);
                 $this->hashContext = $hashCopy;
             }
-            list($value, $numBytes) = $this->{$decodeFunction}();
+            [$value, $numBytes] = $this->{$decodeFunction}();
             $bytesRead += $numBytes;
 
             $prelude[$key] = $value;
@@ -138,7 +138,7 @@ class DecodingEventStreamIterator implements Iterator
             $this->hashContext = hash_init('crc32b');
 
             $bytesLeft = $this->stream->getSize() - $this->stream->tell();
-            list($prelude, $numBytes) = $this->parsePrelude();
+            [$prelude, $numBytes] = $this->parsePrelude();
             if ($prelude[self::LENGTH_TOTAL] > $bytesLeft) {
                 throw new ParserException('Message length too long.');
             }
@@ -148,10 +148,10 @@ class DecodingEventStreamIterator implements Iterator
                 throw new ParserException('Headers length too long.');
             }
 
-            list(
+            [
                 $event[self::HEADERS],
                 $numBytes
-            ) = $this->parseHeaders($prelude[self::LENGTH_HEADERS]);
+            ] = $this->parseHeaders($prelude[self::LENGTH_HEADERS]);
 
             $event[self::PAYLOAD] = Psr7\Utils::streamFor(
                 $this->readAndHashBytes(
@@ -307,7 +307,7 @@ class DecodingEventStreamIterator implements Iterator
             throw new ParserException('Undefined variable length format.');
         }
         $f = self::$lengthFormatMap[$lengthBytes];
-        list($len, $bytes) = $this->{$f}();
+        [$len, $bytes] = $this->{$f}();
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
@@ -317,13 +317,13 @@ class DecodingEventStreamIterator implements Iterator
             throw new ParserException('Undefined variable length format.');
         }
         $f = self::$lengthFormatMap[$lengthBytes];
-        list($len, $bytes) = $this->{$f}();
+        [$len, $bytes] = $this->{$f}();
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
     private function decodeTimestamp()
     {
-        list($val, $bytes) = $this->decodeInt64();
+        [$val, $bytes] = $this->decodeInt64();
         return [
             DateTimeResult::createFromFormat('U.u', sprintf('%.6F', $val / 1000)),
             $bytes

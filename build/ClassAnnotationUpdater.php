@@ -41,7 +41,7 @@ class ClassAnnotationUpdater
         // copy the code into memory
         $backup = file($this->reflection->getFileName());
 
-        list($preamble, $class) = $this->splitClassFile($backup);
+        [$preamble, $class] = $this->splitClassFile($backup);
         $preamble = $this->stripOutExistingDocBlock($preamble);
         $preamble .= $this->buildUpdatedDocBlock();
 

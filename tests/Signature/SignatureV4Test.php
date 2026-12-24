@@ -134,7 +134,7 @@ class SignatureV4Test extends TestCase
     public function testCreatesPresignedDatesFromDateTime($dateTime)
     {
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign(
             $request,
@@ -148,7 +148,7 @@ class SignatureV4Test extends TestCase
     public function testCreatesPresignedDatesFromUnixTimestamp()
     {
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign($request,$credentials,1386720000)->getUri();
         $this->assertStringContainsString('X-Amz-Expires=518400',$url);
@@ -157,7 +157,7 @@ class SignatureV4Test extends TestCase
     public function testCreatesPresignedDateFromStrtotime()
     {
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign(
             $request,
@@ -170,7 +170,7 @@ class SignatureV4Test extends TestCase
     public function testAddsSecurityTokenIfPresentInPresigned()
     {
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $request = $signature->presign($request, $credentials, 1386720000);
         $this->assertEmpty($request->getHeader('X-Amz-Security-Token'));
@@ -197,7 +197,7 @@ class SignatureV4Test extends TestCase
         $options = ['start_time' => $dateTime];
         unset($_SERVER['aws_time']);
 
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign($request, $credentials, 1386720000, $options)->getUri();
         $this->assertStringContainsString('X-Amz-Date=20131205T000000Z', $url);
@@ -209,7 +209,7 @@ class SignatureV4Test extends TestCase
         $options = ['start_time' => strtotime('December 5, 2013 00:00:00 UTC')];
         unset($_SERVER['aws_time']);
 
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign($request, $credentials, 1386720000, $options)->getUri();
         $this->assertStringContainsString('X-Amz-Date=20131205T000000Z', $url);
@@ -221,7 +221,7 @@ class SignatureV4Test extends TestCase
         $options = ['start_time' => 'December 5, 2013 00:00:00 UTC'];
         unset($_SERVER['aws_time']);
 
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign($request, $credentials, 1386720000, $options)->getUri();
         $this->assertStringContainsString('X-Amz-Date=20131205T000000Z', $url);
@@ -256,7 +256,7 @@ class SignatureV4Test extends TestCase
         unset($_SERVER['aws_time']);
 
         try {
-            list($request, $credentials, $signature) = $this->getFixtures();
+            [$request, $credentials, $signature] = $this->getFixtures();
             $url = (string) $signature->presign(
                 $request,
                 $credentials,
@@ -274,7 +274,7 @@ class SignatureV4Test extends TestCase
     {
         unset($_SERVER['aws_time']);
 
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
             $request,
             $credentials,
@@ -292,7 +292,7 @@ class SignatureV4Test extends TestCase
         unset($_SERVER['aws_time']);
 
         try {
-            list($request, $credentials, $signature) = $this->getFixtures();
+            [$request, $credentials, $signature] = $this->getFixtures();
             $url = (string) $signature->presign(
                 $request,
                 $credentials,
@@ -311,14 +311,14 @@ class SignatureV4Test extends TestCase
     {
         $this->expectException(\InvalidArgumentException::class);
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $signature->presign($request, $credentials, 'December 31, 2013 00:00:00 UTC');
     }
 
     public function testPresignerDowncasesSignedHeaderNames()
     {
         $_SERVER['override_v4_time'] = true;
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $query = Psr7\Query::parse(
             $signature->presign($request, $credentials, 1386720000)
@@ -603,7 +603,7 @@ class SignatureV4Test extends TestCase
     public function testEnsuresContentSha256CanBeCalculated()
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $request = $request->withBody(new NoSeekStream(Psr7\Utils::streamFor('foo')));
         $signature->signRequest($request, $credentials);
     }
@@ -611,7 +611,7 @@ class SignatureV4Test extends TestCase
     public function testEnsuresContentSha256CanBeCalculatedWhenSeekFails()
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $stream = Psr7\FnStream::decorate(Psr7\Utils::streamFor('foo'), [
             'seek' => function (): void {
                 throw new \Exception('Could not seek');
