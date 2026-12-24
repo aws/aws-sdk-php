@@ -100,7 +100,7 @@ class SignatureV4Test extends TestCase
         $credentials = new Credentials('foo', 'bar');
         $signature = new SignatureV4('service', 'region');
 
-        return array($request, $credentials, $signature);
+        return [$request, $credentials, $signature];
     }
 
     private function decodeQueryPairs(string $query): array
