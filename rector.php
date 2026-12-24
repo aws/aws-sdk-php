@@ -1,0 +1,24 @@
+<?php
+
+use Rector\Config\RectorConfig;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
+use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
+use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
+use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
+
+return RectorConfig::configure()
+    ->withPaths([
+        __DIR__ . '/build',
+        __DIR__ . '/src',
+        __DIR__ . '/tests',
+    ])
+    ->withSkip([
+        __DIR__ . '/src/data',
+        __DIR__ . '/tests/bootstrap',
+    ])
+    ->withRules([
+        RemoveUselessParamTagRector::class,
+        RemoveUselessReturnTagRector::class,
+        RemoveUselessVarTagRector::class,
+        TernaryToNullCoalescingRector::class,
+    ]);
