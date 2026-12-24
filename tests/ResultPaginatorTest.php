@@ -411,8 +411,6 @@ class ResultPaginatorTest extends TestCase
 
         $client->getHandlerList()->setHandler($handler);
         $paginator = $client->getPaginator('ListResourceRecordSets', ['HostedZoneId' => 'id']);
-
-        $setIds = [];
         foreach ($paginator->search('a') as $b) {
 
         }

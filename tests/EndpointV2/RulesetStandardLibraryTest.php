@@ -15,7 +15,6 @@ class RulesetStandardLibraryTest extends TestCase
 
     protected function set_up()
     {
-        $partitionsPath = __DIR__ . '/partitions.json';
         $partitions = EndpointDefinitionProvider::getPartitions();
         $this->standardLibrary = new RulesetStandardLibrary($partitions);
     }

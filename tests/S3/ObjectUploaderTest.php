@@ -76,7 +76,7 @@ class ObjectUploaderTest extends TestCase
             }
         ));
         $this->addMockResults($client, $mockedResults);
-        $result = (new ObjectUploader(
+        (new ObjectUploader(
                 $client,
                 'arn:aws:s3:us-west-2:123456789012:accesspoint:mydest',
                 'key',
@@ -338,7 +338,7 @@ class ObjectUploaderTest extends TestCase
             })
         );
         $this->addMockResults($client, [new Result()]);
-        $result = (new ObjectUploader(
+        (new ObjectUploader(
             $client,
             'bucket',
             'key',

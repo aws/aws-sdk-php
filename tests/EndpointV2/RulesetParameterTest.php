@@ -71,7 +71,7 @@ class RulesetParameterTest extends TestCase
                 'Parameters must be of type `String`, `Boolean` or `StringArray.'
         );
 
-        $rulesetParameter = new RulesetParameter('invalidType', $parameterSpec);
+        new RulesetParameter('invalidType', $parameterSpec);
     }
 
     public function testGetDefault()

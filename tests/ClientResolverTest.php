@@ -689,7 +689,7 @@ EOT;
     public function testAddsLoggerWithDebugSettings()
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
-        $conf = $r->resolve([
+        $r->resolve([
             'service' => 'sqs',
             'region' => 'x',
             'retry_logger' => 'debug',
@@ -1205,7 +1205,7 @@ EOT;
         $this->expectExceptionMessageMatches('/Invalid configuration value provided/');
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $list = new HandlerList();
-        $conf = $r->resolve([
+        $r->resolve([
             'service' => 'sqs',
             'region' => 'x',
             'credentials' => ['key' => 'a', 'secret' => 'b'],

@@ -492,7 +492,7 @@ EOF
 
     public function testUploadUsesDefaultChecksumAlgorithm(): void
     {
-        $manager = new S3TransferManager(null, [
+        new S3TransferManager(null, [
             'default_region' => 'us-east-1',
         ]);
         $this->testUploadResolvedChecksum(
@@ -701,7 +701,6 @@ EOF
         $manager = new S3TransferManager(
             $client,
         );
-        $calledTimes = 0;
         $manager->uploadDirectory(
             new UploadDirectoryRequest(
                 $directory,
