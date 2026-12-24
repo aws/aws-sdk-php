@@ -163,7 +163,7 @@ class S3SignatureV4Test extends TestCase
         $signature->presign(
             $request,
             $credentials,
-            'December 31, 2026 00:00:00 UTC'
+            '+8 days'
         )->getUri();
     }
 }
