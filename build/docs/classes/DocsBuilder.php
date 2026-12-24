@@ -239,9 +239,7 @@ EOT;
                         if (!empty($text)) {
                             $text .= PHP_EOL;
                         }
-                        $levelName = isset(DocsBuilder::$ERROR_PRINT_NAMES[$level])
-                            ? DocsBuilder::$ERROR_PRINT_NAMES[$level]
-                            : 'Unknown';
+                        $levelName = DocsBuilder::$ERROR_PRINT_NAMES[$level] ?? 'Unknown';
 
                         $text .= '[' . date("Y-m-d H:i:s (T)") . '] '
                             . '[' . $levelName . '] '
