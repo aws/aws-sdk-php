@@ -600,6 +600,21 @@ class SignatureV4Test extends TestCase
         $this->assertSame('parameter1=100&parameter1=50&parameter2=value', $query);
     }
 
+    public function testCanonicalizedQuerySortsMultiOccurrenceValuesAfterEncoding(): void
+    {
+        $signature = new SignatureV4('service', 'region');
+
+        $canonicalizedQuery = new \ReflectionMethod($signature, 'getCanonicalizedQuery');
+        // ":" sorts after "-", but its encoded form "%3A" sorts before it.
+        $parameters = ['tag keys' => ['team-name', 'team:name', 'cost center']];
+
+        $query = $canonicalizedQuery->invoke($signature, $parameters);
+        $this->assertSame(
+            'tag%20keys=cost%20center&tag%20keys=team%3Aname&tag%20keys=team-name',
+            $query
+        );
+    }
+
     public function testEnsuresContentSha256CanBeCalculated()
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);

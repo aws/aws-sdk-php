@@ -389,9 +389,11 @@ class SignatureV4 implements SignatureInterface
             if (!is_array($v)) {
                 $qs .= rawurlencode($k) . '=' . rawurlencode($v ?? '') . '&';
             } else {
+                // SigV4 sorts after the encoding, which can change the order.
+                $v = array_map(static fn($value): string => rawurlencode($value ?? ''), $v);
                 sort($v, SORT_STRING);
                 foreach ($v as $value) {
-                    $qs .= rawurlencode($k) . '=' . rawurlencode($value ?? '') . '&';
+                    $qs .= rawurlencode($k) . '=' . $value . '&';
                 }
             }
         }

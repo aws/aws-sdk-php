@@ -1,0 +1,7 @@
+[
+  {
+    "type": "bugfix",
+    "category": "Signature",
+    "description": "Ensure SignatureV4 sorts the values of a repeated query parameter by their URL-encoded form, so calls such as UntagResource with the tag keys team-name and team:name are signed in the order that SigV4 requires."
+  }
+]
