@@ -22,14 +22,6 @@ class AuthSelectionMiddleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var AuthSchemeResolverInterface */
-    private $authResolver;
-
-    /** @var Service */
-    private $api;
-
-    private ?array $configuredAuthSchemes;
-
     /**
      * Create a middleware wrapper function
      */
@@ -50,15 +42,12 @@ class AuthSelectionMiddleware
 
     public function __construct(
         callable $nextHandler,
-        AuthSchemeResolverInterface $authResolver,
-        Service $api,
-        ?array $configuredAuthSchemes = null
+        private AuthSchemeResolverInterface $authResolver,
+        private Service $api,
+        private ?array $configuredAuthSchemes = null
     )
     {
         $this->nextHandler = $nextHandler;
-        $this->authResolver = $authResolver;
-        $this->api = $api;
-        $this->configuredAuthSchemes = $configuredAuthSchemes;
     }
 
     /**

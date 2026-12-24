@@ -6,28 +6,13 @@ use Throwable;
 
 final class TransferProgressSnapshot
 {
-    private string $identifier;
-
-    private int $transferredBytes;
-
-    private int $totalBytes;
-
-    private array|null $response;
-
-    private Throwable|string|null $reason;
-
     public function __construct(
-        string $identifier,
-        int $transferredBytes,
-        int $totalBytes,
-        ?array $response = null,
-        Throwable|string|null $reason = null,
+        private string $identifier,
+        private int $transferredBytes,
+        private int $totalBytes,
+        private ?array $response = null,
+        private Throwable|string|null $reason = null,
     ) {
-        $this->identifier = $identifier;
-        $this->transferredBytes = $transferredBytes;
-        $this->totalBytes = $totalBytes;
-        $this->response = $response;
-        $this->reason = $reason;
     }
 
     public function getIdentifier(): string

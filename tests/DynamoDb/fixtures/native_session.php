@@ -105,11 +105,9 @@ if ($connectionType === 'custom') {
     // A connection that only implements the interface, so validateId()
     // cannot look sessions up.
     $connection = new class (new StandardSessionConnection($client, $config)) implements SessionConnectionInterface {
-        private $inner;
-
-        public function __construct($inner)
-        {
-            $this->inner = $inner;
+        public function __construct(
+            private $inner,
+        ) {
         }
 
         public function read($id)

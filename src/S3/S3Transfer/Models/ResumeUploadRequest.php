@@ -8,18 +8,12 @@ final class ResumeUploadRequest
 {
     private ResumableUpload|string $resumableUpload;
 
-    private array $listeners;
-
-    private ?AbstractTransferListener $progressTracker;
-
     public function __construct(
         string|ResumableUpload $resumableUpload,
-        array $listeners = [],
-        ?AbstractTransferListener $progressTracker = null
+        private array $listeners = [],
+        private ?AbstractTransferListener $progressTracker = null
     ) {
         $this->resumableUpload = $resumableUpload;
-        $this->listeners = $listeners;
-        $this->progressTracker = $progressTracker;
     }
 
     public function getResumableUpload(): string|ResumableUpload

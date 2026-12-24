@@ -6,16 +6,13 @@ namespace Aws\Endpoint;
  */
 class PatternEndpointProvider
 {
-    /** @var array */
-    private $patterns;
-
     /**
      * @param array $patterns Hash of endpoint patterns mapping to endpoint
      *                        configurations.
      */
-    public function __construct(array $patterns)
-    {
-        $this->patterns = $patterns;
+    public function __construct(
+        private array $patterns,
+    ) {
     }
 
     public function __invoke(array $args = [])

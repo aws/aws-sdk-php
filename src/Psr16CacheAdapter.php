@@ -5,12 +5,9 @@ use Psr\SimpleCache\CacheInterface as SimpleCacheInterface;
 
 class Psr16CacheAdapter implements CacheInterface
 {
-    /** @var SimpleCacheInterface */
-    private $cache;
-
-    public function __construct(SimpleCacheInterface $cache)
-    {
-        $this->cache = $cache;
+    public function __construct(
+        private SimpleCacheInterface $cache,
+    ) {
     }
 
     public function get($key)

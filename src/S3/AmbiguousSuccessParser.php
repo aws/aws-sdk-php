@@ -25,17 +25,17 @@ class AmbiguousSuccessParser extends AbstractParser
 
     /** @var callable */
     private $errorParser;
-    /** @var string */
-    private $exceptionClass;
 
+    /**
+     * @param string $exceptionClass
+     */
     public function __construct(
         callable $parser,
         callable $errorParser,
-        $exceptionClass = AwsException::class
+        private $exceptionClass = AwsException::class
     ) {
         $this->parser = $parser;
         $this->errorParser = $errorParser;
-        $this->exceptionClass = $exceptionClass;
     }
 
     public function __invoke(

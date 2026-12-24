@@ -25,11 +25,10 @@ class RulesetStandardLibrary
     const TEMPLATE_SEARCH_RE = '/\{\{.*?\}\}|\{[a-zA-Z0-9_#]+\}/';
     const TEMPLATE_PARSE_RE = '/\{\{\s*([^{}]*?)\s*\}\}|\{([a-zA-Z0-9_]+(?:#[a-zA-Z0-9_]+)*)\}/';
     const HOST_LABEL_RE = '/^(?!-)[a-zA-Z\d-]{1,63}(?<!-)$/';
-    private $partitions;
 
-    public function __construct($partitions)
-    {
-        $this->partitions = $partitions;
+    public function __construct(
+        private $partitions,
+    ) {
     }
 
     /**

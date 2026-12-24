@@ -13,9 +13,6 @@ class KmsMaterialsProviderV2 extends MaterialsProviderV2 implements MaterialsPro
 {
     const WRAP_ALGORITHM_NAME = 'kms+context';
 
-    private $kmsClient;
-    private $kmsKeyId;
-
     /**
      * @param KmsClient $kmsClient A KMS Client for use encrypting and
      *                             decrypting keys.
@@ -23,11 +20,9 @@ class KmsMaterialsProviderV2 extends MaterialsProviderV2 implements MaterialsPro
      *                         and decrypting keys.
      */
     public function __construct(
-        KmsClient $kmsClient,
-        $kmsKeyId = null
+        private KmsClient $kmsClient,
+        private $kmsKeyId = null,
     ) {
-        $this->kmsClient = $kmsClient;
-        $this->kmsKeyId = $kmsKeyId;
     }
 
     /**

@@ -5,12 +5,9 @@ use Psr\Cache\CacheItemPoolInterface;
 
 class PsrCacheAdapter implements CacheInterface
 {
-    /** @var CacheItemPoolInterface */
-    private $pool;
-
-    public function __construct(CacheItemPoolInterface $pool)
-    {
-        $this->pool = $pool;
+    public function __construct(
+        private CacheItemPoolInterface $pool,
+    ) {
     }
 
     public function get($key)

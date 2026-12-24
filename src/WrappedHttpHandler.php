@@ -29,8 +29,6 @@ class WrappedHttpHandler
     private $httpHandler;
     private $parser;
     private $errorParser;
-    private $exceptionClass;
-    private $collectStats;
 
     /**
      * @param callable $httpHandler    Function that accepts a request and array
@@ -49,14 +47,12 @@ class WrappedHttpHandler
         callable $httpHandler,
         callable $parser,
         callable $errorParser,
-        $exceptionClass = AwsException::class,
-        $collectStats = false
+        private $exceptionClass = AwsException::class,
+        private $collectStats = false
     ) {
         $this->httpHandler = $httpHandler;
         $this->parser = $parser;
         $this->errorParser = $errorParser;
-        $this->exceptionClass = $exceptionClass;
-        $this->collectStats = $collectStats;
     }
 
     /**

@@ -9,25 +9,17 @@ class ClassAnnotationUpdater
 {
     use PhpFileLinterTrait;
 
-    /** @var ReflectionClass */
-    private $reflection;
-    /** @var string[] */
-    private $linesToAppend;
-    /** @var string */
-    private $defaultDocBlock;
-    /** @var string */
-    private $removeMatching;
-
+    /**
+     * @param string[] $linesToAppend
+     * @param string $defaultDocBlock
+     * @param string $removeMatching
+     */
     public function __construct(
-        ReflectionClass $reflection,
-        array $linesToAppend,
-        $defaultDocBlock,
-        $removeMatching = ''
+        private ReflectionClass $reflection,
+        private array $linesToAppend,
+        private $defaultDocBlock,
+        private $removeMatching = '',
     ) {
-        $this->reflection = $reflection;
-        $this->linesToAppend = $linesToAppend;
-        $this->defaultDocBlock = $defaultDocBlock;
-        $this->removeMatching = $removeMatching;
     }
 
     /**

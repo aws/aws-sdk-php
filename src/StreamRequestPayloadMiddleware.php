@@ -11,7 +11,6 @@ use Psr\Http\Message\RequestInterface;
 class StreamRequestPayloadMiddleware
 {
     private $nextHandler;
-    private $service;
 
     /**
      * Create a middleware wrapper function
@@ -25,10 +24,9 @@ class StreamRequestPayloadMiddleware
         };
     }
 
-    public function __construct(callable $nextHandler, Service $service)
+    public function __construct(callable $nextHandler, private Service $service)
     {
         $this->nextHandler = $nextHandler;
-        $this->service = $service;
     }
 
     public function __invoke(CommandInterface $command, RequestInterface $request)

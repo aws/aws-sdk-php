@@ -17,8 +17,6 @@ class BucketEndpointMiddleware
 {
     private static $exclusions = ['GetBucketLocation' => true];
     private $nextHandler;
-    private bool $useEndpointV2;
-    private ?string $endpoint;
 
     /**
      * Create a middleware wrapper function.
@@ -35,13 +33,11 @@ class BucketEndpointMiddleware
 
     public function __construct(
         callable $nextHandler,
-        bool $useEndpointV2,
-        ?string $endpoint = null
+        private bool $useEndpointV2,
+        private ?string $endpoint = null
     )
     {
         $this->nextHandler = $nextHandler;
-        $this->useEndpointV2 = $useEndpointV2;
-        $this->endpoint = $endpoint;
     }
 
     public function __invoke(CommandInterface $command, RequestInterface $request)

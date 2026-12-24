@@ -9,22 +9,13 @@ final class ResumeDownloadRequest
 {
     private ResumableDownload|string $resumableDownload;
 
-    private string $downloadHandlerClass;
-
-    private array $listeners;
-
-    private ?AbstractTransferListener $progressTracker;
-
     public function __construct(
         string|ResumableDownload $resumableDownload,
-        string $downloadHandlerClass = FileDownloadHandler::class,
-        array $listeners = [],
-        ?AbstractTransferListener $progressTracker = null
+        private string $downloadHandlerClass = FileDownloadHandler::class,
+        private array $listeners = [],
+        private ?AbstractTransferListener $progressTracker = null
     ) {
         $this->resumableDownload = $resumableDownload;
-        $this->downloadHandlerClass = $downloadHandlerClass;
-        $this->listeners = $listeners;
-        $this->progressTracker = $progressTracker;
     }
 
     public function getResumableDownload(): string|ResumableDownload

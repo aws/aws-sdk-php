@@ -23,10 +23,6 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
 
     private string $sourceBucket;
 
-    private string $destinationDirectory;
-
-    private readonly array $downloadRequestArgs;
-
     /**
      * @param string $sourceBucket The bucket from where the files are going to be
      * downloaded from.
@@ -70,8 +66,8 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
      */
     public function __construct(
         string $sourceBucket,
-        string $destinationDirectory,
-        array $downloadRequestArgs = [],
+        private string $destinationDirectory,
+        private readonly array $downloadRequestArgs = [],
         array $config = [],
         array $listeners = [],
         ?AbstractTransferListener $progressTracker = null,
@@ -88,8 +84,6 @@ final class DownloadDirectoryRequest extends AbstractTransferRequest
         }
 
         $this->sourceBucket = $sourceBucket;
-        $this->destinationDirectory = $destinationDirectory;
-        $this->downloadRequestArgs = $downloadRequestArgs;
     }
 
     public function getSourceBucket(): string

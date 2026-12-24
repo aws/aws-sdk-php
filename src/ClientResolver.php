@@ -48,9 +48,6 @@ use Psr\Http\Message\RequestInterface;
  */
 class ClientResolver
 {
-    /** @var array */
-    private $argDefinitions;
-
     /**
      * When using this option as default please make sure that, your config
      * has at least one data type defined in `valid` otherwise it will be
@@ -400,9 +397,9 @@ class ClientResolver
     /**
      * @param array $argDefinitions Client arguments.
      */
-    public function __construct(array $argDefinitions)
-    {
-        $this->argDefinitions = $argDefinitions;
+    public function __construct(
+        private array $argDefinitions,
+    ) {
     }
 
     /**

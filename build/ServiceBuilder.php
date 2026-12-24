@@ -2,21 +2,12 @@
 
 class ServiceBuilder
 {
-    private $namespace;
-    private $model;
-    private $clientPath;
-    private $exceptionPath;
-
     public function __construct(
-        $namespace,
-        array $model,
-        $clientPath,
-        $exceptionPath
+        private $namespace,
+        private array $model,
+        private $clientPath,
+        private $exceptionPath,
     ) {
-        $this->namespace = $namespace;
-        $this->model = $model;
-        $this->clientPath = $clientPath;
-        $this->exceptionPath = $exceptionPath;
     }
 
     public function buildClient()

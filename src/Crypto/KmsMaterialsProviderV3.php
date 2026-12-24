@@ -12,8 +12,6 @@ use Aws\Kms\KmsClient;
 class KmsMaterialsProviderV3 extends MaterialsProviderV3 implements MaterialsProviderInterfaceV3
 {
     const WRAP_ALGORITHM_NAME = 'kms+context';
-    private KmsClient $kmsClient;
-    private ?string $kmsKeyId;
 
     /**
      * @param KmsClient $kmsClient A KMS Client for use encrypting and
@@ -22,11 +20,9 @@ class KmsMaterialsProviderV3 extends MaterialsProviderV3 implements MaterialsPro
      *                         and decrypting keys.
      */
     public function __construct(
-        KmsClient $kmsClient,
-        ?string $kmsKeyId = null
+        private KmsClient $kmsClient,
+        private ?string $kmsKeyId = null,
     ) {
-        $this->kmsClient = $kmsClient;
-        $this->kmsKeyId = $kmsKeyId;
     }
 
     /**

@@ -18,10 +18,6 @@ final class UploadRequest extends AbstractTransferRequest
         'resume_file_path' => 'string',
     ];
 
-    private StreamInterface|string $source;
-
-    private array $uploadRequestArgs;
-
     /**
      * @param array $uploadRequestArgs The putObject request arguments.
      * Required parameters would be:
@@ -48,15 +44,13 @@ final class UploadRequest extends AbstractTransferRequest
      *
      */
     public function __construct(
-        StreamInterface|string $source,
-        array $uploadRequestArgs,
+        private StreamInterface|string $source,
+        private array $uploadRequestArgs,
         array $config = [],
         array $listeners = [],
         ?AbstractTransferListener $progressTracker  = null
     ) {
         parent::__construct($listeners, $progressTracker, $config);
-        $this->source = $source;
-        $this->uploadRequestArgs = $uploadRequestArgs;
     }
 
     /**

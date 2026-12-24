@@ -10,22 +10,6 @@ use Aws\S3\S3Transfer\Exception\S3TransferException;
  */
 final class ResumableDownload extends AbstractResumableTransfer
 {
-    private array $initialRequestResult;
-
-    private array $partsCompleted;
-
-    private int $totalNumberOfParts;
-
-    private ?string $temporaryFile;
-
-    private string $eTag;
-
-    private int $objectSizeInBytes;
-
-    private int $fixedPartSize;
-
-    private string $destination;
-
     /**
      * @param array $requestArgs The request arguments used for the download
      * @param array $config The config used in the request
@@ -44,14 +28,14 @@ final class ResumableDownload extends AbstractResumableTransfer
         array $requestArgs,
         array $config,
         array $currentSnapshot,
-        array $initialRequestResult,
-        array $partsCompleted,
-        int $totalNumberOfParts,
-        ?string $temporaryFile,
-        string $eTag,
-        int $objectSizeInBytes,
-        int $fixedPartSize,
-        string $destination
+        private array $initialRequestResult,
+        private array $partsCompleted,
+        private int $totalNumberOfParts,
+        private ?string $temporaryFile,
+        private string $eTag,
+        private int $objectSizeInBytes,
+        private int $fixedPartSize,
+        private string $destination
     ) {
         parent::__construct(
             $resumeFilePath,
@@ -59,14 +43,6 @@ final class ResumableDownload extends AbstractResumableTransfer
             $config,
             $currentSnapshot,
         );
-        $this->initialRequestResult = $initialRequestResult;
-        $this->partsCompleted = $partsCompleted;
-        $this->totalNumberOfParts = $totalNumberOfParts;
-        $this->temporaryFile = $temporaryFile;
-        $this->eTag = $eTag;
-        $this->objectSizeInBytes = $objectSizeInBytes;
-        $this->fixedPartSize = $fixedPartSize;
-        $this->destination = $destination;
     }
 
     /**

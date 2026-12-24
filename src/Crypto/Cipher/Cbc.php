@@ -29,11 +29,6 @@ class Cbc implements CipherMethod
     private $iv;
 
     /**
-     * @var int
-     */
-    private $keySize;
-
-    /**
      * @param string $iv Base Initialization Vector for the cipher.
      * @param int $keySize Size of the encryption key, in bits, that will be
      *                     used.
@@ -41,10 +36,9 @@ class Cbc implements CipherMethod
      * @throws InvalidArgumentException Thrown if the passed iv does not match
      *                                  the iv length required by the cipher.
      */
-    public function __construct($iv, $keySize = 256)
+    public function __construct($iv, private $keySize = 256)
     {
         $this->baseIv = $this->iv = $iv;
-        $this->keySize = $keySize;
 
         if (strlen($iv) !== openssl_cipher_iv_length($this->getOpenSslName())) {
             throw new InvalidArgumentException('Invalid initialization vector');
