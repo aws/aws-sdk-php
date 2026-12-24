@@ -26,7 +26,7 @@ class EndpointV2MiddlewareTest extends TestCase
         $expectedUri
     )
     {
-        $nextHandler = function ($command, $endpoint) use ($service, $expectedUri): void {
+        $nextHandler = function ($command, $endpoint) use ($expectedUri): void {
             $this->assertInstanceOf(RulesetEndpoint::class, $endpoint);
             $this->assertEquals($expectedUri, $endpoint->getUrl());
         };

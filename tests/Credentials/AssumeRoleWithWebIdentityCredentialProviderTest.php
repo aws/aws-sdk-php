@@ -518,7 +518,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
             }
 
             if ($expectNotice) {
-                set_error_handler(function ($errno, $errstr) use ($config): void {
+                set_error_handler(function ($errno, $errstr): void {
                     throw new \RuntimeException($errstr, $errno);
                 });
                 $this->expectException(\RuntimeException::class);
