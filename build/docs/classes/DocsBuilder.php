@@ -383,7 +383,7 @@ EOT;
         // Standardize file name to be capitalized and without .html
         $normalizedName = implode(
             '-',
-            array_map('ucfirst',
+            array_map(ucfirst(...),
                 explode('-',
                     str_replace(
                         '.',

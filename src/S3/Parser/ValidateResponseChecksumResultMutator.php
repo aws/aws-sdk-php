@@ -79,7 +79,7 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
         $checksumsToCheck = array_intersect(
             $responseAlgorithms,
             array_map(
-                'strtoupper',
+                strtoupper(...),
                 array_keys($checksumPriority)
             )
         );
