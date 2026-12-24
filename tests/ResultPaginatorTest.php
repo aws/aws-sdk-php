@@ -453,7 +453,7 @@ class ResultPaginatorTest extends TestCase
             "logStreamName" => 'bar',
         ]);
         // Iterate over the paginator
-        foreach ($paginator as $key => $result) {}
+        foreach ($paginator as $result) {}
         // Make sure the paginator yields the expected results
         $this->assertInstanceOf(Result::class, $result);
         $this->assertEquals(3, $requestCount);

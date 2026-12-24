@@ -783,7 +783,7 @@ EOF
                 ]
             )
         )->wait();
-        foreach ($objectKeys as $key => $validated) {
+        foreach ($objectKeys as $validated) {
             $this->assertTrue($validated);
         }
     }

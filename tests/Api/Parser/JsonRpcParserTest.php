@@ -144,7 +144,7 @@ class JsonRpcParserTest extends TestCase
         $response = new Response(200, [], $body);
         $result = $jsonRPCParser($command, $response);
 
-        foreach ($result->toArray() as $_ => $value) {
+        foreach ($result->toArray() as $value) {
             $this->assertNotInstanceOf(EventParsingIterator::class, $value);
         }
 

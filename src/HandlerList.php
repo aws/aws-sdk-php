@@ -77,7 +77,7 @@ class HandlerList implements \Countable
         $i = 0;
 
         foreach (array_reverse($this->steps) as $k => $step) {
-            foreach (array_reverse($step) as $j => $tuple) {
+            foreach (array_reverse($step) as $tuple) {
                 $str .= "{$i}) Step: {$k}, ";
                 if ($tuple[1]) {
                     $str .= "Name: {$tuple[1]}, ";
