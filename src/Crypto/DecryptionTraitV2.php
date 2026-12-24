@@ -373,8 +373,6 @@ trait DecryptionTraitV2
      * @param string $commitmentKey a string value to compare with the calculated commitment
      *                              key value, if the values don't match an exception is raised.
      *
-     * @return AesStreamInterface | CryptoException
-     *
      * @internal
      */
     protected function getCommitingDecryptingStream(

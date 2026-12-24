@@ -30,7 +30,7 @@ class DateTimeResult extends \DateTime implements \JsonSerializable
             throw new ParserException('Invalid timestamp value passed to DateTimeResult::fromEpoch');
         }
 
-        $decimalSeparator = isset(localeconv()['decimal_point']) ? localeconv()['decimal_point'] : ".";
+        $decimalSeparator = localeconv()['decimal_point'] ?? ".";
         $formatString = "U" . $decimalSeparator . "u";
         $dateTime = DateTime::createFromFormat(
             $formatString,

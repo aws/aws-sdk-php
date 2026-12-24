@@ -174,9 +174,7 @@ class ShapeIterator implements \Iterator
 
     private function getRecursionPath(Shape $shape, array $visited)
     {
-        return isset($visited[$shape->getName()])
-            ? $visited[$shape->getName()]
-            : null;
+        return $visited[$shape->getName()] ?? null;
     }
 
     private function createShapeData(Shape $shape)

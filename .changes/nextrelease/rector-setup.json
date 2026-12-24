@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Uses null coalescing in place of the last isset() ternaries and removes docblock tags that duplicate native types."
+    }
+]
