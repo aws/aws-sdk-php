@@ -213,7 +213,7 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
             }
         )->then(
             function ($putObjectContents) use ($strategy, $envelope) {
-                list($bodyStream, $args) = $putObjectContents;
+                [$bodyStream, $args] = $putObjectContents;
                 $strategy ??= self::getDefaultStrategy();
 
                 $updatedArgs = $strategy->save($envelope, $args);

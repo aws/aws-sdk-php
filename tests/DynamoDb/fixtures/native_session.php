@@ -31,7 +31,7 @@ error_reporting(E_ALL);
 
 require __DIR__ . '/../../../vendor/autoload.php';
 
-list(, $scenario, $connectionType, $strict) = $argv;
+[, $scenario, $connectionType, $strict] = $argv;
 ini_set('session.use_strict_mode', $strict);
 ini_set('session.use_cookies', '0');
 ini_set('session.cache_limiter', '');

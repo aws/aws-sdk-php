@@ -23,7 +23,7 @@ class S3ExpressSignatureTest extends TestCase
 
     public function testRemovesTokenHeader()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $request = $request->withHeader('x-amz-security-token', 'baz');
         $result = $signature->signRequest($request, $credentials);
         $this->assertEmpty(
@@ -33,7 +33,7 @@ class S3ExpressSignatureTest extends TestCase
 
     public function testAddsTokenHeader()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $result = $signature->signRequest($request, $credentials);
         $this->assertSame(
             'baz',

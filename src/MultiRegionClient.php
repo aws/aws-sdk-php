@@ -124,7 +124,7 @@ class MultiRegionClient implements AwsClientInterface
         $this->handlerList = new HandlerList(function (
             CommandInterface $command
         ) {
-            list($region, $args) = $this->getRegionFromArgs($command->toArray());
+            [$region, $args] = $this->getRegionFromArgs($command->toArray());
             $command = $this->getClientFromPool($region)
                 ->getCommand($command->getName(), $args);
 

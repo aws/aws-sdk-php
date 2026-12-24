@@ -54,7 +54,7 @@ class HtmlDocument
 
     public function close($collapse = false)
     {
-        list($tag, $startLine) = $this->stack->pop();
+        [$tag, $startLine] = $this->stack->pop();
         $this->lines[$this->currentLine++] = $this->getTab() . '</' . $tag . '>';
 
         if ($collapse) {

@@ -32,7 +32,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testAlwaysAddsContentSha256()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $result = $signature->signRequest($request, $credentials);
         $this->assertSame(
             hash('sha256', ''),
@@ -54,7 +54,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testDoesNotRemoveDotSegments()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $uri = $request->getUri()->withPath('/.././foo');
         $request = $request->withUri($uri);
         $p = new \ReflectionMethod($signature, 'parseRequest');
@@ -69,7 +69,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testDoesNotRemoveMultiplePrecedingSlashes()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $uri = $request->getUri()->withPath('//foo');
         $request = $request->withUri($uri);
         $p = new \ReflectionMethod($signature, 'parseRequest');
@@ -84,7 +84,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testCreatesPresignedDatesFromDateTime()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
             $request,
             $credentials,
@@ -95,7 +95,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testCreatesPresignedDatesFromUnixTimestamp()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
             $request,
             $credentials,
@@ -106,7 +106,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testCreatesPresignedDateFromStrtotime()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
             $request,
             $credentials,
@@ -117,7 +117,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testCreatesPresignedDateFromStrtotimeRelativeTimeBase()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
             $request,
             $credentials,
@@ -129,7 +129,7 @@ class S3SignatureV4Test extends TestCase
 
     public function testAddsSecurityTokenIfPresent()
     {
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials(
             $credentials->getAccessKeyId(),
             $credentials->getSecretKey(),
@@ -149,7 +149,7 @@ class S3SignatureV4Test extends TestCase
         $options = ['start_time' => strtotime('December 5, 2013 00:00:00 UTC')];
         unset($_SERVER['aws_time']);
 
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials('foo', 'bar', '123');
         $url = (string) $signature->presign($request, $credentials, 1386720000, $options)->getUri();
         $this->assertStringContainsString('X-Amz-Date=20131205T000000Z', $url);
@@ -159,7 +159,7 @@ class S3SignatureV4Test extends TestCase
     public function testEnsuresSigV4DurationIsLessThanOneWeek()
     {
         $this->expectException(\InvalidArgumentException::class);
-        list($request, $credentials, $signature) = $this->getFixtures();
+        [$request, $credentials, $signature] = $this->getFixtures();
         $signature->presign(
             $request,
             $credentials,

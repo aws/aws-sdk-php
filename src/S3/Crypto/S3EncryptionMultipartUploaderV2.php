@@ -152,7 +152,7 @@ class S3EncryptionMultipartUploaderV2 extends MultipartUploader
             // Defer encryption work until promise is executed
             $envelope = new MetadataEnvelope();
 
-            list($this->source, $params) = Promise\Create::promiseFor($this->encrypt(
+            [$this->source, $params] = Promise\Create::promiseFor($this->encrypt(
                 $this->source,
                 $this->config ?: [],
                 $this->provider,
