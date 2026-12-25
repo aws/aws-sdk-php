@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "",
+        "description": "Declares the `uid` property on the docs build `Service` class, so the API docs build no longer creates it as a deprecated dynamic property."
+    }
+]
