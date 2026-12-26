@@ -759,7 +759,16 @@ class StreamWrapper
             $this->body = $client->getObject($this->getOptions(true))['Body'];
             $this->body->seek(0, SEEK_END);
             return true;
-        } catch (S3Exception) {
+        } catch (S3Exception $e) {
+            // S3 also denies access to a missing object if the caller may not
+            // list the bucket. After any other error the object may exist, and
+            // a write stream would replace it.
+            if ($e->getStatusCode() !== 404
+                && $e->getAwsErrorCode() !== 'AccessDenied'
+            ) {
+                throw $e;
+            }
+
             // The object does not exist, so use a simple write stream
             return $this->openWriteStream();
         }

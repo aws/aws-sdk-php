@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "S3",
+        "description": "Fixes the stream wrapper replacing an existing object with only the new data when it is opened in append mode and reading the object fails. Opening the stream now fails instead."
+    }
+]

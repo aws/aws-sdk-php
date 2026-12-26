@@ -366,16 +366,63 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('testing', (string) $c2['Body']);
     }
 
-    public function testCanOpenAppendStreamsWithMissingFile()
+    #[DataProvider('missingObjectErrorProvider')]
+    public function testCanOpenAppendStreamsWithMissingFile(array $context)
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r): S3Exception { return new S3Exception('err', $cmd); },
+            function ($cmd, $r) use ($context): S3Exception {
+                return new S3Exception('err', $cmd, $context);
+            },
             new Result(['@metadata' => ['statusCode' => 204, 'effectiveUri' => 'http://foo.com']])
         ]);
 
         $s = fopen('s3://bucket/key', 'a');
         $this->assertSame(0, ftell($s));
         $this->assertTrue(fclose($s));
+    }
+
+    public static function missingObjectErrorProvider(): array
+    {
+        return [
+            'not found' => [['response' => new Psr7\Response(404)]],
+            'may not list the bucket' => [
+                ['response' => new Psr7\Response(403), 'code' => 'AccessDenied']
+            ],
+        ];
+    }
+
+    #[DataProvider('failedReadContextProvider')]
+    public function testAppendDoesNotReplaceObjectWhenReadFails(array $context)
+    {
+        $history = new History();
+        $this->client->getHandlerList()->appendSign(Middleware::history($history));
+        $this->addMockResults($this->client, [
+            function ($cmd, $r) use ($context): S3Exception {
+                return new S3Exception('read failed', $cmd, $context);
+            },
+            new Result(),
+        ]);
+
+        set_error_handler(fn (): bool => true);
+        try {
+            $written = file_put_contents('s3://bucket/key', 'line', FILE_APPEND);
+        } finally {
+            restore_error_handler();
+        }
+
+        $this->assertFalse($written);
+        $this->assertCount(1, $history);
+    }
+
+    public static function failedReadContextProvider(): array
+    {
+        return [
+            'throttled' => [['response' => new Psr7\Response(503)]],
+            'archived' => [
+                ['response' => new Psr7\Response(403), 'code' => 'InvalidObjectState']
+            ],
+            'connection lost' => [['connection_error' => true]],
+        ];
     }
 
     public function testCanUnlinkFiles()
