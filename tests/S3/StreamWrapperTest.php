@@ -16,6 +16,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use Psr\Http\Message\RequestInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\CoversClass;
+use GuzzleHttp\Promise\Create;
 use GuzzleHttp\Promise\PromiseInterface;
 
 #[CoversClass(StreamWrapper::class)]
@@ -1175,6 +1176,87 @@ class StreamWrapperTest extends TestCase
         $this->addMockResults($this->client, [$result]);
         $resource = fopen('s3://foo/bar', 'r');
         $this->assertSame(5, fstat($resource)['size']);
+    }
+
+    public static function cutShortReadProvider(): array
+    {
+        return [
+            'file_get_contents' => [
+                fn (string $path) => file_get_contents($path)
+            ],
+            'copy' => [
+                fn (string $path) => copy($path, 'php://memory')
+            ],
+            'fgets until feof' => [
+                function (string $path): void {
+                    $stream = fopen($path, 'r');
+                    while (!feof($stream)) {
+                        fgets($stream);
+                    }
+                }
+            ],
+        ];
+    }
+
+    #[DataProvider('cutShortReadProvider')]
+    public function testReadFailsWhenConnectionClosesBeforeEndOfObject(
+        callable $read
+    ): void {
+        $this->registerClientWithObject('foo', 6);
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage(
+            'The response body ended after 3 of 6 bytes'
+        );
+        $read('s3://bucket/key');
+    }
+
+    public function testFailedReadIsFollowedByEndOfFile(): void
+    {
+        $this->registerClientWithObject('foo', 6);
+        $stream = fopen('s3://bucket/key', 'r');
+        $failures = 0;
+
+        while (!feof($stream) && $failures < 5) {
+            try {
+                fgets($stream);
+            } catch (\RuntimeException $e) {
+                $failures++;
+            }
+        }
+
+        $this->assertSame(1, $failures);
+    }
+
+    public function testReadsCompleteObject(): void
+    {
+        $this->registerClientWithObject('foobar', 6);
+
+        $this->assertSame('foobar', file_get_contents('s3://bucket/key'));
+    }
+
+    /**
+     * Registers a client that streams $received for an object of $size bytes.
+     */
+    private function registerClientWithObject(string $received, int $size): void
+    {
+        $this->getTestClient('S3', [
+            'region' => 'us-east-1',
+            'http_handler' => function (
+                RequestInterface $request
+            ) use ($received, $size): PromiseInterface {
+                $body = $request->getMethod() === 'HEAD' ? '' : $received;
+
+                return Create::promiseFor(new Psr7\Response(
+                    200,
+                    ['Content-Length' => (string) $size],
+                    Psr7\Utils::streamFor(
+                        $body,
+                        ['metadata' => ['wrapper_type' => 'http']]
+                    )
+                ));
+            },
+        ])->registerStreamWrapper();
     }
 
     public function testCanUseCustomProtocol()

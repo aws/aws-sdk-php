@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "",
+        "description": "Throws an exception when the connection closes before a streamed response body is complete, for example while reading an `s3://` path, instead of returning a truncated body. Affected Guzzle versions before 8.3."
+    }
+]

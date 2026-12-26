@@ -3,6 +3,7 @@
 namespace Aws\Tests\Api\Parser;
 
 use Aws\Api\ApiProvider;
+use Aws\Api\Parser\CompleteBodyStream;
 use Aws\Api\Parser\RestXmlParser;
 use Aws\Api\Serializer\RestXmlSerializer;
 use Aws\Api\Service;
@@ -12,8 +13,10 @@ use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Response;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use GuzzleHttp\Psr7\FnStream;
 use GuzzleHttp\Psr7\Utils;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
+use Psr\Http\Message\StreamInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
 #[CoversClass(RestXmlParser::class)]
@@ -155,6 +158,101 @@ class RestXmlParserTest extends TestCase
         $command->method('getName')->willReturn('TestOperation');
 
         $parser($command, $response);
+    }
+
+    public function testStreamedPayloadFailsWhenCutShort(): void
+    {
+        $body = $this->parseObject($this->httpBody('foo'), '6');
+
+        $this->assertSame('', $body->read(0));
+        $this->assertSame('foo', $body->read(10));
+        $this->assertFalse($body->eof());
+        for ($i = 0; $i < 2; $i++) {
+            try {
+                $body->read(10);
+                $this->fail('Expected the read to fail');
+            } catch (\RuntimeException $e) {
+                $this->assertSame(
+                    'The response body ended after 3 of 6 bytes',
+                    $e->getMessage()
+                );
+            }
+            $this->assertTrue($body->eof());
+        }
+    }
+
+    public function testCompletePayloadIsReturnedWhenConnectionStaysOpen(): void
+    {
+        // A read after the last byte then waits until it times out.
+        $body = FnStream::decorate($this->httpBody('foobar'), [
+            'read' => fn () => throw new \RuntimeException('Timed out'),
+        ]);
+
+        $this->assertSame(
+            'foobar',
+            (new CompleteBodyStream($body, 6))->getContents()
+        );
+    }
+
+    public function testRemainingPayloadFailsWhenCutShort(): void
+    {
+        $body = $this->parseObject($this->httpBody('foo'), '6');
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage(
+            'The response body ended after 3 of 6 bytes'
+        );
+        $body->getContents();
+    }
+
+    public function testStreamedPayloadCountsBytesReadBeforeParsing(): void
+    {
+        $body = $this->httpBody('foobar');
+        $body->read(3);
+        $payload = $this->parseObject($body, '6');
+
+        $this->assertSame('bar', $payload->getContents());
+        $this->assertTrue($payload->eof());
+    }
+
+    public static function uncheckedPayloadProvider(): array
+    {
+        return [
+            'not an HTTP stream' => [Utils::streamFor('foo'), '6'],
+            'decorated' => [new NoSeekStream(self::httpBody('foo')), '6'],
+            'no length' => [self::httpBody('foo'), ''],
+            'invalid length' => [self::httpBody('foo'), '6, 6'],
+            'length above the integer limit' => [
+                self::httpBody('foo'),
+                '99999999999999999999',
+            ],
+        ];
+    }
+
+    #[DataProvider('uncheckedPayloadProvider')]
+    public function testLeavesOtherPayloadsUnchecked(
+        StreamInterface $body,
+        string $length
+    ): void {
+        $this->assertSame($body, $this->parseObject($body, $length));
+    }
+
+    private static function httpBody(string $received): StreamInterface
+    {
+        return Utils::streamFor(
+            $received,
+            ['metadata' => ['wrapper_type' => 'http']]
+        );
+    }
+
+    private function parseObject(
+        StreamInterface $body,
+        string $length
+    ): StreamInterface {
+        $response = new Response(200, ['Content-Length' => $length], $body);
+        $parser = new RestXmlParser($this->getS3Service());
+
+        return $parser(new Command('GetObject'), $response)['Body'];
     }
 
     private function getS3Service(): Service
