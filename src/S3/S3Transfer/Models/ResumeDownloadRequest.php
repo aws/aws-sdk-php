@@ -5,7 +5,7 @@ namespace Aws\S3\S3Transfer\Models;
 use Aws\S3\S3Transfer\Progress\AbstractTransferListener;
 use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
-final class ResumeDownloadRequest
+final readonly class ResumeDownloadRequest
 {
     private ResumableDownload|string $resumableDownload;
 

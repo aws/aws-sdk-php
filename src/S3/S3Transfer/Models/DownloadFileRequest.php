@@ -4,7 +4,7 @@ namespace Aws\S3\S3Transfer\Models;
 
 use Aws\S3\S3Transfer\Utils\FileDownloadHandler;
 
-final class DownloadFileRequest
+final readonly class DownloadFileRequest
 {
     private string $destination;
 

@@ -17,8 +17,8 @@ class BucketEndpointMiddleware
 {
     private static $exclusions = ['GetBucketLocation' => true];
     private $nextHandler;
-    private bool $useEndpointV2;
-    private ?string $endpoint;
+    private readonly bool $useEndpointV2;
+    private readonly ?string $endpoint;
 
     /**
      * Create a middleware wrapper function.

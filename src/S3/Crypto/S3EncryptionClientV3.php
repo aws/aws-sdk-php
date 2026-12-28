@@ -91,7 +91,7 @@ class S3EncryptionClientV3 extends AbstractCryptoClientV3
     const CRYPTO_VERSION = '3.0';
 
     private S3Client $client;
-    private ?string $instructionFileSuffix;
+    private readonly ?string $instructionFileSuffix;
     private int $legacyWarningCount;
 
     /**

@@ -28,7 +28,7 @@ class AuthSelectionMiddleware
     /** @var Service */
     private $api;
 
-    private ?array $configuredAuthSchemes;
+    private readonly ?array $configuredAuthSchemes;
 
     /**
      * Create a middleware wrapper function
