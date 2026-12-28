@@ -383,7 +383,7 @@ EOT;
         // Standardize file name to be capitalized and without .html
         $normalizedName = implode(
             '-',
-            array_map('ucfirst',
+            array_map(ucfirst(...),
                 explode('-',
                     str_replace(
                         '.',
@@ -649,7 +649,7 @@ EOHTML;
     private function utf8Encode($mixed)
     {
         if (is_array($mixed)) {
-            return array_map([$this, 'utf8Encode'], $mixed);
+            return array_map($this->utf8Encode(...), $mixed);
         } elseif (is_string($mixed)) {
             return utf8_encode($mixed);
         } elseif (empty($mixed)) {
@@ -691,7 +691,7 @@ EOHTML;
         $autoComplete = [];
         $classes = array_filter(
             array_values($broker->getClasses()),
-            [$this, 'filterVisible']
+            $this->filterVisible(...)
         );
         foreach ($classes as $class) {
             // Add class to autocomplete index
@@ -704,7 +704,7 @@ EOHTML;
 
             $methods = array_filter(
                 $class->getOwnMethods(\ReflectionMethod::IS_PUBLIC|\ReflectionMethod::IS_PROTECTED),
-                [$this, 'filterVisible']
+                $this->filterVisible(...)
             );
 
             // Skip over methods implementing base interfaces or that start with
@@ -758,7 +758,7 @@ EOHTML;
     {
         $functions = array_filter(
             array_values($broker->getFunctions()),
-            [$this, 'filterVisible']
+            $this->filterVisible(...)
         );
 
         return array_map(function (ReflectionFunction $function): array {
@@ -1144,7 +1144,7 @@ EOT;
         return 'EventParsingIterator supplying the following structures: '
             . implode(', ',
                 array_map(
-                    [$this, 'memberLink'],
+                    $this->memberLink(...),
                     array_reduce(
                         $member->getMembers(),
                         function ($carry, $item) {

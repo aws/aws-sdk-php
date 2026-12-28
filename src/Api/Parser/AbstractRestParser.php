@@ -226,7 +226,7 @@ abstract class AbstractRestParser extends AbstractParser
                 }
                 break;
             case HttpResponseBindingPlan::CONVERT_BOOLEAN_LIST:
-                $items = array_map('trim', explode(',', $value));
+                $items = array_map(trim(...), explode(',', $value));
                 $value = array_map(
                     static fn($item) => filter_var(
                         $item,
@@ -337,7 +337,7 @@ abstract class AbstractRestParser extends AbstractParser
                     break;
                 }
 
-                $items = array_map('trim', explode(',', $value));
+                $items = array_map(trim(...), explode(',', $value));
                 $value = array_map(
                     static fn($item) => filter_var($item, FILTER_VALIDATE_BOOLEAN),
                     $items

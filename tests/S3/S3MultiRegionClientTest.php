@@ -610,7 +610,7 @@ EOXML;
             $s3DataDir = realpath(__DIR__ . '/../../src/data/s3');
             $depth = count(array_filter(
                 preg_split('#[/\\\\]#', $s3DataDir),
-                'strlen'
+                strlen(...)
             ));
             $realPlanted = realpath($plantedDir);
             $version = str_repeat('../', $depth + 1)

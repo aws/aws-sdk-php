@@ -112,7 +112,7 @@ class SignatureV4Test extends TestCase
         $pairs = [];
         foreach (explode('&', $query) as $pair) {
             $parts = explode('=', $pair, 2);
-            $pairs[] = array_map('rawurldecode', $parts + ['', '']);
+            $pairs[] = array_map(rawurldecode(...), $parts + ['', '']);
         }
 
         return $pairs;

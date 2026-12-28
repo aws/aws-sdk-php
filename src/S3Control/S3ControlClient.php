@@ -1072,7 +1072,7 @@ class S3ControlClient extends AwsClient
                 'doc'     => 'Set to true to allow passed in ARNs to override'
                     . ' client region. Accepts...',
                 'fn' => [__CLASS__, '_apply_use_arn_region'],
-                'default' => [UseArnRegionConfigurationProvider::class, 'defaultProvider'],
+                'default' => UseArnRegionConfigurationProvider::defaultProvider(...),
             ],
         ];
     }

@@ -116,7 +116,7 @@ class ApplyChecksumMiddleware
         );
         if ($shouldAddChecksum) {
             if (!$this->hasAlgorithmHeader($request)) {
-                $supportedAlgorithms =  array_map('strtolower', $checksumMember['enum'] ?? []);
+                $supportedAlgorithms =  array_map(strtolower(...), $checksumMember['enum'] ?? []);
                 $algorithm = $this->determineChecksumAlgorithm(
                     $supportedAlgorithms,
                     $requestedAlgorithm,

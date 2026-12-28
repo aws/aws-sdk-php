@@ -30,7 +30,7 @@ foreach ($sourceDirs as $dir) {
     $sourceFiles = array_merge(
         $sourceFiles,
         array_filter(
-            array_map('realpath', iterator_to_array(\Aws\recursive_dir_iterator($dir))),
+            array_map(realpath(...), iterator_to_array(\Aws\recursive_dir_iterator($dir))),
             function ($path): int|false {
                 return preg_match('/(?<!\.json)\.php/', $path);
             }

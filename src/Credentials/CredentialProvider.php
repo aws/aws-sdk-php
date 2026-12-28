@@ -183,7 +183,7 @@ class CredentialProvider
 
         return self::memoize(
             call_user_func_array(
-                [CredentialProvider::class, 'chain'],
+                CredentialProvider::chain(...),
                 array_values($defaultChain)
             )
         );
