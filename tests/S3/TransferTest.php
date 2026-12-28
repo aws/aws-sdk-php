@@ -736,7 +736,7 @@ class TransferTest extends TestCase
             return function (
                 CommandInterface $command,
                 ?RequestInterface $request = null
-            ) use ($handler, $fn): PromiseInterface {
+            ) use ($fn): PromiseInterface {
                 return Promise\Create::promiseFor($fn($command, $request));
             };
         };

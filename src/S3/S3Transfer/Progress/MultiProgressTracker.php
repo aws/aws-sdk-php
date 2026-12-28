@@ -148,7 +148,7 @@ final class MultiProgressTracker extends AbstractTransferListener implements Pro
     {
         fwrite($this->output, self::CLEAR_ASCII_CODE);
         $percentsSum = 0;
-        foreach ($this->singleProgressTrackers as $_ => $progressTracker) {
+        foreach ($this->singleProgressTrackers as $progressTracker) {
             $progressTracker->showProgress();
             $percentsSum += $progressTracker->getProgressBar()->getPercentCompleted();
         }

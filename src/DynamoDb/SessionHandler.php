@@ -252,7 +252,7 @@ class SessionHandler implements \SessionHandlerInterface
 
         try {
             $item = $this->connection->readWithoutLock($this->formatId($id), true);
-        } catch (DynamoDbException $e) {
+        } catch (DynamoDbException) {
             return !$isGenerated;
         }
 

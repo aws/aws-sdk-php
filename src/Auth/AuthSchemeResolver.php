@@ -166,7 +166,7 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
                 try {
                     $resolved = $result->wait();
                     return $resolved instanceof BearerTokenIdentity;
-                } catch (TokenException $e) {
+                } catch (TokenException) {
                     return false;
                 }
             }

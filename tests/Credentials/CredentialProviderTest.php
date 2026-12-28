@@ -390,7 +390,7 @@ EOT;
             try {
                 $provider()->wait();
                 $this->fail('Expected NoCredentialsException.');
-            } catch (NoCredentialsException $e) {
+            } catch (NoCredentialsException) {
                 $this->assertSame(1, $calls);
             }
         } finally {
@@ -2870,7 +2870,7 @@ EOT;
             $source = new Promise\Promise(static function () use (&$source, &$p): void {
                 try {
                     $p()->wait();
-                } catch (\Throwable $e) {
+                } catch (\Throwable) {
                 }
                 $source->resolve(new Credentials('AKID1', 'secret1'));
             });
@@ -2881,7 +2881,7 @@ EOT;
         try {
             $p()->wait();
             $this->fail('Expected the nested wait() to reject the shared promise.');
-        } catch (\Throwable $e) {
+        } catch (\Throwable) {
         }
 
         $this->assertSame('AKID2', $p()->wait()->getAccessKeyId());
@@ -3579,7 +3579,7 @@ EOT;
         $expiration = $now + 21600;
         $calls = 0;
         $provider = CredentialProvider::memoize(
-            static function () use (&$calls, $expiration, $now) {
+            static function () use (&$calls, $expiration) {
                 $calls++;
                 if ($calls === 2) {
                     return Create::rejectionFor(new CredentialsException('source down'));
@@ -5377,7 +5377,7 @@ EOT;
         $this->expectException(CredentialsException::class);
         $this->expectExceptionMessage('Unable to load configuration file');
         
-        $awsDir = $this->createAwsHome();
+        $this->createAwsHome();
         // Don't create  config file
         
         $provider = CredentialProvider::login('default', ['region' => 'us-west-2']);

@@ -22,7 +22,7 @@ class MarshalerTest extends TestCase
         $m = new Marshaler($options);
         try {
             $actualResult = $m->marshalValue($value);
-        } catch (\UnexpectedValueException $e) {
+        } catch (\UnexpectedValueException) {
             $actualResult = self::ERROR;
         }
         $this->assertSame($expectedResult, $actualResult);

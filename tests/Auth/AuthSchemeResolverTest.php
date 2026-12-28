@@ -267,14 +267,14 @@ class AuthSchemeResolverTest extends TestCase
         try {
             $resolver->selectAuthScheme(['aws.auth#sigv4', 'smithy.api#noAuth']);
             $this->fail('Expected an UnresolvedAuthSchemeException.');
-        } catch (UnresolvedAuthSchemeException $e) {
+        } catch (UnresolvedAuthSchemeException) {
             $this->assertSame(1, $calls);
         }
 
         // A new selection checks again.
         try {
             $resolver->selectAuthScheme(['aws.auth#sigv4']);
-        } catch (UnresolvedAuthSchemeException $e) {
+        } catch (UnresolvedAuthSchemeException) {
         }
         $this->assertSame(2, $calls);
     }

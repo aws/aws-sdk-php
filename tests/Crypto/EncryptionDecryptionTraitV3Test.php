@@ -156,7 +156,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -196,7 +196,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -259,7 +259,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -276,7 +276,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         //# such as "x-amz-key", "x-amz-key-v2", and "x-amz-3" then the S3EC SHOULD throw an exception.
         $this->expectExceptionMessage("Expected V2 only fields but found V3 fields in header metadata");
         
-        $result = $this->decryptionClass->decrypt(
+        $this->decryptionClass->decrypt(
             "some value",
             $provider,
             $envelope,
@@ -313,7 +313,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -330,7 +330,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         //# such as "x-amz-key", "x-amz-key-v2", and "x-amz-3" then the S3EC SHOULD throw an exception.
         $this->expectExceptionMessage("Expected V3 only fields but found V2 fields in header metadata");
         
-        $result = $this->decryptionClass->decrypt(
+        $this->decryptionClass->decrypt(
             "some value",
             $provider,
             $envelope,
@@ -364,7 +364,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -404,7 +404,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,
@@ -448,7 +448,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
                 'Cipher' => 'cbc'
         ];
 
-        $result = $this->v1EncryptionClass->encrypt(
+        $this->v1EncryptionClass->encrypt(
             $plaintext,
             $options,
             $provider,
@@ -542,7 +542,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         }
 
         
-        $result = $this->decryptionClass->decrypt(
+        $this->decryptionClass->decrypt(
             $result,
             $provider,
             $envelope,
@@ -600,7 +600,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         $this->assertTrue(MetadataEnvelope::isV3Envelope($envelope));
         $this->expectExceptionMessage("Calculated commitment key does not match expected commitment key value");
         $this->expectException(\Aws\Exception\CryptoException::class);
-        $result = $this->decryptionClass->decrypt(
+        $this->decryptionClass->decrypt(
             $result,
             $provider,
             $envelope,
@@ -743,7 +743,7 @@ class EncryptionDecryptionTraitV3Test extends TestCase
             '@SecurityProfile' => 'V3'
         ];
 
-        $result = $this->encryptionClass->encrypt(
+        $this->encryptionClass->encrypt(
             $plaintext,
             $algorithmSuite,
             $options,

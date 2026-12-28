@@ -88,20 +88,20 @@ class DateTimeResult extends \DateTime implements \JsonSerializable
             if ($expectedFormat == 'iso8601') {
                 try {
                     return self::fromISO8601($timestamp);
-                } catch (Exception $exception) {
+                } catch (Exception) {
                     return self::fromEpoch($timestamp);
                 }
             } else if ($expectedFormat == 'unixTimestamp') {
                 try {
                     return self::fromEpoch($timestamp);
-                } catch (Exception $exception) {
+                } catch (Exception) {
                     return self::fromISO8601($timestamp);
                 }
             } else if (\Aws\is_valid_epoch($timestamp)) {
                 return self::fromEpoch($timestamp);
             }
             return self::fromISO8601($timestamp);
-        } catch (Exception $exception) {
+        } catch (Exception) {
             throw new ParserException('Invalid timestamp value passed to DateTimeResult::fromTimestamp');
         }
     }

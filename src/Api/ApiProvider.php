@@ -196,7 +196,7 @@ class ApiProvider
 
         try {
             return \Aws\load_compiled_json($path);
-        } catch (\InvalidArgumentException $e) {
+        } catch (\InvalidArgumentException) {
             return null;
         }
     }

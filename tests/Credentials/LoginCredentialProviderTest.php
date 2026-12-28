@@ -192,7 +192,7 @@ EOT;
         $this->expectException(CredentialsException::class);
         $this->expectExceptionMessage('Unable to load configuration file');
         
-        $awsDir = $this->createAwsHome();
+        $this->createAwsHome();
         // Don't create config file
 
         new LoginCredentialProvider('default', 'us-west-2');
@@ -1514,7 +1514,7 @@ EOT;
             JSON_THROW_ON_ERROR
         );
 
-        foreach ($testCases as $index => $testCase) {
+        foreach ($testCases as $testCase) {
             yield $testCase['documentation'] => [
                 $testCase['documentation'],
                 $testCase['configContents'],

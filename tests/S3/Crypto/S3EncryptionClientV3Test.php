@@ -1959,7 +1959,7 @@ EOXML;
         //= ../specification/s3-encryption/client.md#key-commitment
         //= type=test
         //# The S3EC MUST validate the configured Encryption Algorithm against the provided key commitment policy.
-        $result = @$client->getObject([
+        @$client->getObject([
             'Bucket' => 'foo',
             'Key' => 'bar',
             '@MaterialsProvider' => $provider,
@@ -2105,7 +2105,7 @@ EOXML;
 
 
         $client = new S3EncryptionClientV3($s3);
-        $result = $client->putObject([
+        $client->putObject([
             'Bucket' => 'foo',
             'Key' => 'bar',
             'Body' => 'test-data',
@@ -2154,7 +2154,7 @@ EOXML;
 
 
         $client = new S3EncryptionClientV3($s3);
-        $result = $client->putObject([
+        $client->putObject([
             'Bucket' => 'foo',
             'Key' => 'bar',
             'Body' => 'test-data',

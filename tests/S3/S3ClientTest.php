@@ -404,7 +404,7 @@ class S3ClientTest extends TestCase
                     $this->assertSame($exists, $s3->doesBucketExist($bucket));
                 }
             }
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             $this->assertSame(-1, $exists);
         }
     }
@@ -1060,9 +1060,6 @@ EOXML;
         $this->assertSame('test/yearmonth=201601/file1', $response['Contents'][0]['Key']);
         $this->assertSame('test/yearmonth=201601/', $response['CommonPrefixes'][0]['Prefix']);
 
-        $listObjectsCopy = $listObjects;
-        $listObjectsCopy = str_replace('file1', 'thisisatest', $listObjectsCopy);
-
         $client = new S3Client([
             'version' => 'latest',
             'region' => 'us-west-2',
@@ -1668,10 +1665,6 @@ EOXML;
         $handler = function ($cmd, $req): PromiseInterface {
             return Promise\Create::promiseFor(new Result([]));
         };
-        $data = json_decode(
-            file_get_contents(__DIR__ . '/../Endpoint/fixtures/s3_us_east_1_regional_endpoint.json'),
-            true
-        );
 
         return [
             [

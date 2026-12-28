@@ -42,7 +42,7 @@ class LogFileIteratorTest extends TestCase
         $this->addMockResults($cloudTrailClient, [
             new Result(['trailList' => []])
         ]);
-        $files = LogFileIterator::forTrail($s3Client, $cloudTrailClient);
+        LogFileIterator::forTrail($s3Client, $cloudTrailClient);
     }
 
     public function testConstructorWorksWithMinimumParams()

@@ -882,7 +882,7 @@ class InstanceProfileProviderTest extends TestCase
             // secure mode on hitting the 401
             $provider()->wait();
             $this->fail('Provider should have thrown an exception.');
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // If secure mode is set, this should hit the PUT request again
             $provider()->wait();
         }
@@ -1506,7 +1506,7 @@ class InstanceProfileProviderTest extends TestCase
             $provider()->wait();
 
             return true;
-        } catch (\Exception $ignored) {
+        } catch (\Exception) {
             return false;
         }
     }

@@ -32,7 +32,7 @@ class SignerTest extends TestCase
         $this->expectExceptionMessageMatches("/PK .*Not a real private key/");
         $this->expectException(\InvalidArgumentException::class);
         $privateKey = "Not a real private key";
-        $s = new Signer(
+        new Signer(
             "not a real keypair id",
             $privateKey
         );
@@ -59,7 +59,7 @@ class SignerTest extends TestCase
     {
         $this->expectExceptionMessage("PK file not found");
         $this->expectException(\InvalidArgumentException::class);
-        $s = new Signer('a', 'b');
+        new Signer('a', 'b');
     }
 
     public function testEnsuresExpiresIsSetWhenUsingCannedPolicy()

@@ -750,7 +750,7 @@ class RetryMiddlewareTest extends TestCase
         try {
             $retryMW(new Command('SomeCommand'), new Request('GET', ''))->wait();
             $this->fail();
-        } catch (AwsException $e) { }
+        } catch (AwsException) { }
 
         $this->assertSame(
             [
@@ -1572,7 +1572,7 @@ class RetryMiddlewareTest extends TestCase
 
         try {
             $wrapped($command, $request)->wait();
-        } catch (AwsException $e) {
+        } catch (AwsException) {
             // Expected - quota exhausted, but long-polling should sleep
         }
 

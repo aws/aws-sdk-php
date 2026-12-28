@@ -934,7 +934,7 @@ EOT
 
     private function createClient(array $service = [], array $config = [])
     {
-        $apiProvider = function ($type) use ($service, $config): array {
+        $apiProvider = function ($type) use ($service): array {
             if ($type == 'paginator') {
                 return isset($service['pagination'])
                     ? ['pagination' => $service['pagination']]

@@ -1289,7 +1289,7 @@ EOF;
 
         try {
             $uploader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 
@@ -1336,7 +1336,7 @@ EOF;
 
         try {
             $uploader->promise()->wait();
-        } catch (\Exception $e) {
+        } catch (\Exception) {
             // Expected to fail
         }
 
