@@ -3182,6 +3182,14 @@
         "AES_CTR"
       ]
     },
+    "CmafFinalSegmentFill": {
+      "type": "string",
+      "enum": [
+        "DISABLED",
+        "BLACK",
+        "LAST_FRAME"
+      ]
+    },
     "CmafGroupSettings": {
       "type": "structure",
       "members": {
@@ -3224,6 +3232,10 @@
         "Encryption": {
           "shape": "CmafEncryptionSettings",
           "locationName": "encryption"
+        },
+        "FinalSegmentFill": {
+          "shape": "CmafFinalSegmentFill",
+          "locationName": "finalSegmentFill"
         },
         "FragmentLength": {
           "shape": "__integerMin1Max2147483647",
@@ -4300,6 +4312,14 @@
         }
       }
     },
+    "DashIsoFinalSegmentFill": {
+      "type": "string",
+      "enum": [
+        "DISABLED",
+        "BLACK",
+        "LAST_FRAME"
+      ]
+    },
     "DashIsoGroupAudioChannelConfigSchemeIdUri": {
       "type": "string",
       "enum": [
@@ -4345,6 +4365,10 @@
         "Encryption": {
           "shape": "DashIsoEncryptionSettings",
           "locationName": "encryption"
+        },
+        "FinalSegmentFill": {
+          "shape": "DashIsoFinalSegmentFill",
+          "locationName": "finalSegmentFill"
         },
         "FragmentLength": {
           "shape": "__integerMin1Max2147483647",
@@ -5224,6 +5248,10 @@
     "DynamicMultiviewSettings": {
       "type": "structure",
       "members": {
+        "BorderWidth": {
+          "shape": "__integerMin0Max100",
+          "locationName": "borderWidth"
+        },
         "Enabled": {
           "shape": "DynamicMultiviewSettingsEnabled",
           "locationName": "enabled"
@@ -7343,6 +7371,14 @@
         "SAMPLE_AES"
       ]
     },
+    "HlsFinalSegmentFill": {
+      "type": "string",
+      "enum": [
+        "DISABLED",
+        "BLACK",
+        "LAST_FRAME"
+      ]
+    },
     "HlsGroupSettings": {
       "type": "structure",
       "members": {
@@ -7397,6 +7433,10 @@
         "Encryption": {
           "shape": "HlsEncryptionSettings",
           "locationName": "encryption"
+        },
+        "FinalSegmentFill": {
+          "shape": "HlsFinalSegmentFill",
+          "locationName": "finalSegmentFill"
         },
         "ImageBasedTrickPlay": {
           "shape": "HlsImageBasedTrickPlay",
@@ -9666,6 +9706,14 @@
     "MotionImageInserter": {
       "type": "structure",
       "members": {
+        "Duration": {
+          "shape": "__integerMin1Max2147483647",
+          "locationName": "duration"
+        },
+        "EndTime": {
+          "shape": "__stringMin11Max11Pattern01D20305D205D",
+          "locationName": "endTime"
+        },
         "Framerate": {
           "shape": "MotionImageInsertionFramerate",
           "locationName": "framerate"
@@ -10458,6 +10506,21 @@
         "COPY_FROM_VIDEO"
       ]
     },
+    "MxfAs10ProfileSettings": {
+      "type": "structure",
+      "members": {
+        "ShimName": {
+          "shape": "MxfAs10ShimName",
+          "locationName": "shimName"
+        }
+      }
+    },
+    "MxfAs10ShimName": {
+      "type": "string",
+      "enum": [
+        "HIGH_HD_2014"
+      ]
+    },
     "MxfProfile": {
       "type": "string",
       "enum": [
@@ -10465,7 +10528,8 @@
         "XDCAM",
         "OP1A",
         "XAVC",
-        "XDCAM_RDD9"
+        "XDCAM_RDD9",
+        "AS10"
       ]
     },
     "MxfSettings": {
@@ -10474,6 +10538,10 @@
         "AfdSignaling": {
           "shape": "MxfAfdSignaling",
           "locationName": "afdSignaling"
+        },
+        "As10ProfileSettings": {
+          "shape": "MxfAs10ProfileSettings",
+          "locationName": "as10ProfileSettings"
         },
         "Profile": {
           "shape": "MxfProfile",

@@ -55,6 +55,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',
@@ -138,6 +140,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',
@@ -219,6 +223,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',
@@ -298,6 +304,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',
@@ -699,6 +707,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',
@@ -777,6 +787,8 @@ use Aws\AwsClient;
  *             ...,
  *         },
  *         MotionImageInserter?: array{
+ *             Duration?: int,
+ *             EndTime?: string,
  *             Framerate?: array,
  *             Input?: string,
  *             InsertionMode?: 'MOV'|'PNG',

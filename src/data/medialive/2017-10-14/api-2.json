@@ -4874,6 +4874,10 @@
         "WavSettings": {
           "shape": "WavSettings",
           "locationName": "wavSettings"
+        },
+        "Ac4Settings": {
+          "shape": "Ac4Settings",
+          "locationName": "ac4Settings"
         }
       }
     },
@@ -17958,6 +17962,10 @@
         "NameModifier": {
           "shape": "__string",
           "locationName": "nameModifier"
+        },
+        "SwitchingSetId": {
+          "shape": "__stringMax256",
+          "locationName": "switchingSetId"
         }
       }
     },
@@ -26551,6 +26559,182 @@
     },
     "__stringMin1Max64": {
       "type": "string"
+    },
+    "Ac4Bed": {
+      "type": "structure",
+      "members": {
+        "BitstreamMode": {
+          "shape": "Ac4BitstreamMode",
+          "locationName": "bitstreamMode"
+        },
+        "CodingMode": {
+          "shape": "Ac4CodingMode",
+          "locationName": "codingMode"
+        }
+      }
+    },
+    "Ac4BitstreamMode": {
+      "type": "string",
+      "enum": [
+        "COMPLETE_MAIN",
+        "EMERGENCY"
+      ]
+    },
+    "Ac4CenterMixLevel": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "LEVEL_0_0",
+        "LEVEL_MINUS_1_5",
+        "LEVEL_MINUS_3_0",
+        "LEVEL_MINUS_4_5",
+        "LEVEL_MINUS_6_0",
+        "LEVEL_PLUS_1_5",
+        "LEVEL_PLUS_3_0"
+      ]
+    },
+    "Ac4CodingMode": {
+      "type": "string",
+      "enum": [
+        "CODING_MODE_2_0",
+        "CODING_MODE_5_1",
+        "CODING_MODE_5_1_4"
+      ]
+    },
+    "Ac4DrcProfile": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "FILM_LIGHT",
+        "FILM_STANDARD",
+        "MUSIC_LIGHT",
+        "MUSIC_STANDARD",
+        "NONE",
+        "SPEECH"
+      ]
+    },
+    "Ac4HeightDownmixGain": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "GAIN_0_0",
+        "GAIN_MINUS_12_0",
+        "GAIN_MINUS_1_5",
+        "GAIN_MINUS_3_0",
+        "GAIN_MINUS_4_5",
+        "GAIN_MINUS_6_0",
+        "GAIN_MINUS_9_0",
+        "GAIN_MINUS_INF"
+      ]
+    },
+    "Ac4HeightDownmixTarget": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "FRONT",
+        "FRONT_AND_SURROUND",
+        "SURROUND"
+      ]
+    },
+    "Ac4Presentation": {
+      "type": "structure",
+      "members": {
+        "Bed": {
+          "shape": "Ac4Bed",
+          "locationName": "bed"
+        },
+        "Name": {
+          "shape": "__string",
+          "locationName": "name"
+        }
+      }
+    },
+    "Ac4Settings": {
+      "type": "structure",
+      "members": {
+        "Bitrate": {
+          "shape": "__double",
+          "locationName": "bitrate"
+        },
+        "DialogueEnhancementMaxGain": {
+          "shape": "__double",
+          "locationName": "dialogueEnhancementMaxGain"
+        },
+        "DynamicRangeCompressionFlatPanelTv": {
+          "shape": "Ac4DrcProfile",
+          "locationName": "dynamicRangeCompressionFlatPanelTv"
+        },
+        "DynamicRangeCompressionHomeTheater": {
+          "shape": "Ac4DrcProfile",
+          "locationName": "dynamicRangeCompressionHomeTheater"
+        },
+        "DynamicRangeCompressionPortableHeadphones": {
+          "shape": "Ac4DrcProfile",
+          "locationName": "dynamicRangeCompressionPortableHeadphones"
+        },
+        "DynamicRangeCompressionPortableSpeakers": {
+          "shape": "Ac4DrcProfile",
+          "locationName": "dynamicRangeCompressionPortableSpeakers"
+        },
+        "HeightDownmixGain": {
+          "shape": "Ac4HeightDownmixGain",
+          "locationName": "heightDownmixGain"
+        },
+        "HeightDownmixTarget": {
+          "shape": "Ac4HeightDownmixTarget",
+          "locationName": "heightDownmixTarget"
+        },
+        "LoRoCenterMixLevel": {
+          "shape": "Ac4CenterMixLevel",
+          "locationName": "loRoCenterMixLevel"
+        },
+        "LoRoSurroundMixLevel": {
+          "shape": "Ac4SurroundMixLevel",
+          "locationName": "loRoSurroundMixLevel"
+        },
+        "LtRtCenterMixLevel": {
+          "shape": "Ac4CenterMixLevel",
+          "locationName": "ltRtCenterMixLevel"
+        },
+        "LtRtSurroundMixLevel": {
+          "shape": "Ac4SurroundMixLevel",
+          "locationName": "ltRtSurroundMixLevel"
+        },
+        "Presentations": {
+          "shape": "__listOfAc4Presentation",
+          "locationName": "presentations"
+        },
+        "StereoDownmix": {
+          "shape": "Ac4StereoDownmix",
+          "locationName": "stereoDownmix"
+        }
+      }
+    },
+    "Ac4StereoDownmix": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "LO_RO",
+        "LT_RT"
+      ]
+    },
+    "Ac4SurroundMixLevel": {
+      "type": "string",
+      "enum": [
+        "AUTO",
+        "LEVEL_0_0",
+        "LEVEL_MINUS_1_5",
+        "LEVEL_MINUS_3_0",
+        "LEVEL_MINUS_4_5",
+        "LEVEL_MINUS_6_0",
+        "LEVEL_MINUS_INF"
+      ]
+    },
+    "__listOfAc4Presentation": {
+      "type": "list",
+      "member": {
+        "shape": "Ac4Presentation"
+      }
     }
   }
 }

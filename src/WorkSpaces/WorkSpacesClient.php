@@ -310,6 +310,7 @@ use Aws\AwsClient;
  *         WorkspaceName?: string,
  *         Ipv6Address?: string,
  *         AgenticPersonaConfigurationId?: string,
+ *         IamProperties?: array,
  *         ...,
  *     }>,
  *     ...,
@@ -328,6 +329,7 @@ use Aws\AwsClient;
  *         WorkspaceName?: string,
  *         Ipv6Address?: string,
  *         AgenticPersonaConfigurationId?: string,
+ *         IamProperties?: array,
  *         ...,
  *     }>,
  *     ...,
@@ -1048,6 +1050,20 @@ use Aws\AwsClient;
  *         InstanceIamRoleArn?: string,
  *         ...,
  *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result modifyWorkspaceIamProperties(array $args = [])
+ * @phpstan-method \Aws\Result modifyWorkspaceIamProperties(array{
+ *     ResourceId?: string,
+ *     WorkspaceIamRoleArn?: string,
+ *     PropertiesToDelete?: list<'WORKSPACE_IAM_ROLE_ARN'>,
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise modifyWorkspaceIamPropertiesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise modifyWorkspaceIamPropertiesAsync(array{
+ *     ResourceId?: string,
+ *     WorkspaceIamRoleArn?: string,
+ *     PropertiesToDelete?: list<'WORKSPACE_IAM_ROLE_ARN'>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result modifyWorkspaceProperties(array $args = [])

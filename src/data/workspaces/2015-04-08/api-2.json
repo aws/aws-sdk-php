@@ -1619,6 +1619,22 @@
         {"shape":"OperationNotSupportedException"}
       ]
     },
+    "ModifyWorkspaceIamProperties":{
+      "name":"ModifyWorkspaceIamProperties",
+      "http":{
+        "method":"POST",
+        "requestUri":"/"
+      },
+      "input":{"shape":"ModifyWorkspaceIamPropertiesRequest"},
+      "output":{"shape":"ModifyWorkspaceIamPropertiesResult"},
+      "errors":[
+        {"shape":"InvalidParameterValuesException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"OperationNotSupportedException"},
+        {"shape":"ResourceLimitExceededException"}
+      ]
+    },
     "ModifyWorkspaceProperties":{
       "name":"ModifyWorkspaceProperties",
       "http":{
@@ -1999,7 +2015,7 @@
     },
     "ARN":{
       "type":"string",
-      "pattern":"^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-za-z0-9_/.-]{0,62}:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
+      "pattern":"^arn:aws[a-z-]{0,7}:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\\\-]{0,1023}$"
     },
     "AcceptAccountLinkInvitationRequest":{
       "type":"structure",
@@ -4030,6 +4046,14 @@
       "type":"string",
       "enum":["CERTIFICATE_BASED_AUTH_PROPERTIES_CERTIFICATE_AUTHORITY_ARN"]
     },
+    "DeletableIamPropertiesList":{
+      "type":"list",
+      "member":{"shape":"DeletableIamProperty"}
+    },
+    "DeletableIamProperty":{
+      "type":"string",
+      "enum":["WORKSPACE_IAM_ROLE_ARN"]
+    },
     "DeletableSamlPropertiesList":{
       "type":"list",
       "member":{"shape":"DeletableSamlProperty"}
@@ -5011,6 +5035,12 @@
         "ApplicationArn":{"shape":"ARN"}
       }
     },
+    "IamProperties":{
+      "type":"structure",
+      "members":{
+        "WorkspaceIamRoleArn":{"shape":"ARN"}
+      }
+    },
     "IdempotencyToken":{
       "type":"string",
       "max":128,
@@ -5754,6 +5784,19 @@
       "type":"structure",
       "members":{}
     },
+    "ModifyWorkspaceIamPropertiesRequest":{
+      "type":"structure",
+      "required":["ResourceId"],
+      "members":{
+        "ResourceId":{"shape":"WorkspaceIamResourceId"},
+        "WorkspaceIamRoleArn":{"shape":"ARN"},
+        "PropertiesToDelete":{"shape":"DeletableIamPropertiesList"}
+      }
+    },
+    "ModifyWorkspaceIamPropertiesResult":{
+      "type":"structure",
+      "members":{}
+    },
     "ModifyWorkspacePropertiesRequest":{
       "type":"structure",
       "required":["WorkspaceId"],
@@ -6190,7 +6233,7 @@
     },
     "SecretsManagerArn":{
       "type":"string",
-      "pattern":"^arn:aws[a-z-]{0,7}:secretsmanager:[A-za-z0-9_/.-]{0,63}:[A-za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9][A-za-z0-9_/.-]{8,519}$"
+      "pattern":"^arn:aws[a-z-]{0,7}:secretsmanager:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:secret:[A-Za-z0-9_/+=.@-]{8,519}$"
     },
     "SecurityGroupId":{
       "type":"string",
@@ -6872,6 +6915,7 @@
         "UserVolumeEncryptionEnabled":{"shape":"BooleanObject"},
         "RootVolumeEncryptionEnabled":{"shape":"BooleanObject"},
         "WorkspaceName":{"shape":"WorkspaceName"},
+        "IamProperties":{"shape":"IamProperties"},
         "WorkspaceProperties":{"shape":"WorkspaceProperties"},
         "ModificationStates":{"shape":"ModificationStateList"},
         "RelatedWorkspaces":{"shape":"RelatedWorkspaces"},
@@ -7056,6 +7100,7 @@
         "ActiveDirectoryConfig":{"shape":"ActiveDirectoryConfig"},
         "StreamingProperties":{"shape":"StreamingProperties"},
         "WorkspaceOsUserMode":{"shape":"WorkspaceOSUserMode"},
+        "IamProperties":{"shape":"IamProperties"},
         "ErrorMessage":{"shape":"Description"}
       }
     },
@@ -7194,6 +7239,10 @@
       }
     },
     "WorkspaceErrorCode":{"type":"string"},
+    "WorkspaceIamResourceId":{
+      "type":"string",
+      "pattern":"^(d-[0-9a-f]{8,63}|wsd-[0-9a-z]{8,63}|ws-[0-9a-z]{8,63})$"
+    },
     "WorkspaceId":{
       "type":"string",
       "pattern":"^ws-[0-9a-z]{8,63}$"
@@ -7401,7 +7450,8 @@
         "Tags":{"shape":"TagList"},
         "WorkspaceName":{"shape":"WorkspaceName"},
         "Ipv6Address":{"shape":"Ipv6Address"},
-        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"}
+        "AgenticPersonaConfigurationId":{"shape":"AgenticPersonaConfigurationId"},
+        "IamProperties":{"shape":"IamProperties"}
       }
     },
     "WorkspaceRequestList":{

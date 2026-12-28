@@ -107,6 +107,7 @@
     "ModifyStreamingProperties": "<p>Modifies the specified streaming properties.</p>",
     "ModifyWorkspaceAccessProperties": "<p>Specifies which devices and operating systems users can use to access their WorkSpaces. For more information, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/update-directory-details.html#control-device-access\"> Control Device Access</a>.</p>",
     "ModifyWorkspaceCreationProperties": "<p>Modify the default properties used to create WorkSpaces.</p>",
+    "ModifyWorkspaceIamProperties": "<p>Modifies the IAM role associated with a WorkSpace or with a WorkSpace directory.</p> <p>Specify the identifier of a WorkSpace to set the role for that WorkSpace, or the identifier of a directory to set the default role for the WorkSpaces in that directory. WorkSpaces that have a role of their own keep it; a WorkSpace that has no role of its own uses the default role of its directory.</p> <p>To remove a role instead of replacing it, specify <code>WORKSPACE_IAM_ROLE_ARN</code> in <code>PropertiesToDelete</code>.</p> <note> <p>Removing or replacing a role does not revoke credentials that a WorkSpace already obtained for it. Those credentials remain valid until they expire. To end them sooner, revoke the active sessions for the role in IAM.</p> <p>Revoking sessions affects every use of the role, not only the WorkSpaces that you changed. A WorkSpace that still uses the role obtains new credentials the next time it requests them.</p> </note>",
     "ModifyWorkspaceProperties": "<p>Modifies the specified WorkSpace properties. For important information about how to modify the size of the root and user volumes, see <a href=\"https://docs.aws.amazon.com/workspaces/latest/adminguide/modify-workspaces.html\"> Modify a WorkSpace</a>. </p> <note> <p>The <code>MANUAL</code> running mode value is only supported by Amazon WorkSpaces Core. Contact your account team to be allow-listed to use this value. For more information, see <a href=\"http://aws.amazon.com/workspaces/core/\">Amazon WorkSpaces Core</a>.</p> </note>",
     "ModifyWorkspaceState": "<p>Sets the state of the specified WorkSpace.</p> <p>To maintain a WorkSpace without being interrupted, set the WorkSpace state to <code>ADMIN_MAINTENANCE</code>. WorkSpaces in this state do not respond to requests to reboot, stop, start, rebuild, or restore. An AutoStop WorkSpace in this state is not stopped. Users cannot log into a WorkSpace in the <code>ADMIN_MAINTENANCE</code> state.</p>",
     "RebootWorkspaces": "<p>Reboots the specified WorkSpaces.</p> <p>You cannot reboot a WorkSpace unless its state is <code>AVAILABLE</code>, <code>UNHEALTHY</code>, or <code>REBOOTING</code>. Reboot a WorkSpace in the <code>REBOOTING</code> state only if your WorkSpace has been stuck in the <code>REBOOTING</code> state for over 20 minutes.</p> <p>This operation is asynchronous and returns before the WorkSpaces have rebooted.</p>",
@@ -162,6 +163,8 @@
         "DefaultWorkspaceCreationProperties$InstanceIamRoleArn": "<p>Indicates the IAM role ARN of the instance.</p>",
         "IDCConfig$InstanceArn": "<p>The Amazon Resource Name (ARN) of the identity center instance.</p>",
         "IDCConfig$ApplicationArn": "<p>The Amazon Resource Name (ARN) of the application.</p>",
+        "IamProperties$WorkspaceIamRoleArn": "<p>The ARN of the IAM role that the WorkSpace assumes to obtain short-lived credentials.</p>",
+        "ModifyWorkspaceIamPropertiesRequest$WorkspaceIamRoleArn": "<p>The ARN of the IAM role to associate. Omit this member when you are removing the role with <code>PropertiesToDelete</code>.</p>",
         "RegisterWorkspaceDirectoryRequest$IdcInstanceArn": "<p>The Amazon Resource Name (ARN) of the identity center instance.</p>",
         "WorkspaceCreationProperties$InstanceIamRoleArn": "<p>Indicates the IAM role ARN of the instance.</p>",
         "WorkspaceDirectory$IamRoleId": "<p>The identifier of the IAM role. This is the role that allows Amazon WorkSpaces to make calls to other services, such as Amazon EC2, on your behalf.</p>",
@@ -1773,6 +1776,18 @@
         "DeletableCertificateBasedAuthPropertiesList$member": null
       }
     },
+    "DeletableIamPropertiesList": {
+      "base": null,
+      "refs": {
+        "ModifyWorkspaceIamPropertiesRequest$PropertiesToDelete": "<p>The IAM properties to remove.</p>"
+      }
+    },
+    "DeletableIamProperty": {
+      "base": null,
+      "refs": {
+        "DeletableIamPropertiesList$member": null
+      }
+    },
     "DeletableSamlPropertiesList": {
       "base": null,
       "refs": {
@@ -2569,6 +2584,14 @@
         "WorkspaceDirectory$IDCConfig": "<p>Specifies details about identity center configurations.</p>"
       }
     },
+    "IamProperties": {
+      "base": "<p>Describes the IAM role that a WorkSpace uses to obtain short-lived credentials.</p>",
+      "refs": {
+        "Workspace$IamProperties": "<p>The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it uses the default role of its directory.</p>",
+        "WorkspaceDirectory$IamProperties": "<p>The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by <code>IamRoleId</code>.</p>",
+        "WorkspaceRequest$IamProperties": "<p>The IAM role to associate with the WorkSpace. Omit this member to have the WorkSpace use the default role of its directory.</p>"
+      }
+    },
     "IdempotencyToken": {
       "base": null,
       "refs": {
@@ -3197,6 +3220,14 @@
       "refs": {}
     },
     "ModifyWorkspaceCreationPropertiesResult": {
+      "base": null,
+      "refs": {}
+    },
+    "ModifyWorkspaceIamPropertiesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "ModifyWorkspaceIamPropertiesResult": {
       "base": null,
       "refs": {}
     },
@@ -4483,6 +4514,12 @@
         "AccountModification$ErrorCode": "<p>The error code that is returned if the configuration of BYOL cannot be modified.</p>",
         "FailedCreateStandbyWorkspacesRequest$ErrorCode": "<p>The error code that is returned if the standby WorkSpace could not be created.</p>",
         "Workspace$ErrorCode": "<p>The error code that is returned if the WorkSpace cannot be created.</p>"
+      }
+    },
+    "WorkspaceIamResourceId": {
+      "base": null,
+      "refs": {
+        "ModifyWorkspaceIamPropertiesRequest$ResourceId": "<p>The identifier of the WorkSpace or of the WorkSpace directory.</p>"
       }
     },
     "WorkspaceId": {

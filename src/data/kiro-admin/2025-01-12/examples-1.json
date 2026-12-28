@@ -1,0 +1,316 @@
+{
+  "version": "1.0",
+  "examples": {
+    "BatchDescribeGroups": [
+      {
+        "input": {
+          "groupIds": [
+            "b2c3d4e5-6789-01ab-cdef-444455556666"
+          ],
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "output": {
+          "errors": [],
+          "groups": [
+            {
+              "name": "Engineering",
+              "groupId": "b2c3d4e5-6789-01ab-cdef-444455556666"
+            }
+          ]
+        },
+        "description": "Gets the details of groups in the external identity provider.",
+        "id": "example-1",
+        "title": "Describe groups by ID"
+      }
+    ],
+    "BatchDescribeUsers": [
+      {
+        "input": {
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345",
+          "userIds": [
+            "a1b2c3d4-5678-90ab-cdef-111122223333"
+          ]
+        },
+        "output": {
+          "errors": [],
+          "users": [
+            {
+              "name": "mmajor",
+              "fullName": {
+                "familyName": "Major",
+                "givenName": "Mary"
+              },
+              "userId": "a1b2c3d4-5678-90ab-cdef-111122223333"
+            }
+          ]
+        },
+        "description": "Gets the details of users in the external identity provider.",
+        "id": "example-1",
+        "title": "Describe users by ID"
+      }
+    ],
+    "CreateAssignment": [
+      {
+        "input": {
+          "principalId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "principalType": "USER",
+          "subscriptionType": "KIRO_PRO"
+        },
+        "output": {},
+        "description": "Subscribes a user to the Kiro Pro tier.",
+        "id": "example-1",
+        "title": "Subscribe a user to Kiro Pro"
+      }
+    ],
+    "CreateProfile": [
+      {
+        "input": {
+          "description": "Kiro profile for the engineering organization",
+          "identitySource": {
+            "ssoIdentitySource": {
+              "instanceArn": "arn:aws:sso:::instance/ssoins-1234567890abcdef",
+              "ssoRegion": "us-east-1"
+            }
+          },
+          "profileName": "ExampleProfile",
+          "referenceTrackerConfiguration": {
+            "recommendationsWithReferences": "ALLOW"
+          }
+        },
+        "output": {
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "description": "Creates a Kiro profile that uses an IAM Identity Center instance as its identity source.",
+        "id": "example-1",
+        "title": "Create a profile that uses IAM Identity Center"
+      }
+    ],
+    "DeleteAssignment": [
+      {
+        "input": {
+          "deletionMode": "END_OF_PERIOD",
+          "principalId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "principalType": "USER"
+        },
+        "output": {},
+        "description": "Removes the subscription of a user at the end of the current billing period.",
+        "id": "example-1",
+        "title": "Unsubscribe a user"
+      }
+    ],
+    "DeleteProfile": [
+      {
+        "input": {
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "output": {},
+        "description": "Deletes a Kiro profile.",
+        "id": "example-1",
+        "title": "Delete a profile"
+      }
+    ],
+    "GetPaymentModelEligibility": [
+      {
+        "input": {},
+        "output": {
+          "isIndividualSubscriptionAllowed": true,
+          "isMemberAccount": false,
+          "paymentModel": "POSTPAID"
+        },
+        "description": "Checks which payment model your account can use for a credit pool.",
+        "id": "example-1",
+        "title": "Check the payment model"
+      }
+    ],
+    "ListAssignments": [
+      {
+        "input": {
+          "assignmentCategory": "SUBSCRIPTION",
+          "maxResults": 10
+        },
+        "output": {
+          "assignments": [
+            {
+              "createdAt": 1767225600,
+              "principalId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+              "principalType": "USER",
+              "subscriptionType": "KIRO_PRO"
+            }
+          ]
+        },
+        "description": "Lists the users and groups that have a Kiro subscription.",
+        "id": "example-1",
+        "title": "List subscriptions"
+      }
+    ],
+    "ListCreditPurchases": [
+      {
+        "input": {
+          "maxResults": 10,
+          "status": "ACTIVE"
+        },
+        "output": {
+          "creditPurchases": [
+            {
+              "createdAt": 1767225600,
+              "entitlementId": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+              "expiresAt": 1798761600,
+              "quantity": 1000,
+              "source": "MANUAL",
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists the credit purchases that are still active.",
+        "id": "example-1",
+        "title": "List active credit purchases"
+      }
+    ],
+    "ListGroups": [
+      {
+        "input": {
+          "maxResults": 10,
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "output": {
+          "groups": [
+            {
+              "name": "Engineering",
+              "groupId": "b2c3d4e5-6789-01ab-cdef-444455556666"
+            }
+          ]
+        },
+        "description": "Lists the groups in the external identity provider connected to a Kiro profile.",
+        "id": "example-1",
+        "title": "List the groups in your identity provider"
+      }
+    ],
+    "ListProfiles": [
+      {
+        "input": {
+          "maxResults": 10
+        },
+        "output": {
+          "profiles": [
+            {
+              "arn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345",
+              "creditPools": [
+                {
+                  "arn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+                }
+              ],
+              "description": "Kiro profile for the engineering organization",
+              "identityDetails": {
+                "externalIdentityDetails": {
+                  "clientId": "example-client-id",
+                  "issuerUrl": "https://idp.example.com",
+                  "scimEndpoint": "https://scim.example.com/scim/v2",
+                  "subscriptionStartType": "ADMIN"
+                }
+              },
+              "profileName": "ExampleProfile",
+              "status": "ACTIVE"
+            }
+          ]
+        },
+        "description": "Lists the Kiro profiles in your account.",
+        "id": "example-1",
+        "title": "List the profiles in your account"
+      }
+    ],
+    "ListUsageLimits": [
+      {
+        "input": {
+          "maxResults": 10,
+          "scope": "POOL"
+        },
+        "output": {
+          "usageLimits": [
+            {
+              "effectiveFrom": 1767225600,
+              "resourceType": "CREDIT",
+              "scope": "POOL",
+              "scopeId": "111122223333",
+              "usageLimit": 10000.0
+            }
+          ]
+        },
+        "description": "Lists the credit usage limits that apply to the credit pool.",
+        "id": "example-1",
+        "title": "List the usage limits of the credit pool"
+      }
+    ],
+    "ListUsers": [
+      {
+        "input": {
+          "maxResults": 10,
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "output": {
+          "nextToken": "QUJDREVGR0g=",
+          "users": [
+            {
+              "name": "mmajor",
+              "fullName": {
+                "familyName": "Major",
+                "givenName": "Mary"
+              },
+              "userId": "a1b2c3d4-5678-90ab-cdef-111122223333"
+            }
+          ]
+        },
+        "description": "Lists the users in the external identity provider connected to a Kiro profile.",
+        "id": "example-1",
+        "title": "List the users in your identity provider"
+      }
+    ],
+    "SetUsageLimit": [
+      {
+        "input": {
+          "resourceType": "CREDIT",
+          "scope": "USER",
+          "scopeId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "usageLimit": 500.0
+        },
+        "output": {
+          "effectiveFrom": 1767225600,
+          "resourceType": "CREDIT",
+          "scope": "USER",
+          "scopeId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "usageLimit": 500.0
+        },
+        "description": "Sets a limit of 500 credits for a user.",
+        "id": "example-1",
+        "title": "Limit the credits of a user"
+      }
+    ],
+    "UpdateAssignment": [
+      {
+        "input": {
+          "principalId": "a1b2c3d4-5678-90ab-cdef-111122223333",
+          "principalType": "USER",
+          "subscriptionType": "KIRO_PRO_PLUS"
+        },
+        "output": {},
+        "description": "Moves a subscribed user to the Kiro Pro+ tier.",
+        "id": "example-1",
+        "title": "Change the tier of a user"
+      }
+    ],
+    "UpdateProfile": [
+      {
+        "input": {
+          "description": "Kiro profile for all engineering teams",
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345",
+          "profileName": "RenamedProfile"
+        },
+        "output": {
+          "profileArn": "arn:aws:codewhisperer:us-east-1:111122223333:profile/EXAMPLE12345"
+        },
+        "description": "Changes the name and description of a Kiro profile.",
+        "id": "example-1",
+        "title": "Rename a profile"
+      }
+    ]
+  }
+}

@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\` - Uses null coalescing assignment in place of isset() and null checks that set a default, and of assigning a variable its own coalesced value.
+* `Aws\DynamoDb` - Removes the session ID from the warning raised when a session write or delete fails.
+* `Aws\Connect` - This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact .
+* `Aws\AgentRegistryControl` - Update API parameter public documentation.
+* `Aws\SageMaker` - This release adds t3 instance types for SageMaker inference endpoints.
+* `Aws\WorkSpaces` - This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace.
+* `Aws\MediaLive` - Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode.
+* `Aws\KiroAdmin` - Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization.
+* `Aws\MediaConvert` - This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile.
+
 ## 3.415.6 - 2026-12-23
 
 * `Aws\Lightsail` - This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes.

@@ -1937,6 +1937,14 @@
         },
         "serviceIdentifier": "kinesis_video"
     },
+    "kiro-admin": {
+        "namespace": "KiroAdmin",
+        "versions": {
+            "latest": "2025-01-12",
+            "2025-01-12": "2025-01-12"
+        },
+        "serviceIdentifier": "kiro_admin"
+    },
     "kms": {
         "namespace": "Kms",
         "versions": {

@@ -7137,7 +7137,11 @@
     "AfterContactWorkConfig":{
       "type":"structure",
       "members":{
-        "AfterContactWorkTimeLimit":{"shape":"AfterContactWorkTimeLimit"}
+        "AfterContactWorkMode":{"shape":"AfterContactWorkMode"},
+        "AfterContactWorkTimeLimit":{
+          "shape":"AfterContactWorkTimeLimit",
+          "box":true
+        }
       }
     },
     "AfterContactWorkConfigPerChannel":{
@@ -7156,6 +7160,21 @@
       "type":"list",
       "member":{"shape":"AfterContactWorkConfigPerChannel"}
     },
+    "AfterContactWorkHandling":{
+      "type":"string",
+      "enum":[
+        "ENABLED",
+        "DISABLED"
+      ]
+    },
+    "AfterContactWorkMode":{
+      "type":"string",
+      "enum":[
+        "ON",
+        "OFF",
+        "ON_DEMAND"
+      ]
+    },
     "AfterContactWorkTimeLimit":{
       "type":"integer",
       "min":0
@@ -7172,6 +7191,12 @@
       "required":["Distributions"],
       "members":{
         "Distributions":{"shape":"DistributionList"}
+      }
+    },
+    "AgentContactHandlingConfig":{
+      "type":"structure",
+      "members":{
+        "AfterContactWorkHandling":{"shape":"AfterContactWorkHandling"}
       }
     },
     "AgentContactReference":{
@@ -10099,7 +10124,8 @@
         "NextContacts":{"shape":"NextContacts"},
         "GlobalResiliencyMetadata":{"shape":"GlobalResiliencyMetadata"},
         "ContactLens":{"shape":"ContactLens"},
-        "VoicemailInfo":{"shape":"VoicemailInfo"}
+        "VoicemailInfo":{"shape":"VoicemailInfo"},
+        "AgentContactHandlingConfig":{"shape":"AgentContactHandlingConfig"}
       }
     },
     "ContactAnalysis":{
@@ -29346,7 +29372,8 @@
         "UserInfo":{"shape":"UserInfo"},
         "CustomerEndpoint":{"shape":"Endpoint"},
         "SystemEndpoint":{"shape":"Endpoint"},
-        "AdditionalRecipients":{"shape":"NullableAdditionalRecipients"}
+        "AdditionalRecipients":{"shape":"NullableAdditionalRecipients"},
+        "AgentContactHandlingConfig":{"shape":"AgentContactHandlingConfig"}
       }
     },
     "UpdateContactResponse":{

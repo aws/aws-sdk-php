@@ -5652,6 +5652,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     AdditionalRecipients?: array{CcEmailAddresses?: list<array>, ...},
+ *     AgentContactHandlingConfig?: array{AfterContactWorkHandling?: 'DISABLED'|'ENABLED', ...},
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateContactAsync(array $args = [])
@@ -5689,6 +5690,7 @@ use Aws\AwsClient;
  *         ...,
  *     },
  *     AdditionalRecipients?: array{CcEmailAddresses?: list<array>, ...},
+ *     AgentContactHandlingConfig?: array{AfterContactWorkHandling?: 'DISABLED'|'ENABLED', ...},
  *     ...,
  * } $args = [])
  * @method \Aws\Result updateContactAttributes(array $args = [])

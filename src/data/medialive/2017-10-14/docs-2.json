@@ -3844,7 +3844,9 @@
         "UpdateCloudWatchAlarmTemplateRequestContent$Threshold": "The threshold value to compare with the specified statistic.",
         "UpdateCloudWatchAlarmTemplateResponseContent$Threshold": "The threshold value to compare with the specified statistic.",
         "AbWatermarkingCustomProfile$EmbeddingFrequency": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP.",
-        "AbWatermarkingVmaskProfile$EmbeddingFrequency": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP."
+        "AbWatermarkingVmaskProfile$EmbeddingFrequency": "The frequency at which watermarks will be embedded\nWhen frequencyMode is milliseconds, this field represents milliseconds\nWhen frequencyMode is frames or periodical, this field represents a frame count\nWhen frequencyMode is none, watermarking is disabled and this field will have no effect\nSee the documentation for frequencyMode for more detail about how these values are used.\nIt is recommended that this setting results in at least one watermarked frame per GOP.",
+        "Ac4Settings$Bitrate": "Average bitrate in bits/second. A single bitrate is shared across all presentations and must be valid for each\npresentation's coding mode. Leave blank to use the default bitrate for your configuration.",
+        "Ac4Settings$DialogueEnhancementMaxGain": "Maximum gain that a decoder may apply for dialogue enhancement, in dB."
       }
     },
     "__doubleMin0": {
@@ -5335,7 +5337,8 @@
         "MulticastSourceUpdateRequest$SecondaryUrl": "This represents the customer's secondary source URL where the redundant multicast stream (SMPTE 2022-7) is pulled from.",
         "MotionGraphicsOverlayActivateSettings$PasswordParam": "Key used to extract the password from EC2 Parameter store",
         "MotionGraphicsOverlayActivateSettings$Url": "URI of the HTML5 content to be rendered into this overlay.",
-        "MotionGraphicsOverlayActivateSettings$Username": "Username if credentials are required to access a file. This must be a reference to an AWS parameter store name from which the password can be retrieved. AWS Parameter store format: \\\"ssm://<parameter name>\\\""
+        "MotionGraphicsOverlayActivateSettings$Username": "Username if credentials are required to access a file. This must be a reference to an AWS parameter store name from which the password can be retrieved. AWS Parameter store format: \\\"ssm://<parameter name>\\\"",
+        "Ac4Presentation$Name": "The presentation name."
       }
     },
     "__stringMax1000": {
@@ -5364,7 +5367,8 @@
         "Esam$AcquisitionPointId": "Sent as acquisitionPointIdentity to identify the MediaLive channel to the POIS.",
         "Esam$ZoneIdentity": "Optional data sent as zoneIdentity to identify the MediaLive channel to the POIS.",
         "MultiplexProgramServiceDescriptor$ProviderName": "Name of the provider.",
-        "MultiplexProgramServiceDescriptor$ServiceName": "Name of the service."
+        "MultiplexProgramServiceDescriptor$ServiceName": "Name of the service.",
+        "CmafIngestOutputSettings$SwitchingSetId": "Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must conform to the CMAF switching set constraints."
       }
     },
     "__stringMax32": {
@@ -8027,6 +8031,83 @@
       "refs": {
         "MotionGraphicsOverlay$Name": "A name for this overlay, unique within motionGraphicsOverlays. Schedule action overlays reference it by name.",
         "MotionGraphicsOverlayActivateSettings$Name": "The name of a motion graphics overlay configured in encoderSettings.motionGraphicsConfiguration.motionGraphicsOverlays[].name on the channel."
+      }
+    },
+    "Ac4Bed": {
+      "base": "The bed of an AC-4 presentation: the channel-based audio the program is built on. Its coding mode sets the number\nand arrangement of channels, and its bitstream mode indicates the audio service the program carries.",
+      "refs": {
+        "Ac4Presentation$Bed": "The bed (channel program) this presentation selects for playback."
+      }
+    },
+    "Ac4BitstreamMode": {
+      "base": "Ac4 Bitstream Mode",
+      "refs": {
+        "Ac4Bed$BitstreamMode": "The bitstream mode, which indicates the audio service the program carries, such as a complete main program."
+      }
+    },
+    "Ac4CenterMixLevel": {
+      "base": "Ac4 Center Mix Level",
+      "refs": {
+        "Ac4Settings$LoRoCenterMixLevel": "Left only/Right only center mix level, in dB.",
+        "Ac4Settings$LtRtCenterMixLevel": "Left total/Right total center mix level, in dB."
+      }
+    },
+    "Ac4CodingMode": {
+      "base": "Ac4 Coding Mode",
+      "refs": {
+        "Ac4Bed$CodingMode": "AC-4 coding mode. Determines the number of output channels."
+      }
+    },
+    "Ac4DrcProfile": {
+      "base": "Ac4 Drc Profile",
+      "refs": {
+        "Ac4Settings$DynamicRangeCompressionFlatPanelTv": "Dolby dynamic range compression profile presented to flat-panel-TV playback devices.",
+        "Ac4Settings$DynamicRangeCompressionHomeTheater": "Dolby dynamic range compression profile presented to home-theater playback devices.",
+        "Ac4Settings$DynamicRangeCompressionPortableHeadphones": "Dolby dynamic range compression profile presented to portable-headphone playback devices.",
+        "Ac4Settings$DynamicRangeCompressionPortableSpeakers": "Dolby dynamic range compression profile presented to portable-speaker playback devices."
+      }
+    },
+    "Ac4HeightDownmixGain": {
+      "base": "Ac4 Height Downmix Gain",
+      "refs": {
+        "Ac4Settings$HeightDownmixGain": "Attenuation applied to the height channels when they are folded down, in dB."
+      }
+    },
+    "Ac4HeightDownmixTarget": {
+      "base": "Ac4 Height Downmix Target",
+      "refs": {
+        "Ac4Settings$HeightDownmixTarget": "Selects which channels the height content is folded into when downmixing."
+      }
+    },
+    "Ac4Presentation": {
+      "base": "A single AC-4 presentation: a complete audio program that a playback device renders, built on a bed.",
+      "refs": {
+        "__listOfAc4Presentation$member": null
+      }
+    },
+    "Ac4Settings": {
+      "base": "Ac4 Settings",
+      "refs": {
+        "AudioCodecSettings$Ac4Settings": null
+      }
+    },
+    "Ac4StereoDownmix": {
+      "base": "Ac4 Stereo Downmix",
+      "refs": {
+        "Ac4Settings$StereoDownmix": "Preferred stereo downmix mode."
+      }
+    },
+    "Ac4SurroundMixLevel": {
+      "base": "Ac4 Surround Mix Level",
+      "refs": {
+        "Ac4Settings$LoRoSurroundMixLevel": "Left only/Right only surround mix level, in dB.",
+        "Ac4Settings$LtRtSurroundMixLevel": "Left total/Right total surround mix level, in dB."
+      }
+    },
+    "__listOfAc4Presentation": {
+      "base": null,
+      "refs": {
+        "Ac4Settings$Presentations": "The AC-4 presentations. A presentation is the complete audio program that playback devices render; it is built\non a bed, the program's channel-based audio whose coding mode determines the number and arrangement of channels.\nExactly one presentation is supported."
       }
     }
   },
