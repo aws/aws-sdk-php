@@ -206,13 +206,21 @@ class Marshaler
             $data = [];
             $index = 0;
             foreach ($value as $k => $v) {
+                // Check every key, including those of ignored values, so that
+                // dropping an invalid value does not change the type.
+                if ($dbType === 'L' && (!is_int($k) || $k != $index++)) {
+                    $dbType = 'M';
+                }
                 if ($v = $this->marshalValue($v)) {
                     $data[$k] = $v;
-                    if ($dbType === 'L' && (!is_int($k) || $k != $index++)) {
-                        $dbType = 'M';
-                    }
                 }
             }
+
+            if ($dbType === 'L') {
+                // Close any gaps left by ignored values.
+                $data = array_values($data);
+            }
+
             return [$dbType => $data];
         }
 

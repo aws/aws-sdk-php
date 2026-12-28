@@ -330,6 +330,51 @@ JSON;
         $this->assertSame(['foo' => ['S' => 'bar']], $result);
     }
 
+    #[DataProvider('getIgnoredValueTypeUseCases')]
+    public function testIgnoringInvalidValuesPreservesListAndMapTypes(
+        array $value,
+        array $expected
+    ) {
+        $m = new Marshaler(['ignore_invalid' => true]);
+        $this->assertSame($expected, $m->marshalValue($value));
+    }
+
+    public static function getIgnoredValueTypeUseCases(): array
+    {
+        $invalid = new SetValue([]);
+
+        return [
+            'first list value' => [
+                [$invalid, 'b'],
+                ['L' => [['S' => 'b']]],
+            ],
+            'middle list value' => [
+                ['a', $invalid, 'c'],
+                ['L' => [['S' => 'a'], ['S' => 'c']]],
+            ],
+            'last list value' => [
+                ['a', $invalid],
+                ['L' => [['S' => 'a']]],
+            ],
+            'every list value' => [
+                [$invalid],
+                ['L' => []],
+            ],
+            'some map values' => [
+                ['x' => $invalid, 'y' => 'b'],
+                ['M' => ['y' => ['S' => 'b']]],
+            ],
+            'every map value' => [
+                ['x' => $invalid],
+                ['M' => []],
+            ],
+            'non-sequential keys' => [
+                [1 => 'a', 2 => $invalid, 3 => 'c'],
+                ['M' => [1 => ['S' => 'a'], 3 => ['S' => 'c']]],
+            ],
+        ];
+    }
+
     public function testCanWrapLargeNumbersWithOption()
     {
         $m = new Marshaler(['wrap_numbers' => true]);
