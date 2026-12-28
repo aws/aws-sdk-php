@@ -1,0 +1,7 @@
+[
+    {
+        "type": "bugfix",
+        "category": "DynamoDb",
+        "description": "Removes the session ID from the warning raised when a session write or delete fails."
+    }
+]

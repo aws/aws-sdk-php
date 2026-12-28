@@ -178,6 +178,44 @@ class StandardSessionConnectionTest extends TestCase
         }
     }
 
+    public function testWriteWarningOmitsSessionId()
+    {
+        $message = $this->captureWarning(function ($connection) {
+            $connection->write('secret-session-id', '', true);
+        }, [$this->createMockAwsException('ERROR', DynamoDbException::class)]);
+
+        $this->assertStringStartsWith('Error writing session:', $message);
+        $this->assertStringNotContainsString('secret-session-id', $message);
+    }
+
+    public function testDeleteWarningOmitsSessionId()
+    {
+        $message = $this->captureWarning(function ($connection) {
+            $connection->delete('secret-session-id');
+        }, [$this->createMockAwsException('ERROR', DynamoDbException::class)]);
+
+        $this->assertStringStartsWith('Error deleting session:', $message);
+        $this->assertStringNotContainsString('secret-session-id', $message);
+    }
+
+    private function captureWarning(callable $action, array $results): string
+    {
+        $message = '';
+        set_error_handler(function ($errno, $errstr) use (&$message) {
+            $message = $errstr;
+            return true;
+        });
+        try {
+            $client = $this->getTestSdk()->createDynamoDb();
+            $this->addMockResults($client, $results);
+            $action(new StandardSessionConnection($client));
+        } finally {
+            restore_error_handler();
+        }
+
+        return $message;
+    }
+
     public function testDeleteReturnsBoolBasedOnSuccess()
     {
         $client = $this->getTestSdk()->createDynamoDb();
