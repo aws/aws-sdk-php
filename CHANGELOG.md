@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.416.0 - 2026-12-28
 
 * `Aws\` - Uses null coalescing assignment in place of isset() and null checks that set a default, and of assigning a variable its own coalesced value.
 * `Aws\DynamoDb` - Removes the session ID from the warning raised when a session write or delete fails.

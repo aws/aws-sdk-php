@@ -921,7 +921,7 @@ namespace Aws;
  */
 class Sdk
 {
-    const VERSION = '3.415.6';
+    const VERSION = '3.416.0';
 
     /** @var array Arguments for creating clients */
     private $args;
