@@ -62,7 +62,11 @@ class PostObjectV4
 
         // setup basic policy
         $policy = [
-            'expiration' => TimestampShape::format($expiration, 'iso8601'),
+            // Whole seconds only; any fractional part is dropped.
+            'expiration' => \gmdate(
+                'Y-m-d\TH:i:s\Z',
+                (int) TimestampShape::format($expiration, 'unixTimestamp')
+            ),
             'conditions' => $options,
         ];
 
