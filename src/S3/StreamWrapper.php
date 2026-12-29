@@ -94,6 +94,9 @@ class StreamWrapper
     /** @var string The opened protocol (e.g., "s3") */
     private $protocol = 's3';
 
+    /** @var bool Whether the upload may not replace an object */
+    private $mustBeNew = false;
+
     /** @var bool Keeps track of whether stream has been flushed since opening */
     private $isFlushed = false;
 
@@ -189,6 +192,11 @@ class StreamWrapper
         }
         $params = $this->getOptions(true);
         $params['Body'] = $this->body;
+        // A condition from the stream context stays as it is
+        $createOnly = $this->mustBeNew && !isset($params['IfNoneMatch']);
+        if ($createOnly) {
+            $params['IfNoneMatch'] = '*';
+        }
 
         // Attempt to guess the ContentType of the upload based on the
         // file extension of the key
@@ -199,8 +207,23 @@ class StreamWrapper
         }
 
         $this->clearCacheKey("{$this->protocol}://{$params['Bucket']}/{$params['Key']}");
-        return $this->boolCall(function () use ($params): bool {
-            return (bool) $this->getClient()->putObject($params);
+        return $this->boolCall(function () use ($params, $createOnly): bool {
+            try {
+                $this->getClient()->putObject($params);
+            } catch (S3Exception $e) {
+                // S3 on Outposts and some S3-compatible services refuse
+                // conditional uploads
+                if (!$createOnly || $e->getAwsErrorCode() !== 'NotImplemented') {
+                    throw $e;
+                }
+
+                unset($params['IfNoneMatch']);
+                $this->body->seek(0);
+                $this->getClient()->putObject($params);
+            }
+            $this->mustBeNew = false;
+
+            return true;
         });
     }
 
@@ -769,7 +792,10 @@ class StreamWrapper
                 throw $e;
             }
 
-            // The object does not exist, so use a simple write stream
+            // The object does not exist, so use a simple write stream. After
+            // AccessDenied it may exist, so the upload may only create it.
+            $this->mustBeNew = $e->getStatusCode() !== 404;
+
             return $this->openWriteStream();
         }
     }

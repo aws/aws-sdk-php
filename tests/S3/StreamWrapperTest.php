@@ -381,6 +381,110 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
+    /**
+     * Opens an append stream after a failed read and flushes it twice.
+     *
+     * @return array{0: bool[], 1: array<array{0: string, 1: string}>} Results
+     *     of the flushes, and If-None-Match header and body of each upload
+     */
+    private function flushTwiceAfterFailedRead(
+        int $status,
+        string $code,
+        array $uploads,
+        array $context = []
+    ): array {
+        $sent = [];
+        $this->client->getHandlerList()->appendSign(Middleware::tap(
+            function ($cmd, $request) use (&$sent): void {
+                if ($cmd->getName() === 'PutObject') {
+                    $sent[] = [
+                        $request->getHeaderLine('If-None-Match'),
+                        $request->getBody()->getContents(),
+                    ];
+                }
+            }
+        ));
+        $error = fn (int $status, string $code): \Closure =>
+            fn ($cmd, $r): S3Exception => new S3Exception($code, $cmd, [
+                'response' => new Psr7\Response($status),
+                'code' => $code,
+            ]);
+        $this->addMockResults($this->client, array_merge(
+            [$error($status, $code)],
+            array_map(
+                fn (?array $e) => $e ? $error(...$e) : new Result(),
+                $uploads
+            )
+        ));
+
+        set_error_handler(fn (): bool => true);
+        try {
+            $s = fopen('s3://bucket/key', 'a', false, stream_context_create(
+                ['s3' => $context]
+            ));
+            fwrite($s, 'one');
+            $results = [fflush($s)];
+            fwrite($s, 'two');
+            $results[] = fflush($s);
+            fclose($s);
+        } finally {
+            restore_error_handler();
+        }
+
+        return [$results, $sent];
+    }
+
+    #[DataProvider('appendAfterFailedReadProvider')]
+    public function testAppendAfterFailedReadOnlyCreatesTheObject(
+        array $read,
+        array $uploads,
+        array $results,
+        array $sent,
+        array $context = []
+    ) {
+        $this->assertSame(
+            [$results, $sent],
+            $this->flushTwiceAfterFailedRead(...$read, uploads: $uploads, context: $context)
+        );
+    }
+
+    public static function appendAfterFailedReadProvider(): array
+    {
+        $denied = [403, 'AccessDenied'];
+        $exists = [412, 'PreconditionFailed'];
+        // Services send this code with status 501 or 400
+        $refused = [501, 'NotImplemented'];
+
+        return [
+            // The second upload replaces the object of the first
+            'denied, object is missing' => [
+                $denied, [null, null], [true, true],
+                [['*', 'one'], ['', 'onetwo']],
+            ],
+            'denied, object exists' => [
+                $denied, [$exists, $exists], [false, false],
+                [['*', 'one'], ['*', 'onetwo']],
+            ],
+            'denied, service refuses the header' => [
+                $denied, [$refused, null, null], [true, true],
+                [['*', 'one'], ['', 'one'], ['', 'onetwo']],
+            ],
+            'denied, service refuses the header with status 400' => [
+                $denied, [[400, 'NotImplemented'], null, null], [true, true],
+                [['*', 'one'], ['', 'one'], ['', 'onetwo']],
+            ],
+            'denied, header from the context is refused' => [
+                $denied, [$refused, $refused], [false, false],
+                [['*', 'one'], ['*', 'onetwo']],
+                ['IfNoneMatch' => '*'],
+            ],
+            'not found' => [
+                [404, 'NoSuchKey'], [null, null], [true, true],
+                [['', 'one'], ['', 'onetwo']],
+            ],
+        ];
+    }
+
     public static function missingObjectErrorProvider(): array
     {
         return [
