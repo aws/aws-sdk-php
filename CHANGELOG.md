@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.416.1 - 2026-12-29
 
 * `Aws\` - Uses constructor property promotion for properties that are only assigned from a constructor parameter.
 * `Aws\` - Removes unused variables, including unused exception variables in catch blocks, and unused foreach keys.
