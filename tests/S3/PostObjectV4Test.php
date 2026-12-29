@@ -223,6 +223,86 @@ class PostObjectV4Test extends TestCase
         );
     }
 
+    public function testDefaultExpirationHasWholeSeconds()
+    {
+        $before = time();
+        $policy = $this->decodePolicy(
+            new PostObjectV4($this->client, 'foo', [])
+        );
+        $after = time();
+
+        $this->assertMatchesRegularExpression(
+            '/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/',
+            $policy['expiration']
+        );
+        $expires = strtotime($policy['expiration']);
+        $this->assertGreaterThanOrEqual($before + 3600, $expires);
+        $this->assertLessThanOrEqual($after + 3600, $expires);
+    }
+
+    #[DataProvider('expirationProvider')]
+    public function testWritesExpirationInWholeSeconds($expiration, $expected)
+    {
+        $policy = $this->decodePolicy(
+            new PostObjectV4($this->client, 'foo', [], [], $expiration)
+        );
+
+        $this->assertSame($expected, $policy['expiration']);
+    }
+
+    public static function expirationProvider(): array
+    {
+        return [
+            'int timestamp' => [1893553445, '2030-01-02T03:04:05Z'],
+            'float timestamp' => [1893553445.678901, '2030-01-02T03:04:05Z'],
+            'date string' => ['2030-01-02T03:04:05Z', '2030-01-02T03:04:05Z'],
+            'date string with fraction' => [
+                '2030-01-02T03:04:05.678901Z',
+                '2030-01-02T03:04:05Z',
+            ],
+            'DateTimeImmutable with microseconds' => [
+                new \DateTimeImmutable('2030-01-02 03:04:05.678901 UTC'),
+                '2030-01-02T03:04:05Z',
+            ],
+            'DateTime in another time zone' => [
+                new \DateTime('2030-01-02 04:04:05.5 +01:00'),
+                '2030-01-02T03:04:05Z',
+            ],
+            'invalid string' => ['not a date', '1970-01-01T00:00:00Z'],
+        ];
+    }
+
+    public function testWritesRelativeExpirationInWholeSeconds()
+    {
+        $before = time();
+        $policy = $this->decodePolicy(
+            new PostObjectV4($this->client, 'foo', [], [], '+20 seconds')
+        );
+        $after = time();
+
+        $this->assertMatchesRegularExpression(
+            '/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/',
+            $policy['expiration']
+        );
+        $expires = strtotime($policy['expiration']);
+        $this->assertGreaterThanOrEqual($before + 20, $expires);
+        $this->assertLessThanOrEqual($after + 20, $expires);
+    }
+
+    public function testRejectsUnsupportedExpirationType()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        new PostObjectV4($this->client, 'foo', [], [], []);
+    }
+
+    private function decodePolicy(PostObjectV4 $postObject): array
+    {
+        return json_decode(
+            base64_decode($postObject->getFormInputs()['Policy']),
+            true
+        );
+    }
+
     public function testClientAndBucketGetters()
     {
         $postObject = new PostObjectV4($this->client, 'foo', []);
