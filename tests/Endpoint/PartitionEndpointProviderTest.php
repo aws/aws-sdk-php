@@ -151,11 +151,6 @@ class PartitionEndpointProviderTest extends TestCase
         ];
     }
 
-    /**
-     * @param string $region
-     * @param string $service
-     * @param string $partition
-     */
     #[DataProvider('partitionRegionProvider')]
     public function testResolvesPartitionsByRegion(string $region, string $service, string $partition)
     {
