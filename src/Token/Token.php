@@ -9,10 +9,6 @@ use Aws\Identity\BearerTokenIdentity;
  */
 class Token extends BearerTokenIdentity implements TokenInterface, \Serializable
 {
-    protected $token;
-    protected $expires;
-    protected ?TokenSource $source;
-
     /**
      * Constructs a new basic token object, with the specified AWS
      * token
@@ -21,13 +17,10 @@ class Token extends BearerTokenIdentity implements TokenInterface, \Serializable
      * @param int    $expires UNIX timestamp for when the token expires
      */
     public function __construct(
-        $token,
-        $expires = null,
-        ?TokenSource $source = null
-    ){
-        $this->token = $token;
-        $this->expires = $expires;
-        $this->source = $source;
+        protected $token,
+        protected $expires = null,
+        protected ?TokenSource $source = null,
+    ) {
     }
 
     /**

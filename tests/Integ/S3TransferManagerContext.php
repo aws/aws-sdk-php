@@ -665,10 +665,8 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
         );
         $transferListener = new class((int)$partNumberFail) extends AbstractTransferListener {
             private int $partNumber;
-            private readonly int $partNumberFail;
 
-            public function __construct(int $partNumberFail) {
-                $this->partNumberFail = $partNumberFail;
+            public function __construct(private readonly int $partNumberFail) {
                 $this->partNumber = 0;
             }
 
