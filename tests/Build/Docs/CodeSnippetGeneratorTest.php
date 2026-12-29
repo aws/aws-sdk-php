@@ -14,9 +14,9 @@ class CodeSnippetGeneratorTest extends TestCase
     #[DataProvider('exampleProvider')]
     public function testCanBuildCodeExamples(
         Service $service,
-        $operation,
+        string $operation,
         array $input,
-        $expected,
+        string $expected,
         $isInput = true
     ) {
         if (PHP_OS_FAMILY === 'Windows') {

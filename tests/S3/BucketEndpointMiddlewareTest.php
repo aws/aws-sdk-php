@@ -152,7 +152,7 @@ class BucketEndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('keyContainsBucketNameProvider')]
-    public function testsHandlesDuplicatePathWithKeyContainsBucketName($key): void
+    public function testsHandlesDuplicatePathWithKeyContainsBucketName(string $key): void
     {
         $s3 = $this->getTestClient('s3', [
             'endpoint'        => 'http://domain.com/bucketname',

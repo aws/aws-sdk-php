@@ -17,7 +17,7 @@ class GetBucketLocationParserTest extends TestCase
 
     #[DataProvider('getTestCases')]
     public function testParsesLocationFromGetBucketLocationOperations(
-        $commandName, $responseBody, $expectedValue
+        string $commandName, string $responseBody, ?string $expectedValue
     ) {
         $parser = new GetBucketLocationParser(function (): Result {
             return new Result();

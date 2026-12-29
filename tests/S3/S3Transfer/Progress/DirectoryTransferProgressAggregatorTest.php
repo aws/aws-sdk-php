@@ -30,13 +30,13 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
 
         $aggregator->incrementTotals(500);
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(500, $snapshot->getTotalBytes());
-        $this->assertEquals(1, $snapshot->getTotalFiles());
+        $this->assertSame(500, $snapshot->getTotalBytes());
+        $this->assertSame(1, $snapshot->getTotalFiles());
 
         $aggregator->incrementTotals(300, 2);
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(800, $snapshot->getTotalBytes());
-        $this->assertEquals(3, $snapshot->getTotalFiles());
+        $this->assertSame(800, $snapshot->getTotalBytes());
+        $this->assertSame(3, $snapshot->getTotalFiles());
     }
 
     public function testBytesTransferredAggregatesProgress(): void
@@ -51,8 +51,8 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(100, $snapshot->getTransferredBytes());
-        $this->assertEquals(0, $snapshot->getTransferredFiles());
+        $this->assertSame(100, $snapshot->getTransferredBytes());
+        $this->assertSame(0, $snapshot->getTransferredFiles());
 
         // First object: 300 bytes (delta = 200)
         $aggregator->bytesTransferred([
@@ -62,7 +62,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(300, $snapshot->getTransferredBytes());
+        $this->assertSame(300, $snapshot->getTransferredBytes());
 
         // Second object: 200 bytes
         $aggregator->bytesTransferred([
@@ -72,7 +72,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(500, $snapshot->getTransferredBytes());
+        $this->assertSame(500, $snapshot->getTransferredBytes());
     }
 
     public function testBytesTransferredReturnsTrueAlways(): void
@@ -118,8 +118,8 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(500, $snapshot->getTransferredBytes());
-        $this->assertEquals(1, $snapshot->getTransferredFiles());
+        $this->assertSame(500, $snapshot->getTransferredBytes());
+        $this->assertSame(1, $snapshot->getTransferredFiles());
 
         $aggregator->transferComplete([
             AbstractTransferListener::PROGRESS_SNAPSHOT_KEY =>
@@ -128,8 +128,8 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(1000, $snapshot->getTransferredBytes());
-        $this->assertEquals(2, $snapshot->getTransferredFiles());
+        $this->assertSame(1000, $snapshot->getTransferredBytes());
+        $this->assertSame(2, $snapshot->getTransferredFiles());
     }
 
     public function testTransferCompleteIsIdempotentForSameObject(): void
@@ -213,7 +213,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
 
         $this->assertTrue($initiated);
         $this->assertInstanceOf(DirectoryTransferProgressSnapshot::class, $capturedSnapshot);
-        $this->assertEquals(100, $capturedSnapshot->getTotalBytes());
+        $this->assertSame(100, $capturedSnapshot->getTotalBytes());
     }
 
     public function testNotifyDirectoryCompleteForwardsToListeners(): void
@@ -331,7 +331,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $this->assertInstanceOf(DirectoryTransferProgressSnapshot::class, $capturedSnapshot);
-        $this->assertEquals(100, $capturedSnapshot->getTransferredBytes());
+        $this->assertSame(100, $capturedSnapshot->getTransferredBytes());
     }
 
     public function testMultipleObjectProgressAggregation(): void
@@ -358,10 +358,10 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(1000, $snapshot->getTotalBytes());
-        $this->assertEquals(3, $snapshot->getTotalFiles());
-        $this->assertEquals(400, $snapshot->getTransferredBytes());
-        $this->assertEquals(0, $snapshot->getTransferredFiles());
+        $this->assertSame(1000, $snapshot->getTotalBytes());
+        $this->assertSame(3, $snapshot->getTotalFiles());
+        $this->assertSame(400, $snapshot->getTransferredBytes());
+        $this->assertSame(0, $snapshot->getTransferredFiles());
 
         // Complete objects
         $aggregator->transferComplete([
@@ -383,8 +383,8 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         ]);
 
         $snapshot = $aggregator->getSnapshot();
-        $this->assertEquals(850, $snapshot->getTransferredBytes());
-        $this->assertEquals(3, $snapshot->getTransferredFiles());
+        $this->assertSame(850, $snapshot->getTransferredBytes());
+        $this->assertSame(3, $snapshot->getTransferredFiles());
     }
 
     private function createAggregator(

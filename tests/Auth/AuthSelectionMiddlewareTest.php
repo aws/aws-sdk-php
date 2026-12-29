@@ -25,9 +25,9 @@ class AuthSelectionMiddlewareTest extends TestCase
 {
     #[DataProvider('resolvesAuthSchemeWithoutCRTProvider')]
     public function testResolvesAuthSchemeWithoutCRT(
-        $serviceAuth,
-        $operationAuth,
-        $expected,
+        array $serviceAuth,
+        array $operationAuth,
+        string $expected,
         $unsignedPayload = null
     )
     {
@@ -93,9 +93,9 @@ class AuthSelectionMiddlewareTest extends TestCase
 
     #[DataProvider('resolvesAuthSchemeWithCRTProvider')]
     public function testResolvesAuthSchemeWithCRT(
-        $serviceAuth,
-        $operationAuth,
-        $expected,
+        array $serviceAuth,
+        array $operationAuth,
+        string $expected,
         $unsignedPayload = null
     )
     {
@@ -155,10 +155,10 @@ class AuthSelectionMiddlewareTest extends TestCase
 
     #[DataProvider('resolvesBearerAuthSchemeProvider')]
     public function testResolvesBearerAuthScheme(
-        $serviceAuth,
-        $operationAuth,
+        array $serviceAuth,
+        array $operationAuth,
         $identity,
-        $expected
+        string $expected
     ){
         // Normalize token provider
         $tokenProvider = $identity === null

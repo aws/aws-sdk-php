@@ -20,7 +20,7 @@ class ValidateResponseChecksumParserTest extends TestCase
 
     #[DataProvider('getChosenChecksumCases')]
     public function testValidatesChoosesRightChecksum(
-        $responseAlgorithms, $checksumHeadersReturned, $expectedChecksum
+        array $responseAlgorithms, array $checksumHeadersReturned, ?string $expectedChecksum
     ) {
         $s3 = $this->getTestClient(
             's3',

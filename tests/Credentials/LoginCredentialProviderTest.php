@@ -705,7 +705,7 @@ EOT;
             ['credentials' => false, 'signature_version' => 'dpop']
         );
         $this->addMockResults($mockClient, [
-            new AwsException('Network error', $this->createMock(CommandInterface::class))
+            new AwsException('Network error', $this->createStub(CommandInterface::class))
         ]);
 
         $loginProvider = new LoginCredentialProvider('default', 'us-west-2');
@@ -764,7 +764,7 @@ EOT;
         
         $exception = new SigninException(
             'Token expired',
-            $this->createMock(CommandInterface::class),
+            $this->createStub(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'token_expired']
@@ -809,7 +809,7 @@ EOT;
         
         $exception = new SigninException(
             'User credentials changed',
-            $this->createMock(CommandInterface::class),
+            $this->createStub(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'user_credentials_changed']
@@ -856,7 +856,7 @@ EOT;
 
         $exception = new SigninException(
             'Insufficient permissions',
-            $this->createMock(CommandInterface::class),
+            $this->createStub(CommandInterface::class),
             [
                 'code' => 'AccessDeniedException',
                 'body' => ['error' => 'insufficient_permissions']
@@ -903,7 +903,7 @@ EOT;
 
         $exception = new SigninException(
             'Validation error',
-            $this->createMock(CommandInterface::class),
+            $this->createStub(CommandInterface::class),
             ['code' => 'ValidationException']
         );
 
@@ -944,7 +944,7 @@ EOT;
         
         $exception = new SigninException(
             'Some other error',
-            $this->createMock(CommandInterface::class),
+            $this->createStub(CommandInterface::class),
             [
                 'code' => 'SomeOtherError',
                 'body' => []

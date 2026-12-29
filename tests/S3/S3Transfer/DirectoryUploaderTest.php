@@ -559,8 +559,8 @@ final class DirectoryUploaderTest extends TestCase
 
         $uploader->promise()->wait();
         $this->assertInstanceOf(DirectoryTransferProgressSnapshot::class, $lastSnapshot);
-        $this->assertEquals(300, $lastSnapshot->getTotalBytes());
-        $this->assertEquals(2, $lastSnapshot->getTotalFiles());
+        $this->assertSame(300, $lastSnapshot->getTotalBytes());
+        $this->assertSame(2, $lastSnapshot->getTotalFiles());
     }
 
     private function createS3ClientMock(): S3ClientInterface

@@ -105,7 +105,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
             'http_handler' => function (): RejectedPromise {
                 return new RejectedPromise([
                     'connection_error' => false,
-                    'exception' => $this->createMock(AwsException::class),
+                    'exception' => $this->createStub(AwsException::class),
                     'result' => null,
                 ]);
             }
