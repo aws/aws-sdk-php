@@ -35,7 +35,7 @@ trait PhpFileLinterTrait
      */
     private function commandLineLint($path)
     {
-        list($output, $exitCode) = [[], 1];
+        [$output, $exitCode] = [[], 1];
         exec("php -l $path", $output, $exitCode);
 
         return 0 === $exitCode;

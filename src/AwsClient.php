@@ -244,7 +244,7 @@ class AwsClient implements AwsClientInterface
      */
     public function __construct(array $args)
     {
-        list($service, $exceptionClass) = $this->parseClass();
+        [$service, $exceptionClass] = $this->parseClass();
         $args['service'] ??= manifest($service)['endpoint'];
         $args['exception_class'] ??= $exceptionClass;
         $this->handlerList = new HandlerList();

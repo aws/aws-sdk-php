@@ -63,7 +63,7 @@ class MultipartUploader extends AbstractUploader
             }
             // Mark all the parts returned by ListParts as uploaded.
             foreach ($result['Parts'] as $part) {
-                list($rangeIndex, $rangeSize) = self::parseRange(
+                [$rangeIndex, $rangeSize] = self::parseRange(
                     $part['RangeInBytes'],
                     $state->getPartSize()
                 );
@@ -194,7 +194,7 @@ class MultipartUploader extends AbstractUploader
 
     protected function handleResult(CommandInterface $command, ResultInterface $result)
     {
-        list($rangeIndex, $rangeSize) = $this->parseRange(
+        [$rangeIndex, $rangeSize] = $this->parseRange(
             $command['range'],
             $this->state->getPartSize()
         );
@@ -273,7 +273,7 @@ class MultipartUploader extends AbstractUploader
         }
 
         // Split that range into it's parts.
-        list($firstByte, $lastByte) = explode('-', $range);
+        [$firstByte, $lastByte] = explode('-', $range);
 
         // Calculate and return range index and range size
         return [

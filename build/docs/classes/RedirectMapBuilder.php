@@ -33,7 +33,7 @@ class RedirectMapBuilder
         foreach ($this->gatherServiceVersions() as $name => $data) {
             $ns = $data['namespace'];
             $version = $data['versions']['latest'];
-            list($api, $docModel) = call_user_func(
+            [$api, $docModel] = call_user_func(
                 "Aws\\{$ns}\\{$ns}Client::applyDocFilters",
                 ApiProvider::resolve($this->apiProvider, 'api', $name, $version),
                 ApiProvider::resolve($this->apiProvider, 'docs', $name, $version)

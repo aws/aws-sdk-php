@@ -96,7 +96,7 @@ trait EncryptionTrait
 
         $cek = $provider->generateCek($cipherOptions['KeySize']);
 
-        list($encryptingStream, $aesName) = $this->getEncryptingStream(
+        [$encryptingStream, $aesName] = $this->getEncryptingStream(
             $plaintext,
             $cek,
             $cipherOptions

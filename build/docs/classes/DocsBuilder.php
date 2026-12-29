@@ -104,7 +104,7 @@ class DocsBuilder
             unset($data['versions']['latest']);
             $ns = $data['namespace'];
             foreach ($data['versions'] as $alias => $version) {
-                list($api, $docModel) = call_user_func(
+                [$api, $docModel] = call_user_func(
                     "Aws\\{$ns}\\{$ns}Client::applyDocFilters",
                     ApiProvider::resolve($this->apiProvider, 'api', $name, $version),
                     ApiProvider::resolve($this->apiProvider, 'docs', $name, $version)

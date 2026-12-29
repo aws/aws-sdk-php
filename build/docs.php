@@ -40,7 +40,7 @@ foreach ($sourceDirs as $dir) {
 
 $issueLoggingEnabled = isset(getopt(
     '',
-    array('issue-logging-enabled::')
+    ['issue-logging-enabled::']
 )['issue-logging-enabled']);
 
 // Generate API docs

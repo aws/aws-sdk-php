@@ -35,10 +35,10 @@ class NonSeekableStreamDecodingEventStreamIterator extends DecodingEventStreamIt
         $event = [];
         $this->hashContext = hash_init('crc32b');
         $prelude = $this->parsePrelude()[0];
-        list(
+        [
             $event[self::HEADERS],
             $numBytes
-        ) = $this->parseHeaders($prelude[self::LENGTH_HEADERS]);
+        ] = $this->parseHeaders($prelude[self::LENGTH_HEADERS]);
         $event[self::PAYLOAD] = Psr7\Utils::streamFor(
             $this->readAndHashBytes(
                 $prelude[self::LENGTH_TOTAL] - self::BYTES_PRELUDE
