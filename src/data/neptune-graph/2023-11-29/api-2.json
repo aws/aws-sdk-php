@@ -857,7 +857,10 @@
     },
     "CreateGraphInput":{
       "type":"structure",
-      "required":["graphName"],
+      "required":[
+        "graphName",
+        "computeConfiguration"
+      ],
       "members":{
         "graphName":{"shape":"GraphName"},
         "tags":{"shape":"TagMap"},
@@ -880,7 +883,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -1032,7 +1036,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -1378,7 +1383,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -1640,7 +1646,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -2140,7 +2147,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -2182,7 +2190,8 @@
       "type":"structure",
       "required":[
         "snapshotIdentifier",
-        "graphName"
+        "graphName",
+        "computeConfiguration"
       ],
       "members":{
         "snapshotIdentifier":{
@@ -2209,7 +2218,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -2358,7 +2368,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -2441,7 +2452,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},
@@ -2609,7 +2621,8 @@
           "deprecatedSince":"2026-11-25"
         },
         "computeConfiguration":{"shape":"ComputeConfiguration"},
-        "deletionProtection":{"shape":"Boolean"}
+        "deletionProtection":{"shape":"Boolean"},
+        "replicaCount":{"shape":"ReplicaCount"}
       }
     },
     "UpdateGraphOutput":{
@@ -2617,7 +2630,8 @@
       "required":[
         "id",
         "name",
-        "arn"
+        "arn",
+        "computeConfiguration"
       ],
       "members":{
         "id":{"shape":"GraphId"},

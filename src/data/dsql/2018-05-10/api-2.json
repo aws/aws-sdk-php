@@ -1343,7 +1343,8 @@
         },
         "multiRegionProperties":{"shape":"MultiRegionProperties"},
         "recoveryPeriodInDays":{"shape":"RecoveryPeriodInDays"},
-        "metricGroups":{"shape":"MetricGroupRequestList"}
+        "metricGroups":{"shape":"MetricGroupRequestList"},
+        "versions":{"shape":"VersionEntryRequestList"}
       }
     },
     "UpdateClusterOutput":{
@@ -1412,6 +1413,21 @@
         "CANCEL",
         "DECOMMISSION"
       ]
+    },
+    "VersionEntryRequest":{
+      "type":"structure",
+      "required":[
+        "version",
+        "action"
+      ],
+      "members":{
+        "version":{"shape":"MvrVersion"},
+        "action":{"shape":"VersionAction"}
+      }
+    },
+    "VersionEntryRequestList":{
+      "type":"list",
+      "member":{"shape":"VersionEntryRequest"}
     },
     "VersionEntryResponse":{
       "type":"structure",

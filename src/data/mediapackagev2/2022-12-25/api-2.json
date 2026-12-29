@@ -2702,6 +2702,13 @@
       "min":1,
       "pattern":"[\\S]+"
     },
+    "SampleAesAudioSetupInformationTag":{
+      "type":"string",
+      "enum":[
+        "SEPARATE",
+        "COMBINED_WITH_TIMESTAMP"
+      ]
+    },
     "Scte":{
       "type":"structure",
       "members":{
@@ -2779,7 +2786,8 @@
         "TsIncludeDvbSubtitles":{"shape":"Boolean"},
         "Scte":{"shape":"Scte"},
         "Encryption":{"shape":"Encryption"},
-        "OutputTimestampMode":{"shape":"OutputTimestampMode"}
+        "OutputTimestampMode":{"shape":"OutputTimestampMode"},
+        "TsId3Configuration":{"shape":"TsId3Configuration"}
       }
     },
     "SegmentSegmentDurationSecondsInteger":{
@@ -2928,6 +2936,12 @@
         "AES_128",
         "SAMPLE_AES"
       ]
+    },
+    "TsId3Configuration":{
+      "type":"structure",
+      "members":{
+        "SampleAesAudioSetupInformationTag":{"shape":"SampleAesAudioSetupInformationTag"}
+      }
     },
     "UntagResourceRequest":{
       "type":"structure",
@@ -3293,7 +3307,9 @@
         "MULTIVIEW_FILTER_SOURCE_NOT_AVAILABLE",
         "MULTIVIEW_FILTER_SOURCE_COUNT_MISMATCH",
         "MULTIVIEW_SOURCE_CHANNEL_LIMIT_EXCEEDED",
-        "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED"
+        "MULTIVIEW_TS_USE_AUDIO_RENDITION_GROUP_DISABLED",
+        "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE",
+        "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE"
       ]
     }
   }

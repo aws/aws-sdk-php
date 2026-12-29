@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## next release
+
+* `Aws\` - Uses constructor property promotion for properties that are only assigned from a constructor parameter.
+* `Aws\` - Removes unused variables, including unused exception variables in catch blocks, and unused foreach keys.
+* `Aws\` - Uses first-class callable syntax in place of string and array callables.
+* `Aws\DynamoDb` - Fixes the DynamoDB `Marshaler` so that values dropped by the `ignore_invalid` option no longer cause a list to be marshaled as a map, or a map to be marshaled as a list.
+* `Aws\S3` - Write S3 POST policy expiration with whole-second precision.
+* `Aws\` - Marks private properties that are assigned only in the constructor as readonly, and final classes with only such properties as readonly classes.
+* `Aws\BedrockAgentCore` - Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI.
+* `Aws\DSQL` - Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster
+* `Aws\BedrockAgentCoreControl` - Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions.
+* `Aws\Connect` - Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants.
+* `Aws\NeptuneGraph` - Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions.
+* `Aws\MediaPackageV2` - This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments
+* `Aws\mgn` - AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in.
+
 ## 3.416.0 - 2026-12-28
 
 * `Aws\` - Uses null coalescing assignment in place of isset() and null checks that set a default, and of assigning a variable its own coalesced value.

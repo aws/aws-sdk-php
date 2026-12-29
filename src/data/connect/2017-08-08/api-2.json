@@ -7423,6 +7423,18 @@
       "max":100,
       "min":1
     },
+    "AggregateReduction":{
+      "type":"structure",
+      "required":["Aggregates"],
+      "members":{
+        "Aggregates":{"shape":"EventAggregateList"}
+      }
+    },
+    "AggregateStat":{
+      "type":"string",
+      "max":50,
+      "min":1
+    },
     "AiAgentId":{
       "type":"string",
       "max":128,
@@ -11667,6 +11679,8 @@
         "MetricCalculation":{"shape":"MetricCalculation"},
         "Unit":{"shape":"MetricUnit"},
         "Status":{"shape":"MetricStatus"},
+        "RelatedEventSources":{"shape":"RelatedEventSourceList"},
+        "PrimaryEventSource":{"shape":"PrimaryEventSource"},
         "ClientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
@@ -17408,6 +17422,30 @@
       },
       "union":true
     },
+    "EventAggregate":{
+      "type":"structure",
+      "required":[
+        "MetricName",
+        "Alias",
+        "Stat"
+      ],
+      "members":{
+        "MetricName":{"shape":"EventAttributeName"},
+        "Alias":{"shape":"ComponentAlias"},
+        "Stat":{"shape":"AggregateStat"}
+      }
+    },
+    "EventAggregateList":{
+      "type":"list",
+      "member":{"shape":"EventAggregate"},
+      "max":5,
+      "min":1
+    },
+    "EventAttributeName":{
+      "type":"string",
+      "max":255,
+      "min":1
+    },
     "EventBridgeActionDefinition":{
       "type":"structure",
       "required":["Name"],
@@ -17419,6 +17457,13 @@
       "type":"string",
       "max":100,
       "min":1
+    },
+    "EventPosition":{
+      "type":"string",
+      "enum":[
+        "FIRST",
+        "LAST"
+      ]
     },
     "EventSourceName":{
       "type":"string",
@@ -18208,8 +18253,6 @@
       "type":"structure",
       "required":[
         "ResourceArn",
-        "StartTime",
-        "EndTime",
         "Filters",
         "Metrics"
       ],
@@ -18217,6 +18260,7 @@
         "ResourceArn":{"shape":"ARN"},
         "StartTime":{"shape":"Timestamp"},
         "EndTime":{"shape":"Timestamp"},
+        "SnapshotTimes":{"shape":"SnapshotTimesList"},
         "Interval":{"shape":"IntervalDetails"},
         "Filters":{"shape":"FiltersV2List"},
         "Groupings":{"shape":"GroupingsV2"},
@@ -22272,6 +22316,7 @@
         "SupportsPreaggregateCalculation":{"shape":"SupportsPreaggregateCalculation"},
         "SupportsCustomCalculation":{"shape":"SupportsCustomCalculation"},
         "PrimaryEventSource":{"shape":"PrimaryEventSource"},
+        "RelatedEventSources":{"shape":"RelatedEventSourceList"},
         "PrimaryEventSourceEffectiveTimestampType":{"shape":"PrimaryEventSourceEffectiveTimestampType"},
         "CreatedTime":{"shape":"Timestamp"},
         "CreatedUser":{"shape":"CreatedByInfo"},
@@ -22407,9 +22452,17 @@
       "min":1
     },
     "MetricNameV2":{"type":"string"},
+    "MetricResultType":{
+      "type":"string",
+      "enum":[
+        "INTERVAL",
+        "SNAPSHOT"
+      ]
+    },
     "MetricResultV2":{
       "type":"structure",
       "members":{
+        "MetricResultType":{"shape":"MetricResultType"},
         "Dimensions":{"shape":"DimensionsV2Map"},
         "MetricInterval":{"shape":"MetricInterval"},
         "Collections":{"shape":"MetricDataCollectionsV2"}
@@ -22429,7 +22482,8 @@
         "OrConditions":{"shape":"MetricSearchConditionList"},
         "AndConditions":{"shape":"MetricSearchConditionList"},
         "StringCondition":{"shape":"StringCondition"},
-        "BooleanCondition":{"shape":"BooleanCondition"}
+        "BooleanCondition":{"shape":"BooleanCondition"},
+        "DateTimeCondition":{"shape":"DateTimeCondition"}
       }
     },
     "MetricSearchFilter":{
@@ -25136,6 +25190,74 @@
         "FROM_SEGMENT"
       ]
     },
+    "RelatedEventSource":{
+      "type":"structure",
+      "required":[
+        "Alias",
+        "Relationship"
+      ],
+      "members":{
+        "Alias":{"shape":"ComponentAlias"},
+        "ParentAlias":{"shape":"ComponentAlias"},
+        "Relationship":{"shape":"RelationshipName"},
+        "RelationshipCardinality":{"shape":"RelationshipCardinality"},
+        "Conditions":{"shape":"RelatedEventSourceConditionList"},
+        "RelationshipCardinalityReduction":{"shape":"RelationshipCardinalityReduction"}
+      }
+    },
+    "RelatedEventSourceAttributeCondition":{
+      "type":"structure",
+      "members":{
+        "NumberCondition":{"shape":"MetricFilterNumberCondition"},
+        "StringCondition":{"shape":"MetricFilterStringCondition"},
+        "BooleanCondition":{"shape":"MetricFilterBooleanCondition"}
+      },
+      "union":true
+    },
+    "RelatedEventSourceCondition":{
+      "type":"structure",
+      "required":[
+        "Attribute",
+        "Condition"
+      ],
+      "members":{
+        "Attribute":{"shape":"EventAttributeName"},
+        "Condition":{"shape":"RelatedEventSourceAttributeCondition"}
+      }
+    },
+    "RelatedEventSourceConditionList":{
+      "type":"list",
+      "member":{"shape":"RelatedEventSourceCondition"},
+      "max":5,
+      "min":0
+    },
+    "RelatedEventSourceList":{
+      "type":"list",
+      "member":{"shape":"RelatedEventSource"},
+      "max":3,
+      "min":0
+    },
+    "RelationshipCardinality":{
+      "type":"string",
+      "enum":[
+        "TO_ONE",
+        "TO_MANY"
+      ]
+    },
+    "RelationshipCardinalityReduction":{
+      "type":"structure",
+      "members":{
+        "SingleEventSelection":{"shape":"SingleEventSelection"},
+        "AggregateReduction":{"shape":"AggregateReduction"}
+      },
+      "union":true
+    },
+    "RelationshipName":{
+      "type":"string",
+      "max":255,
+      "min":1,
+      "pattern":"^\\w+\\.\\w+$"
+    },
     "ReleasePhoneNumberRequest":{
       "type":"structure",
       "required":["PhoneNumberId"],
@@ -27154,6 +27276,14 @@
       "type":"list",
       "member":{"shape":"SignInDistribution"}
     },
+    "SingleEventSelection":{
+      "type":"structure",
+      "required":["SelectedPosition"],
+      "members":{
+        "SelectedPosition":{"shape":"EventPosition"},
+        "PositionAttribute":{"shape":"EventAttributeName"}
+      }
+    },
     "SingleSelectOptions":{
       "type":"list",
       "member":{"shape":"TaskTemplateSingleSelectOption"}
@@ -27214,6 +27344,12 @@
       "max":63,
       "min":0,
       "pattern":"^$|^[\\\\p{L}\\\\p{Z}\\\\p{N}\\\\-_.:=@'|]{3,}$"
+    },
+    "SnapshotTimesList":{
+      "type":"list",
+      "member":{"shape":"Timestamp"},
+      "max":100,
+      "min":1
     },
     "SnapshotVersion":{"type":"string"},
     "Sort":{
@@ -29817,7 +29953,9 @@
         },
         "MetricCalculation":{"shape":"MetricCalculation"},
         "Unit":{"shape":"MetricUnit"},
-        "PositiveTrendIndicator":{"shape":"TrendIndicator"}
+        "PositiveTrendIndicator":{"shape":"TrendIndicator"},
+        "RelatedEventSources":{"shape":"RelatedEventSourceList"},
+        "PrimaryEventSource":{"shape":"PrimaryEventSource"}
       }
     },
     "UpdateMetricContentResponse":{

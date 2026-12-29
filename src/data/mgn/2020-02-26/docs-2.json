@@ -400,6 +400,12 @@
         "SecurityGroupAssociations$vmUUIDs": "<p>The UUIDs of the source machines associated with the security group.</p>"
       }
     },
+    "AvailabilityZoneID": {
+      "base": null,
+      "refs": {
+        "SubnetConfiguration$availabilityZoneID": "<p>The ID of the subnet's Availability Zone.</p>"
+      }
+    },
     "BandwidthThrottling": {
       "base": null,
       "refs": {
@@ -3272,6 +3278,12 @@
         "DataReplicationInfo$replicatorId": "<p>Replication server instance ID.</p>"
       }
     },
+    "ResourceConfiguration": {
+      "base": "<p>Details of the AWS resource that a mapper segment construct represents.</p>",
+      "refs": {
+        "NetworkMigrationMapperSegmentConstruct$resourceConfiguration": "<p>Details of the AWS resource that the construct represents.</p>"
+      }
+    },
     "ResourceNotFoundException": {
       "base": "<p>Resource not found exception.</p>",
       "refs": {}
@@ -3925,6 +3937,12 @@
       "base": null,
       "refs": {
         "NetworkMigrationAnalysisResult$analysisResult": "<p>The detailed analysis findings and recommendations.</p>"
+      }
+    },
+    "SubnetConfiguration": {
+      "base": "<p>Details of a subnet construct.</p>",
+      "refs": {
+        "ResourceConfiguration$subnet": "<p>Details of the subnet, if the construct is a subnet.</p>"
       }
     },
     "SubnetID": {

@@ -2776,12 +2776,20 @@
       ],
       "members":{
         "userIdentifier":{"shape":"UserIdentifier"},
-        "sessionUri":{"shape":"RequestUri"}
+        "sessionUri":{"shape":"RequestUri"},
+        "completionCode":{"shape":"CompletionCode"}
       }
     },
     "CompleteResourceTokenAuthResponse":{
       "type":"structure",
       "members":{}
+    },
+    "CompletionCode":{
+      "type":"string",
+      "max":128,
+      "min":0,
+      "pattern":"[A-Za-z0-9_-]+",
+      "sensitive":true
     },
     "ConfidenceInterval":{
       "type":"structure",

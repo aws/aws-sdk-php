@@ -134,6 +134,7 @@ use Aws\AwsClient;
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, multiRegionEnabled?: bool, ...},
  *     recoveryPeriodInDays?: int,
  *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
+ *     versions?: list<array{version?: string, action?: 'ALLOW'|'CANCEL'|'DECOMMISSION'|'DEFAULT'|'DRAIN', ...}>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateClusterAsync(array $args = [])
@@ -145,6 +146,7 @@ use Aws\AwsClient;
  *     multiRegionProperties?: array{witnessRegion?: string, clusters?: list<string>, multiRegionEnabled?: bool, ...},
  *     recoveryPeriodInDays?: int,
  *     metricGroups?: list<array{metricGroup?: 'STATEMENT_STATISTICS', ...}>,
+ *     versions?: list<array{version?: string, action?: 'ALLOW'|'CANCEL'|'DECOMMISSION'|'DEFAULT'|'DRAIN', ...}>,
  *     ...,
  * } $args = [])
  */

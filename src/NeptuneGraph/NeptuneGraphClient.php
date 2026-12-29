@@ -328,6 +328,7 @@ use Aws\AwsClient;
  *     provisionedMemory?: int,
  *     computeConfiguration?: array{provisionedGraph?: array{memory?: int, ...}, graphSession?: array{minMemory?: int, ...}, ...},
  *     deletionProtection?: bool,
+ *     replicaCount?: int,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise updateGraphAsync(array $args = [])
@@ -337,6 +338,7 @@ use Aws\AwsClient;
  *     provisionedMemory?: int,
  *     computeConfiguration?: array{provisionedGraph?: array{memory?: int, ...}, graphSession?: array{minMemory?: int, ...}, ...},
  *     deletionProtection?: bool,
+ *     replicaCount?: int,
  *     ...,
  * } $args = [])
  */

@@ -132,9 +132,19 @@ use Aws\AwsClient;
  *     ...,
  * } $args = [])
  * @method \Aws\Result completeResourceTokenAuth(array $args = [])
- * @phpstan-method \Aws\Result completeResourceTokenAuth(array{userIdentifier?: array{userToken?: string, userId?: string, ...}, sessionUri?: string, ...} $args = [])
+ * @phpstan-method \Aws\Result completeResourceTokenAuth(array{
+ *     userIdentifier?: array{userToken?: string, userId?: string, ...},
+ *     sessionUri?: string,
+ *     completionCode?: string,
+ *     ...,
+ * } $args = [])
  * @method \GuzzleHttp\Promise\Promise completeResourceTokenAuthAsync(array $args = [])
- * @phpstan-method \GuzzleHttp\Promise\Promise completeResourceTokenAuthAsync(array{userIdentifier?: array{userToken?: string, userId?: string, ...}, sessionUri?: string, ...} $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise completeResourceTokenAuthAsync(array{
+ *     userIdentifier?: array{userToken?: string, userId?: string, ...},
+ *     sessionUri?: string,
+ *     completionCode?: string,
+ *     ...,
+ * } $args = [])
  * @method \Aws\Result createABTest(array $args = [])
  * @phpstan-method \Aws\Result createABTest(array{
  *     name?: string,

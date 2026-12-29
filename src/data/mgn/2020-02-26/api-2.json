@@ -1931,6 +1931,12 @@
       "max":100,
       "min":0
     },
+    "AvailabilityZoneID":{
+      "type":"string",
+      "max":32,
+      "min":1,
+      "pattern":"[a-z]+[0-9](-[a-z0-9]+)*-(az|wlz)[0-9]+"
+    },
     "BandwidthThrottling":{
       "type":"long",
       "max":10000,
@@ -4826,7 +4832,8 @@
         "updatedAt":{"shape":"Timestamp"},
         "properties":{"shape":"ConstructProperties"},
         "enrichedProperties":{"shape":"EnrichedProperties"},
-        "configuration":{"shape":"OperationConfigurationUnion"}
+        "configuration":{"shape":"OperationConfigurationUnion"},
+        "resourceConfiguration":{"shape":"ResourceConfiguration"}
       }
     },
     "NetworkMigrationMapperSegmentConstructType":{
@@ -5404,6 +5411,12 @@
       "max":19,
       "min":19,
       "pattern":"i-[0-9a-zA-Z]{17}"
+    },
+    "ResourceConfiguration":{
+      "type":"structure",
+      "members":{
+        "subnet":{"shape":"SubnetConfiguration"}
+      }
     },
     "ResourceNotFoundException":{
       "type":"structure",
@@ -6186,6 +6199,12 @@
       "min":1
     },
     "String":{"type":"string"},
+    "SubnetConfiguration":{
+      "type":"structure",
+      "members":{
+        "availabilityZoneID":{"shape":"AvailabilityZoneID"}
+      }
+    },
     "SubnetID":{
       "type":"string",
       "max":255,

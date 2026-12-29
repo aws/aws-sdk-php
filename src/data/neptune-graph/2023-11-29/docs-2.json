@@ -942,6 +942,7 @@
         "RestoreGraphFromSnapshotOutput$replicaCount": "<p>The number of replicas for the graph.</p>",
         "StartGraphOutput$replicaCount": "<p>The number of replicas for the graph.</p>",
         "StopGraphOutput$replicaCount": "<p>The number of replicas for the graph.</p>",
+        "UpdateGraphInput$replicaCount": "<p>The number of replicas to run for the graph in other Availability Zones. For example, set this to <code>2</code> to run two replicas alongside the primary.</p> <important> <p>Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.</p> </important>",
         "UpdateGraphOutput$replicaCount": "<p>The number of replicas for the graph.</p>"
       }
     },

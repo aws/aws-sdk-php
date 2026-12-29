@@ -12899,7 +12899,8 @@
       ],
       "members":{
         "lambdaArn":{"shape":"LambdaFunctionArn"},
-        "toolSchema":{"shape":"ToolSchema"}
+        "toolSchema":{"shape":"ToolSchema"},
+        "propagatedHeadersEncoding":{"shape":"PropagatedHeadersEncoding"}
       }
     },
     "McpServerTargetConfiguration":{
@@ -14618,6 +14619,13 @@
       "max":30000,
       "min":1,
       "sensitive":true
+    },
+    "PropagatedHeadersEncoding":{
+      "type":"string",
+      "enum":[
+        "JSON_NESTED",
+        "JSON_STRING"
+      ]
     },
     "ProtocolConfiguration":{
       "type":"structure",
