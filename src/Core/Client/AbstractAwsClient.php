@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Aws\Core\Client;
 
 use Aws\Core\Checksum\FlexibleChecksumPlugin;
+use Aws\Core\RecursionDetection\RecursionDetectionPlugin;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Core\UserAgent\UserAgentPlugin;
 use Aws\Core\UserAgent\WaiterFeaturePlugin;
@@ -29,7 +30,7 @@ use Smithy\Core\Shape\OperationInterface;
  *  - Requires an {@see AbstractAwsClientConfig} at construction time.
  *  - Installs the AWS plugin pipeline: client config resolution, flexible
  *    checksums when the service supports them, service default plugins,
- *    standard retry and user agent.
+ *    standard retry, Lambda recursion detection and user agent.
  *  - Marks waiter polls with the WAITER metric.
  *  - Narrows the return type of {@see getConfig()} so callers get the
  *    AWS-specific fields without casting.
@@ -53,6 +54,7 @@ abstract class AbstractAwsClient extends AbstractClient implements AwsClientInte
             $plugins = $plugins->add($plugin);
         }
         $plugins = $plugins->add(StandardRetryPlugin::instance());
+        $plugins = $plugins->add(RecursionDetectionPlugin::instance());
         $plugins = $plugins->add(UserAgentPlugin::instance());
 
         parent::__construct($config, $plugins);

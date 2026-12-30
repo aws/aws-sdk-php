@@ -1,0 +1,7 @@
+{
+    "type": "feature",
+    "packages": [
+        "core"
+    ],
+    "description": "Send the X-Ray tracing header `X-Amzn-Trace-Id` when `AWS_LAMBDA_FUNCTION_NAME` and `_X_AMZN_TRACE_ID` both have a value, as version 3 does. Lambda uses X-Ray tracing headers to detect recursive loops."
+}

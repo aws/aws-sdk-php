@@ -193,6 +193,37 @@ final class AwsDynamicClientTest extends TestCase
         );
     }
 
+    public function testRequestsInLambdaCarryTheTraceIdHeader(): void
+    {
+        $saved = [
+            'AWS_LAMBDA_FUNCTION_NAME' => \getenv('AWS_LAMBDA_FUNCTION_NAME'),
+            '_X_AMZN_TRACE_ID' => \getenv('_X_AMZN_TRACE_ID')
+        ];
+        \putenv('AWS_LAMBDA_FUNCTION_NAME=my-function');
+        \putenv('_X_AMZN_TRACE_ID=Root=1-5759e988-bd862e3fe1be46a994272793');
+        try {
+            $http = (new MockHttpClient())->willReturn('');
+            $client = AwsDynamicClient::create(
+                model: $this->model(RestJsonClientProtocol::ID),
+                endpoint: 'https://example.amazonaws.com',
+                httpClient: $http,
+                region: 'us-west-2',
+                credentials: new AwsCredentials('AKID', 'SECRET')
+            );
+
+            $client->call('Echo');
+        } finally {
+            foreach ($saved as $name => $value) {
+                $value === false ? \putenv($name) : \putenv("{$name}={$value}");
+            }
+        }
+
+        self::assertSame(
+            'Root=1-5759e988-bd862e3fe1be46a994272793',
+            $http->getLastRequest()?->getHeaderLine('X-Amzn-Trace-Id')
+        );
+    }
+
     public function testWaiterPollsCarryTheWaiterMetric(): void
     {
         $http = (new MockHttpClient())->fallbackResponse('', 200);

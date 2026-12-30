@@ -15,6 +15,7 @@ use Aws\Core\Checksum\{
     ResponseChecksumValidation
 };
 use Aws\Core\Endpoint\AwsFunctions;
+use Aws\Core\RecursionDetection\RecursionDetectionPlugin;
 use Aws\Core\Retry\StandardRetryPlugin;
 use Aws\Core\Services\S3\Plugin\S3AddressingPlugin;
 use Aws\Core\Services\S3\S3DefaultPlugins;
@@ -260,6 +261,7 @@ class AwsDynamicClient extends DynamicClient implements AwsClientInterface
             }
         }
         $plugins = $plugins->add(StandardRetryPlugin::instance());
+        $plugins = $plugins->add(RecursionDetectionPlugin::instance());
         $plugins = $plugins->add(UserAgentPlugin::instance());
 
         parent::__construct(
