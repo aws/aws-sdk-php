@@ -211,20 +211,48 @@ class StreamWrapper
             try {
                 $this->getClient()->putObject($params);
             } catch (S3Exception $e) {
-                // S3 on Outposts and some S3-compatible services refuse
-                // conditional uploads
-                if (!$createOnly || $e->getAwsErrorCode() !== 'NotImplemented') {
+                $code = $createOnly ? $e->getAwsErrorCode() : null;
+                if ($code === 'NotImplemented') {
+                    // S3 on Outposts and some S3-compatible services refuse
+                    // conditional uploads
+                    unset($params['IfNoneMatch']);
+                    $this->body->seek(0);
+                    $this->getClient()->putObject($params);
+                } elseif ($code === 'PreconditionFailed') {
+                    // The answer may come before the whole body was sent
+                    $this->body->seek(0, SEEK_END);
+                    if (!$this->isUploaded()) {
+                        throw $e;
+                    }
+                } else {
                     throw $e;
                 }
-
-                unset($params['IfNoneMatch']);
-                $this->body->seek(0);
-                $this->getClient()->putObject($params);
             }
             $this->mustBeNew = false;
 
             return true;
         });
+    }
+
+    /**
+     * Checks whether the object has the content of this stream. If the response
+     * to an upload is lost, the retry is refused because the object exists.
+     */
+    private function isUploaded(): bool
+    {
+        try {
+            $client = $this->getClient();
+            $params = $this->getOptions(true);
+            // Read the object as it is stored
+            $params['@http'] = ['decode_content' => false, 'stream' => false]
+                + ($params['@http'] ?? []);
+
+            return $client->headObject($params)['ContentLength'] === $this->body->getSize()
+                && Psr7\Utils::hash($client->getObject($params)['Body'], 'sha256')
+                    === Psr7\Utils::hash($this->body, 'sha256');
+        } catch (\RuntimeException) {
+            return false;
+        }
     }
 
     public function stream_read($count)
