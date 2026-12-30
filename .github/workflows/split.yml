@@ -183,3 +183,48 @@ jobs:
         run: |
           grep -E "^${SUBDIR}[[:space:]]" tools/split/packages.map > "${MAP_FILE}"
           bash tools/split/split.sh
+
+  # Composer installs a package from GitHub's archive of the split commit. This
+  # job checks that each split commit holds exactly the package directory of the
+  # tag, and attests the archives. It holds no deploy key and runs no third-party
+  # action. To check a download:
+  # gh attestation verify <archive>.zip --repo aws/aws-sdk-php
+  attest:
+    name: Attest the package archives
+    needs: split
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write       # signs the attestation
+      attestations: write   # stores it in this repository
+    steps:
+      - name: Checkout monorepo at the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ inputs.tag || github.ref_name }}
+          persist-credentials: false
+
+      - name: Download the package archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SPLIT_ORG: ${{ vars.SPLIT_ORG || 'aws' }}
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          mkdir archives
+          while read -r subdir package slug || [[ -n "${subdir}" ]]; do
+            # split.sh skips a line with no package directory, and so does this loop.
+            if [[ ! -f "src/${subdir}/composer.json" ]]; then continue; fi
+            commit="$(gh api "repos/${SPLIT_ORG}/${slug}/commits/tags/${TAG}" --jq .sha)"
+            tree="$(gh api "repos/${SPLIT_ORG}/${slug}/commits/${commit}" --jq .commit.tree.sha)"
+            if [[ "${tree}" != "$(git rev-parse "HEAD:src/${subdir}")" ]]; then
+              echo "::error::${package}: tag ${TAG} of ${slug} does not hold src/${subdir} of this repository."
+              exit 1
+            fi
+            gh api "repos/${SPLIT_ORG}/${slug}/zipball/${commit}" > "archives/${slug}-${TAG}.zip"
+          done < tools/split/packages.map
+
+      - name: Attest the package archives
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: archives/*.zip
