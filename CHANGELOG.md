@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## next release
+## 3.416.2 - 2026-12-30
 
 * `Aws\` - Uses null coalescing in place of the last isset() ternaries and removes docblock tags that duplicate native types.
 * `Aws\` - Uses short array and list syntax.
