@@ -1,0 +1,7 @@
+{
+    "type": "misc",
+    "packages": [
+        "core"
+    ],
+    "description": "Replace the test that expected the dynamic client to reject GetObject and PutObject of S3 with a comparison of the dynamic client and the generated client."
+}
