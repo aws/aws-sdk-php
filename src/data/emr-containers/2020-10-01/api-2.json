@@ -1452,7 +1452,8 @@
       "members":{
         "persistentAppUI":{"shape":"TemplateParameter"},
         "cloudWatchMonitoringConfiguration":{"shape":"ParametricCloudWatchMonitoringConfiguration"},
-        "s3MonitoringConfiguration":{"shape":"ParametricS3MonitoringConfiguration"}
+        "s3MonitoringConfiguration":{"shape":"ParametricS3MonitoringConfiguration"},
+        "managedLogs":{"shape":"ManagedLogs"}
       }
     },
     "ParametricReleaseLabel":{
@@ -1464,7 +1465,8 @@
     "ParametricS3MonitoringConfiguration":{
       "type":"structure",
       "members":{
-        "logUri":{"shape":"UriString"}
+        "logUri":{"shape":"UriString"},
+        "encryptionKeyArn":{"shape":"KmsKeyArn"}
       }
     },
     "PersistentAppUI":{

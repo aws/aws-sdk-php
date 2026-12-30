@@ -4095,7 +4095,8 @@
       "members":{
         "modelId":{"shape":"ModelId"},
         "inferenceConfig":{"shape":"InferenceConfiguration"},
-        "additionalModelRequestFields":{"shape":"AdditionalModelRequestFields"}
+        "additionalModelRequestFields":{"shape":"AdditionalModelRequestFields"},
+        "promptCachingConfig":{"shape":"PromptCachingConfiguration"}
       }
     },
     "Boolean":{
@@ -13700,7 +13701,8 @@
         "maxOutputTokens":{"shape":"OpenResponsesEvaluatorModelConfigMaxOutputTokensInteger"},
         "temperature":{"shape":"OpenResponsesEvaluatorModelConfigTemperatureFloat"},
         "topP":{"shape":"OpenResponsesEvaluatorModelConfigTopPFloat"},
-        "reasoning":{"shape":"ReasoningConfiguration"}
+        "reasoning":{"shape":"ReasoningConfiguration"},
+        "promptCachingConfig":{"shape":"PromptCachingConfiguration"}
       }
     },
     "OpenResponsesEvaluatorModelConfigMaxOutputTokensInteger":{
@@ -14619,6 +14621,21 @@
       "max":30000,
       "min":1,
       "sensitive":true
+    },
+    "PromptCachingConfiguration":{
+      "type":"structure",
+      "required":["mode"],
+      "members":{
+        "mode":{"shape":"PromptCachingMode"}
+      }
+    },
+    "PromptCachingMode":{
+      "type":"string",
+      "enum":[
+        "MODEL_DEFAULT",
+        "SERVICE_MANAGED",
+        "DISABLED"
+      ]
     },
     "PropagatedHeadersEncoding":{
       "type":"string",

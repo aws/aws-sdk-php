@@ -307,6 +307,7 @@
     "SearchRoutingProfiles": "<p>Searches routing profiles in a Connect Customer instance, with optional filtering.</p> <note> <p> <code>SearchRoutingProfiles</code> does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but <a href=\"https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html\">DescribeRoutingProfile</a> does.</p> </note>",
     "SearchRules": "<p>Searches rules in a Connect Customer instance, with optional filtering.</p>",
     "SearchSecurityProfiles": "<p>Searches security profiles in a Connect Customer instance, with optional filtering.</p> <p>For information about security profiles, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html\">Security Profiles</a> in the <i>Connect Customer Administrator Guide</i>. For a mapping of the API name and user interface name of the security profile permissions, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html\">List of security profile permissions</a>. </p>",
+    "SearchTaskTemplates": "<p>Searches task templates in an Connect Customer instance, with optional filtering.</p>",
     "SearchTestCases": "<p>Searches for test cases in the specified Amazon Connect instance, with optional filtering.</p>",
     "SearchUserHierarchyGroups": "<p>Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.</p> <important> <p>The UserHierarchyGroup with <code>\"LevelId\": \"0\"</code> is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.</p> </important>",
     "SearchUsers": "<p>Searches users in a Connect Customer instance, with optional filtering. </p> <note> <p> <code>AfterContactWorkTimeLimit</code> is returned in milliseconds. </p> </note>",
@@ -676,6 +677,7 @@
         "SuccessfulBatchAssociationSummary$ResourceArn": "<p>The Amazon Resource Name (ARN) of the resource that was successfully associated.</p>",
         "TagResourceRequest$resourceArn": "<p>The Amazon Resource Name (ARN) of the resource.</p>",
         "TaskTemplateInfoV2$Arn": "<p>The Amazon Resource Name (ARN) of the task template used to create this contact.</p>",
+        "TaskTemplateSearchSummary$Arn": "<p>The Amazon Resource Name (ARN) of the task template.</p>",
         "TestCase$Arn": "<p>The Amazon Resource Name (ARN) of the test case.</p>",
         "TestCaseSummary$Arn": "<p>The Amazon Resource Name (ARN) of the test case.</p>",
         "TransferContactResponse$ContactArn": "<p>The Amazon Resource Name (ARN) of the contact.</p>",
@@ -1924,6 +1926,7 @@
         "SearchRoutingProfilesResponse$ApproximateTotalCount": "<p>The total number of routing profiles which matched your search query.</p>",
         "SearchRulesResponse$ApproximateTotalCount": "<p>The total number of rules which matched your search query.</p>",
         "SearchSecurityProfilesResponse$ApproximateTotalCount": "<p>The total number of security profiles which matched your search query.</p>",
+        "SearchTaskTemplatesResponse$ApproximateTotalCount": "<p>The total number of task templates which matched your search query.</p>",
         "SearchTestCasesResponse$ApproximateTotalCount": "<p>The total number of test cases which matched your search query.</p>",
         "SearchUserHierarchyGroupsResponse$ApproximateTotalCount": "<p>The total number of userHierarchyGroups which matched your search query.</p>",
         "SearchUsersResponse$ApproximateTotalCount": "<p>The total number of users who matched your search query.</p>",
@@ -3470,6 +3473,8 @@
         "StartTaskContactRequest$ContactFlowId": "<p>The identifier of the flow for initiating the tasks. To see the ContactFlowId in the Connect Customer admin website, on the navigation menu go to <b>Routing</b>, <b>Flows</b>. Choose the flow. On the flow page, under the name of the flow, choose <b>Show additional flow information</b>. The ContactFlowId is the last part of the ARN, shown here in bold: </p> <p>arn:aws:connect:us-west-2:xxxxxxxxxxxx:instance/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/contact-flow/<b>846ec553-a005-41c0-8341-xxxxxxxxxxxx</b> </p>",
         "StartWebRTCContactRequest$ContactFlowId": "<p>The identifier of the flow for the call. To see the ContactFlowId in the Connect Customer admin website, on the navigation menu go to <b>Routing</b>, <b>Flows</b>. Choose the flow. On the flow page, under the name of the flow, choose <b>Show additional flow information</b>. The ContactFlowId is the last part of the ARN, shown here in bold: </p> <p>arn:aws:connect:us-west-2:xxxxxxxxxxxx:instance/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx/contact-flow/<b>846ec553-a005-41c0-8341-xxxxxxxxxxxx</b> </p>",
         "TaskActionDefinition$ContactFlowId": "<p>The identifier of the flow.</p>",
+        "TaskTemplateSearchSummary$ContactFlowId": "<p>The identifier of the flow that runs by default when a task is created by referencing this template.</p>",
+        "TaskTemplateSearchSummary$SelfAssignFlowId": "<p>The ContactFlowId for the flow that will be run if this template is used to create a self-assigned task.</p>",
         "TransferContactRequest$ContactFlowId": "<p>The identifier of the flow.</p>",
         "UpdateContactFlowContentRequest$ContactFlowId": "<p>The identifier of the flow.</p>",
         "UpdateContactFlowMetadataRequest$ContactFlowId": "<p>The identifier of the flow.</p>",
@@ -4102,6 +4107,7 @@
         "EvaluationFormSearchFilter$AttributeFilter": null,
         "EvaluationSearchFilter$AttributeFilter": "<p>An object that can be used to specify tag conditions.</p>",
         "NotificationSearchFilter$AttributeFilter": "<p>Attribute-based filters to apply to the search results.</p>",
+        "TaskTemplateSearchFilter$AttributeFilter": null,
         "UserHierarchyGroupSearchFilter$AttributeFilter": "<p>An object that can be used to specify Tag conditions inside the SearchFilter. This accepts an OR or AND (List of List) input where:</p> <ul> <li> <p>The top level list specifies conditions that need to be applied with <code>OR</code> operator.</p> </li> <li> <p>The inner list specifies conditions that need to be applied with <code>AND</code> operator.</p> </li> </ul>",
         "ViewSearchFilter$AttributeFilter": null,
         "WorkspaceAssociationSearchFilter$AttributeFilter": null,
@@ -8912,6 +8918,7 @@
         "SearchRoutingProfilesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchRulesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchSecurityProfilesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "SearchTaskTemplatesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchUserHierarchyGroupsRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.</p>",
         "SearchUsersRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SearchVocabulariesRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -8947,6 +8954,7 @@
         "SubmitContactEvaluationRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "SuspendContactRecordingRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "TagContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
+        "TaskTemplateSearchSummary$InstanceId": "<p>The identifier of the Connect Customer instance.</p>",
         "TransferContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UntagContactRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
         "UpdateAgentStatusRequest$InstanceId": "<p>The identifier of the Connect Customer instance. You can <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html\">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>",
@@ -10120,6 +10128,7 @@
         "SearchQuickConnectsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchResourceTagsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchSecurityProfilesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
+        "SearchTaskTemplatesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchTestCasesRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchUserHierarchyGroupsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
         "SearchViewsRequest$MaxResults": "<p>The maximum number of results to return per page.</p>",
@@ -10987,6 +10996,8 @@
         "SearchRulesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "SearchSecurityProfilesRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "SearchSecurityProfilesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
+        "SearchTaskTemplatesRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
+        "SearchTaskTemplatesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "SearchTestCasesRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
         "SearchTestCasesResponse$NextToken": "<p>If there are additional results, this is the token for the next set of results.</p>",
         "SearchUserHierarchyGroupsRequest$NextToken": "<p>The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.</p>",
@@ -12227,7 +12238,7 @@
     "ProficiencyLevel": {
       "base": null,
       "refs": {
-        "UserProficiency$Level": "<p>The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.</p>"
+        "UserProficiency$Level": "<p>The level of the proficiency. Valid values are whole numbers from 0 to 10:</p> <ul> <li> <p> <code>0</code> - The lowest proficiency level.</p> </li> <li> <p> <code>10</code> - The highest proficiency level.</p> </li> </ul>"
       }
     },
     "ProficiencyValue": {
@@ -14341,6 +14352,14 @@
       "base": null,
       "refs": {}
     },
+    "SearchTaskTemplatesRequest": {
+      "base": null,
+      "refs": {}
+    },
+    "SearchTaskTemplatesResponse": {
+      "base": null,
+      "refs": {}
+    },
     "SearchTestCasesRequest": {
       "base": null,
       "refs": {}
@@ -15282,6 +15301,7 @@
         "RoutingProfileSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>associatedQueueIds</code>, <code>name</code>, <code>description</code>, and <code>resourceID</code>.</p> </note>",
         "RulesSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>Name</code>, <code>PublishStatus</code>, <code>EventSourceName</code>, <code>RuleId</code>, <code>IntegrationAssociationId</code>, <code>ActionSummaries</code>, and <code>RuleCapabilityTiers</code>.</p> </note>",
         "SecurityProfileSearchCriteria$StringCondition": null,
+        "TaskTemplateSearchCriteria$StringCondition": null,
         "TestCaseSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p>",
         "UserHierarchyGroupSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <note> <p>The currently supported values for <code>FieldName</code> are <code>name</code>, <code>parentId</code>, <code>levelId</code>, and <code>resourceID</code>.</p> </note>",
         "UserSearchCriteria$StringCondition": "<p>A leaf node condition which can be used to specify a string condition.</p> <p>The currently supported values for <code>FieldName</code> are <code>Username</code>, <code>FirstName</code>, <code>LastName</code>, <code>RoutingProfileId</code>, <code>SecurityProfileId</code>, <code>resourceId</code>.</p>",
@@ -15449,7 +15469,8 @@
         "ContactFlowAttributeAndCondition$TagConditions": "<p> Tag-based conditions for contact flow filtering.</p>",
         "ControlPlaneTagFilter$AndConditions": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>",
         "RuleAttributeAndCondition$TagConditions": "<p>A list of tag conditions that need to be applied with <code>AND</code> condition.</p>",
-        "TagOrConditionList$member": null
+        "TagOrConditionList$member": null,
+        "TaskTemplateAttributeAndCondition$TagConditions": "<p>A leaf node condition which can be used to specify a tag condition.</p>"
       }
     },
     "TagCondition": {
@@ -15462,7 +15483,8 @@
         "ControlPlaneTagFilter$TagCondition": "<p>A leaf node condition which can be used to specify a tag condition.</p>",
         "ControlPlaneUserAttributeFilter$TagCondition": null,
         "RuleAttributeFilter$TagCondition": null,
-        "TagAndConditionList$member": null
+        "TagAndConditionList$member": null,
+        "TaskTemplateAttributeFilter$TagCondition": null
       }
     },
     "TagContactRequest": {
@@ -15525,6 +15547,7 @@
         "CreateRoutingProfileRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateRuleRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateSecurityProfileRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "CreateTaskTemplateRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateTestCaseRequest$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "CreateTrafficDistributionGroupRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "CreateUseCaseRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
@@ -15561,6 +15584,7 @@
         "StartAttachedFileUploadRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, <code>{ \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }</code>.</p>",
         "StartContactEvaluationRequest$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
         "TagResourceRequest$tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
+        "TaskTemplateSearchSummary$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "TestCase$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "TestCaseExecution$Tags": "<p>The tags used to organize, track, or control access for this resource.</p>",
         "TrafficDistributionGroup$Tags": "<p>The tags used to organize, track, or control access for this resource. For example, { \"Tags\": {\"key1\":\"value1\", \"key2\":\"value2\"} }.</p>",
@@ -15678,6 +15702,25 @@
         "UpdateTaskTemplateResponse$Arn": "<p>The Amazon Resource Name (ARN) for the task template resource.</p>"
       }
     },
+    "TaskTemplateAttributeAndCondition": {
+      "base": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>",
+      "refs": {
+        "TaskTemplateAttributeFilter$AndCondition": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>",
+        "TaskTemplateAttributeOrConditionList$member": null
+      }
+    },
+    "TaskTemplateAttributeFilter": {
+      "base": "<p>An object that can be used to specify Tag conditions inside the <code>SearchFilter</code>. This accepts an <code>OR</code> of <code>AND</code> input, expressed as a list of lists, where:</p> <ul> <li> <p>The top level list specifies conditions that need to be applied with <code>OR</code> operator.</p> </li> <li> <p>The inner list specifies conditions that need to be applied with <code>AND</code> operator.</p> </li> </ul>",
+      "refs": {
+        "TaskTemplateSearchFilter$TaskTemplateAttributeFilter": "<p>An object that can be used to specify Tag conditions inside the <code>SearchFilter</code>.</p> <p>This accepts an <code>OR</code> of <code>AND</code> input, expressed as a list of lists, where:</p> <ul> <li> <p>The top level list specifies conditions that need to be applied with <code>OR</code> operator.</p> </li> <li> <p>The inner list specifies conditions that need to be applied with <code>AND</code> operator.</p> </li> </ul> <note> <p>Only one of <code>AttributeFilter</code> or <code>TaskTemplateAttributeFilter</code> can be specified in the <code>SearchFilter</code>. A combination of both is not supported.</p> </note>"
+      }
+    },
+    "TaskTemplateAttributeOrConditionList": {
+      "base": null,
+      "refs": {
+        "TaskTemplateAttributeFilter$OrConditions": "<p>A list of conditions which would be applied together with an <code>OR</code> condition.</p>"
+      }
+    },
     "TaskTemplateConstraints": {
       "base": "<p>Describes constraints that apply to the template fields.</p>",
       "refs": {
@@ -15723,6 +15766,7 @@
         "CreateTaskTemplateRequest$Description": "<p>The description of the task template.</p>",
         "GetTaskTemplateResponse$Description": "<p>The description of the task template.</p>",
         "TaskTemplateMetadata$Description": "<p>The description of the task template.</p>",
+        "TaskTemplateSearchSummary$Description": "<p>The description of the task template.</p>",
         "UpdateTaskTemplateRequest$Description": "<p>The description of the task template.</p>",
         "UpdateTaskTemplateResponse$Description": "<p>The description of the task template.</p>"
       }
@@ -15772,6 +15816,7 @@
       "refs": {
         "CreateTaskTemplateRequest$Fields": "<p>Fields that are part of the template.</p> <p>The request must contain exactly one field of type <code>NAME</code>. This field must also be listed in the <code>RequiredFields</code> array within the <code>Constraints</code> parameter.</p>",
         "GetTaskTemplateResponse$Fields": "<p>Fields that are part of the template.</p>",
+        "TaskTemplateSearchSummary$Fields": "<p>Fields that are part of the template.</p>",
         "UpdateTaskTemplateRequest$Fields": "<p>Fields that are part of the template.</p> <p>The request must contain exactly one field of type <code>NAME</code>. This field must also be listed in the <code>RequiredFields</code> array within the <code>Constraints</code> parameter.</p>",
         "UpdateTaskTemplateResponse$Fields": "<p>Fields that are part of the template.</p>"
       }
@@ -15785,6 +15830,7 @@
         "GetTaskTemplateResponse$Id": "<p>A unique identifier for the task template.</p>",
         "StartTaskContactRequest$TaskTemplateId": "<p>A unique identifier for the task template. For more information about task templates, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/task-templates.html\">Create task templates</a> in the <i>Connect Customer Administrator Guide</i>. </p>",
         "TaskTemplateMetadata$Id": "<p>A unique identifier for the task template.</p>",
+        "TaskTemplateSearchSummary$Id": "<p>A unique identifier for the task template.</p>",
         "UpdateContactTaskTemplateRequest$TaskTemplateId": "<p>A unique identifier for the task template. For more information about task templates, see <a href=\"https://docs.aws.amazon.com/connect/latest/adminguide/task-templates.html\">Task templates</a> in the <i>Connect Customer Administrator Guide</i>.</p>",
         "UpdateTaskTemplateRequest$TaskTemplateId": "<p>A unique identifier for the task template.</p>",
         "UpdateTaskTemplateResponse$Id": "<p>The identifier of the task template resource.</p>"
@@ -15816,8 +15862,41 @@
         "ListTaskTemplatesRequest$Name": "<p>The name of the task template.</p>",
         "TaskTemplateInfoV2$Name": "<p>The name of the task template used to create this contact.</p>",
         "TaskTemplateMetadata$Name": "<p>The name of the task template.</p>",
+        "TaskTemplateSearchSummary$Name": "<p>The name of the task template.</p>",
         "UpdateTaskTemplateRequest$Name": "<p>The name of the task template.</p>",
         "UpdateTaskTemplateResponse$Name": "<p>The name of the task template.</p>"
+      }
+    },
+    "TaskTemplateSearchConditionList": {
+      "base": null,
+      "refs": {
+        "TaskTemplateSearchCriteria$OrConditions": "<p>A list of conditions which would be applied together with an <code>OR</code> condition.</p>",
+        "TaskTemplateSearchCriteria$AndConditions": "<p>A list of conditions which would be applied together with an <code>AND</code> condition.</p>"
+      }
+    },
+    "TaskTemplateSearchCriteria": {
+      "base": "<p>The search criteria to be used to return task templates.</p>",
+      "refs": {
+        "SearchTaskTemplatesRequest$SearchCriteria": "<p>The search criteria to be used to return task templates. Supports STARTS_WITH, CONTAINS, EXACT, and RELEVANCE comparison types.</p> <note> <p>The <code>name</code> and <code>description</code> fields support \"contains\" queries with a minimum of 2 characters and a maximum of 25 characters. Any queries with character lengths outside of this range will throw invalid results. </p> </note> <p>The <code>RELEVANCE</code> comparison type cannot find words that are not separated by a supported delimiter. Supported delimiters include space, tab, newline, hyphen, forward slash, and backslash. They also include pipe, parentheses, brackets, and curly braces. Other supported delimiters are <code>&lt;</code>, <code>&gt;</code>, <code>\"</code>, <code>!</code>, <code>?</code>, <code>#</code>, <code>@</code>, <code>&amp;</code>, <code>*</code>, <code>+</code>, <code>=</code>, <code>%</code>, <code>^</code>, <code>~</code>, comma, and semicolon.</p>",
+        "TaskTemplateSearchConditionList$member": null
+      }
+    },
+    "TaskTemplateSearchFilter": {
+      "base": "<p>Filters to be applied to search results.</p>",
+      "refs": {
+        "SearchTaskTemplatesRequest$SearchFilter": "<p>Filters to be applied to search results.</p>"
+      }
+    },
+    "TaskTemplateSearchSummary": {
+      "base": "<p>Contains summary information about the task template.</p>",
+      "refs": {
+        "TaskTemplateSearchSummaryList$member": null
+      }
+    },
+    "TaskTemplateSearchSummaryList": {
+      "base": null,
+      "refs": {
+        "SearchTaskTemplatesResponse$TaskTemplates": "<p>Information about the task templates.</p>"
       }
     },
     "TaskTemplateSingleSelectOption": {
@@ -15833,6 +15912,7 @@
         "GetTaskTemplateResponse$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p>",
         "ListTaskTemplatesRequest$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p>",
         "TaskTemplateMetadata$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p>",
+        "TaskTemplateSearchSummary$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p>",
         "UpdateTaskTemplateRequest$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p> <p>Although this parameter is marked as optional, the service requires it when calling <code>UpdateTaskTemplate</code>.</p>",
         "UpdateTaskTemplateResponse$Status": "<p>Marks a template as <code>ACTIVE</code> or <code>INACTIVE</code> for a task to refer to it. Tasks can only be created from <code>ACTIVE</code> templates. If a template is marked as <code>INACTIVE</code>, then a task that refers to this template cannot be created.</p>"
       }
@@ -16236,6 +16316,8 @@
         "SendOutboundWebNotificationRequest$ExpiresAt": "<p>The timestamp, in Unix epoch time format, at which the web notification expires. After this time, the notification is no longer delivered to the customer's browser.</p>",
         "SnapshotTimesList$member": null,
         "StartTaskContactRequest$ScheduledTime": "<p>The timestamp, in Unix Epoch seconds format, at which to start running the inbound flow. The scheduled time cannot be in the past. It must be within up to 6 days in future. </p>",
+        "TaskTemplateSearchSummary$LastModifiedTime": "<p>The timestamp when the task template was last modified.</p>",
+        "TaskTemplateSearchSummary$CreatedTime": "<p>The timestamp when the task template was created.</p>",
         "TestCase$LastModifiedTime": "<p>The time at which the test case was last modified.</p>",
         "TestCaseExecution$StartTime": "<p>The timestamp when the test case execution started.</p>",
         "TestCaseExecution$EndTime": "<p>The timestamp when the test case execution ended.</p>",

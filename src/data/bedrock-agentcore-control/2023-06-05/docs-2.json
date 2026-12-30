@@ -63,7 +63,7 @@
     "DeleteRegistryRecord": "<p>Deletes a registry record. The record's status transitions to <code>DELETING</code> and the record is removed asynchronously.</p>",
     "DeleteResourcePolicy": "<p>Deletes the resource-based policy for a specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>",
     "DeleteWorkloadIdentity": "<p>Deletes a workload identity.</p>",
-    "GetAgentInsightStore": "<p>Returns the account's service-defined default Agent Insight Store. The logical default exists for every enrolled account; its backing state may be initialized on first access.</p>",
+    "GetAgentInsightStore": "<p>Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create it yourself.</p>",
     "GetAgentRuntime": "<p>Gets an Amazon Bedrock AgentCore Runtime.</p>",
     "GetAgentRuntimeEndpoint": "<p>Gets information about an Amazon Secure AgentEndpoint.</p>",
     "GetApiKeyCredentialProvider": "<p>Retrieves information about an API key credential provider.</p>",
@@ -99,7 +99,7 @@
     "GetResourcePolicy": "<p>Retrieves the resource-based policy for a specified resource.</p> <note> <p>This feature is currently available only for AgentCore Runtime and Gateway.</p> </note>",
     "GetTokenVault": "<p>Retrieves information about a token vault.</p>",
     "GetWorkloadIdentity": "<p>Retrieves information about a workload identity.</p>",
-    "ListAgentInsightStores": "<p>Lists the account's service-defined default Agent Insight Store. The singleton backing state may be initialized on first access.</p>",
+    "ListAgentInsightStores": "<p>Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one store.</p>",
     "ListAgentRuntimeEndpoints": "<p>Lists all endpoints for a specific Amazon Secure Agent.</p>",
     "ListAgentRuntimeVersions": "<p>Lists all versions of a specific Amazon Secure Agent.</p>",
     "ListAgentRuntimeVersionsByCapacityProvider": "<p>Lists the agent runtime versions that are associated with a capacity provider. Use this operation to identify the runtimes you must disassociate before you can delete the capacity provider. Results are paginated; use the <code>nextToken</code> parameter to retrieve additional results.</p>",
@@ -919,7 +919,7 @@
         "FilterValue$booleanValue": "<p> The boolean value for true/false filtering conditions. </p>",
         "GetEvaluatorResponse$lockedForModification": "<p> Whether the evaluator is locked for modification due to being referenced by active online evaluation configurations. </p>",
         "InterceptorInputConfiguration$passRequestHeaders": "<p>Indicates whether to pass request headers as input into the interceptor. When set to true, request headers will be passed.</p>",
-        "MCPGatewayConfiguration$disableMcpListToolsPagination": "<p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html\">UpdateGateway</a>.</p>",
+        "MCPGatewayConfiguration$disableMcpListToolsPagination": "<p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools (up to 200) in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. To set this value to <code>true</code>, the account must be allowlisted. The <code>tools/list</code> request with pagination disabled fails if the gateway has more than 200 tools. For information about changing this value on an existing gateway, see <a href=\"https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html\">UpdateGateway</a>.</p>",
         "ProviderPrefix$strip": "<p>Whether clients can omit the provider prefix from model IDs. If <code>true</code>, the gateway accepts model IDs without the prefix and restores the full prefixed form before forwarding to the provider. The default is <code>false</code>.</p>",
         "RecordingConfig$enabled": "<p>Indicates whether recording is enabled for the browser. When set to true, browser sessions are recorded.</p>",
         "RootVolumeConfiguration$encrypted": "<p>Specifies whether to encrypt the volume. Encrypted volumes can be attached only to instances that support Amazon EBS encryption. If you create a volume from a snapshot, you cannot specify an encryption value.</p>",
@@ -8132,6 +8132,19 @@
         "UserPreferenceOverrideExtractionConfigurationInput$appendToPrompt": "<p>The text to append to the prompt for user preference extraction.</p>"
       }
     },
+    "PromptCachingConfiguration": {
+      "base": "<p> This configuration controls how prompt caching applies to an evaluator's model calls. </p>",
+      "refs": {
+        "BedrockEvaluatorModelConfig$promptCachingConfig": "<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>",
+        "OpenResponsesEvaluatorModelConfig$promptCachingConfig": "<p> The prompt caching configuration for the evaluator's model calls. If you don't specify this configuration, the default mode is <code>MODEL_DEFAULT</code>. </p>"
+      }
+    },
+    "PromptCachingMode": {
+      "base": null,
+      "refs": {
+        "PromptCachingConfiguration$mode": "<p> The prompt caching mode for the evaluator's model calls. Valid values are:</p> <ul> <li> <p> <code>MODEL_DEFAULT</code> – The service doesn't add cache points, and the model's own caching behavior applies.</p> </li> <li> <p> <code>SERVICE_MANAGED</code> – The service manages prompt caching for the evaluator's model calls.</p> </li> <li> <p> <code>DISABLED</code> – The service turns off prompt caching for models that support it.</p> </li> </ul>"
+      }
+    },
     "PropagatedHeadersEncoding": {
       "base": "<p>Specifies how the gateway encodes propagated headers and query parameters in the Lambda context object.</p>",
       "refs": {
@@ -8274,7 +8287,7 @@
     "RefreshBeforeExpirySeconds": {
       "base": null,
       "refs": {
-        "TokenRefreshConfigType$refreshBeforeExpirySeconds": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.</p>"
+        "TokenRefreshConfigType$refreshBeforeExpirySeconds": "<p>The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token from the token vault. Instead, AgentCore Identity attempts to obtain a new access token.</p>"
       }
     },
     "RegistryArn": {

@@ -550,6 +550,7 @@
         "CreateJobTemplateRequest$kmsKeyArn": "<p>The KMS key ARN used to encrypt the job template.</p>",
         "JobTemplate$kmsKeyArn": "<p> The KMS key ARN used to encrypt the job template.</p>",
         "ManagedLogs$encryptionKeyArn": "<p>The Amazon resource name (ARN) of the encryption key for logs.</p>",
+        "ParametricS3MonitoringConfiguration$encryptionKeyArn": "<p>The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template parameters.</p>",
         "S3MonitoringConfiguration$encryptionKeyArn": "<p>The Amazon Resource Name (ARN) of the encryption key for logs.</p>"
       }
     },
@@ -629,7 +630,8 @@
     "ManagedLogs": {
       "base": "<p>The entity that provides configuration control over managed logs.</p>",
       "refs": {
-        "MonitoringConfiguration$managedLogs": "<p>The entity that controls configuration for managed logs.</p>"
+        "MonitoringConfiguration$managedLogs": "<p>The entity that controls configuration for managed logs.</p>",
+        "ParametricMonitoringConfiguration$managedLogs": "<p>The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be retained by Amazon Web Services and the encryption key to use, through job template parameters.</p>"
       }
     },
     "MaxFilesToKeep": {

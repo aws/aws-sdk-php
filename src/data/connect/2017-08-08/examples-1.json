@@ -45,6 +45,61 @@
         "id": "searchrules-1719100000000",
         "title": "SearchRules"
       }
+    ],
+    "SearchTaskTemplates": [
+      {
+        "input": {
+          "InstanceId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+          "MaxResults": 10,
+          "SearchCriteria": {
+            "StringCondition": {
+              "ComparisonType": "STARTS_WITH",
+              "FieldName": "templateName",
+              "Value": "Customer"
+            }
+          }
+        },
+        "output": {
+          "ApproximateTotalCount": 1,
+          "TaskTemplates": [
+            {
+              "Arn": "arn:aws:connect:aa-example-1:111122223333:instance/a1b2c3d4-5678-90ab-cdef-EXAMPLE33333/task-template/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "ContactFlowId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE22222",
+              "CreatedTime": "2026-11-15T14:30:00Z",
+              "Description": "Task template for customer follow-up requests.",
+              "Fields": [
+                {
+                  "Id": {
+                    "Name": "Name"
+                  },
+                  "Type": "NAME"
+                },
+                {
+                  "Id": {
+                    "Name": "Description"
+                  },
+                  "Type": "DESCRIPTION"
+                }
+              ],
+              "Id": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+              "InstanceId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE33333",
+              "LastModifiedTime": "2026-12-01T10:00:00Z",
+              "Name": "Customer follow-up",
+              "Status": "ACTIVE",
+              "Tags": {
+                "Team": "Support"
+              }
+            }
+          ]
+        },
+        "comments": {
+          "input": {},
+          "output": {}
+        },
+        "description": "Searches for task templates in an Amazon Connect instance whose name starts with a given value.",
+        "id": "searchtasktemplates-1766000000000",
+        "title": "SearchTaskTemplates"
+      }
     ]
   }
 }

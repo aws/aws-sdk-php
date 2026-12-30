@@ -5092,6 +5092,23 @@
         {"shape":"InternalServiceException"}
       ]
     },
+    "SearchTaskTemplates":{
+      "name":"SearchTaskTemplates",
+      "http":{
+        "method":"POST",
+        "requestUri":"/search-task-templates"
+      },
+      "input":{"shape":"SearchTaskTemplatesRequest"},
+      "output":{"shape":"SearchTaskTemplatesResponse"},
+      "errors":[
+        {"shape":"InvalidRequestException"},
+        {"shape":"InvalidParameterException"},
+        {"shape":"ResourceNotFoundException"},
+        {"shape":"ThrottlingException"},
+        {"shape":"AccessDeniedException"},
+        {"shape":"InternalServiceException"}
+      ]
+    },
     "SearchTestCases":{
       "name":"SearchTestCases",
       "http":{
@@ -12068,7 +12085,8 @@
         "ClientToken":{
           "shape":"ClientToken",
           "idempotencyToken":true
-        }
+        },
+        "Tags":{"shape":"TagMap"}
       }
     },
     "CreateTaskTemplateResponse":{
@@ -22869,8 +22887,8 @@
     "NullableDouble":{"type":"double"},
     "NullableProficiencyLevel":{
       "type":"float",
-      "max":5.0,
-      "min":1.0
+      "max":10.0,
+      "min":0.0
     },
     "NullableProficiencyLimitValue":{"type":"integer"},
     "NumberComparisonType":{
@@ -24135,8 +24153,8 @@
     "ProficiencyLevel":{
       "type":"float",
       "box":true,
-      "max":5.0,
-      "min":1.0
+      "max":10.0,
+      "min":0.0
     },
     "ProficiencyValue":{
       "type":"string",
@@ -26648,6 +26666,29 @@
         "ApproximateTotalCount":{"shape":"ApproximateTotalCount"}
       }
     },
+    "SearchTaskTemplatesRequest":{
+      "type":"structure",
+      "required":["InstanceId"],
+      "members":{
+        "InstanceId":{"shape":"InstanceId"},
+        "NextToken":{"shape":"NextToken2500"},
+        "MaxResults":{
+          "shape":"MaxResult100",
+          "box":true
+        },
+        "SearchFilter":{"shape":"TaskTemplateSearchFilter"},
+        "SearchCriteria":{"shape":"TaskTemplateSearchCriteria"}
+      }
+    },
+    "SearchTaskTemplatesResponse":{
+      "type":"structure",
+      "required":["TaskTemplates"],
+      "members":{
+        "TaskTemplates":{"shape":"TaskTemplateSearchSummaryList"},
+        "NextToken":{"shape":"NextToken2500"},
+        "ApproximateTotalCount":{"shape":"ApproximateTotalCount"}
+      }
+    },
     "SearchTestCasesRequest":{
       "type":"structure",
       "required":["InstanceId"],
@@ -28081,7 +28122,8 @@
       "enum":[
         "STARTS_WITH",
         "CONTAINS",
-        "EXACT"
+        "EXACT",
+        "RELEVANCE"
       ]
     },
     "StringCondition":{
@@ -28432,6 +28474,24 @@
       "max":500,
       "min":1
     },
+    "TaskTemplateAttributeAndCondition":{
+      "type":"structure",
+      "members":{
+        "TagConditions":{"shape":"TagAndConditionList"}
+      }
+    },
+    "TaskTemplateAttributeFilter":{
+      "type":"structure",
+      "members":{
+        "OrConditions":{"shape":"TaskTemplateAttributeOrConditionList"},
+        "AndCondition":{"shape":"TaskTemplateAttributeAndCondition"},
+        "TagCondition":{"shape":"TagCondition"}
+      }
+    },
+    "TaskTemplateAttributeOrConditionList":{
+      "type":"list",
+      "member":{"shape":"TaskTemplateAttributeAndCondition"}
+    },
     "TaskTemplateConstraints":{
       "type":"structure",
       "members":{
@@ -28554,6 +28614,51 @@
       "type":"string",
       "max":100,
       "min":1
+    },
+    "TaskTemplateSearchConditionList":{
+      "type":"list",
+      "member":{"shape":"TaskTemplateSearchCriteria"}
+    },
+    "TaskTemplateSearchCriteria":{
+      "type":"structure",
+      "members":{
+        "OrConditions":{"shape":"TaskTemplateSearchConditionList"},
+        "AndConditions":{"shape":"TaskTemplateSearchConditionList"},
+        "StringCondition":{"shape":"StringCondition"}
+      }
+    },
+    "TaskTemplateSearchFilter":{
+      "type":"structure",
+      "members":{
+        "AttributeFilter":{"shape":"ControlPlaneAttributeFilter"},
+        "TaskTemplateAttributeFilter":{"shape":"TaskTemplateAttributeFilter"}
+      }
+    },
+    "TaskTemplateSearchSummary":{
+      "type":"structure",
+      "required":[
+        "Id",
+        "Arn",
+        "Name"
+      ],
+      "members":{
+        "Id":{"shape":"TaskTemplateId"},
+        "Arn":{"shape":"ARN"},
+        "InstanceId":{"shape":"InstanceId"},
+        "Name":{"shape":"TaskTemplateName"},
+        "Description":{"shape":"TaskTemplateDescription"},
+        "Status":{"shape":"TaskTemplateStatus"},
+        "ContactFlowId":{"shape":"ContactFlowId"},
+        "SelfAssignFlowId":{"shape":"ContactFlowId"},
+        "Fields":{"shape":"TaskTemplateFields"},
+        "Tags":{"shape":"TagMap"},
+        "LastModifiedTime":{"shape":"Timestamp"},
+        "CreatedTime":{"shape":"Timestamp"}
+      }
+    },
+    "TaskTemplateSearchSummaryList":{
+      "type":"list",
+      "member":{"shape":"TaskTemplateSearchSummary"}
     },
     "TaskTemplateSingleSelectOption":{
       "type":"string",

@@ -12037,6 +12037,7 @@
         "HubDisplayName":{"shape":"HubDisplayName"},
         "HubSearchKeywords":{"shape":"HubSearchKeywordList"},
         "S3StorageConfig":{"shape":"HubS3StorageConfig"},
+        "SecurityConfig":{"shape":"HubSecurityConfig"},
         "Tags":{"shape":"TagList"}
       }
     },
@@ -15594,7 +15595,8 @@
         "HubName":{"shape":"HubNameOrArn"},
         "HubContentType":{"shape":"HubContentType"},
         "HubContentName":{"shape":"HubContentName"},
-        "HubContentVersion":{"shape":"HubContentVersion"}
+        "HubContentVersion":{"shape":"HubContentVersion"},
+        "IncludedData":{"shape":"IncludedData"}
       }
     },
     "DescribeHubContentResponse":{
@@ -15659,6 +15661,7 @@
         "HubDescription":{"shape":"HubDescription"},
         "HubSearchKeywords":{"shape":"HubSearchKeywordList"},
         "S3StorageConfig":{"shape":"HubS3StorageConfig"},
+        "SecurityConfig":{"shape":"HubSecurityConfig"},
         "HubStatus":{"shape":"HubStatus"},
         "FailureReason":{"shape":"FailureReason"},
         "CreationTime":{"shape":"Timestamp"},
@@ -20223,6 +20226,12 @@
       "member":{"shape":"HubSearchKeyword"},
       "max":50,
       "min":0
+    },
+    "HubSecurityConfig":{
+      "type":"structure",
+      "members":{
+        "KmsKeyId":{"shape":"KmsKeyId"}
+      }
     },
     "HubSortBy":{
       "type":"string",

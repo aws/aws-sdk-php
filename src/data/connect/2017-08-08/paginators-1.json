@@ -636,6 +636,15 @@
       "output_token": "NextToken",
       "result_key": "SecurityProfiles"
     },
+    "SearchTaskTemplates": {
+      "input_token": "NextToken",
+      "limit_key": "MaxResults",
+      "non_aggregate_keys": [
+        "ApproximateTotalCount"
+      ],
+      "output_token": "NextToken",
+      "result_key": "TaskTemplates"
+    },
     "SearchTestCases": {
       "input_token": "NextToken",
       "limit_key": "MaxResults",

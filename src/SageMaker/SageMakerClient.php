@@ -1832,6 +1832,7 @@ use Aws\AwsClient;
  *     HubDisplayName?: string,
  *     HubSearchKeywords?: list<string>,
  *     S3StorageConfig?: array{S3OutputPath?: string, ...},
+ *     SecurityConfig?: array{KmsKeyId?: string, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
@@ -1842,6 +1843,7 @@ use Aws\AwsClient;
  *     HubDisplayName?: string,
  *     HubSearchKeywords?: list<string>,
  *     S3StorageConfig?: array{S3OutputPath?: string, ...},
+ *     SecurityConfig?: array{KmsKeyId?: string, ...},
  *     Tags?: list<array{Key?: string, Value?: string, ...}>,
  *     ...,
  * } $args = [])
@@ -4689,6 +4691,7 @@ use Aws\AwsClient;
  *     HubContentType?: 'DataSet'|'JsonDoc'|'Model'|'ModelReference'|'Notebook',
  *     HubContentName?: string,
  *     HubContentVersion?: string,
+ *     IncludedData?: 'AllData'|'MetadataOnly',
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise describeHubContentAsync(array $args = [])
@@ -4697,6 +4700,7 @@ use Aws\AwsClient;
  *     HubContentType?: 'DataSet'|'JsonDoc'|'Model'|'ModelReference'|'Notebook',
  *     HubContentName?: string,
  *     HubContentVersion?: string,
+ *     IncludedData?: 'AllData'|'MetadataOnly',
  *     ...,
  * } $args = [])
  * @method \Aws\Result describeHumanTaskUi(array $args = [])

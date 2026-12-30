@@ -1524,6 +1524,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     ClientToken?: string,
+ *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \GuzzleHttp\Promise\Promise createTaskTemplateAsync(array $args = [])
@@ -1545,6 +1546,7 @@ use Aws\AwsClient;
  *         ...,
  *     }>,
  *     ClientToken?: string,
+ *     Tags?: array<string, string>,
  *     ...,
  * } $args = [])
  * @method \Aws\Result createTestCase(array $args = [])
@@ -3377,7 +3379,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -3394,7 +3396,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -3411,7 +3413,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
  *             MinValue?: string,
@@ -3435,7 +3437,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
  *             MinValue?: string,
@@ -3459,7 +3461,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
  *             MinValue?: string,
@@ -3483,7 +3485,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
  *             MinValue?: string,
@@ -3525,7 +3527,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         NumberCondition?: array{
  *             FieldName?: string,
  *             MinValue?: int,
@@ -3571,7 +3573,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         NumberCondition?: array{
  *             FieldName?: string,
  *             MinValue?: int,
@@ -3621,7 +3623,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         StateCondition?: 'ACTIVE'|'ARCHIVED',
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
@@ -3640,7 +3642,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         StateCondition?: 'ACTIVE'|'ARCHIVED',
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
@@ -3666,7 +3668,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         TypeCondition?: 'AGENT_HOLD'|'AGENT_TRANSFER'|'AGENT_WHISPER'|'CAMPAIGN'|'CONTACT_FLOW'|'CUSTOMER_HOLD'|'CUSTOMER_QUEUE'|'CUSTOMER_WHISPER'|'OUTBOUND_WHISPER'|'QUEUE_TRANSFER',
  *         StateCondition?: 'ACTIVE'|'ARCHIVED',
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
@@ -3693,7 +3695,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         TypeCondition?: 'AGENT_HOLD'|'AGENT_TRANSFER'|'AGENT_WHISPER'|'CAMPAIGN'|'CONTACT_FLOW'|'CUSTOMER_HOLD'|'CUSTOMER_QUEUE'|'CUSTOMER_WHISPER'|'OUTBOUND_WHISPER'|'QUEUE_TRANSFER',
  *         StateCondition?: 'ACTIVE'|'ARCHIVED',
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
@@ -3797,7 +3799,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -3814,7 +3816,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -3827,7 +3829,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
@@ -3844,7 +3846,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
@@ -3861,7 +3863,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         NumberCondition?: array{
  *             FieldName?: string,
  *             MinValue?: int,
@@ -3893,7 +3895,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         NumberCondition?: array{
  *             FieldName?: string,
  *             MinValue?: int,
@@ -3929,7 +3931,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateCondition?: array{
  *             FieldName?: string,
  *             Value?: string,
@@ -3952,7 +3954,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         DateCondition?: array{
  *             FieldName?: string,
  *             Value?: string,
@@ -3975,7 +3977,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -3992,7 +3994,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4009,7 +4011,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         BooleanCondition?: array{FieldName?: string, ComparisonType?: 'IS_FALSE'|'IS_TRUE', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
@@ -4034,7 +4036,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         BooleanCondition?: array{FieldName?: string, ComparisonType?: 'IS_FALSE'|'IS_TRUE', ...},
  *         DateTimeCondition?: array{
  *             FieldName?: string,
@@ -4059,7 +4061,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4076,7 +4078,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4089,7 +4091,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4102,7 +4104,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4119,7 +4121,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4136,7 +4138,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4153,7 +4155,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         QueueTypeCondition?: 'STANDARD',
  *         ...,
  *     },
@@ -4171,7 +4173,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         QueueTypeCondition?: 'STANDARD',
  *         ...,
  *     },
@@ -4189,7 +4191,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4206,7 +4208,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4221,8 +4223,8 @@ use Aws\AwsClient;
  *         TagSearchCondition?: array{
  *             tagKey?: string,
  *             tagValue?: string,
- *             tagKeyComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH',
- *             tagValueComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH',
+ *             tagKeyComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH',
+ *             tagValueComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH',
  *             ...,
  *         },
  *         ...,
@@ -4239,8 +4241,8 @@ use Aws\AwsClient;
  *         TagSearchCondition?: array{
  *             tagKey?: string,
  *             tagValue?: string,
- *             tagKeyComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH',
- *             tagValueComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH',
+ *             tagKeyComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH',
+ *             tagValueComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH',
  *             ...,
  *         },
  *         ...,
@@ -4259,7 +4261,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4276,7 +4278,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4289,7 +4291,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
@@ -4306,7 +4308,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
@@ -4323,7 +4325,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
@@ -4340,11 +4342,47 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     SearchFilter?: array{
  *         TagFilter?: array{OrConditions?: list<list<array>>, AndConditions?: list<array>, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \Aws\Result searchTaskTemplates(array $args = [])
+ * @phpstan-method \Aws\Result searchTaskTemplates(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         AttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         TaskTemplateAttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
+ *         ...,
+ *     },
+ *     ...,
+ * } $args = [])
+ * @method \GuzzleHttp\Promise\Promise searchTaskTemplatesAsync(array $args = [])
+ * @phpstan-method \GuzzleHttp\Promise\Promise searchTaskTemplatesAsync(array{
+ *     InstanceId?: string,
+ *     NextToken?: string,
+ *     MaxResults?: int,
+ *     SearchFilter?: array{
+ *         AttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         TaskTemplateAttributeFilter?: array{OrConditions?: list<array>, AndCondition?: array, TagCondition?: array, ...},
+ *         ...,
+ *     },
+ *     SearchCriteria?: array{
+ *         OrConditions?: list<array>,
+ *         AndConditions?: list<array>,
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4361,7 +4399,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
  *     },
@@ -4379,7 +4417,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         StatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
  *     },
@@ -4397,7 +4435,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4414,7 +4452,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4438,7 +4476,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ListCondition?: array{TargetListType?: 'PROFICIENCIES', Conditions?: list<array>, ...},
  *         HierarchyGroupCondition?: array{Value?: string, HierarchyGroupMatchType?: 'EXACT'|'WITH_CHILD_GROUPS', ...},
  *         ...,
@@ -4464,7 +4502,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ListCondition?: array{TargetListType?: 'PROFICIENCIES', Conditions?: list<array>, ...},
  *         HierarchyGroupCondition?: array{Value?: string, HierarchyGroupMatchType?: 'EXACT'|'WITH_CHILD_GROUPS', ...},
  *         ...,
@@ -4483,7 +4521,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ViewTypeCondition?: 'AWS_MANAGED'|'CUSTOMER_MANAGED',
  *         ViewStatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
@@ -4502,7 +4540,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ViewTypeCondition?: 'AWS_MANAGED'|'CUSTOMER_MANAGED',
  *         ViewStatusCondition?: 'PUBLISHED'|'SAVED',
  *         ...,
@@ -4541,7 +4579,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4558,7 +4596,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4575,7 +4613,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
@@ -4592,7 +4630,7 @@ use Aws\AwsClient;
  *     SearchCriteria?: array{
  *         OrConditions?: list<array>,
  *         AndConditions?: list<array>,
- *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'STARTS_WITH', ...},
+ *         StringCondition?: array{FieldName?: string, Value?: string, ComparisonType?: 'CONTAINS'|'EXACT'|'RELEVANCE'|'STARTS_WITH', ...},
  *         ...,
  *     },
  *     ...,
