@@ -134,7 +134,6 @@ class ObjectUploader implements PromisorInterface
         /**
          * Handle the situation where the body size is unknown.
          * Read up to 5MB into a buffer to determine how to upload the body.
-         * @var StreamInterface $buffer
          */
         $buffer = Psr7\Utils::streamFor();
         Psr7\Utils::copyToStream($body, $buffer, MultipartUploader::PART_MIN_SIZE);
