@@ -2,6 +2,6 @@
     {
         "type": "bugfix",
         "category": "S3",
-        "description": "Fixes the stream wrapper replacing an existing object with only the new data when it is opened in append mode and reading the object fails. Opening the stream now fails instead. If access is denied, the object may also be missing, so the stream opens, and the upload fails if the object exists and the service supports conditional writes."
+        "description": "Fixes the stream wrapper replacing an existing object with only the appended data when reading it fails. Opening the stream in append mode now fails instead."
     }
 ]

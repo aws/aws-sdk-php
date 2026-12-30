@@ -381,108 +381,93 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
-    /**
-     * Opens an append stream after a failed read and flushes it twice.
-     *
-     * @return array{0: bool[], 1: array<array{0: string, 1: string}>} Results
-     *     of the flushes, and If-None-Match header and body of each upload
-     */
-    private function flushTwiceAfterFailedRead(
-        int $status,
-        string $code,
-        array $uploads,
+    #[DataProvider('appendAfterFailedReadProvider')]
+    public function testAppendAfterFailedReadOnlyCreatesTheObject(
+        array $responses,
+        array $expectedFlushes,
+        array $expectedUploads,
         array $context = []
-    ): array {
-        $sent = [];
+    ) {
+        $uploads = [];
         $this->client->getHandlerList()->appendSign(Middleware::tap(
-            function ($cmd, $request) use (&$sent): void {
+            function ($cmd, $request) use (&$uploads): void {
                 if ($cmd->getName() === 'PutObject') {
-                    $sent[] = [
+                    $uploads[] = [
                         $request->getHeaderLine('If-None-Match'),
                         $request->getBody()->getContents(),
                     ];
                 }
             }
         ));
-        $error = fn (int $status, string $code): \Closure =>
-            fn ($cmd, $r): S3Exception => new S3Exception($code, $cmd, [
-                'response' => new Psr7\Response($status),
-                'code' => $code,
-            ]);
-        $this->addMockResults($this->client, array_merge(
-            [$error($status, $code)],
-            array_map(
-                fn (?array $e) => $e ? $error(...$e) : new Result(),
-                $uploads
-            )
-        ));
+        $this->addMockResults($this->client, $responses);
 
         set_error_handler(fn (): bool => true);
         try {
-            $s = fopen('s3://bucket/key', 'a', false, stream_context_create(
-                ['s3' => $context]
-            ));
+            $s = fopen('s3://bucket/key', 'a', false, stream_context_create(['s3' => $context]));
             fwrite($s, 'one');
-            $results = [fflush($s)];
+            $first = fflush($s);
             fwrite($s, 'two');
-            $results[] = fflush($s);
+            $second = fflush($s);
             fclose($s);
         } finally {
             restore_error_handler();
         }
 
-        return [$results, $sent];
+        $this->assertSame($expectedFlushes, [$first, $second]);
+        $this->assertSame($expectedUploads, $uploads);
     }
 
-    #[DataProvider('appendAfterFailedReadProvider')]
-    public function testAppendAfterFailedReadOnlyCreatesTheObject(
-        array $read,
-        array $uploads,
-        array $results,
-        array $sent,
-        array $context = []
-    ) {
-        $this->assertSame(
-            [$results, $sent],
-            $this->flushTwiceAfterFailedRead(...$read, uploads: $uploads, context: $context)
-        );
-    }
-
+    /**
+     * Responses to the read and the uploads, results of both flushes, and
+     * If-None-Match header and body of each upload.
+     */
     public static function appendAfterFailedReadProvider(): array
     {
-        $denied = [403, 'AccessDenied'];
-        $exists = [412, 'PreconditionFailed'];
+        $ok = new Result();
+        $denied = self::s3Error(403, 'AccessDenied');
+        $exists = self::s3Error(412, 'PreconditionFailed');
         // Services send this code with status 501 or 400
-        $refused = [501, 'NotImplemented'];
+        $refused = self::s3Error(501, 'NotImplemented');
+        $refused400 = self::s3Error(400, 'NotImplemented');
 
         return [
             // The second upload replaces the object of the first
             'denied, object is missing' => [
-                $denied, [null, null], [true, true],
+                [$denied, $ok, $ok], [true, true],
                 [['*', 'one'], ['', 'onetwo']],
             ],
             'denied, object exists' => [
-                $denied, [$exists, $exists], [false, false],
+                [$denied, $exists, $exists], [false, false],
                 [['*', 'one'], ['*', 'onetwo']],
             ],
             'denied, service refuses the header' => [
-                $denied, [$refused, null, null], [true, true],
+                [$denied, $refused, $ok, $ok], [true, true],
                 [['*', 'one'], ['', 'one'], ['', 'onetwo']],
             ],
             'denied, service refuses the header with status 400' => [
-                $denied, [[400, 'NotImplemented'], null, null], [true, true],
+                [$denied, $refused400, $ok, $ok], [true, true],
                 [['*', 'one'], ['', 'one'], ['', 'onetwo']],
             ],
             'denied, header from the context is refused' => [
-                $denied, [$refused, $refused], [false, false],
+                [$denied, $refused, $refused], [false, false],
                 [['*', 'one'], ['*', 'onetwo']],
                 ['IfNoneMatch' => '*'],
             ],
             'not found' => [
-                [404, 'NoSuchKey'], [null, null], [true, true],
+                [self::s3Error(404, 'NoSuchKey'), $ok, $ok], [true, true],
                 [['', 'one'], ['', 'onetwo']],
             ],
         ];
+    }
+
+    private static function s3Error(int $status, string $code): \Closure
+    {
+        return function ($cmd) use ($status, $code): S3Exception {
+            return new S3Exception($code, $cmd, [
+                'response' => new Psr7\Response($status),
+                'code' => $code,
+            ]);
+        };
     }
 
     public static function missingObjectErrorProvider(): array
