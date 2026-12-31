@@ -8,13 +8,12 @@ use GuzzleHttp\Psr7\FnStream;
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\StreamInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
-/**
- * @covers \Aws\Api\ErrorParser\RpcV2CborErrorParser
- */
+#[CoversClass(RpcV2CborErrorParser::class)]
 class RpcV2CborErrorParserTest extends TestCase
 {
     use TestServiceTrait;

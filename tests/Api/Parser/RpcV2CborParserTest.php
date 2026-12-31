@@ -13,12 +13,11 @@ use DateTimeImmutable;
 use GuzzleHttp\Psr7\NoSeekStream;
 use GuzzleHttp\Psr7\Response;
 use GuzzleHttp\Psr7\Utils;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
-/**
- * @covers \Aws\Api\Parser\RpcV2CborParser
- */
+#[CoversClass(RpcV2CborParser::class)]
 class RpcV2CborParserTest extends TestCase
 {
     use EventStreamMessageTrait;

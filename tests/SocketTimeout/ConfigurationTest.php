@@ -6,11 +6,10 @@ use Aws\MockHandler;
 use Aws\Result;
 use Aws\SocketTimeout\Configuration;
 use Aws\Test\UsesServiceTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Aws\SocketTimeout\Configuration
- */
+#[CoversClass(Configuration::class)]
 class ConfigurationTest extends TestCase
 {
     use UsesServiceTrait;

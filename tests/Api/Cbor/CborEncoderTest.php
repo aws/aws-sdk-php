@@ -5,12 +5,11 @@ use Aws\Api\Cbor\CborDecoder;
 use Aws\Api\Cbor\CborEncoder;
 use Aws\Api\Cbor\Exception\CborException;
 use DateTime;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
-/**
- * @covers \Aws\Api\Cbor\CborEncoder
- */
+#[CoversClass(CborEncoder::class)]
 class CborEncoderTest extends TestCase
 {
     private CborEncoder $encoder;
