@@ -1441,6 +1441,7 @@ EOF;
             );
             $multipartUploader->promise()->wait();
         } finally {
+            restore_error_handler();
             $this->assertTrue($abortMultipartCalled);
             $source->close();
         }

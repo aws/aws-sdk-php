@@ -47,6 +47,7 @@ class StreamWrapperPathStyleTest extends TestCase
     {
         stream_wrapper_unregister('s3');
         $this->client = null;
+        restore_error_handler();
     }
 
     public function testRegistersStreamWrapperOnlyOnce()
@@ -54,7 +55,6 @@ class StreamWrapperPathStyleTest extends TestCase
         StreamWrapper::register($this->client);
         $this->assertContains('s3', stream_get_wrappers());
         StreamWrapper::register($this->client);
-        restore_error_handler();
     }
 
     public function testCannotOpenBuckets()

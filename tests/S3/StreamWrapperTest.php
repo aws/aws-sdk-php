@@ -42,7 +42,6 @@ class StreamWrapperTest extends TestCase
     {
         stream_wrapper_unregister('s3');
         $this->client = null;
-        restore_error_handler(); // In case it was not restored
     }
 
     public function testRegistersStreamWrapperOnlyOnce()
@@ -1424,8 +1423,13 @@ class StreamWrapperTest extends TestCase
             ]
         );
 
-        $stream = fopen('s3://bucket/key', 'a');
-        fwrite($stream, $content);
+        try {
+            $stream = fopen('s3://bucket/key', 'a');
+            fwrite($stream, $content);
+            unset($stream);
+        } finally {
+            restore_error_handler();
+        }
     }
 
     public function testStreamSetOptionReturnsFalse()
