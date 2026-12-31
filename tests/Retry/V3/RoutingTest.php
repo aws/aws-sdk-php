@@ -336,7 +336,7 @@ class RoutingTest extends TestCase
      * closure against a no-op next handler so we can inspect the resulting
      * middleware.
      */
-    private function retryEntries($client): array
+    private function retryEntries(S3Client|SnsClient|DynamoDbClient|DynamoDbStreamsClient|StsClient $client): array
     {
         $list = $client->getHandlerList();
         $stepsProp = (new \ReflectionClass($list))->getProperty('steps');

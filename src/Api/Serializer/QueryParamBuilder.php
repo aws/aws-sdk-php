@@ -302,7 +302,7 @@ class QueryParamBuilder
         ?QueryEncodePlan $childPlan,
         ?string $timestampFormat,
         $value,
-        $name,
+        string $name,
         array &$query
     ): void {
         switch ($type) {

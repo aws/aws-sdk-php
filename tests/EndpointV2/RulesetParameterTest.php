@@ -106,7 +106,7 @@ class RulesetParameterTest extends TestCase
         ];
     }
 
-    private function createTestParameter($name, $spec): RulesetParameter
+    private function createTestParameter(string $name, array $spec): RulesetParameter
     {
         return new RulesetParameter($name, $spec);
     }

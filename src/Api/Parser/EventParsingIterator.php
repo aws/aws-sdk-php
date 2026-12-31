@@ -53,7 +53,7 @@ class EventParsingIterator implements Iterator
      *
      * @return Iterator
      */
-    private function chooseDecodingIterator($stream): DecodingEventStreamIterator|NonSeekableStreamDecodingEventStreamIterator
+    private function chooseDecodingIterator(StreamInterface $stream): DecodingEventStreamIterator|NonSeekableStreamDecodingEventStreamIterator
     {
         if ($stream->isSeekable()) {
             return new DecodingEventStreamIterator($stream);

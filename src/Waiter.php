@@ -140,7 +140,7 @@ class Waiter implements PromisorInterface
      *
      * @return mixed integer
      */
-    private function getArgsForAttempt($attempt)
+    private function getArgsForAttempt(int $attempt)
     {
         $args = $this->args;
 

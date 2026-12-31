@@ -243,7 +243,7 @@ class DecodingEventStreamIterator implements Iterator
         return [false, 0];
     }
 
-    private function uintToInt($val, $size)
+    private function uintToInt($val, int $size)
     {
         $signedCap = pow(2, $size - 1);
         if ($size < 64 && $val >= $signedCap) {
@@ -311,7 +311,7 @@ class DecodingEventStreamIterator implements Iterator
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
-    private function decodeString($lengthBytes=2): array
+    private function decodeString(int $lengthBytes=2): array
     {
         if (!isset(self::$lengthFormatMap[$lengthBytes])) {
             throw new ParserException('Undefined variable length format.');

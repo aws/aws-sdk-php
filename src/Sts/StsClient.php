@@ -336,7 +336,7 @@ class StsClient extends AwsClient
      *
      * @return void
      */
-    private function addBuiltIns($args): void
+    private function addBuiltIns(array $args): void
     {
         $key = 'AWS::STS::UseGlobalEndpoint';
         $result = $args['sts_regional_endpoints'] instanceof \Closure ?

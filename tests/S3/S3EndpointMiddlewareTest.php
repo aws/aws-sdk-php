@@ -411,7 +411,7 @@ class S3EndpointMiddlewareTest extends TestCase
         return new Request('GET', "https://127.250.250.250/{$command['Bucket']}?key=query");
     }
 
-    private function noAcceleratePatternAssertingHandler(CommandInterface $command, $pattern)
+    private function noAcceleratePatternAssertingHandler(CommandInterface $command, string $pattern)
     {
         return function (
             CommandInterface $toHandle,
@@ -422,7 +422,7 @@ class S3EndpointMiddlewareTest extends TestCase
         };
     }
 
-    private function acceleratePatternAssertingHandler(CommandInterface $command, $pattern)
+    private function acceleratePatternAssertingHandler(CommandInterface $command, string $pattern)
     {
         return function (
             CommandInterface $toHandle,

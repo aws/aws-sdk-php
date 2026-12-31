@@ -246,7 +246,7 @@ class Transfer implements PromisorInterface
         return rtrim(str_replace('\\', '/', $path), '/');
     }
 
-    private function resolvesOutsideTargetDirectory($sink, $objectKey): bool
+    private function resolvesOutsideTargetDirectory(string $sink, $objectKey): bool
     {
         // Split on both '/' and '\'. PHP on Windows treats '\' as a directory
         // separator in fopen/mkdir/dirname, so a key containing a raw

@@ -125,7 +125,7 @@ class CommandPool implements PromisorInterface
      * an array. If a callback is already present, it is replaced with the
      * composed function.
      */
-    private static function cmpCallback(array &$config, $name, array &$results): void
+    private static function cmpCallback(array &$config, string $name, array &$results): void
     {
         if (!isset($config[$name])) {
             $config[$name] = function ($v, $k) use (&$results): void {

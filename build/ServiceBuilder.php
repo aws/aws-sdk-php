@@ -20,7 +20,7 @@ class ServiceBuilder
         return $this->buildFileIfMissing('Exception');
     }
 
-    private function buildFileIfMissing($fileType)
+    private function buildFileIfMissing(string $fileType)
     {
         $property = lcfirst($fileType) . 'Path';
         $method = 'generateDefault' . $fileType;

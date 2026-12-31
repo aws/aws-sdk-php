@@ -26,7 +26,7 @@ class Composer
         self::removeUnusedServicesWithConfig($event, $filesystem, false);
     }
 
-    private static function removeUnusedServicesWithConfig(Event $event, ?Filesystem $filesystem = null, $isDev = false): void
+    private static function removeUnusedServicesWithConfig(Event $event, ?Filesystem $filesystem = null, bool $isDev = false): void
     {
         if ($isDev && !$event->isDevMode()){
             return;
@@ -79,7 +79,7 @@ class Composer
     }
 
     private static function removeServiceDirs(
-        $event,
+        Event $event,
         $filesystem,
         $serviceMapping,
         $listedServices,

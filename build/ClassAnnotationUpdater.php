@@ -106,7 +106,7 @@ class ClassAnnotationUpdater
         return implode(PHP_EOL, $docBlockLines);
     }
 
-    private function writeClassFile($contents): bool
+    private function writeClassFile(string $contents): bool
     {
         return (bool) file_put_contents(
             $this->reflection->getFileName(),

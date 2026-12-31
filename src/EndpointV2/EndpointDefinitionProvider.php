@@ -71,7 +71,7 @@ class EndpointDefinitionProvider
         }
     }
 
-    private static function getData($service, $apiVersion, $type, $baseDir, $throwIfMissing = true)
+    private static function getData($service, $apiVersion, string $type, $baseDir, $throwIfMissing = true)
     {
         self::validateService($service);
 

@@ -243,7 +243,7 @@ class LogFileIterator extends \IteratorIterator
     private function applyRegexFilter(
         $objectsIterator,
         $logKeyPrefix,
-        $candidatePrefix
+        string $candidatePrefix
     ) {
         // If the prefix and candidate prefix are not the same, then there were
         // WILDCARDs.

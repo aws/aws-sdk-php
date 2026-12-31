@@ -82,7 +82,7 @@ class ChangelogBuilder
         return $arr;
     }
 
-    private function createTag($changelogFile): string
+    private function createTag(string $changelogFile): string
     {
         if (!file_exists($changelogFile)) {
             throw new \RuntimeException('Changelog File Not Found', 2);
@@ -103,7 +103,7 @@ class ChangelogBuilder
         return implode(".", $tag);
     }
 
-    private function createChangelogJson($changelog, $tag): void
+    private function createChangelogJson(array $changelog, string $tag): void
     {
         if (!preg_match('/^\d+\.\d+\.\d+$/', $tag)) {
             throw new \InvalidArgumentException('Invalid tag value.');
@@ -114,7 +114,7 @@ class ChangelogBuilder
         fclose($fp);
     }
 
-    private function writeToChangelog($changelog, $changelogFile): void
+    private function writeToChangelog($changelog, string $changelogFile): void
     {
         if (!file_exists($changelogFile)) {
             throw new \InvalidArgumentException('Changelog File Not Found', 2);
@@ -136,7 +136,7 @@ class ChangelogBuilder
         }
     }
 
-    private function generateChangelogString($changelog)
+    private function generateChangelogString(array $changelog)
     {
         usort($changelog, function ($a, $b): int {
             return strcmp($a->category, $b->category);

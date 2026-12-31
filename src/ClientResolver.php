@@ -491,7 +491,7 @@ class ClientResolver
      *                            available instead of the documentation.
      * @return string
      */
-    private function getArgMessage($name, $args = [], $useRequired = false)
+    private function getArgMessage($name, $args = [], bool $useRequired = false)
     {
         $arg = $this->argDefinitions[$name];
         $msg = '';

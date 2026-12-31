@@ -417,7 +417,7 @@ class StsClientTest extends TestCase
         );
     }
 
-    private function getTestStsClient($operation, $response)
+    private function getTestStsClient(string $operation, $response)
     {
         $stsClient = $this->getMockBuilder(StsClient::class)
             -> disableOriginalConstructor()

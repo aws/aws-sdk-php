@@ -231,7 +231,7 @@ class InstanceProfileProviderTest extends TestCase
      */
     private static function getInsecureTestClient(
         $responses = [],
-        $profile = 'MockProfile',
+        string $profile = 'MockProfile',
         $creds = ['foo_key', 'baz_secret', 'qux_token', null],
         $throwConnectException = false
     ) {

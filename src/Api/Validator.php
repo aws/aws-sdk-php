@@ -228,7 +228,7 @@ class Validator
         }
     }
 
-    private function validateRange(Shape $shape, $length, $descriptor): void
+    private function validateRange(Shape $shape, $length, string $descriptor): void
     {
         if ($this->constraints['min']) {
             $min = $shape['min'];
@@ -328,7 +328,7 @@ class Validator
         return !is_null($value);
     }
 
-    private function addError($message): void
+    private function addError(string $message): void
     {
         $this->errors[] =
             implode('', array_map(function ($s) { return "[{$s}]"; }, $this->path))

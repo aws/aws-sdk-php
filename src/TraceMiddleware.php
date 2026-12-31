@@ -135,7 +135,7 @@ class TraceMiddleware
         };
     }
 
-    private function stepInput($entry): void
+    private function stepInput(array $entry): void
     {
         static $keys = ['command', 'request'];
         $this->compareStep($this->prevInput, $entry, '-> Entering', $keys);
@@ -143,7 +143,7 @@ class TraceMiddleware
         $this->prevInput = $entry;
     }
 
-    private function stepOutput($start, $entry): void
+    private function stepOutput($start, array $entry): void
     {
         static $keys = ['result', 'error'];
         $this->compareStep($this->prevOutput, $entry, '<- Leaving', $keys);
@@ -152,7 +152,7 @@ class TraceMiddleware
         $this->prevOutput = $entry;
     }
 
-    private function compareStep(array $a, array $b, $title, array $keys): void
+    private function compareStep(array $a, array $b, string $title, array $keys): void
     {
         $changes = [];
         foreach ($keys as $key) {

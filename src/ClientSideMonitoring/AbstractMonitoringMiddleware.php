@@ -241,7 +241,7 @@ abstract class AbstractMonitoringMiddleware
      * @param bool $forceNewConnection
      * @return Resource
      */
-    private function prepareSocket($forceNewConnection = false)
+    private function prepareSocket(bool $forceNewConnection = false)
     {
         if (!$this->isSocketCreated()
             || $forceNewConnection

@@ -391,7 +391,7 @@ EOT
         $this->endSection();
     }
 
-    private function createDirIfNeeded($dir): void
+    private function createDirIfNeeded(string $dir): void
     {
         if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
             throw new \RuntimeException("Could not create dir: $dir");

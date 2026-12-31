@@ -355,7 +355,7 @@ EOT;
         return $html;
     }
 
-    private function writeThemeFile($name, $contents): bool
+    private function writeThemeFile($name, string $contents): bool
     {
         $name = str_replace('.html', '', $name);
         $name .= '.html';
@@ -366,7 +366,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/{$name}", $html);
     }
 
-    private function replaceInner($name, $replace, $search = '{{ contents }}'): void
+    private function replaceInner($name, $replace, string $search = '{{ contents }}'): void
     {
         $name = str_replace('.html', '', $name);
         fwrite(STDOUT, "Updating file: {$name}.\n");
@@ -1044,7 +1044,7 @@ EOT;
     private function renderShape(
         DocModel $docs,
         StructureShape $shape,
-        $showTitle = true
+        bool $showTitle = true
     ): HtmlDocument {
         $html = new HtmlDocument();
 
@@ -1164,7 +1164,7 @@ EOT;
             . ' whose members are all valid documents';
     }
 
-    private function getPrimitivePhpType($member)
+    private function getPrimitivePhpType(AbstractModel $member)
     {
         switch ($member['type']) {
             case 'long': return 'long (int|float)';

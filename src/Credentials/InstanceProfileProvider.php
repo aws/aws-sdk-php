@@ -275,7 +275,7 @@ class InstanceProfileProvider
      * @return PromiseInterface Returns a promise that is fulfilled with the
      *                          body of the response as a string.
      */
-    private function request($url, $method = 'GET', $headers = [])
+    private function request(string $url, string $method = 'GET', $headers = [])
     {
         $disabled = getenv(self::ENV_DISABLE) ?: false;
         if (strcasecmp($disabled, 'true') === 0) {
@@ -315,7 +315,7 @@ class InstanceProfileProvider
 
     private function handleRetryableException(
         \Exception $e,
-        $retryOptions,
+        array $retryOptions,
         $message
     ): void {
         $isRetryable = true;

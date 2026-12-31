@@ -23,7 +23,7 @@ class CodeSnippetGenerator
         $this->service = $service;
     }
 
-    private function logIssue($shapeName, $message, $level=E_WARNING): void
+    private function logIssue($shapeName, string $message, $level=E_WARNING): void
     {
         if (!isset($this->issues[$shapeName])) {
             $this->issues[$shapeName] = [];
@@ -64,7 +64,7 @@ class CodeSnippetGenerator
         return is_array($value) || $value instanceof \Traversable;
     }
 
-    private function visit(Shape $shape, $value, $indent, $path, $comments)
+    private function visit(Shape $shape, $value, string $indent, $path, $comments)
     {
         switch ($shape['type']) {
             case 'structure':

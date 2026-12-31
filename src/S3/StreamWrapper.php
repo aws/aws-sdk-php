@@ -702,7 +702,7 @@ class StreamWrapper
      *
      * @return array
      */
-    private function getOptions($removeContextData = false)
+    private function getOptions(bool $removeContextData = false)
     {
         // Context is not set when doing things like stat
         if ($this->context === null) {
@@ -730,7 +730,7 @@ class StreamWrapper
      *
      * @return mixed|null
      */
-    private function getOption($name)
+    private function getOption(string $name)
     {
         $options = $this->getOptions();
 

@@ -1192,7 +1192,7 @@ EOT
      *
      * @return array the curl option array, or [] if none was set
      */
-    private function captureSocketTimeoutCurl($client, callable $invoke): array
+    private function captureSocketTimeoutCurl(DynamoDbClient|S3Client|AwsClient $client, callable $invoke): array
     {
         $captured = [];
         $list = $client->getHandlerList();
