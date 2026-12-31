@@ -17,19 +17,19 @@ class BearerTokenAuthorizationTest extends TestCase
             "Minimal bearer auth case" =>
                 [
                     "headers" => [],
-                    "token" => "mF_9.B5f-4.1JqM",
+                    "tokenString" => "mF_9.B5f-4.1JqM",
                     "expectedHeaders" => ["Authorization" => "Bearer mF_9.B5f-4.1JqM",],
                 ],
             "Longer token case" =>
                 [
                     "headers" => [],
-                    "token" => "eW91J3JlIG5vdCBzdXBwb3NlZCB0byBkZWNvZGUgdGhpcyE=",
+                    "tokenString" => "eW91J3JlIG5vdCBzdXBwb3NlZCB0byBkZWNvZGUgdGhpcyE=",
                     "expectedHeaders" => ["Authorization" => "Bearer eW91J3JlIG5vdCBzdXBwb3NlZCB0byBkZWNvZGUgdGhpcyE=",],
                 ],
             "Signer should override existing header" =>
                 [
                     "headers" => ["Authorization" => "Bearer foo",],
-                    "token" => "mF_9.B5f-4.1JqM",
+                    "tokenString" => "mF_9.B5f-4.1JqM",
                     "expectedHeaders" => ["Authorization" => "Bearer mF_9.B5f-4.1JqM",],
                 ],
         ];

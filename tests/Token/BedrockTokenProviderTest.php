@@ -324,9 +324,9 @@ class BedrockTokenProviderTest extends TestCase
         foreach ($services as $service) {
             // Valid env var
             yield "{$service}_valid_env" => [
-                'service' => $service,
-                'env_vars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'test-token'],
-                'client_args' => [],
+                'serviceName' => $service,
+                'envVars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'test-token'],
+                'clientArgs' => [],
                 'expectations' => [
                     'token' => 'test-token',
                     'auth_scheme_preference' => BedrockTokenProvider::BEARER_AUTH
@@ -335,12 +335,12 @@ class BedrockTokenProviderTest extends TestCase
 
             // Similar but invalid env var
             yield "{$service}_invalid_env" => [
-                'service' => $service,
-                'env_vars' => [
+                'serviceName' => $service,
+                'envVars' => [
                     'AWS_BEARER_TOKEN_BEDROCKS' => 'wrong-token',
                     'AWS_BEARER_TOKEN_BEDROCK_AGENT' => 'wrong-token'
                 ],
-                'client_args' => [],
+                'clientArgs' => [],
                 'expectations' => [
                     'token' => null
                 ]
@@ -348,12 +348,12 @@ class BedrockTokenProviderTest extends TestCase
 
             // AWS_AUTH_SCHEME_PREFERENCE set
             yield "{$service}_auth_scheme_env" => [
-                'service' => $service,
-                'env_vars' => [
+                'serviceName' => $service,
+                'envVars' => [
                     'AWS_BEARER_TOKEN_BEDROCK' => 'test-token',
                     'AWS_AUTH_SCHEME_PREFERENCE' => 'aws.auth#sigv4,smithy.api#noAuth'
                 ],
-                'client_args' => [],
+                'clientArgs' => [],
                 'expectations' => [
                     'token' => 'test-token',
                     'auth_scheme_preference' => BedrockTokenProvider::BEARER_AUTH
@@ -362,23 +362,23 @@ class BedrockTokenProviderTest extends TestCase
 
             // auth_scheme_preference from INI file
             yield "{$service}_auth_scheme_ini" => [
-                'service' => $service,
-                'env_vars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'test-token'],
-                'client_args' => [],
+                'serviceName' => $service,
+                'envVars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'test-token'],
+                'clientArgs' => [],
                 'expectations' => [
                     'token' => 'test-token',
                     'auth_scheme_preference' => BedrockTokenProvider::BEARER_AUTH
                 ],
-                'ini_config' => [
+                'iniConfig' => [
                     'auth_scheme_preference' => 'aws.auth#sigv4,smithy.api#noAuth'
                 ]
             ];
 
             // Client config token takes precedence
             yield "{$service}_client_token_precedence" => [
-                'service' => $service,
-                'env_vars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'env-token'],
-                'client_args' => [
+                'serviceName' => $service,
+                'envVars' => ['AWS_BEARER_TOKEN_BEDROCK' => 'env-token'],
+                'clientArgs' => [
                     'token' => TokenProvider::fromToken(new Token('config-token'))
                 ],
                 'expectations' => [

@@ -454,7 +454,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         ];
 
         foreach ($cases as $key => $case) {
-            yield $key => $case;
+            yield $key => array_values($case);
         }
     }
 

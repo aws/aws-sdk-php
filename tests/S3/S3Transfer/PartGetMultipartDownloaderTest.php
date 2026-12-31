@@ -244,20 +244,20 @@ final class PartGetMultipartDownloaderTest extends TestCase
     public static function ifMatchIsPresentInEachPartRequestAfterFirstProvider(): Generator
     {
         yield 'multipart_download_with_3_parts_1' => [
-            'object_size_in_bytes' => 1024 * 1024 * 20,
-            'target_part_size_bytes' => 8 * 1024 * 1024,
+            'objectSizeInBytes' => 1024 * 1024 * 20,
+            'targetPartSize' => 8 * 1024 * 1024,
             'eTag' => 'ETag1234',
         ];
 
         yield 'multipart_download_with_2_parts_1' => [
-            'object_size_in_bytes' => 1024 * 1024 * 16,
-            'target_part_size_bytes' => 8 * 1024 * 1024,
+            'objectSizeInBytes' => 1024 * 1024 * 16,
+            'targetPartSize' => 8 * 1024 * 1024,
             'eTag' => 'ETag12345678',
         ];
 
         yield 'multipart_download_with_5_parts_1' => [
-            'object_size_in_bytes' => 1024 * 1024 * 40,
-            'target_part_size_bytes' => 8 * 1024 * 1024,
+            'objectSizeInBytes' => 1024 * 1024 * 40,
+            'targetPartSize' => 8 * 1024 * 1024,
             'eTag' => 'ETag12345678',
         ];
     }

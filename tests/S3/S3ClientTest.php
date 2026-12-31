@@ -2021,10 +2021,12 @@ EOXML;
 
     public static function jsonCaseProvider()
     {
-        return json_decode(
+        $cases = json_decode(
             file_get_contents(__DIR__ . '/test_cases/uri_addressing.json'),
             true
         );
+
+        return array_map('array_values', $cases);
     }
 
     /**

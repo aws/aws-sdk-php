@@ -44,29 +44,29 @@ final class TransferProgressSnapshotTest extends TestCase
     {
         return [
             'ratio_1' => [
-                'transferred_bytes' => 10,
-                'total_bytes' => 100,
-                'expected_ratio' => 10 / 100,
+                'transferredBytes' => 10,
+                'totalBytes' => 100,
+                'expectedRatio' => 10 / 100,
             ],
             'ratio_2_transferred_bytes_zero' => [
-                'transferred_bytes' => 0,
-                'total_bytes' => 100,
-                'expected_ratio' => 0,
+                'transferredBytes' => 0,
+                'totalBytes' => 100,
+                'expectedRatio' => 0,
             ],
             'ratio_3_unknown_total_bytes' => [
-                'transferred_bytes' => 100,
-                'total_bytes' => 0,
-                'expected_ratio' => 0,
+                'transferredBytes' => 100,
+                'totalBytes' => 0,
+                'expectedRatio' => 0,
             ],
             'ratio_4' => [
-                'transferred_bytes' => 50,
-                'total_bytes' => 256,
-                'expected_ratio' => 50 / 256,
+                'transferredBytes' => 50,
+                'totalBytes' => 256,
+                'expectedRatio' => 50 / 256,
             ],
             'ratio_5' => [
-                'transferred_bytes' => 250,
-                'total_bytes' => 256,
-                'expected_ratio' => 250 / 256,
+                'transferredBytes' => 250,
+                'totalBytes' => 256,
+                'expectedRatio' => 250 / 256,
             ],
         ];
     }

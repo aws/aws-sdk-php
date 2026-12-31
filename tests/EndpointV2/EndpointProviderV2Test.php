@@ -437,7 +437,7 @@ class EndpointProviderV2Test extends TestCase
         foreach ($cases['testCases'] as $case) {
             unset($case['documentation']);
 
-            yield $case;
+            yield array_values($case);
         }
     }
 

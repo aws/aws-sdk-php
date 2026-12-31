@@ -220,16 +220,16 @@ EOF
     {
         return [
             'bucket_missing' => [
-                'bucket_key_args' => [
+                'bucketKeyArgs' => [
                     'Key' => 'Key',
                 ],
-                'missing_property' => 'Bucket',
+                'missingProperty' => 'Bucket',
             ],
             'key_missing' => [
-                'bucket_key_args' => [
+                'bucketKeyArgs' => [
                     'Bucket' => 'Bucket',
                 ],
-                'missing_property' => 'Key',
+                'missingProperty' => 'Key',
             ],
         ];
     }
@@ -400,16 +400,16 @@ EOF
     {
         return [
             'mup_threshold_multipart_upload' => [
-                'multipart_upload_threshold_bytes' => 1024 * 1024 * 7,
-                'expected_part_count' => 3,
-                'expected_part_size' => 1024 * 1024 * 7,
-                'is_multipart_upload' => true,
+                'mupThreshold' => 1024 * 1024 * 7,
+                'expectedPartCount' => 3,
+                'expectedPartSize' => 1024 * 1024 * 7,
+                'isMultipartUpload' => true,
             ],
             'mup_threshold_single_upload' => [
-                'multipart_upload_threshold_bytes' => 1024 * 1024 * 7,
-                'expected_part_count' => 1,
-                'expected_part_size' => 1024 * 1024 * 5,
-                'is_multipart_upload' => false,
+                'mupThreshold' => 1024 * 1024 * 7,
+                'expectedPartCount' => 1,
+                'expectedPartSize' => 1024 * 1024 * 5,
+                'isMultipartUpload' => false,
             ]
         ];
     }
@@ -519,10 +519,10 @@ EOF
     {
         return [
             'checksum_crc32c' => [
-                'checksum_algorithm' => 'crc32c',
+                'checksumAlgorithm' => 'crc32c',
             ],
             'checksum_crc32' => [
-                'checksum_algorithm' => 'crc32',
+                'checksumAlgorithm' => 'crc32',
             ]
         ];
     }
@@ -620,11 +620,11 @@ EOF
         return [
             'valid_directory' => [
                 'directory' => 'valid-directory-test',
-                'is_valid_directory' => true,
+                'isDirectoryValid' => true,
             ],
             'invalid_directory' => [
                 'directory' => 'invalid-directory-test',
-                'is_valid_directory' => false,
+                'isDirectoryValid' => false,
             ]
         ];
     }
@@ -1466,16 +1466,16 @@ EOF
     {
         return [
             'missing_key' => [
-                'source' => [
+                'sourceAsArray' => [
                     'Bucket' => 'bucket',
                 ],
-                'expected_exception' => "`Key` is required but not provided"
+                'expectedExceptionMessage' => "`Key` is required but not provided"
             ],
             'missing_bucket' => [
-                'source' => [
+                'sourceAsArray' => [
                     'Key' => 'key',
                 ],
-                'expected_exception' => "`Bucket` is required but not provided"
+                'expectedExceptionMessage' => "`Bucket` is required but not provided"
             ]
         ];
     }
@@ -1603,64 +1603,64 @@ EOF
     {
         return [
             'checksum_mode_from_default_transfer_manager_config' => [
-                'transfer_manager_config' => [],
-                'download_config' => [],
-                'download_args' => [
+                'transferManagerConfig' => [],
+                'downloadConfig' => [],
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => true,
+                'expectedChecksumMode' => true,
             ],
             'checksum_mode_enabled_by_transfer_manager_config' => [
-                'transfer_manager_config' => [
+                'transferManagerConfig' => [
                     'response_checksum_validation' => 'when_supported'
                 ],
-                'download_config' => [],
-                'download_args' => [
+                'downloadConfig' => [],
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => true,
+                'expectedChecksumMode' => true,
             ],
             'checksum_mode_disabled_by_transfer_manager_config' => [
-                'transfer_manager_config' => [
+                'transferManagerConfig' => [
                     'response_checksum_validation' => 'when_required'
                 ],
-                'download_config' => [],
-                'download_args' => [
+                'downloadConfig' => [],
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => false,
+                'expectedChecksumMode' => false,
             ],
             'checksum_mode_enabled_by_download_config' => [
-                'transfer_manager_config' => [],
-                'download_config' => [
+                'transferManagerConfig' => [],
+                'downloadConfig' => [
                     'response_checksum_validation' => 'when_supported'
                 ],
-                'download_args' => [
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => true,
+                'expectedChecksumMode' => true,
             ],
             'checksum_mode_disabled_by_download_config' => [
-                'transfer_manager_config' => [],
-                'download_config' => [
+                'transferManagerConfig' => [],
+                'downloadConfig' => [
                     'response_checksum_validation' => 'when_required'
                 ],
-                'download_args' => [
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => false,
+                'expectedChecksumMode' => false,
             ],
             'checksum_mode_download_config_overrides_transfer_manager_config' => [
-                'transfer_manager_config' => [
+                'transferManagerConfig' => [
                     'response_checksum_validation' => 'when_required'
                 ],
-                'download_config' => [
+                'downloadConfig' => [
                     'response_checksum_validation' => 'when_supported'
                 ],
-                'download_args' => [
+                'downloadArgs' => [
                     'PartNumber' => 1
                 ],
-                'expected_checksum_mode' => true,
+                'expectedChecksumMode' => true,
             ]
         ];
     }
@@ -1707,12 +1707,12 @@ EOF
     {
         return [
             'part_get_multipart_download' => [
-                'multipart_download_type' => AbstractMultipartDownloader::PART_GET_MULTIPART_DOWNLOADER,
-                'expected_parameter' => 'PartNumber'
+                'multipartDownloadType' => AbstractMultipartDownloader::PART_GET_MULTIPART_DOWNLOADER,
+                'expectedParameter' => 'PartNumber'
             ],
             'range_get_multipart_download' => [
-                'multipart_download_type' => AbstractMultipartDownloader::RANGED_GET_MULTIPART_DOWNLOADER,
-                'expected_parameter' => 'Range'
+                'multipartDownloadType' => AbstractMultipartDownloader::RANGED_GET_MULTIPART_DOWNLOADER,
+                'expectedParameter' => 'Range'
             ]
         ];
     }
@@ -1769,35 +1769,35 @@ EOF
     {
         return [
             'minimum_part_size_1' => [
-                'minimum_part_size' => 1024,
-                'object_size' => 3072,
-                'expected_range_sizes' => [
+                'minimumPartSize' => 1024,
+                'objectSize' => 3072,
+                'expectedRangeSizes' => [
                     1024,
                     1024,
                     1024
                 ]
             ],
             'minimum_part_size_2' => [
-                'minimum_part_size' => 1024,
-                'object_size' => 2000,
-                'expected_range_sizes' => [
+                'minimumPartSize' => 1024,
+                'objectSize' => 2000,
+                'expectedRangeSizes' => [
                     1024,
                     977,
                 ]
             ],
             'minimum_part_size_3' => [
-                'minimum_part_size' => 1024 * 1024 * 10,
-                'object_size' => 1024 * 1024 * 25,
-                'expected_range_sizes' => [
+                'minimumPartSize' => 1024 * 1024 * 10,
+                'objectSize' => 1024 * 1024 * 25,
+                'expectedRangeSizes' => [
                     1024 * 1024 * 10,
                     1024 * 1024 * 10,
                     (1024 * 1024 * 5) + 1
                 ]
             ],
             'minimum_part_size_4' => [
-                'minimum_part_size' => 1024 * 1024 * 25,
-                'object_size' => 1024 * 1024 * 100,
-                'expected_range_sizes' => [
+                'minimumPartSize' => 1024 * 1024 * 25,
+                'objectSize' => 1024 * 1024 * 100,
+                'expectedRangeSizes' => [
                     1024 * 1024 * 25,
                     1024 * 1024 * 25,
                     1024 * 1024 * 25,
@@ -1923,7 +1923,7 @@ EOF
                 'config' => [
                     's3_prefix' => 'TestPrefix',
                 ],
-                'expected_s3_prefix' => 'TestPrefix'
+                'expectedS3Prefix' => 'TestPrefix'
             ],
             's3_prefix_from_list_objects_v2_args' => [
                 'config' => [
@@ -1931,7 +1931,7 @@ EOF
                         'Prefix' => 'PrefixFromArgs'
                     ],
                 ],
-                'expected_s3_prefix' => 'PrefixFromArgs'
+                'expectedS3Prefix' => 'PrefixFromArgs'
             ],
             's3_prefix_from_config_is_ignored_when_present_in_list_object_args' => [
                 'config' => [
@@ -1940,7 +1940,7 @@ EOF
                         'Prefix' => 'PrefixFromArgs'
                     ],
                 ],
-                'expected_s3_prefix' => 'PrefixFromArgs'
+                'expectedS3Prefix' => 'PrefixFromArgs'
             ],
         ];
     }
@@ -2228,7 +2228,7 @@ EOF
                 'filter' => function (string $objectKey): bool {
                     return str_starts_with($objectKey, "folder_2/");
                 },
-                'object_list' => [
+                'objectList' => [
                     [
                         'Key' => 'folder_1/key_1.txt',
                     ],
@@ -2242,7 +2242,7 @@ EOF
                         'Key' => 'folder_2/key_2.txt'
                     ]
                 ],
-                'expected_object_list' => [
+                'expectedObjectList' => [
                     "folder_2/key_1.txt",
                     "folder_2/key_2.txt",
                 ]
@@ -2251,7 +2251,7 @@ EOF
                 'filter' => function (string $objectKey): bool {
                     return $objectKey === "folder_2/key_1.txt";
                 },
-                'object_list' => [
+                'objectList' => [
                     [
                         'Key' => 'folder_1/key_1.txt',
                     ],
@@ -2265,7 +2265,7 @@ EOF
                         'Key' => 'folder_2/key_2.txt'
                     ]
                 ],
-                'expected_object_list' => [
+                'expectedObjectList' => [
                     "folder_2/key_1.txt",
                 ]
             ],
@@ -2273,7 +2273,7 @@ EOF
                 'filter' => function (string $objectKey): bool {
                     return $objectKey !== "folder_2/key_1.txt";
                 },
-                'object_list' => [
+                'objectList' => [
                     [
                         'Key' => 'folder_1/key_1.txt',
                     ],
@@ -2287,7 +2287,7 @@ EOF
                         'Key' => 'folder_2/key_2.txt'
                     ]
                 ],
-                'expected_object_list' => [
+                'expectedObjectList' => [
                     "folder_2/key_2.txt",
                     "folder_1/key_1.txt",
                     "folder_1/key_2.txt",
@@ -2506,7 +2506,7 @@ EOF
     {
         return [
             'files_1' => [
-                'list_objects_content' => [
+                'listObjectsContent' => [
                     [
                         'Key' => 'file1.txt'
                     ],
@@ -2523,7 +2523,7 @@ EOF
                         'Key' => 'file5.txt'
                     ]
                 ],
-                'expected_file_keys' => [
+                'expectedFileKeys' => [
                     'file1.txt',
                     'file2.txt',
                     'file3.txt',
@@ -2643,7 +2643,7 @@ EOF
                         'Key' => '2023/Jan/1.png'
                     ],
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => true,
                     'filename' => '2023/Jan/1.png',
                 ]
@@ -2655,7 +2655,7 @@ EOF
                         'Key' => '2023/Jan/1.png'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => true,
                     'filename' => '1.png',
                 ]
@@ -2667,7 +2667,7 @@ EOF
                         'Key' => '2023/Jan/1.png'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => true,
                     'filename' => '1.png',
                 ]
@@ -2679,7 +2679,7 @@ EOF
                         'Key' => '2023/Jan/1.png'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => true,
                     'filename' => 'Jan/1.png',
                 ]
@@ -2691,7 +2691,7 @@ EOF
                         'Key' => '../2023/Jan/1.png'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => false,
                 ]
             ],
@@ -2702,7 +2702,7 @@ EOF
                         'Key' => 'foo/../2023/../../Jan/1.png'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => false,
                 ]
             ],
@@ -2713,7 +2713,7 @@ EOF
                         'Key' => '../test-2/object.dat'
                     ]
                 ],
-                'expected_output' => [
+                'expectedOutput' => [
                     'success' => false,
                 ]
             ],
@@ -3436,9 +3436,9 @@ EOF
         );
         foreach ($downloadCases as $case) {
             yield $case['summary'] => [
-                'test_id' => $case['summary'],
+                'testId' => $case['summary'],
                 'config' => $case['config'],
-                'download_request' => $case['downloadRequest'],
+                'requestArgs' => $case['downloadRequest'],
                 'expectations' => $case['expectations'],
                 'outcomes' => $case['outcomes'],
             ];
@@ -3455,9 +3455,9 @@ EOF
         );
         foreach ($downloadCases as $case) {
             yield $case['summary'] => [
-                'test_id' => $case['summary'],
+                'testId' => $case['summary'],
                 'config' => $case['config'],
-                'upload_request' => $case['uploadRequest'],
+                'requestArgs' => $case['uploadRequest'],
                 'expectations' => $case['expectations'],
                 'outcomes' => $case['outcomes'],
             ];
@@ -3486,10 +3486,10 @@ EOF
 
         foreach ($allUploadDirectoryCases as $case) {
             yield $case['summary'] => [
-                'test_id' => $case['summary'],
+                'testId' => $case['summary'],
                 'config' => $case['config'],
-                'upload_directory_request' => $case['uploadDirectoryRequest'],
-                'source_structure' => $case['sourceStructure'] ?? null,
+                'uploadDirectoryRequestArgs' => $case['uploadDirectoryRequest'],
+                'sourceStructure' => $case['sourceStructure'] ?? null,
                 'expectations' => $case['expectations'],
                 'outcomes' => $case['outcomes'],
             ];
@@ -3517,12 +3517,12 @@ EOF
 
         foreach ($allDownloadDirectoryCases as $case) {
             yield $case['summary'] => [
-                'test_id' => $case['summary'],
+                'testId' => $case['summary'],
                 'config' => $case['config'],
-                'download_directory_request' => $case['downloadDirectoryRequest'],
-                's3_objects' => $case['s3Objects'],
+                'downloadDirectoryRequestArgs' => $case['downloadDirectoryRequest'],
+                's3Objects' => $case['s3Objects'],
                 'expectations' => $case['expectations'],
-                'expected_files' => $case['expectedFiles'],
+                'expectedFiles' => $case['expectedFiles'],
                 'outcomes' => $case['outcomes'],
             ];
         }

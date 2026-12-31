@@ -143,11 +143,11 @@ final class MultipartUploaderTest extends TestCase
     {
         return [
             '5_parts_upload' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'stream',
                     'size' => 10240000 * 5
                 ],
-                'command_args' => [],
+                'commandArgs' => [],
                 'config' => [
                     'target_part_size_bytes' => 10240000,
                     'concurrency' => 1,
@@ -160,11 +160,11 @@ final class MultipartUploaderTest extends TestCase
                 ]
             ],
             '100_parts_upload' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'stream',
                     'size' => 10240000 * 100
                 ],
-                'command_args' => [],
+                'commandArgs' => [],
                 'config' => [
                     'target_part_size_bytes' => 10240000,
                     'concurrency' => 1,
@@ -177,11 +177,11 @@ final class MultipartUploaderTest extends TestCase
                 ]
             ],
             '5_parts_no_seekable_stream' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'no_seekable_stream',
                     'size' => 10240000 * 5
                 ],
-                'command_args' => [],
+                'commandArgs' => [],
                 'config' => [
                     'target_part_size_bytes' => 10240000,
                     'concurrency' => 1,
@@ -194,11 +194,11 @@ final class MultipartUploaderTest extends TestCase
                 ]
             ],
             '100_parts_no_seekable_stream' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'no_seekable_stream',
                     'size' => 10240000 * 100
                 ],
-                'command_args' => [],
+                'commandArgs' => [],
                 'config' => [
                     'target_part_size_bytes' => 10240000,
                     'concurrency' => 1,
@@ -211,11 +211,11 @@ final class MultipartUploaderTest extends TestCase
                 ]
             ],
             '100_parts_with_custom_checksum' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'file',
                     'size' => 10240000 * 100
                 ],
-                'command_args' => [
+                'commandArgs' => [
                     'ChecksumCRC32' => 'FooChecksum',
                 ],
                 'config' => [
@@ -304,19 +304,19 @@ EOF;
     {
         return [
             'part_size_over_max' => [
-                'part_size' => AbstractMultipartUploader::PART_MAX_SIZE + 1,
+                'partSize' => AbstractMultipartUploader::PART_MAX_SIZE + 1,
                 'expectError' => true,
             ],
             'part_size_under_min' => [
-                'part_size' => AbstractMultipartUploader::PART_MIN_SIZE - 1,
+                'partSize' => AbstractMultipartUploader::PART_MIN_SIZE - 1,
                 'expectError' => true,
             ],
             'part_size_between_valid_range_1' => [
-                'part_size' => AbstractMultipartUploader::PART_MAX_SIZE - 1,
+                'partSize' => AbstractMultipartUploader::PART_MAX_SIZE - 1,
                 'expectError' => false,
             ],
             'part_size_between_valid_range_2' => [
-                'part_size' => AbstractMultipartUploader::PART_MIN_SIZE + 1,
+                'partSize' => AbstractMultipartUploader::PART_MIN_SIZE + 1,
                 'expectError' => false,
             ]
         ];
@@ -597,15 +597,15 @@ EOF;
     public static function multipartUploadWithCustomChecksumProvider(): array {
         return [
             'custom_checksum_crc32_1' => [
-                'source_config' => [
+                'sourceConfig' => [
                     'type' => 'stream',
                     'size' => 1024 * 1024 * 20,
                     'char' => '*'
                 ],
-                'checksum_config' => [
+                'checksumConfig' => [
                     'ChecksumCRC32' => '+IIKcQ==',
                 ],
-                'expected_operation_headers' => [
+                'expectedOperationHeaders' => [
                     'CreateMultipartUpload' => [
                         'has' => [
                             'x-amz-checksum-algorithm' => 'crc32',
@@ -837,24 +837,24 @@ EOF;
     public static function fullObjectChecksumWorksJustWithCRCProvider(): Generator
     {
         yield 'sha_256_should_fail' => [
-            'checksum_config' => [
+            'checksumConfig' => [
                 'ChecksumSHA256' => '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='
             ],
-            'expects_error' => true,
+            'expectsError' => true,
         ];
 
         yield 'sha_1_should_fail' => [
-            'checksum_config' => [
+            'checksumConfig' => [
                 'ChecksumSHA1' => '2jmj7l5rSw0yVb/vlWAYkK/YBwk='
             ],
-            'expects_error' => true,
+            'expectsError' => true,
         ];
 
         yield 'crc32_should_fail' => [
-            'checksum_config' => [
+            'checksumConfig' => [
                 'ChecksumCRC32' => 'AAAAAA=='
             ],
-            'expects_error' => false,
+            'expectsError' => false,
         ];
     }
 
@@ -953,11 +953,11 @@ EOF;
     {
         yield 'test_input_fields_are_copied_without_custom_checksums' => [
             // Source config to generate a stub body
-            'source_config' => [
+            'sourceConfig' => [
                 'size' => 1024 * 1024 * 10,
                 'char' => '#'
             ],
-            'request_args' => [
+            'requestArgs' => [
                 "ACL" => 'private',
                 "Bucket" => 'test-bucket',
                 "BucketKeyEnabled" => 'test-bucket-key-enabled',
@@ -991,7 +991,7 @@ EOF;
                 "Tagging" => 'test-tagging',
                 "WebsiteRedirectLocation" => 'test-website-redirect-location',
             ],
-            'expected_input_args' => [
+            'expectedInputArgs' => [
                 'CreateMultipartUpload' => [
                     "ACL" => 'private',
                     "Bucket" => 'test-bucket',
@@ -1047,16 +1047,16 @@ EOF;
                     "SSECustomerKeyMD5" => 'test-sse-customer-key-md5',
                 ],
             ],
-            'expects_error' => false,
+            'expectsError' => false,
         ];
 
         yield 'test_input_fields_are_copied_with_custom_checksum_crc32' => [
             // Source config to generate a stub body
-            'source_config' => [
+            'sourceConfig' => [
                 'size' => 1024 * 1024 * 10,
                 'char' => '#'
             ],
-            'request_args' => [
+            'requestArgs' => [
                 'ChecksumCRC32' => 'tx0IFA==',
                 "ACL" => 'private',
                 "Bucket" => 'test-bucket',
@@ -1091,7 +1091,7 @@ EOF;
                 "Tagging" => 'test-tagging',
                 "WebsiteRedirectLocation" => 'test-website-redirect-location',
             ],
-            'expected_input_args' => [
+            'expectedInputArgs' => [
                 'CreateMultipartUpload' => [
                     "ACL" => 'private',
                     "Bucket" => 'test-bucket',
@@ -1151,16 +1151,16 @@ EOF;
                     'ChecksumCRC32' => 'tx0IFA==', // From default algorithm used
                 ],
             ],
-            'expects_error' => false,
+            'expectsError' => false,
         ];
 
         yield 'test_input_fields_are_copied_with_error' => [
             // Source config to generate a stub body
-            'source_config' => [
+            'sourceConfig' => [
                 'size' => 1024 * 1024 * 10,
                 'char' => '#'
             ],
-            'request_args' => [
+            'requestArgs' => [
                 'ChecksumCRC32' => 'tx0IFA==',
                 "ACL" => 'private',
                 "Bucket" => 'test-bucket',
@@ -1195,7 +1195,7 @@ EOF;
                 "Tagging" => 'test-tagging',
                 "WebsiteRedirectLocation" => 'test-website-redirect-location',
             ],
-            'expected_input_args' => [
+            'expectedInputArgs' => [
                 'CreateMultipartUpload' => [
                     "ACL" => 'private',
                     "Bucket" => 'test-bucket',
@@ -1250,8 +1250,8 @@ EOF;
                     "RequestPayer" => 'test-request-payer',
                 ],
             ],
-            'expects_error' => true,
-            'error_on_part_number' => 2
+            'expectsError' => true,
+            'errorOnPartNumber' => 2
         ];
     }
 

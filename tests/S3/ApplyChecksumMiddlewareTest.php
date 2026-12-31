@@ -59,113 +59,113 @@ class ApplyChecksumMiddlewareTest extends TestCase
             'http_checksum_not_modeled' => [
                 'operation' => 'GetObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ChecksumMode' => 'ENABLED'
                 ],
                 'body' => null,
-                'headers_added' => false,
-                'header_value' => ''
+                'headerAdded' => false,
+                'headerValue' => ''
             ],
             'default_when_supported_defaults_to_crc32' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'Body' => 'abc'
                 ],
                 'body' => 'abc',
-                'headers_added' => true,
-                'header_value' => 'NSRBwg=='
+                'headerAdded' => true,
+                'headerValue' => 'NSRBwg=='
             ],
             'when_required_when_not_required_and_no_requested_algorithm' => [
                 'operation' => 'PutObject',
                 'config' => ['request_checksum_calculation' => 'when_required'],
-                'command_args' => [],
+                'commandArgs' => [],
                 'body' => 'abc',
-                'headers_added' => false,
-                'header_value' => ''
+                'headerAdded' => false,
+                'headerValue' => ''
             ],
             'when_required_when_required_and_no_requested_algorithm' => [
                 'operation' => 'PutObjectLockConfiguration',
                 'config' => ['request_checksum_calculation' => 'when_required'],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ObjectLockConfiguration' => 'blah'
                 ],
                 'body' => 'blah',
-                'headers_added' => true,
-                'header_value' => 'zilhXA=='
+                'headerAdded' => true,
+                'headerValue' => 'zilhXA=='
             ],
             'when_required_when_not_required_and_requested_algorithm' => [
                 'operation' => 'PutObject',
                 'config' => ['request_checksum_calculation' => 'when_required'],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'Body' => 'blah',
                     'ChecksumAlgorithm' => 'crc32',
                 ],
                 'body' => 'blah',
-                'headers_added' => true,
-                'header_value' => 'zilhXA=='
+                'headerAdded' => true,
+                'headerValue' => 'zilhXA=='
             ],
             'when_supported_and_requested_algorithm_1' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ChecksumAlgorithm' => 'crc32c',
                     'Body' => 'abc'
                 ],
                 'body' => 'abc',
-                'headers_added' => true,
-                'header_value' => 'Nks/tw=='
+                'headerAdded' => true,
+                'headerValue' => 'Nks/tw=='
             ],
             'when_supported_and_requested_algorithm_2' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ChecksumAlgorithm' => 'sha256'
                 ],
                 'body' => '',
-                'headers_added' => true,
-                'header_value' => '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='
+                'headerAdded' => true,
+                'headerValue' => '47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU='
             ],
             'when_supported_and_requested_algorithm_3' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ChecksumAlgorithm' => 'SHA1'
                 ],
                 'body' => '',
-                'headers_added' => true,
-                'header_value' => '2jmj7l5rSw0yVb/vlWAYkK/YBwk='
+                'headerAdded' => true,
+                'headerValue' => '2jmj7l5rSw0yVb/vlWAYkK/YBwk='
             ],
             'when_required_when_not_required_and_no_requested_algorithm_from_command_args' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     '@context' => [
                         'request_checksum_calculation' => 'when_required'
                     ]
                 ],
                 'body' => 'abc',
-                'headers_added' => false,
-                'header_value' => ''
+                'headerAdded' => false,
+                'headerValue' => ''
             ],
             'when_required_when_required_and_no_requested_algorithm_from_command_args' => [
                 'operation' => 'PutObjectLockConfiguration',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'ObjectLockConfiguration' => 'blah',
@@ -174,13 +174,13 @@ class ApplyChecksumMiddlewareTest extends TestCase
                     ]
                 ],
                 'body' => 'blah',
-                'headers_added' => true,
-                'header_value' => 'zilhXA=='
+                'headerAdded' => true,
+                'headerValue' => 'zilhXA=='
             ],
             'when_required_when_not_required_and_requested_algorithm_from_command_args' => [
                 'operation' => 'PutObject',
                 'config' => [],
-                'command_args' => [
+                'commandArgs' => [
                     'Bucket' => 'foo',
                     'Key' => 'bar',
                     'Body' => 'blah',
@@ -190,8 +190,8 @@ class ApplyChecksumMiddlewareTest extends TestCase
                     ]
                 ],
                 'body' => 'blah',
-                'headers_added' => true,
-                'header_value' => 'zilhXA=='
+                'headerAdded' => true,
+                'headerValue' => 'zilhXA=='
             ]
         ];
     }
