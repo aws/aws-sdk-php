@@ -122,7 +122,7 @@ class StreamWrapper
         }
 
         // Set the client passed in as the default stream context client
-        stream_wrapper_register($protocol, get_called_class(), STREAM_IS_URL);
+        stream_wrapper_register($protocol, static::class, STREAM_IS_URL);
         $default = stream_context_get_options(stream_context_get_default());
         $default[$protocol]['client'] = $client;
 
