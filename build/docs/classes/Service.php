@@ -58,6 +58,9 @@ class Service
     /** @var string */
     public $title;
 
+    /** @var string|null */
+    public $uid;
+
     /** @var string */
     public $version;
 
