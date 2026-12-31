@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Uses the `::class` constant instead of `get_class()`, `get_called_class()` and `__CLASS__`."
+    }
+]
