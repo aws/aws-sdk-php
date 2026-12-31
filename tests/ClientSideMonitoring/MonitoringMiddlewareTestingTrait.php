@@ -5,17 +5,12 @@ namespace Aws\Test\ClientSideMonitoring;
 use Aws\HandlerList;
 use Aws\MonitoringEventsInterface;
 use Aws\Result;
-use DMS\PHPUnitExtensions\ArraySubset\ArraySubsetAsserts;
 use GuzzleHttp\Promise;
 use GuzzleHttp\Promise\PromiseInterface;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Yoast\PHPUnitPolyfills\Polyfills\AssertIsType;
 
 trait MonitoringMiddlewareTestingTrait
 {
-    use AssertIsType;
-    use ArraySubsetAsserts;
-
     #[DataProvider('getMonitoringDataTests')]
     public function testPopulatesMonitoringData(
         $middleware,
@@ -71,7 +66,7 @@ trait MonitoringMiddlewareTestingTrait
         }
 
         $this->assertTrue($called);
-        $this->assertArraySubset($expected, $eventData);
+        $this->assertEquals(array_replace_recursive($eventData, $expected), $eventData);
         $this->assertIsInt($eventData['Timestamp']);
     }
 }
