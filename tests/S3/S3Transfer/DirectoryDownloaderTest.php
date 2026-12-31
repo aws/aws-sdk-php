@@ -309,7 +309,7 @@ final class DirectoryDownloaderTest extends TestCase
 
         $result = $downloader->promise()->wait();
         $this->assertInstanceOf(DownloadDirectoryResult::class, $result);
-        $this->assertNotNull($result->getReason());
+        $this->assertInstanceOf(\Throwable::class, $result->getReason());
         $this->assertInstanceOf(S3TransferException::class, $result->getReason());
         $this->assertStringContainsString(
             'resolves outside the parent directory',
