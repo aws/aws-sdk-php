@@ -24,22 +24,22 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     const MB = 1048576;
     const TEST_URL = 'http://foo.s3.amazonaws.com/bar';
 
-    protected function getS3Client()
+    protected static function getS3Client()
     {
         static $client = null;
 
         if (!$client) {
-            $client = $this->getTestClient('S3');
+            $client = self::createTestClient('S3');
         }
         return $client;
     }
 
-    protected function getKmsClient()
+    protected static function getKmsClient()
     {
         static $client = null;
 
         if (!$client) {
-            $client = $this->getTestClient('Kms');
+            $client = self::createTestClient('Kms');
         }
         return $client;
     }

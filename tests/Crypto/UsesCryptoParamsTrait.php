@@ -7,13 +7,13 @@ use Aws\S3\Crypto\InstructionFileMetadataStrategy;
 
 trait UsesCryptoParamsTrait
 {
-    abstract protected function getS3Client();
+    abstract protected static function getS3Client();
 
-    abstract protected function getKmsClient();
+    abstract protected static function getKmsClient();
 
-    public function getValidMaterialsProviders()
+    public static function getValidMaterialsProviders()
     {
-        $kms = $this->getKmsClient();
+        $kms = self::getKmsClient();
         $keyId = '11111111-2222-3333-4444-555555555555';
         return [
             [
@@ -23,7 +23,7 @@ trait UsesCryptoParamsTrait
         ];
     }
 
-    public function getInvalidMaterialsProviders()
+    public static function getInvalidMaterialsProviders()
     {
 
         return [
@@ -38,9 +38,9 @@ trait UsesCryptoParamsTrait
         ];
     }
 
-    public function getValidMetadataStrategies()
+    public static function getValidMetadataStrategies()
     {
-        $s3 = $this->getS3Client();
+        $s3 = self::getS3Client();
         return [
             [
                 null,
@@ -70,7 +70,7 @@ trait UsesCryptoParamsTrait
         ];
     }
 
-    public function getInvalidMetadataStrategies()
+    public static function getInvalidMetadataStrategies()
     {
         return [
             [
@@ -94,7 +94,7 @@ trait UsesCryptoParamsTrait
         ];
     }
 
-    public function getCiphers()
+    public static function getCiphers()
     {
         return [
             [
@@ -114,7 +114,7 @@ trait UsesCryptoParamsTrait
         ];
     }
 
-    public function getKeySizes()
+    public static function getKeySizes()
     {
         return [
             [

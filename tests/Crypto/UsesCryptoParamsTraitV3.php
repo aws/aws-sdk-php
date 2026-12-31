@@ -10,7 +10,7 @@ trait UsesCryptoParamsTraitV3
 {
     use UsesCryptoParamsTrait;
 
-    public function getInvalidMaterialsProviders(): array
+    public static function getInvalidMaterialsProviders(): array
     {
         return [
             [
@@ -24,7 +24,7 @@ trait UsesCryptoParamsTraitV3
         ];
     }
 
-    public function getCiphersAndKCPolicies(): array
+    public static function getCiphersAndKCPolicies(): array
     {
         return [
             [
@@ -48,7 +48,7 @@ trait UsesCryptoParamsTraitV3
         ];
     }
     
-    public function getIncompatibleCiphersAndKCPolicies(): array
+    public static function getIncompatibleCiphersAndKCPolicies(): array
     {
         return [
             [
@@ -84,7 +84,7 @@ trait UsesCryptoParamsTraitV3
         ];
     }
 
-    public function getKCPolicies(): array
+    public static function getKCPolicies(): array
     {
         return [
             ["REQUIRE_ENCRYPT_REQUIRE_DECRYPT"],
@@ -93,9 +93,9 @@ trait UsesCryptoParamsTraitV3
         ];
     }
 
-    public function getValidMaterialsProviders(): array
+    public static function getValidMaterialsProviders(): array
     {
-        $kms = $this->getKmsClient();
+        $kms = self::getKmsClient();
         $keyId = '11111111-2222-3333-4444-555555555555';
 
         return [
@@ -106,7 +106,7 @@ trait UsesCryptoParamsTraitV3
         ];
     }
 
-    public function getCiphers(): array
+    public static function getCiphers(): array
     {
         return [
             [
@@ -137,7 +137,7 @@ trait UsesCryptoParamsTraitV3
         ];
     }
 
-    public function getKeySizes(): array
+    public static function getKeySizes(): array
     {
         return [
             [
@@ -181,7 +181,7 @@ trait UsesCryptoParamsTraitV3
     /**
      * Data provider for invalid commitment policies
      */
-    public function getInvalidCommitmentPolicies(): array
+    public static function getInvalidCommitmentPolicies(): array
     {
         return [
             [
@@ -197,7 +197,7 @@ trait UsesCryptoParamsTraitV3
     /**
      * Data provider for V2 security profiles (should be rejected in V3)
      */
-    public function getV2SecurityProfiles(): array
+    public static function getV2SecurityProfiles(): array
     {
         return [
             ['V2'],
@@ -208,7 +208,7 @@ trait UsesCryptoParamsTraitV3
     /**
      * Data provider for valid V3 security profiles
      */
-    public function getValidV3SecurityProfiles(): array
+    public static function getValidV3SecurityProfiles(): array
     {
         return [
             ['V3'],

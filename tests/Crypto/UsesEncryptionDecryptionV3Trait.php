@@ -5,7 +5,7 @@ use Aws\Crypto\AlgorithmSuite;
 
 trait UsesEncryptionDecryptionV3Trait
 {
-    public function getAlgorithmSuites(): array
+    public static function getAlgorithmSuites(): array
     {
         return [
             [AlgorithmSuite::ALG_AES_256_GCM_HKDF_SHA512_COMMIT_KEY],
@@ -13,7 +13,7 @@ trait UsesEncryptionDecryptionV3Trait
         ];
     }
 
-    public function getCommitmentPolicies(): array
+    public static function getCommitmentPolicies(): array
     {
         return [
             ["FORBID_ENCRYPT_ALLOW_DECRYPT"],
