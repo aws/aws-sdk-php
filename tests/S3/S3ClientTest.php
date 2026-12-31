@@ -2052,7 +2052,7 @@ EOXML;
                 CommandInterface $cmd,
                 RequestInterface $req
             ) use ($key, $expectedUri): PromiseInterface {
-                $this->assertEquals($expectedUri . '/' . $key, trim($req->getUri(), '/'));
+                $this->assertSame($expectedUri . '/' . $key, trim($req->getUri(), '/'));
                 return Promise\Create::promiseFor(new Result());
             },
         ]);
@@ -3046,7 +3046,7 @@ EOXML;
 
         $client->$commandName($commandArgs);
 
-        $this->assertEquals(
+        $this->assertSame(
             1,
             $checksumMiddlewareCalls,
             'middleware should only run once, not on retry'

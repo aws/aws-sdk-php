@@ -1392,7 +1392,7 @@ EOT;
                 $expectedHeader = "app/$appId";
                 $idx = array_search($expectedHeader, $userAgentValues);
                 $this->assertNotFalse($idx);
-                $this->assertEquals($expectedHeader, $userAgentValues[$idx]);
+                $this->assertSame($expectedHeader, $userAgentValues[$idx]);
 
                 return new Response;
             }
@@ -1419,7 +1419,7 @@ EOT;
                     $expectedHeader = "app/$appId";
                     $idx = array_search($expectedHeader, $userAgentValues);
                     $this->assertNotFalse($idx);
-                    $this->assertEquals($expectedHeader, $userAgentValues[$idx]);
+                    $this->assertSame($expectedHeader, $userAgentValues[$idx]);
 
                     return new Response;
                 }
@@ -1455,7 +1455,7 @@ EOF;
                     $expectedHeader = "app/$appId";
                     $idx = array_search($expectedHeader, $userAgentValues);
                     $this->assertNotFalse($idx);
-                    $this->assertEquals($expectedHeader, $userAgentValues[$idx]);
+                    $this->assertSame($expectedHeader, $userAgentValues[$idx]);
 
                     return new Response;
                 }

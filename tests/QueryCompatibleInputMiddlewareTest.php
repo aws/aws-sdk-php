@@ -111,10 +111,10 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
             $this->assertEquals('5.5', $command['StructureParam']['NestedParam1']);
 
             $this->assertIsInt($command['StructureParam']['NestedParam2']);
-            $this->assertEquals(98765, $command['StructureParam']['NestedParam2']);
+            $this->assertSame(98765, $command['StructureParam']['NestedParam2']);
 
             $this->assertIsInt($command['ListParam'][0]['NestedParam1']);
-            $this->assertEquals(10, $command['ListParam'][0]['NestedParam1']);
+            $this->assertSame(10, $command['ListParam'][0]['NestedParam1']);
 
             $this->assertIsString($command['ListParam'][0]['NestedParam2']);
             $this->assertEquals('20', $command['ListParam'][0]['NestedParam2']);

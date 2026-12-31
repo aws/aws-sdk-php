@@ -63,7 +63,7 @@ class UrlSignerTest extends TestCase
 
         $invalidUri = 'http://abc.cloudfront.net/images/éüàçµñåœŒ.jpg?query key=query value';
         $uri = new Uri($invalidUri);
-        $this->assertNotEquals($invalidUri, (string) $uri);
+        $this->assertNotSame($invalidUri, (string) $uri);
 
         $url = $client->getSignedUrl([
             'url'         => $invalidUri,

@@ -203,7 +203,7 @@ final class DirectoryDownloaderTest extends TestCase
         );
 
         $result = $downloader->promise()->wait();
-        $this->assertEquals(2, $failurePolicyCalls);
+        $this->assertSame(2, $failurePolicyCalls);
         $this->assertEquals(0, $result->getObjectsDownloaded());
         $this->assertEquals(2, $result->getObjectsFailed());
     }
@@ -437,7 +437,7 @@ final class DirectoryDownloaderTest extends TestCase
         $result = $downloader->promise()->wait();
         $this->assertEquals(2, $result->getObjectsDownloaded());
         $this->assertEquals(1, $result->getObjectsFailed());
-        $this->assertEquals(1, $failurePolicyCalls);
+        $this->assertSame(1, $failurePolicyCalls);
     }
 
     public function testDownloadRequestArgsArePassed(): void

@@ -95,10 +95,10 @@ final class PartGetMultipartDownloaderTest extends TestCase
 
         $this->assertInstanceOf(DownloadResult::class, $response);
         $this->assertSame($objectKey, $snapshot->getIdentifier());
-        $this->assertEquals($objectSizeInBytes, $snapshot->getTotalBytes());
-        $this->assertEquals($objectSizeInBytes, $snapshot->getTransferredBytes());
-        $this->assertEquals($partsCount, $downloader->getObjectPartsCount());
-        $this->assertEquals($partsCount, $downloader->getCurrentPartNo());
+        $this->assertSame($objectSizeInBytes, $snapshot->getTotalBytes());
+        $this->assertSame($objectSizeInBytes, $snapshot->getTransferredBytes());
+        $this->assertSame($partsCount, $downloader->getObjectPartsCount());
+        $this->assertSame($partsCount, $downloader->getCurrentPartNo());
     }
 
     /**

@@ -448,7 +448,7 @@ class S3EncryptionClientV3Test extends TestCase
         ]);
 
         // Assert exactly 1 request was made (main object only, no instruction file)
-        $this->assertEquals(1, $requestCount, 
+        $this->assertSame(1, $requestCount, 
             'Default metadata strategy should make exactly 1 S3 request (no instruction file)');
         
         $this->assertTrue($this->mockQueueEmpty());
@@ -519,7 +519,7 @@ class S3EncryptionClientV3Test extends TestCase
             '@KmsEncryptionContext' => [],
         ]);
 
-        $this->assertEquals(3, $requestCount, 'Should make 3 requests: headers object, instruction file, main object');
+        $this->assertSame(3, $requestCount, 'Should make 3 requests: headers object, instruction file, main object');
         $this->assertTrue($this->mockQueueEmpty());
     }
 

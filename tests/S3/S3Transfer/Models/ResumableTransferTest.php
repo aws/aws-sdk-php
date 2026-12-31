@@ -113,7 +113,7 @@ final class ResumableTransferTest extends TestCase
         $resumable->toFile();
 
         $loaded = ResumableUpload::fromFile($resumeFilePath);
-        $this->assertEquals('upload-id-456', $loaded->getUploadId());
+        $this->assertSame('upload-id-456', $loaded->getUploadId());
         $this->assertEquals([
             [
                 'PartNumber' => 1,

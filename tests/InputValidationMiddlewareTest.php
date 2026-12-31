@@ -63,7 +63,7 @@ class InputValidationMiddlewareTest extends TestCase
             $handler($command, new Request('POST', 'https://foo.com'));
             $this->fail('Test should have thrown an InvalidArgumentException for not having required parameter set.');
         } catch (\InvalidArgumentException $e) {
-            $this->assertEquals(
+            $this->assertSame(
                 "The RequiredOp operation requires non-empty parameter: InputParameter",
                 $e->getMessage()
             );

@@ -683,7 +683,7 @@ EOF;
             $multipartUploader->promise()->wait();
         } finally {
             $this->assertTrue($abortMultipartCalled);
-            $this->assertEquals(1, $abortMultipartCalledTimes);
+            $this->assertSame(1, $abortMultipartCalledTimes);
             $source->close();
         }
     }
@@ -824,7 +824,7 @@ EOF;
             }
         } catch (S3TransferException $exception) {
             if ($expectsError) {
-                $this->assertEquals(
+                $this->assertSame(
                     "Full object checksum algorithm must be `CRC` family base.",
                     $exception->getMessage()
                 );

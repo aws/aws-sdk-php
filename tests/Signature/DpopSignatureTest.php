@@ -323,7 +323,7 @@ class DpopSignatureTest extends TestCase
         // But header portions (containing JWK) should be the same
         $parts1 = explode('.', $dpopHeader1);
         $parts2 = explode('.', $dpopHeader2);
-        $this->assertEquals($parts1[0], $parts2[0]);
+        $this->assertSame($parts1[0], $parts2[0]);
     }
 
     public function testSignRequestWithSpecifiedCurveKey(): void

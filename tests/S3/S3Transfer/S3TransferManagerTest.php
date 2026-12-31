@@ -540,7 +540,7 @@ EOF
                 $expectedChecksum
             ): Command {
                 if ($commandName !== 'CompleteMultipartUpload') {
-                    $this->assertEquals(
+                    $this->assertSame(
                         strtoupper($expectedChecksum),
                         strtoupper($args['ChecksumAlgorithm'])
                     );
@@ -1220,7 +1220,7 @@ EOF
                 ]
             )
         )->wait();
-        $this->assertEquals(count($files), $called);
+        $this->assertSame(count($files), $called);
     }
 
     public function testUploadDirectoryUsesFailurePolicy(): void
@@ -1276,7 +1276,7 @@ EOF
                             "Bucket",
                             $uploadDirectoryRequestArgs["bucket_to"]
                         );
-                        $this->assertEquals(
+                        $this->assertSame(
                             "Failed uploading second file",
                             $reason->getMessage()
                         );
@@ -1355,7 +1355,7 @@ EOF
             S3TransferException::class,
             $reason
         );
-        $this->assertEquals(
+        $this->assertSame(
             "The filename `$fileNameWithDelimiter` must not contain the provided delimiter `$s3Delimiter`",
             $reason->getMessage()
         );
@@ -1762,7 +1762,7 @@ EOF
                 ]
             )
         )->wait();
-        $this->assertEquals(count($expectedRangeSizes), $calledTimes);
+        $this->assertSame(count($expectedRangeSizes), $calledTimes);
     }
 
     public static function rangeGetMultipartDownloadMinimumPartSizeProvider(): array
@@ -2101,7 +2101,7 @@ EOF
                         $destinationDirectory,
                         $uploadDirectoryRequestArgs['destination_directory']
                     );
-                    $this->assertEquals(
+                    $this->assertSame(
                         "Failed downloading file",
                         $reason->getMessage()
                     );
