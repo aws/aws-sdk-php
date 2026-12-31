@@ -94,6 +94,9 @@ class StreamWrapper
     /** @var string The opened protocol (e.g., "s3") */
     private $protocol = 's3';
 
+    /** @var bool Whether the upload may not replace an object */
+    private $mustBeNew = false;
+
     /** @var bool Keeps track of whether stream has been flushed since opening */
     private $isFlushed = false;
 
@@ -189,6 +192,11 @@ class StreamWrapper
         }
         $params = $this->getOptions(true);
         $params['Body'] = $this->body;
+        // A condition from the stream context stays as it is
+        $createOnly = $this->mustBeNew && !isset($params['IfNoneMatch']);
+        if ($createOnly) {
+            $params['IfNoneMatch'] = '*';
+        }
 
         // Attempt to guess the ContentType of the upload based on the
         // file extension of the key
@@ -199,9 +207,52 @@ class StreamWrapper
         }
 
         $this->clearCacheKey("{$this->protocol}://{$params['Bucket']}/{$params['Key']}");
-        return $this->boolCall(function () use ($params): bool {
-            return (bool) $this->getClient()->putObject($params);
+        return $this->boolCall(function () use ($params, $createOnly): bool {
+            try {
+                $this->getClient()->putObject($params);
+            } catch (S3Exception $e) {
+                $code = $createOnly ? $e->getAwsErrorCode() : null;
+                if ($code === 'NotImplemented') {
+                    // S3 on Outposts and some S3-compatible services refuse
+                    // conditional uploads
+                    unset($params['IfNoneMatch']);
+                    $this->body->seek(0);
+                    $this->getClient()->putObject($params);
+                } elseif ($code === 'PreconditionFailed') {
+                    // The answer may come before the whole body was sent
+                    $this->body->seek(0, SEEK_END);
+                    if (!$this->isUploaded()) {
+                        throw $e;
+                    }
+                } else {
+                    throw $e;
+                }
+            }
+            $this->mustBeNew = false;
+
+            return true;
         });
+    }
+
+    /**
+     * Checks whether the object has the content of this stream. If the response
+     * to an upload is lost, the retry is refused because the object exists.
+     */
+    private function isUploaded(): bool
+    {
+        try {
+            $client = $this->getClient();
+            $params = $this->getOptions(true);
+            // Read the object as it is stored
+            $params['@http'] = ['decode_content' => false, 'stream' => false]
+                + ($params['@http'] ?? []);
+
+            return $client->headObject($params)['ContentLength'] === $this->body->getSize()
+                && Psr7\Utils::hash($client->getObject($params)['Body'], 'sha256')
+                    === Psr7\Utils::hash($this->body, 'sha256');
+        } catch (\RuntimeException) {
+            return false;
+        }
     }
 
     public function stream_read($count)
@@ -759,8 +810,20 @@ class StreamWrapper
             $this->body = $client->getObject($this->getOptions(true))['Body'];
             $this->body->seek(0, SEEK_END);
             return true;
-        } catch (S3Exception) {
-            // The object does not exist, so use a simple write stream
+        } catch (S3Exception $e) {
+            // S3 also denies access to a missing object if the caller may not
+            // list the bucket. After any other error the object may exist, and
+            // a write stream would replace it.
+            if ($e->getStatusCode() !== 404
+                && $e->getAwsErrorCode() !== 'AccessDenied'
+            ) {
+                throw $e;
+            }
+
+            // The object does not exist, so use a simple write stream. After
+            // AccessDenied it may exist, so the upload may only create it.
+            $this->mustBeNew = $e->getStatusCode() !== 404;
+
             return $this->openWriteStream();
         }
     }

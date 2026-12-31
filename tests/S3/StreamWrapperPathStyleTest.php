@@ -219,7 +219,9 @@ class StreamWrapperPathStyleTest extends TestCase
     public function testCanOpenAppendStreamsWithMissingFile()
     {
         $this->addMockResults($this->client, [
-            function ($cmd, $r): S3Exception { return new S3Exception('err', $cmd); },
+            function ($cmd, $r): S3Exception {
+                return new S3Exception('err', $cmd, ['response' => new Psr7\Response(404)]);
+            },
             new Result(['@metadata' => ['statusCode' => 204, 'effectiveUri' => 'http://foo.com']])
         ]);
 
