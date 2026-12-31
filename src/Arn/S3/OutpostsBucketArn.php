@@ -40,7 +40,7 @@ class OutpostsBucketArn extends Arn implements
         return $this->data['outpost_id'];
     }
 
-    private static function parseOutpostData(array $data)
+    private static function parseOutpostData(array $data): array
     {
         $resourceData = preg_split("/[\/:]/", $data['resource_id'], 3);
 

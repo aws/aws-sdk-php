@@ -46,7 +46,7 @@ class EndpointRule extends AbstractRule
     private function resolve(
         array $inputParameters,
         RulesetStandardLibrary $standardLibrary
-    )
+    ): RulesetEndpoint
     {
         $uri = $standardLibrary->resolveValue($this->endpoint['url'], $inputParameters);
         $properties = isset($this->endpoint['properties'])

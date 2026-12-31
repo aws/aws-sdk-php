@@ -12,7 +12,7 @@ trait SignatureTrait
     /** @var int Size of the hash cache */
     private $cacheSize = 0;
     
-    private function createScope($shortDate, $region, $service)
+    private function createScope($shortDate, $region, $service): string
     {
         return "$shortDate/$region/$service/aws4_request";
     }

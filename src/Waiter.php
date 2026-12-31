@@ -200,7 +200,7 @@ class Waiter implements PromisorInterface
      *
      * @return bool
      */
-    private function matchesPathAll($result, array $acceptor)
+    private function matchesPathAll($result, array $acceptor): bool
     {
         if (!($result instanceof ResultInterface)) {
             return false;

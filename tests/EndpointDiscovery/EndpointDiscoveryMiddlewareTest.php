@@ -893,7 +893,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ]));
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -919,7 +919,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
      *
      * @return Service
      */
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         return new Service(
             [
@@ -1075,7 +1075,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
      *
      * @return Service
      */
-    private function generateFaultyService()
+    private function generateFaultyService(): Service
     {
         return new Service(
             [

@@ -90,7 +90,7 @@ class LogFileIteratorTest extends TestCase
     /**
      * @return S3Client
      */
-    private function getMockS3Client()
+    private function getMockS3Client(): S3Client
     {
         // Setup ListObjects response
         $xml = <<<XML

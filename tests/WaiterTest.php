@@ -453,7 +453,7 @@ class WaiterTest extends TestCase
         ];
     }
 
-    private function getMockResult($data = [])
+    private function getMockResult($data = []): AwsException|Result
     {
         if (is_string($data)) {
             return new AwsException('ERROR',

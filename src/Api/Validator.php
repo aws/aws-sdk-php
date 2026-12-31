@@ -267,7 +267,7 @@ class Validator
             ($type == 'object' && method_exists($value, '__toString'));
     }
 
-    private function checkAssociativeArray($value)
+    private function checkAssociativeArray($value): bool
     {
         $isAssociative = false;
 

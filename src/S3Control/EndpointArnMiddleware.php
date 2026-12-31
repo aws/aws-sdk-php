@@ -256,7 +256,7 @@ class EndpointArnMiddleware
     private function generateOutpostsArnHost(
         OutpostsArnInterface $arn,
         RequestInterface $req
-    ) {
+    ): string {
         if (!empty($this->config['use_arn_region']->isUseArnRegion())) {
             $region = $arn->getRegion();
         } else {
@@ -269,7 +269,7 @@ class EndpointArnMiddleware
         return "s3-outposts{$fipsString}.{$region}.{$suffix}";
     }
 
-    private function generateOutpostIdHost()
+    private function generateOutpostIdHost(): string
     {
         $partition = $this->partitionProvider->getPartition(
             $this->region,

@@ -351,7 +351,7 @@ class S3EncryptionClientV2Test extends TestCase
         ]);
     }
 
-    private function getSuccessfulPutObjectResponse()
+    private function getSuccessfulPutObjectResponse(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>

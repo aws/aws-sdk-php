@@ -321,7 +321,7 @@ class SignerTest extends TestCase
         ];
     }
 
-    private function getCustomPolicy()
+    private function getCustomPolicy(): string|false
     {
         return json_encode([
             'Statement' => [

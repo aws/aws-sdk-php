@@ -36,7 +36,7 @@ class AbstractUploaderTest extends TestCase
         $source = null,
         array $config = [],
         array $results = []
-    ) {
+    ): TestUploader {
         $client = $this->getTestClient('s3', [
             'validate' => false,
             'retries'  => 0,

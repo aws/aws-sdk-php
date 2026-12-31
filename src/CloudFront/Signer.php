@@ -194,7 +194,7 @@ class Signer
         return $signatureHash;
     }
 
-    private function createCannedPolicy($resource, $expiration)
+    private function createCannedPolicy($resource, $expiration): string|false
     {
         return json_encode([
             'Statement' => [

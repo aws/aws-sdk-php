@@ -130,7 +130,7 @@ class ClientAnnotator
      * PHPStan and Psalm. When the operation has no modeled input, we fall
      * back to `array{...}`.
      */
-    private function getMethodAnnotations()
+    private function getMethodAnnotations(): array
     {
         $annotations = [];
         $emitPhpstanMethods = $this->shouldEmitPhpstanMethodAnnotations();
@@ -405,7 +405,7 @@ class ClientAnnotator
         return $this->endpoint;
     }
 
-    private function getDefaultDocComment()
+    private function getDefaultDocComment(): string
     {
         $serviceName = $this->getApiDefinition()['metadata']['serviceFullName'];
         switch ($this->reflection->getParentClass()->getShortName()) {

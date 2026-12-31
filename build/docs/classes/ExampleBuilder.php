@@ -99,7 +99,7 @@ class ExampleBuilder
         }
     }
 
-    private function getTags(array $shape)
+    private function getTags(array $shape): string
     {
         $tags = [];
         if ($this->isInput && $shape['required']) {
@@ -115,7 +115,7 @@ class ExampleBuilder
         return $tags ? ' // ' . implode(', ', $tags) : '';
     }
 
-    private function tab()
+    private function tab(): string
     {
         return str_repeat("\t", $this->tabLevel);
     }

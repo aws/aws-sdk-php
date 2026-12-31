@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Crc32ValidatingParser::class)]
 class Crc32ValidatingParserTest extends TestCase
 {
-    private function getWrapped()
+    private function getWrapped(): Crc32ValidatingParser
     {
         $provider = ApiProvider::defaultProvider();
         $data = $provider('api', 'dynamodb', 'latest');

@@ -288,7 +288,7 @@ class SqsClient extends AwsClient
         return md5($attributeValues);
     }
 
-    private static function calculateBodyMd5($message)
+    private static function calculateBodyMd5($message): string
     {
         return md5($message['Body']);
     }

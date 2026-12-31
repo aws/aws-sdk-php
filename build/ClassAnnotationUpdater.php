@@ -47,7 +47,7 @@ class ClassAnnotationUpdater
         return false;
     }
 
-    private function splitClassFile(array $lines)
+    private function splitClassFile(array $lines): array
     {
         $classLineOffset = $this->reflection->getStartLine() - 1;
         return [
@@ -69,7 +69,7 @@ class ClassAnnotationUpdater
         return $preamble;
     }
 
-    private function buildUpdatedDocBlock()
+    private function buildUpdatedDocBlock(): string
     {
         $docBlockLines = explode(
             PHP_EOL,
@@ -106,7 +106,7 @@ class ClassAnnotationUpdater
         return implode(PHP_EOL, $docBlockLines);
     }
 
-    private function writeClassFile($contents)
+    private function writeClassFile($contents): bool
     {
         return (bool) file_put_contents(
             $this->reflection->getFileName(),

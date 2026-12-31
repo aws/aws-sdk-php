@@ -44,7 +44,7 @@ class JsonRpcParser extends AbstractParser
      *
      * @return Result
      */
-    private function parseResponse(ResponseInterface $response, Operation $operation)
+    private function parseResponse(ResponseInterface $response, Operation $operation): Result
     {
         if (null === $operation['output']) {
             return new Result([]);

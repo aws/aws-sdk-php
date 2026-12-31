@@ -87,7 +87,7 @@ class InstanceProfileProviderTest extends TestCase
         $token = null,
         $time = null,
         $success = true
-    ) {
+    ): array {
         return [
             'Code' => $success ? 'Success' : 'Failed',
             'AccessKeyId' => $key,
@@ -1453,7 +1453,7 @@ class InstanceProfileProviderTest extends TestCase
      *
      * @return bool
      */
-    private function fetchMockedCredentialsAndAlwaysExpectAToken($config=[]) {
+    private function fetchMockedCredentialsAndAlwaysExpectAToken($config=[]): bool {
         $TOKEN_HEADER_KEY = 'x-aws-ec2-metadata-token';
         $firstTokenTry = true;
         $mockToken = 'MockToken';

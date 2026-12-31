@@ -265,7 +265,7 @@ class MultipartUploader extends AbstractUploader
      *
      * @return array
      */
-    private static function parseRange($range, $partSize)
+    private static function parseRange($range, $partSize): array
     {
         // Strip away the prefix and suffix.
         if (strpos($range, 'bytes') !== false) {

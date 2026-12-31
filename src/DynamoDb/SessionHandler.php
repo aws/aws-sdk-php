@@ -300,7 +300,7 @@ class SessionHandler implements \SessionHandlerInterface
      *
      * @return string Prepared session ID.
      */
-    private function formatId($id)
+    private function formatId($id): string
     {
         return trim($this->sessionName . '_' . $id, '_');
     }

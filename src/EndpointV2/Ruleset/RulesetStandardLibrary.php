@@ -541,7 +541,7 @@ class RulesetStandardLibrary
         );
     }
 
-    private function validateHostLabel ($hostLabel)
+    private function validateHostLabel ($hostLabel): bool
     {
         if (empty($hostLabel) || strlen($hostLabel) > 63) {
             return false;
@@ -552,7 +552,7 @@ class RulesetStandardLibrary
         return false;
     }
 
-    private function isValidIp($hostName)
+    private function isValidIp($hostName): string
     {
         $isWrapped = strpos($hostName, '[') === 0
             && strrpos($hostName, ']') === strlen($hostName) - 1;

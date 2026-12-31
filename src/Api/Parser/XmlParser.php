@@ -258,7 +258,7 @@ class XmlParser
         }
     }
 
-    private function readAttribute(string $key, string $namespace, \SimpleXMLElement $value)
+    private function readAttribute(string $key, string $namespace, \SimpleXMLElement $value): ?string
     {
         $attributes = $value->attributes($namespace);
         return isset($attributes[$key]) ? (string) $attributes[$key] : null;

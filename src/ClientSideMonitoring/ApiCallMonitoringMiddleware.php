@@ -86,7 +86,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return $data + self::getFinalAttemptData($klass);
     }
 
-    private static function getResultAttemptCount(ResultInterface $result) {
+    private static function getResultAttemptCount(ResultInterface $result): int {
         if (isset($result['@metadata']['transferStats']['http'])) {
             return count($result['@metadata']['transferStats']['http']);
         }
@@ -107,7 +107,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return $attemptCount;
     }
 
-    private static function getFinalAttemptData($klass)
+    private static function getFinalAttemptData($klass): array
     {
         $data = [];
         if ($klass instanceof MonitoringEventsInterface) {
@@ -139,7 +139,7 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return null;
     }
 
-    private static function getMaxRetriesExceeded($klass)
+    private static function getMaxRetriesExceeded($klass): int
     {
         if ($klass instanceof AwsException && $klass->isMaxRetriesExceeded()) {
             return 1;

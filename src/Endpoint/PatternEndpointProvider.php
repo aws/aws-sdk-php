@@ -35,7 +35,7 @@ class PatternEndpointProvider
         return null;
     }
 
-    private function expand(array $config, $scheme, $service, $region)
+    private function expand(array $config, $scheme, $service, $region): array
     {
         $config['endpoint'] = $scheme . '://'
             . strtr($config['endpoint'], [

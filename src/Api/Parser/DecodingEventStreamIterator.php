@@ -233,12 +233,12 @@ class DecodingEventStreamIterator implements Iterator
         return $bytes;
     }
 
-    private function decodeBooleanTrue()
+    private function decodeBooleanTrue(): array
     {
         return [true, 0];
     }
 
-    private function decodeBooleanFalse()
+    private function decodeBooleanFalse(): array
     {
         return [false, 0];
     }
@@ -252,46 +252,46 @@ class DecodingEventStreamIterator implements Iterator
         return $val;
     }
 
-    private function decodeInt8()
+    private function decodeInt8(): array
     {
         $val = (int)unpack('C', $this->readAndHashBytes(1))[1];
         return [$this->uintToInt($val, 8), 1];
     }
 
-    private function decodeUint8()
+    private function decodeUint8(): array
     {
         return [unpack('C', $this->readAndHashBytes(1))[1], 1];
     }
 
-    private function decodeInt16()
+    private function decodeInt16(): array
     {
         $val = (int)unpack('n', $this->readAndHashBytes(2))[1];
         return [$this->uintToInt($val, 16), 2];
     }
 
-    private function decodeUint16()
+    private function decodeUint16(): array
     {
         return [unpack('n', $this->readAndHashBytes(2))[1], 2];
     }
 
-    private function decodeInt32()
+    private function decodeInt32(): array
     {
         $val = (int)unpack('N', $this->readAndHashBytes(4))[1];
         return [$this->uintToInt($val, 32), 4];
     }
 
-    private function decodeUint32()
+    private function decodeUint32(): array
     {
         return [unpack('N', $this->readAndHashBytes(4))[1], 4];
     }
 
-    private function decodeInt64()
+    private function decodeInt64(): array
     {
         $val = $this->unpackInt64($this->readAndHashBytes(8))[1];
         return [$this->uintToInt($val, 64), 8];
     }
 
-    private function decodeUint64()
+    private function decodeUint64(): array
     {
         return [$this->unpackInt64($this->readAndHashBytes(8))[1], 8];
     }
@@ -301,7 +301,7 @@ class DecodingEventStreamIterator implements Iterator
         return unpack('J', $bytes);
     }
 
-    private function decodeBytes($lengthBytes=2)
+    private function decodeBytes($lengthBytes=2): array
     {
         if (!isset(self::$lengthFormatMap[$lengthBytes])) {
             throw new ParserException('Undefined variable length format.');
@@ -311,7 +311,7 @@ class DecodingEventStreamIterator implements Iterator
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
-    private function decodeString($lengthBytes=2)
+    private function decodeString($lengthBytes=2): array
     {
         if (!isset(self::$lengthFormatMap[$lengthBytes])) {
             throw new ParserException('Undefined variable length format.');
@@ -321,7 +321,7 @@ class DecodingEventStreamIterator implements Iterator
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
-    private function decodeTimestamp()
+    private function decodeTimestamp(): array
     {
         [$val, $bytes] = $this->decodeInt64();
         return [
@@ -330,7 +330,7 @@ class DecodingEventStreamIterator implements Iterator
         ];
     }
 
-    private function decodeUuid()
+    private function decodeUuid(): array
     {
         $val = unpack('H32', $this->readAndHashBytes(16))[1];
         return [

@@ -2549,7 +2549,7 @@ class S3MultiRegionClient extends BaseClient implements S3ClientInterface
             );
     }
 
-    private function getCacheKey($bucketName)
+    private function getCacheKey($bucketName): string
     {
         return "aws:s3:{$bucketName}:location";
     }

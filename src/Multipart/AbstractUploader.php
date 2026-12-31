@@ -106,7 +106,7 @@ abstract class AbstractUploader extends AbstractUploadManager
      *
      * @return bool
      */
-    private function isEof($seekable)
+    private function isEof($seekable): bool
     {
         return $seekable
             ? $this->source->tell() < $this->source->getSize()

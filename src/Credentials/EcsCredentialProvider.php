@@ -187,7 +187,7 @@ class EcsCredentialProvider
      *
      * @return array|array[]|string[]
      */
-    private function getHeadersForAuthToken()
+    private function getHeadersForAuthToken(): array
     {
         $authToken = self::getEcsAuthToken();
         $headers = [];
@@ -278,7 +278,7 @@ class EcsCredentialProvider
      *
      * @return bool
      */
-    private function isCompatibleUri($uri)
+    private function isCompatibleUri($uri): bool
     {
         $parsed = parse_url($uri);
 

@@ -177,7 +177,7 @@ class SignatureV4 implements SignatureInterface
      *
      * @return array
      */
-    private function getPresignHeaders(array $headers)
+    private function getPresignHeaders(array $headers): array
     {
         $presignHeaders = [];
         $blacklist = $this->getHeaderBlacklist();
@@ -311,7 +311,7 @@ class SignatureV4 implements SignatureInterface
         return '/' . str_replace('%2F', '/', $doubleEncoded);
     }
 
-    private function createStringToSign($longDate, $credentialScope, $creq)
+    private function createStringToSign($longDate, $credentialScope, $creq): string
     {
         $hash = hash('sha256', $creq);
 
@@ -336,7 +336,7 @@ class SignatureV4 implements SignatureInterface
      * @param string $payload Hash of the request payload
      * @return array Returns an array of context information
      */
-    private function createContext(array $parsedRequest, $payload)
+    private function createContext(array $parsedRequest, $payload): array
     {
         $blacklist = $this->getHeaderBlacklist();
 
@@ -373,7 +373,7 @@ class SignatureV4 implements SignatureInterface
         return ['creq' => $canon, 'headers' => $signedHeadersString];
     }
 
-    private function getCanonicalizedQuery(array $query)
+    private function getCanonicalizedQuery(array $query): string
     {
         unset($query['X-Amz-Signature']);
 
@@ -472,7 +472,7 @@ class SignatureV4 implements SignatureInterface
         return $duration;
     }
 
-    private function moveHeadersToQuery(array $parsedRequest)
+    private function moveHeadersToQuery(array $parsedRequest): array
     {
         $presignDenyList = $this->getPresignHeaderDenyList();
         $queryExempt = $this->getPresignHeaderQueryExemptList();
@@ -508,7 +508,7 @@ class SignatureV4 implements SignatureInterface
     }
 
 
-    private function parseRequest(RequestInterface $request)
+    private function parseRequest(RequestInterface $request): array
     {
         // Clean up any previously set headers.
         /** @var RequestInterface $request */
@@ -568,7 +568,7 @@ class SignatureV4 implements SignatureInterface
         ]);
     }
 
-    private function removeIllegalV4aHeaders(&$request)
+    private function removeIllegalV4aHeaders(&$request): array
     {
         static $illegalV4aHeaders = [
             self::AMZ_CONTENT_SHA256_HEADER,
@@ -589,7 +589,7 @@ class SignatureV4 implements SignatureInterface
         return $storedHeaders;
     }
 
-    private function CRTRequestFromGuzzleRequest($request)
+    private function CRTRequestFromGuzzleRequest($request): Request
     {
         return new Request(
             $request->getMethod(),

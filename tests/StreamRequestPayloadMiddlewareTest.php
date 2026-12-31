@@ -137,7 +137,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         fclose($filestream);
     }
 
-    private function generateTestHandlerList()
+    private function generateTestHandlerList(): HandlerList
     {
         $service = $this->generateTestService();
         $serializer = ClientResolver::_default_serializer([
@@ -155,7 +155,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         return $list;
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -172,7 +172,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         return new Service(
             [

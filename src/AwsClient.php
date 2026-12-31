@@ -398,7 +398,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function parseClass()
+    private function parseClass(): array
     {
         $klass = get_class($this);
 
@@ -751,7 +751,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function setClientContextParams($args)
+    private function setClientContextParams($args): array
     {
         $api = $this->getApi();
         $resolvedParams = [];
@@ -814,7 +814,7 @@ class AwsClient implements AwsClientInterface
      *
      * @return array
      */
-    private function normalizeEndpointProviderArgs()
+    private function normalizeEndpointProviderArgs(): array
     {
         $normalizedBuiltIns = [];
 

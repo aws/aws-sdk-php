@@ -633,7 +633,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertSame('payload', $result['Body']->read(7));
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         return new Service(
             [

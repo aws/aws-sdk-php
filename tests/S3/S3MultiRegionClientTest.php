@@ -49,7 +49,7 @@ class S3MultiRegionClientTest extends TestCase
         $this->assertTrue($triedDefaultRegion);
     }
 
-    private function getAuthHeaderMalformedXml()
+    private function getAuthHeaderMalformedXml(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -63,7 +63,7 @@ class S3MultiRegionClientTest extends TestCase
 EOXML;
     }
 
-    private function getAuthHeaderMalformedXmlWithoutRegion()
+    private function getAuthHeaderMalformedXmlWithoutRegion(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -76,7 +76,7 @@ EOXML;
 EOXML;
     }
 
-    private function getSocketTimeoutResponse()
+    private function getSocketTimeoutResponse(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>

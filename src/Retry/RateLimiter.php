@@ -80,7 +80,7 @@ class RateLimiter
         return $newRate;
     }
 
-    private function acquireToken($amount)
+    private function acquireToken($amount): bool
     {
         if (!$this->enabled) {
             return true;

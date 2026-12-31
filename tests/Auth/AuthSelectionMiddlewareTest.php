@@ -246,7 +246,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         $this->assertStringContainsString('auth-selection', $list->__toString());
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -264,7 +264,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService($serviceAuth, $operationAuth, $unsignedPayload = false)
+    private function generateTestService($serviceAuth, $operationAuth, $unsignedPayload = false): Service
     {
         return new Service(
             [

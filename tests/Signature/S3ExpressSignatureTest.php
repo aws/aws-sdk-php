@@ -13,7 +13,7 @@ require_once __DIR__ . '/sig_hack.php';
 #[CoversClass(S3ExpressSignature::class)]
 class S3ExpressSignatureTest extends TestCase
 {
-    private function getFixtures()
+    private function getFixtures(): array
     {
         $request = new Request('GET', 'http://foo.com');
         $credentials = new Credentials('foo', 'bar', 'baz');

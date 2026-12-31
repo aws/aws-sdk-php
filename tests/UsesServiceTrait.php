@@ -21,7 +21,7 @@ trait UsesServiceTrait
      *
      * @return Sdk
      */
-    private function getTestSdk(array $args = [])
+    private function getTestSdk(array $args = []): Sdk
     {
         return new Sdk($args + [
             'region'      => 'us-east-1',
@@ -69,7 +69,7 @@ trait UsesServiceTrait
         array $results,
         ?callable $onFulfilled = null,
         ?callable $onRejected = null
-    ) {
+    ): AwsClientInterface {
         foreach ($results as &$res) {
             if (is_array($res)) {
                 $res = new Result($res);

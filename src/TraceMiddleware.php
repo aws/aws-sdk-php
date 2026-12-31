@@ -168,7 +168,7 @@ class TraceMiddleware
         $this->write($str . "\n");
     }
 
-    private function commandArray(CommandInterface $cmd)
+    private function commandArray(CommandInterface $cmd): array
     {
         return [
             'instance' => spl_object_id($cmd),
@@ -180,7 +180,7 @@ class TraceMiddleware
         ];
     }
 
-    private function requestArray($request = null, ?string $opName = null)
+    private function requestArray($request = null, ?string $opName = null): array
     {
         return !$request instanceof RequestInterface
             ? []
@@ -207,7 +207,7 @@ class TraceMiddleware
     private function responseArray(
         ?ResponseInterface $response = null,
         ?string $opName = null
-    ) {
+    ): array {
         return !$response ? [] : [
             'instance'   => spl_object_id($response),
             'statusCode' => $response->getStatusCode(),
@@ -322,7 +322,7 @@ class TraceMiddleware
         return ob_get_clean();
     }
 
-    private function streamStr(StreamInterface $body)
+    private function streamStr(StreamInterface $body): string
     {
         return $body->getSize() < $this->config['stream_size']
             ? (string) $body

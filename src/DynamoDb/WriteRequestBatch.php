@@ -190,7 +190,7 @@ class WriteRequestBatch
      *
      * @return CommandInterface[]
      */
-    private function prepareCommands()
+    private function prepareCommands(): array
     {
         // Chunk the queue into batches
         $batches = array_chunk($this->queue, $this->config['batch_size']);

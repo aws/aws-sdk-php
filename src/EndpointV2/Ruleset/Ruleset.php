@@ -92,7 +92,7 @@ class Ruleset
         }
     }
 
-    private function createParameters(array $parameters)
+    private function createParameters(array $parameters): array
     {
         $parameterList = [];
 
@@ -103,7 +103,7 @@ class Ruleset
         return $parameterList;
     }
 
-    private function createRules(array $rules)
+    private function createRules(array $rules): array
     {
         $rulesList = [];
 

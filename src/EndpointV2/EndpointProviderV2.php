@@ -120,7 +120,7 @@ class EndpointProviderV2
         return $endpoint;
     }
 
-    private function hashInputParameters($inputParameters)
+    private function hashInputParameters($inputParameters): string
     {
         return md5(serialize($inputParameters));
     }

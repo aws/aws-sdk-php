@@ -206,7 +206,7 @@ trait DecryptionTraitV2
     private function getTagFromCiphertextStream(
         StreamInterface $cipherText,
         $tagLength
-    ) 
+    ): string 
     {
         $cipherTextSize = $cipherText->getSize();
         if ($cipherTextSize == null || $cipherTextSize <= 0) {
@@ -223,7 +223,7 @@ trait DecryptionTraitV2
     private function getStrippedCiphertextStream(
         StreamInterface $cipherText,
         $tagLength
-    ) 
+    ): LimitStream 
     {
         $cipherTextSize = $cipherText->getSize();
         if ($cipherTextSize == null || $cipherTextSize <= 0) {

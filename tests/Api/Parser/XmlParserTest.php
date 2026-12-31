@@ -132,7 +132,7 @@ class XmlParserTest extends TestCase
         $handler($command)->wait();
     }
 
-    private static function generateXml($timestamp)
+    private static function generateXml($timestamp): string
     {
         // Handle NAN explicitly to avoid PHP 8.5 deprecation warning
         if (is_float($timestamp) && is_nan($timestamp)) {

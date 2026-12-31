@@ -37,7 +37,7 @@ class OutpostsAccessPointArn extends BaseAccessPointArn implements
         return $this->data['accesspoint_name'];
     }
 
-    private static function parseOutpostData(array $data)
+    private static function parseOutpostData(array $data): array
     {
         $resourceData = preg_split("/[\/:]/", $data['resource_id']);
 

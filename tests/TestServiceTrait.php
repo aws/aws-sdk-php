@@ -12,7 +12,7 @@ use Aws\AwsClient;
  */
 trait TestServiceTrait
 {
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -35,7 +35,7 @@ trait TestServiceTrait
      * @param string $protocol
      * @return Service
      */
-    private function generateTestService($protocol, $args = [])
+    private function generateTestService($protocol, $args = []): Service
     {
         $metadata = [
             "protocol" => $protocol,

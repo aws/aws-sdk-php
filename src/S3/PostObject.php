@@ -124,7 +124,7 @@ class PostObject
         return $this->jsonPolicy;
     }
 
-    private function generateUri()
+    private function generateUri(): string
     {
         $uri = new Uri($this->client->getEndpoint());
 

@@ -229,7 +229,7 @@ EOT;
         $this->replaceInner('index', $quickLinks, ':quickLinks:');
     }
 
-    private function updateIssues()
+    private function updateIssues(): bool
     {
         $text = '';
         foreach ($this->issues as $level => $levelIssues) {
@@ -332,7 +332,7 @@ EOT;
             "<section><article class=\"phpdocumentor-element\">{$html->render()}</article></section>");
     }
 
-    private function createHtmlForToc(Service $service, array $operations)
+    private function createHtmlForToc(Service $service, array $operations): HtmlDocument
     {
         $html = new HtmlDocument();
         $html->open('dl', 'phpdocumentor-table-of-contents');
@@ -355,7 +355,7 @@ EOT;
         return $html;
     }
 
-    private function writeThemeFile($name, $contents)
+    private function writeThemeFile($name, $contents): bool
     {
         $name = str_replace('.html', '', $name);
         $name .= '.html';
@@ -657,7 +657,7 @@ EOHTML;
         throw new \InvalidArgumentException('Expecting string or array, got ' . gettype($mixed));
     }
 
-    private function getServiceAutocompleteIndex(array $services)
+    private function getServiceAutocompleteIndex(array $services): array
     {
         $autoComplete = [];
 
@@ -682,7 +682,7 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getClassAutocompleteIndex(Broker $broker)
+    private function getClassAutocompleteIndex(Broker $broker): array
     {
         $methodsToSkip = $this->getMethodsToSkip();
 
@@ -727,7 +727,10 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getMethodsToSkip()
+    /**
+     * @return mixed[]
+     */
+    private function getMethodsToSkip(): array
     {
         $interfacesToSkip = [
             '\\ArrayAccess',
@@ -752,7 +755,7 @@ EOHTML;
         return $methodsToSkip;
     }
 
-    private function getFunctionAutocompleteIndex(Broker $broker)
+    private function getFunctionAutocompleteIndex(Broker $broker): array
     {
         $functions = array_filter(
             array_values($broker->getFunctions()),
@@ -862,7 +865,7 @@ EOT;
         $html->close();
     }
 
-    private function createHtmlForOperation(Service $service, $name, Operation $operation, $examples)
+    private function createHtmlForOperation(Service $service, $name, Operation $operation, $examples): HtmlDocument
     {
         $html = new HtmlDocument;
         $html->open('article', 'phpdocumentor-element -method -public');
@@ -1042,7 +1045,7 @@ EOT;
         DocModel $docs,
         StructureShape $shape,
         $showTitle = true
-    ) {
+    ): HtmlDocument {
         $html = new HtmlDocument();
 
         $html->open('div', 'shape-container');
@@ -1080,7 +1083,7 @@ EOT;
         return $html;
     }
 
-    private function describeParam(AbstractModel $member, $required = false)
+    private function describeParam(AbstractModel $member, $required = false): HtmlDocument
     {
         $html = new HtmlDocument();
         if ($member instanceof StructureShape) {

@@ -222,7 +222,7 @@ class TokenProvider
     /**
      * Gets profiles from the ~/.aws/config ini file
      */
-    private static function loadDefaultProfiles()
+    private static function loadDefaultProfiles(): array
     {
         $profiles = [];
         $configFile = self::getHomeDir() . '/.aws/config';

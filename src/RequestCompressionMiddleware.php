@@ -109,7 +109,7 @@ class RequestCompressionMiddleware
         $command,
         $operation,
         $request
-    ){
+    ): bool{
         if ($compressionInfo) {
             if (isset($command['@disable_request_compression'])
                 && $command['@disable_request_compression'] === true
@@ -131,7 +131,7 @@ class RequestCompressionMiddleware
         return false;
     }
 
-    private function hasStreamingTraitWithoutRequiresLength($command, $operation)
+    private function hasStreamingTraitWithoutRequiresLength($command, $operation): bool
     {
         foreach ($operation->getInput()->getMembers() as $name => $member) {
             if (isset($command[$name])
@@ -156,7 +156,7 @@ class RequestCompressionMiddleware
         }
     }
 
-    private function isValidCompressionSize($compressionSize)
+    private function isValidCompressionSize($compressionSize): bool
     {
         if (is_numeric($compressionSize)
             && ($compressionSize >= 0 && $compressionSize <= 10485760)
