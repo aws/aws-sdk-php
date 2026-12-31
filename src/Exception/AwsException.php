@@ -81,7 +81,7 @@ class AwsException extends \RuntimeException implements
         // can't see the outer exception's __toString output.
         return sprintf(
             "exception '%s' with message '%s'\n\n%s",
-            get_class($this),
+            $this::class,
             $this->getMessage(),
             parent::__toString()
         );

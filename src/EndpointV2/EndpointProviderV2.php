@@ -57,7 +57,7 @@ class EndpointProviderV2
             throw new \InvalidArgumentException(
                 'EndpointProviderV2 expects an array, Ruleset, or BddRuleset'
                 . ' but received ' . (is_object($ruleset)
-                    ? get_class($ruleset)
+                    ? $ruleset::class
                     : gettype($ruleset))
             );
         }

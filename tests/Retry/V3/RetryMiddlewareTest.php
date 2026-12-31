@@ -99,7 +99,7 @@ class RetryMiddlewareTest extends TestCase
         // Verify the expected outcome (success or specific exception).
         if (!empty($lastExpected['error'])) {
             $this->assertNotNull($caught, 'Expected an exception but none was thrown');
-            $this->assertInstanceOf(get_class($lastExpected['error']), $caught);
+            $this->assertInstanceOf($lastExpected['error']::class, $caught);
             $this->assertEquals(
                 $lastExpected['error']->getMessage(),
                 $caught->getMessage()

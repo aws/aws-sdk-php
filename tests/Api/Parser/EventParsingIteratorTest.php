@@ -121,7 +121,7 @@ class EventParsingIteratorTest extends TestCase
     #[DataProvider('iteratorDataProvider')]
     public function testParsedEventsMatchExpectedType($iterator)
     {
-        $reflectedIteratorClass = new \ReflectionClass(get_class($iterator));
+        $reflectedIteratorClass = new \ReflectionClass($iterator::class);
         $shapeProperty = $reflectedIteratorClass->getProperty('shape');
         $shape = $shapeProperty->getValue($iterator);
         foreach ($iterator as $event) {

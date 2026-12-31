@@ -73,7 +73,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
         $client = self::getSdk()->createS3();
         $uploader = new S3MultipartUploader($client, $this->stream, [
             'bucket' => self::getResourceName(),
-            'key' => get_class($this->stream) . $concurrency,
+            'key' => $this->stream::class . $concurrency,
             'concurrency' => $concurrency,
         ]);
 
@@ -99,7 +99,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
         $client = self::getSdk()->createS3();
         $uploader = new S3MultipartUploader($client, $this->stream, [
             'bucket' => self::getResourceName(),
-            'key' => get_class($this->stream) . $checksumAlgorithm,
+            'key' => $this->stream::class . $checksumAlgorithm,
             'before_initiate' => function (CommandInterface $command) use ($checksumAlgorithm): void {
                 $command['ChecksumAlgorithm'] = $checksumAlgorithm;
             },
@@ -133,7 +133,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
         $client = self::getSdk()->createGlacier();
         $uploader = new GlacierMultipartUploader($client, $this->stream, [
             'vault_name' => self::RESOURCE_POSTFIX,
-            'archive_description' => get_class($this->stream) . $concurrency,
+            'archive_description' => $this->stream::class . $concurrency,
             'concurrency' => $concurrency,
         ]);
 
@@ -987,7 +987,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
             $message = "=====\n";
             $cur = $e;
             while ($cur) {
-                $message .= get_class($cur) . ': ' . $cur->getMessage() . "\n";
+                $message .= $cur::class . ': ' . $cur->getMessage() . "\n";
                 $cur = $cur->getPrevious();
             }
             $message .= "=====\n";

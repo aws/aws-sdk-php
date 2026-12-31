@@ -726,7 +726,7 @@ class S3TransferManagerContext implements Context, SnippetAcceptingContext
             Assert::assertEquals(1, $transferListener2->initiatedCount, "transferInitiated should be called once");
             Assert::assertEquals(1, $transferListener2->failCount, "transferFail should be called once");
         } catch (\Exception $e) {
-            Assert::fail("Unexpected exception type: " . get_class($e) . " - " . $e->getMessage());
+            Assert::fail("Unexpected exception type: " . $e::class . " - " . $e->getMessage());
         } finally {
             // Restore error logging
             restore_error_handler();

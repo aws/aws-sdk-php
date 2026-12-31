@@ -400,7 +400,7 @@ class AwsClient implements AwsClientInterface
      */
     private function parseClass()
     {
-        $klass = get_class($this);
+        $klass = $this::class;
 
         if ($klass === __CLASS__) {
             return ['', AwsException::class];
