@@ -275,8 +275,6 @@ class EcsCredentialProvider
     /**
      * Determines whether or not a given request URI is a valid
      * container credential request URI.
-     *
-     * @return bool
      */
     private function isCompatibleUri($uri): bool
     {

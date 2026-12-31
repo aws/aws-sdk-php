@@ -916,8 +916,6 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
 
     /**
      * Returns an endpoint discovery test service
-     *
-     * @return Service
      */
     private function generateTestService(): Service
     {
@@ -1072,8 +1070,6 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
 
     /**
      * Returns an endpoint discovery service without a discovery API
-     *
-     * @return Service
      */
     private function generateFaultyService(): Service
     {

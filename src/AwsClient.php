@@ -395,8 +395,6 @@ class AwsClient implements AwsClientInterface
     /**
      * Parse the class name and setup the custom exception class of the client
      * and return the "service" name of the client and "exception_class".
-     *
-     * @return array
      */
     private function parseClass(): array
     {
@@ -642,8 +640,6 @@ class AwsClient implements AwsClientInterface
      * signature middleware `addSignatureMiddleware`,
      * so that metrics around signatures are properly
      * captured.
-     *
-     * @return void
      */
     private function addUserAgentMiddleware($args): void
     {
@@ -748,8 +744,6 @@ class AwsClient implements AwsClientInterface
      * Retrieves client context param definition from service model,
      * creates mapping of client context param names with client-provided
      * values.
-     *
-     * @return array
      */
     private function setClientContextParams(array $args): array
     {
@@ -811,8 +805,6 @@ class AwsClient implements AwsClientInterface
      * Combines built-in and client context parameter values in
      * order of specificity.  Client context parameter values supersede
      * built-in values.
-     *
-     * @return array
      */
     private function normalizeEndpointProviderArgs(): array
     {

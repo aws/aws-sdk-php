@@ -18,8 +18,6 @@ trait UsesServiceTrait
 
     /**
      * Creates an instance of the AWS SDK for a test
-     *
-     * @return Sdk
      */
     private function getTestSdk(array $args = []): Sdk
     {
@@ -61,8 +59,6 @@ trait UsesServiceTrait
      * @param Result[]|array[]   $results
      * @param callable $onFulfilled Callback to invoke when the return value is fulfilled.
      * @param callable $onRejected  Callback to invoke when the return value is rejected.
-     *
-     * @return AwsClientInterface
      */
     private function addMockResults(
         AwsClientInterface $client,

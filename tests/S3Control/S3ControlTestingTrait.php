@@ -9,8 +9,6 @@ trait S3ControlTestingTrait
     /**
      * Returns a test client that uses model fixtures to not be dependent on
      * the current live model files
-     *
-     * @return S3ControlClient
      */
     private function getTestClient(array $args): S3ControlClient
     {

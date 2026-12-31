@@ -87,9 +87,6 @@ class LogFileIteratorTest extends TestCase
         $this->assertCount(3, $files, print_r($files, true));
     }
 
-    /**
-     * @return S3Client
-     */
     private function getMockS3Client(): S3Client
     {
         // Setup ListObjects response

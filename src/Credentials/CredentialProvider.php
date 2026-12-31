@@ -1545,8 +1545,6 @@ class CredentialProvider
      * invalid cached SSO token). The caching layer raises these immediately
      * without applying the refresh backoff.
      *
-     * @param string $msg
-     *
      * @return Promise\RejectedPromise
      */
     private static function rejectNonRecoverable(string $msg)

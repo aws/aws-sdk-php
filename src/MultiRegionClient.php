@@ -243,8 +243,6 @@ class MultiRegionClient implements AwsClientInterface
 
     /**
      * Parse the class name and return the "service" name of the client.
-     *
-     * @return string
      */
     private function parseClass(): string
     {

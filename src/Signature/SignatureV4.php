@@ -174,8 +174,6 @@ class SignatureV4 implements SignatureInterface
     /**
      * Get the headers that were used to pre-sign the request.
      * Used for the X-Amz-SignedHeaders header.
-     *
-     * @return array
      */
     private function getPresignHeaders(array $headers): array
     {

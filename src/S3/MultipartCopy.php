@@ -319,10 +319,6 @@ class MultipartCopy extends AbstractUploadManager
 
     /**
      * Builds the parameter array for a single UploadPartCopy.
-     *
-     * @param int $partNumber
-     * @param int $partsCount
-     * @return array
      */
     private function createPart(int $partNumber, float $partsCount): array
     {

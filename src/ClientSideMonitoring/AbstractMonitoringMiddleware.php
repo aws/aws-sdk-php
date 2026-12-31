@@ -238,7 +238,6 @@ abstract class AbstractMonitoringMiddleware
      * re-connecting if necessary. If $forceNewConnection is set to true, a new
      * socket will be created.
      *
-     * @param bool $forceNewConnection
      * @return Resource
      */
     private function prepareSocket(bool $forceNewConnection = false)

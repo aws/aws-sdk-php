@@ -224,7 +224,6 @@ class InstanceProfileProviderTest extends TestCase
      * Test client for insecure data flow with no token requirement
      *
      * @param array $responses
-     * @param string $profile
      * @param array $creds
      * @param bool $throwConnectException
      * @return \Closure
@@ -1450,8 +1449,6 @@ class InstanceProfileProviderTest extends TestCase
      *   -- If a valid token is provided then, test credentials are returned.
      *
      * @param array $config the configuration to be passed to the provider.
-     *
-     * @return bool
      */
     private function fetchMockedCredentialsAndAlwaysExpectAToken($config=[]): bool {
         $TOKEN_HEADER_KEY = 'x-aws-ec2-metadata-token';

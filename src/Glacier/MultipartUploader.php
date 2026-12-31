@@ -262,8 +262,6 @@ class MultipartUploader extends AbstractUploader
      *
      * @param string $range    Glacier range string (e.g., "bytes 5-5000/*")
      * @param int    $partSize The chosen part size
-     *
-     * @return array
      */
     private static function parseRange($range, $partSize): array
     {

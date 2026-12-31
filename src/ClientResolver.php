@@ -1372,8 +1372,6 @@ EOT;
 
     /**
      * Extracts client options for the endpoint provider to its own array
-     *
-     * @return array
      */
     private static function getEndpointProviderOptions(array $args): array
     {

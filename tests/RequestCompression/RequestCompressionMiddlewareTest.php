@@ -252,8 +252,6 @@ class RequestCompressionMiddlewareTest extends TestCase
 
     /**
      * Creates a service for the test
-     *
-     * @return AwsClient
      */
     private function generateTestClient(Service $service, $args = []): AwsClient
     {

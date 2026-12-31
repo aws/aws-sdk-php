@@ -208,8 +208,6 @@ class Transfer implements PromisorInterface
      * Creates an array that contains Bucket and Key by parsing the filename.
      *
      * @param string $path Path to parse.
-     *
-     * @return array
      */
     private function getS3Args($path): array
     {
@@ -226,8 +224,6 @@ class Transfer implements PromisorInterface
      * Parses the scheme from a filename.
      *
      * @param string $path Path to parse.
-     *
-     * @return string
      */
     private function determineScheme($path): string
     {
@@ -238,8 +234,6 @@ class Transfer implements PromisorInterface
      * Normalize a path so that it has UNIX-style directory separators and no trailing /
      *
      * @param string $path
-     *
-     * @return string
      */
     private function normalizePath($path): string
     {

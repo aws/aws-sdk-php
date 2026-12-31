@@ -333,8 +333,6 @@ class StsClient extends AwsClient
 
     /**
      * Adds service-specific client built-in value
-     *
-     * @return void
      */
     private function addBuiltIns(array $args): void
     {

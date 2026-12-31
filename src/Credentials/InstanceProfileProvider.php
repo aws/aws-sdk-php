@@ -269,8 +269,6 @@ class InstanceProfileProvider
     }
 
     /**
-     * @param string $url
-     * @param string $method
      * @param array $headers
      * @return PromiseInterface Returns a promise that is fulfilled with the
      *                          body of the response as a string.

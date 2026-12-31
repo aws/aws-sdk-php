@@ -76,8 +76,6 @@ class Ruleset
     /**
      * Ensures all corresponding client-provided parameters match
      * the Ruleset parameter's specified type.
-     *
-     * @return void
      */
     private function validateInputParameters(array &$inputParameters): void
     {

@@ -103,8 +103,6 @@ abstract class AbstractUploader extends AbstractUploadManager
      * Checks if the source is at EOF.
      *
      * @param bool $seekable
-     *
-     * @return bool
      */
     private function isEof($seekable): bool
     {

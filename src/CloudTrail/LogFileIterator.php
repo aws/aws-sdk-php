@@ -236,7 +236,6 @@ class LogFileIterator extends \IteratorIterator
      *
      * @param \Iterator $objectsIterator
      * @param string    $logKeyPrefix
-     * @param string    $candidatePrefix
      *
      * @return \Iterator
      */

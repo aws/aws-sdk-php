@@ -33,7 +33,6 @@ trait TestServiceTrait
      *
      *
      * @param string $protocol
-     * @return Service
      */
     private function generateTestService($protocol, $args = []): Service
     {

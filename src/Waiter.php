@@ -197,8 +197,6 @@ class Waiter implements PromisorInterface
     /**
      * @param Result $result   Result or exception.
      * @param array  $acceptor Acceptor configuration being checked.
-     *
-     * @return bool
      */
     private function matchesPathAll($result, array $acceptor): bool
     {
