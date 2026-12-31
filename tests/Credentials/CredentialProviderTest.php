@@ -246,7 +246,6 @@ EOT;
     {
         $method = (new \ReflectionClass(CredentialProvider::class))
             ->getMethod('cacheCredentials');
-        $method->setAccessible(true);
 
         return $method->invoke(null, $provider, $cache, $cacheKey);
     }

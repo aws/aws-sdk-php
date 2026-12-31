@@ -36,7 +36,6 @@ class ConfigurationTest extends TestCase
         $ref = new \ReflectionClass(Configuration::class);
         foreach (['tiers' => null, 'tiersLoaded' => false] as $name => $reset) {
             $prop = $ref->getProperty($name);
-            $prop->setAccessible(true);
             $prop->setValue(null, $reset);
         }
     }
@@ -180,10 +179,8 @@ class ConfigurationTest extends TestCase
         // exempt services like S3).
         $ref = new \ReflectionClass(Configuration::class);
         $loaded = $ref->getProperty('tiersLoaded');
-        $loaded->setAccessible(true);
         $loaded->setValue(null, true);
         $tiers = $ref->getProperty('tiers');
-        $tiers->setAccessible(true);
         $tiers->setValue(null, null);
 
         $this->assertNull(Configuration::resolve('DynamoDB'), 'would-be default tier');
