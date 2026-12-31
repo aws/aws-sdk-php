@@ -56,6 +56,7 @@ final class AwsClientConfigGenerator
     private const REST_XML = 'aws.protocols#restXml';
     private const RPC_V2_CBOR = 'smithy.protocols#rpcv2Cbor';
     private const ENDPOINT_BDD = 'smithy.rules#endpointBdd';
+    private const DISABLE_HOST_PREFIX_INJECTION = 'DisableHostPrefixInjection';
 
     private const PROTOCOL_PREFERENCE = [
         self::RPC_V2_CBOR,
@@ -138,7 +139,8 @@ final class AwsClientConfigGenerator
             $endpointParameters,
             $signingName,
             $usesSigV4,
-            $supportsChecksums
+            $supportsChecksums,
+            $this->isS3ControlService($traits)
         );
         $writer->writeLine();
         $this->writeCopyWith($writer, $endpointParameters);
@@ -225,7 +227,8 @@ final class AwsClientConfigGenerator
         array $endpointParameters,
         string $signingName,
         bool $usesSigV4,
-        bool $supportsChecksums
+        bool $supportsChecksums,
+        bool $disablesHostPrefixInjection
     ): void
     {
         $writer->writeLine('public function __construct(');
@@ -249,6 +252,17 @@ final class AwsClientConfigGenerator
         $writer->writeLine('$configSources');
         $writer->popIndent();
         $writer->writeLine(');');
+
+        if ($disablesHostPrefixInjection) {
+            // The endpoint rules build the whole host, so the modeled host
+            // prefix stays out. A value that the user sets for the key wins.
+            $writer->writeLine();
+            $writer->writeLine(
+                "\$context += ['"
+                    . self::DISABLE_HOST_PREFIX_INJECTION
+                    . "' => true];"
+            );
+        }
 
         if ($usesSigV4) {
             $writer->writeLine();
@@ -720,6 +734,17 @@ final class AwsClientConfigGenerator
 
         return \is_array($service)
             && ($service['sdkId'] ?? null) === 'S3';
+    }
+
+    /**
+     * @param array<string, mixed> $traits
+     */
+    private function isS3ControlService(array $traits): bool
+    {
+        $service = $traits['aws.api#service'] ?? null;
+
+        return \is_array($service)
+            && ($service['sdkId'] ?? null) === 'S3 Control';
     }
 
     /**
