@@ -109,20 +109,20 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         };
     }
 
-    protected function getS3Client()
+    protected static function getS3Client()
     {
         static $client = null;
         if (!$client) {
-            $client = $this->getTestClient('S3');
+            $client = self::createTestClient('S3');
         }
         return $client;
     }
 
-    protected function getKmsClient()
+    protected static function getKmsClient()
     {
         static $client = null;
         if (!$client) {
-            $client = $this->getTestClient('Kms');
+            $client = self::createTestClient('Kms');
         }
         return $client;
     }

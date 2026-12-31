@@ -49,12 +49,12 @@ class RpcV2CborErrorParserTest extends TestCase
         $this->assertEquals($expected, $parsed);
     }
 
-    public function errorResponsesProvider(): array
+    public static function errorResponsesProvider(): array
     {
-        $service = $this->generateTestService('smithy-rpc-v2-cbor');
+        $service = self::generateTestService('smithy-rpc-v2-cbor');
         $shapes = $service->getErrorShapes();
         $errorShape = $shapes[0];
-        $client = $this->generateTestClient($service);
+        $client = self::generateTestClient($service);
         $command = $client->getCommand('TestOperation', []);
         $encoder = new CborEncoder();
         $parser = new RpcV2CborErrorParser();

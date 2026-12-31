@@ -21,7 +21,7 @@ trait UsesServiceTrait
      *
      * @return Sdk
      */
-    private function getTestSdk(array $args = [])
+    private static function getTestSdk(array $args = [])
     {
         return new Sdk($args + [
             'region'      => 'us-east-1',
@@ -53,6 +53,14 @@ trait UsesServiceTrait
         }
 
         return $this->getTestSdk($args)->createClient($service);
+    }
+
+    /**
+     * Creates a service client without network access, for static data providers
+     */
+    private static function createTestClient(string $service): AwsClientInterface
+    {
+        return self::getTestSdk(['handler' => new MockHandler([])])->createClient($service);
     }
 
     /**

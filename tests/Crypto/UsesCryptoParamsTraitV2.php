@@ -10,7 +10,7 @@ trait UsesCryptoParamsTraitV2
 {
     use UsesCryptoParamsTrait;
 
-    public function getInvalidMaterialsProviders()
+    public static function getInvalidMaterialsProviders()
     {
 
         return [
@@ -25,9 +25,9 @@ trait UsesCryptoParamsTraitV2
         ];
     }
 
-    public function getValidMaterialsProviders()
+    public static function getValidMaterialsProviders()
     {
-        $kms = $this->getKmsClient();
+        $kms = self::getKmsClient();
         $keyId = '11111111-2222-3333-4444-555555555555';
         return [
             [
@@ -37,7 +37,7 @@ trait UsesCryptoParamsTraitV2
         ];
     }
 
-    public function getCiphers()
+    public static function getCiphers()
     {
         return [
             [
@@ -68,7 +68,7 @@ trait UsesCryptoParamsTraitV2
         ];
     }
 
-    public function getKeySizes()
+    public static function getKeySizes()
     {
         return [
             [
