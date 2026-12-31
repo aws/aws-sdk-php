@@ -90,33 +90,33 @@ final class MultiProgressTrackerTest extends TestCase
     {
         return [
             'custom_initialization_1' => [
-                'progress_trackers' => [
+                'progressTrackers' => [
                     new SingleProgressTracker(),
                     new SingleProgressTracker(),
                 ],
                 'output' => STDOUT,
-                'transfer_count' => 20,
+                'transferCount' => 20,
                 'completed' => 20,
                 'failed' => 0,
             ],
             'custom_initialization_2' => [
-                'progress_trackers' => [
+                'progressTrackers' => [
                     new SingleProgressTracker(),
                 ],
                 'output' => STDOUT,
-                'transfer_count' => 25,
+                'transferCount' => 25,
                 'completed' => 20,
                 'failed' => 5,
             ],
             'custom_initialization_3' => [
-                'progress_trackers' => [
+                'progressTrackers' => [
                     new SingleProgressTracker(),
                     new SingleProgressTracker(),
                     new SingleProgressTracker(),
                     new SingleProgressTracker(),
                 ],
                 'output' => fopen("php://temp", "w"),
-                'transfer_count' => 50,
+                'transferCount' => 50,
                 'completed' => 35,
                 'failed' => 15,
             ]
@@ -127,13 +127,13 @@ final class MultiProgressTrackerTest extends TestCase
     {
         return [
             'multi_progress_tracker_1_single_tracking_object' => [
-                'progress_bar_factory' => function(): ConsoleProgressBar {
+                'progressBarFactory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),
                     );
                 },
-                'event_invoker' => function (MultiProgressTracker $tracker): void
+                'eventInvoker' => function (MultiProgressTracker $tracker): void
                 {
                     $tracker->transferInitiated([
                         AbstractTransferListener::REQUEST_ARGS_KEY => [],
@@ -152,7 +152,7 @@ final class MultiProgressTrackerTest extends TestCase
                         )
                     ]);
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'transfer_count' => 1,
                     'completed' => 0,
                     'failed' => 0,
@@ -169,13 +169,13 @@ final class MultiProgressTrackerTest extends TestCase
                 ],
             ],
             'multi_progress_tracker_2' => [
-                'progress_bar_factory' => function(): ConsoleProgressBar {
+                'progressBarFactory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),
                     );
                 },
-                'event_invoker' => function (MultiProgressTracker $progressTracker): void
+                'eventInvoker' => function (MultiProgressTracker $progressTracker): void
                 {
                     $events = [
                         'transfer_initiated' => [
@@ -240,7 +240,7 @@ final class MultiProgressTrackerTest extends TestCase
                         }
                     }
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'transfer_count' => 3,
                     'completed' => 3,
                     'failed' => 0,
@@ -379,13 +379,13 @@ final class MultiProgressTrackerTest extends TestCase
                 ],
             ],
             'multi_progress_tracker_3' => [
-                'progress_bar_factory' => function(): ConsoleProgressBar {
+                'progressBarFactory' => function(): ConsoleProgressBar {
                     return new ConsoleProgressBar(
                         progressBarWidth: 20,
                         progressBarFormat: new PlainProgressBarFormat(),
                     );
                 },
-                'event_invoker' => function (MultiProgressTracker $progressTracker): void
+                'eventInvoker' => function (MultiProgressTracker $progressTracker): void
                 {
                     $events = [
                         'transfer_initiated' => [
@@ -469,7 +469,7 @@ final class MultiProgressTrackerTest extends TestCase
                         }
                     }
                 },
-                'expected_outputs' => [
+                'expectedOutputs' => [
                     'transfer_count' => 5,
                     'completed' => 3,
                     'failed' => 2,

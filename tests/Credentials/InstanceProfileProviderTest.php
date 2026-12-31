@@ -550,7 +550,7 @@ class InstanceProfileProviderTest extends TestCase
         ];
 
         foreach ($cases as $key => $case) {
-            yield $key => $case;
+            yield $key => array_values($case);
         }
     }
 
@@ -824,7 +824,7 @@ class InstanceProfileProviderTest extends TestCase
         ];
 
         foreach ($cases as $key => $case) {
-            yield $key => $case;
+            yield $key => array_values($case);
         }
     }
 
@@ -1591,46 +1591,46 @@ class InstanceProfileProviderTest extends TestCase
     {
         return [
             'endpoint_mode_not_specified' => [
-                'client_configuration' => null,
-                'environment_variable' => null,
-                'config' => null,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
+                'endpointModeClientConfig' => null,
+                'endpointModeEnv' => null,
+                'endpointModeConfig' => null,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
             ],
             'endpoint_mode_ipv4_client_config' => [
-                'client_configuration' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'environment_variable' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
+                'endpointModeClientConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'endpointModeEnv' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
             ],
             'endpoint_mode_ipv6_client_config' => [
-                'client_configuration' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'environment_variable' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
+                'endpointModeClientConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'endpointModeEnv' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
             ],
             'endpoint_mode_ipv4_env' => [
-                'client_configuration' => null,
-                'environment_variable' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
+                'endpointModeClientConfig' => null,
+                'endpointModeEnv' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
             ],
             'endpoint_mode_ipv6_env' => [
-                'client_configuration' => null,
-                'environment_variable' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
+                'endpointModeClientConfig' => null,
+                'endpointModeEnv' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
             ],
             'endpoint_mode_ipv4_config' => [
-                'client_configuration' => null,
-                'environment_variable' => null,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
+                'endpointModeClientConfig' => null,
+                'endpointModeEnv' => null,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4
             ],
             'endpoint_mode_ipv6_config' => [
-                'client_configuration' => null,
-                'environment_variable' => null,
-                'config' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'expected' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
+                'endpointModeClientConfig' => null,
+                'endpointModeEnv' => null,
+                'endpointModeConfig' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'expectedEndpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6
             ]
         ];
     }
@@ -1695,28 +1695,28 @@ class InstanceProfileProviderTest extends TestCase
     {
         return [
             'with_endpoint_mode_ipv4' => [
-                'endpoint_mode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'endpoint_env' => null,
-                'endpoint_config' => null,
-                'expected' => 'http://169.254.169.254'
+                'endpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'endpointEnv' => null,
+                'endpointConfig' => null,
+                'expectedEndpoint' => 'http://169.254.169.254'
             ],
             'with_endpoint_mode_ipv6' => [
-                'endpoint_mode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'endpoint_env' => null,
-                'endpoint_config' => null,
-                'expected' => 'http://[fd00:ec2::254]'
+                'endpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'endpointEnv' => null,
+                'endpointConfig' => null,
+                'expectedEndpoint' => 'http://[fd00:ec2::254]'
             ],
             'with_endpoint_env' => [
-                'endpoint_mode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
-                'endpoint_env' => 'https://169.254.169.200',
-                'endpoint_config' => 'http://[fd00:ec2::254]',
-                'expected' => 'https://169.254.169.200'
+                'endpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv6,
+                'endpointEnv' => 'https://169.254.169.200',
+                'endpointConfig' => 'http://[fd00:ec2::254]',
+                'expectedEndpoint' => 'https://169.254.169.200'
             ],
             'with_endpoint_config' => [
-                'endpoint_mode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
-                'endpoint_env' => null,
-                'endpoint_config' => 'https://[fd00:ec2::200]',
-                'expected' => 'https://[fd00:ec2::200]'
+                'endpointMode' => InstanceProfileProvider::ENDPOINT_MODE_IPv4,
+                'endpointEnv' => null,
+                'endpointConfig' => 'https://[fd00:ec2::200]',
+                'expectedEndpoint' => 'https://[fd00:ec2::200]'
             ]
         ];
     }

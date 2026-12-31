@@ -399,20 +399,20 @@ EOF;
     {
         return [
             'handle_event_with_exceptions_1' => [
-                'event_streams' =>
+                'eventStreams' =>
                     [<<<EOF
 AAAAogAAAFuTfJvjDzpleGNlcHRpb24tdHlwZQcADXRlc3RFeGNlcHRpb24NOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb24NOm1lc3NhZ2UtdHlwZQcACWV4Y2VwdGlvbnsibWVzc2FnZSI6IlRoZXJlIGlzIGFuIGlzc3VlIHByb2Nlc3NpbmcgdGhpcyByZXF1ZXN0In1r/iVF
 EOF],
-                'expected_exception_message' => 'There is an issue processing this request',
+                'expectedExceptionMessage' => 'There is an issue processing this request',
             ],
             'handle_event_with_exceptions_2' => [
-                'event_streams' =>
+                'eventStreams' =>
                     [<<<EOF
 AAAAfgAAAE0rrbzqDTpjb250ZW50LXR5cGUHABBhcHBsaWNhdGlvbi9qc29uDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAB21lc3NhZ2VbeyJtZXNzYWdlIjp7ImZvbyI6IkZvbyBWYWx1ZSJ9fV0IT4Zv
 EOF, <<<EOF
 AAAAlAAAAFwjeUNmDzpleGNlcHRpb24tdHlwZQcADnRlc3RFeGNlcHRpb24yDTpjb250ZW50LXR5cGUHABBhcHBsaWNhdGlvbi9qc29uDTptZXNzYWdlLXR5cGUHAAlleGNlcHRpb257Im1lc3NhZ2UiOiJJbnZhbGlkIHJlcXVlc3QgZXhjZXB0aW9uISJ9UqcL8g==
 EOF],
-                'expected_exception_message' => 'Invalid request exception!',
+                'expectedExceptionMessage' => 'Invalid request exception!',
             ]
         ];
     }

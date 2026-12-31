@@ -351,16 +351,16 @@ class UserAgentMiddlewareTest extends TestCase
     {
         return [
             'retryAdaptive' => [
-                'mode' => 'adaptive',
-                'metric' => MetricsBuilder::RETRY_MODE_ADAPTIVE
+                'retryMode' => 'adaptive',
+                'expectedMetric' => MetricsBuilder::RETRY_MODE_ADAPTIVE
             ],
             'retryStandard' => [
-                'mode' => 'standard',
-                'metric' => MetricsBuilder::RETRY_MODE_STANDARD
+                'retryMode' => 'standard',
+                'expectedMetric' => MetricsBuilder::RETRY_MODE_STANDARD
             ],
             'retryLegacy' => [
-                'mode' => 'legacy',
-                'metric' => MetricsBuilder::RETRY_MODE_LEGACY
+                'retryMode' => 'legacy',
+                'expectedMetric' => MetricsBuilder::RETRY_MODE_LEGACY
             ],
         ];
     }
@@ -852,25 +852,25 @@ class UserAgentMiddlewareTest extends TestCase
         return [
             'metric_checksum_crc32' => [
                 'algorithm' => 'crc32',
-                'expected_metric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC32
+                'checksumMetric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC32
             ],
             'metric_checksum_crc32c' => [
                 'algorithm' => 'crc32c',
-                'expected_metric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC32C,
+                'checksumMetric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC32C,
                 'supported' => extension_loaded('awscrt'),
             ],
             'metric_checksum_crc64' => [
                 'algorithm' => 'crc64',
-                'expected_metric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC64,
+                'checksumMetric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_CRC64,
                 'supported' => false,
             ],
             'metric_checksum_sha1' => [
                 'algorithm' => 'sha1',
-                'expected_metric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_SHA1
+                'checksumMetric' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_SHA1
             ],
             'metric_checksum_sha256' => [
                 'algorithm' => 'sha256',
-                'expected_metric' =>
+                'checksumMetric' =>
                     MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_SHA256
             ],
         ];

@@ -34,27 +34,27 @@ class CredentialsUtilsTest extends TestCase
             'IPv6_invalid_loopBack' =>
             [
                 'host' => '::2',
-                'expected' => false
+                'expectedResult' => false
             ],
             'IPv6_valid_loopBack' =>
                 [
                     'host' => '::1',
-                    'expected' => true
+                    'expectedResult' => true
                 ],
             'IPv4_invalid_loopBack' =>
                 [
                     'host' => '192.168.0.1',
-                    'expected' => false
+                    'expectedResult' => false
                 ],
             'IPv4_valid_loopBack' =>
                 [
                     'host' => '127.0.0.1',
-                    'expected' => true
+                    'expectedResult' => true
                 ],
             'IPv4_valid_loopBack_2' =>
                 [
                     'host' => '127.0.0.255',
-                    'expected' => true
+                    'expectedResult' => true
                 ],
         ];
     }

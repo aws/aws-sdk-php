@@ -224,34 +224,34 @@ class AuthSchemeResolverTest extends TestCase
 
         return [
             'credential_provider' => [
-                'credential_identity' => $credentialIdentity,
-                'token_identity' => $tokenIdentity,
-                'auth_schemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
-                'resolved_auth_scheme' => 'v4'
+                'credentialIdentityClass' => $credentialIdentity,
+                'tokenIdentityClass' => $tokenIdentity,
+                'authSchemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
+                'expected' => 'v4'
             ],
             'bad_credential_provider' => [
-                'credential_identity' => $tokenIdentity,
-                'token_identity' => $tokenIdentity,
-                'auth_schemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
-                'resolved_auth_scheme' => 'bearer'
+                'credentialIdentityClass' => $tokenIdentity,
+                'tokenIdentityClass' => $tokenIdentity,
+                'authSchemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
+                'expected' => 'bearer'
             ],
             'bad_token_provider' => [
-                'credential_identity' => $credentialIdentity,
-                'token_identity' => $credentialIdentity,
-                'auth_schemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
-                'resolved_auth_scheme' => 'v4'
+                'credentialIdentityClass' => $credentialIdentity,
+                'tokenIdentityClass' => $credentialIdentity,
+                'authSchemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
+                'expected' => 'v4'
             ],
             'bad_credential_provider_2' => [
-                'credential_identity' => $tokenIdentity,
-                'token_identity' => $credentialIdentity,
-                'auth_schemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
-                'resolved_auth_scheme' => 'error'
+                'credentialIdentityClass' => $tokenIdentity,
+                'tokenIdentityClass' => $credentialIdentity,
+                'authSchemes' => ['aws.auth#sigv4', 'smithy.api#httpBearerAuth'],
+                'expected' => 'error'
             ],
             'bad_credential_provider_3' => [
-                'credential_identity' => $tokenIdentity,
-                'token_identity' => $tokenIdentity,
-                'auth_schemes' => ['aws.auth#sigv4'],
-                'resolved_auth_scheme' => 'error'
+                'credentialIdentityClass' => $tokenIdentity,
+                'tokenIdentityClass' => $tokenIdentity,
+                'authSchemes' => ['aws.auth#sigv4'],
+                'expected' => 'error'
             ]
         ];
     }
