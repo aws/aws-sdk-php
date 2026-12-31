@@ -4,6 +4,7 @@ namespace Aws\Test;
 use Aws\PsrCacheAdapter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\CacheItemPoolInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
@@ -13,9 +14,8 @@ class PsrCacheAdapterTest extends TestCase
 {
 
     /** @var CacheItemPoolInterface|\PHPUnit_Framework_MockObject_MockObject $wrappedCache */
-    private $wrapped;
-    /** @var PsrCacheAdapter */
-    private $instance;
+    private ?MockObject $wrapped = null;
+    private ?PsrCacheAdapter $instance = null;
 
     public function set_up()
     {

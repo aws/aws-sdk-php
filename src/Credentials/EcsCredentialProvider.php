@@ -38,8 +38,7 @@ class EcsCredentialProvider
     /** @var int */
     private $retries;
 
-    /** @var int */
-    private $attempts;
+    private ?int $attempts = null;
 
     /** @var string[] */
     private $retryableExceptions;

@@ -43,8 +43,7 @@ class AssumeRoleWithWebIdentityCredentialProvider
     /** @var integer */
     private $retries;
 
-    /** @var integer */
-    private $tokenFileReadAttempts;
+    private ?int $tokenFileReadAttempts = null;
 
     /** @var string */
     private $source;

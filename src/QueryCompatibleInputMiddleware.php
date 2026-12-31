@@ -22,8 +22,7 @@ class QueryCompatibleInputMiddleware
 
     private Service $service;
 
-    /** @var CommandInterface */
-    private $command;
+    private ?CommandInterface $command = null;
 
     /**
      * Create a middleware wrapper function.

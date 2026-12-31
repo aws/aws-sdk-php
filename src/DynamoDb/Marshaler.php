@@ -24,14 +24,14 @@ use Psr\Http\Message\StreamInterface;
 class Marshaler
 {
     /** @var array Default options to merge into provided options. */
-    private static $defaultOptions = [
+    private static array $defaultOptions = [
         'ignore_invalid'  => false,
         'nullify_invalid' => false,
         'wrap_numbers'    => false,
     ];
 
     /** @var array Marshaler options. */
-    private $options;
+    private array $options;
 
     /**
      * Instantiates a DynamoDB Marshaler.

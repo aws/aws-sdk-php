@@ -33,8 +33,7 @@ class UserAgentMiddleware
 
     private array $args;
 
-    /** @var MetricsBuilder */
-    private $metricsBuilder;
+    private ?MetricsBuilder $metricsBuilder = null;
 
     /**
      * Returns a middleware wrapper function.

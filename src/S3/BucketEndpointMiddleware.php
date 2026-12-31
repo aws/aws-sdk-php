@@ -15,7 +15,7 @@ use Psr\Http\Message\RequestInterface;
  */
 class BucketEndpointMiddleware
 {
-    private static $exclusions = ['GetBucketLocation' => true];
+    private static array $exclusions = ['GetBucketLocation' => true];
     private $nextHandler;
 
     /**

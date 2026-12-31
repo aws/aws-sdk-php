@@ -28,13 +28,13 @@ class ObjectCopier implements PromisorInterface
 {
     const DEFAULT_MULTIPART_THRESHOLD = MultipartUploader::PART_MAX_SIZE;
 
-    private $client;
-    private $source;
-    private $destination;
+    private ?S3ClientInterface $client = null;
+    private ?array $source = null;
+    private ?array $destination = null;
     private $acl;
-    private $options;
+    private array $options;
 
-    private static $defaults = [
+    private static array $defaults = [
         'before_lookup' => null,
         'before_upload' => null,
         'concurrency'   => 5,

@@ -16,14 +16,13 @@ use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 
 #[CoversClass(MultiRegionClient::class)]
 class MultiRegionClientTest extends TestCase
 {
-    /** @var MultiRegionClient */
-    private $instance;
-    /** @var \PHPUnit_Framework_MockObject_MockObject */
-    private $mockRegionalClient;
+    private ?MultiRegionClient $instance = null;
+    private ?MockObject $mockRegionalClient = null;
 
     public function set_up()
     {

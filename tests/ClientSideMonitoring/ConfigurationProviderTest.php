@@ -17,9 +17,9 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
 {
-    private static $originalEnv;
+    private static ?array $originalEnv = null;
 
-    private $iniFile = <<<EOT
+    private string $iniFile = <<<EOT
 [aws_csm]
 csm_enabled = true
 csm_host = 123.4.5.6
@@ -34,7 +34,7 @@ csm_client_id = CustomIniApp
 csm_enabled = true
 EOT;
 
-    private $altIniFile = <<<EOT
+    private string $altIniFile = <<<EOT
 [aws_csm]
 csm_enabled = false
 csm_host = 987.6.5.4
@@ -47,7 +47,7 @@ csm_port = 999
 csm_client_id = CustomAltIniApp
 EOT;
 
-    private $portIniFile = <<<EOT
+    private string $portIniFile = <<<EOT
 [port-incorrect]
 csm_enabled = true
 csm_port = foo-bar

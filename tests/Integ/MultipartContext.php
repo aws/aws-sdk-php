@@ -28,9 +28,8 @@ class MultipartContext implements Context, SnippetAcceptingContext
     const RESOURCE_POSTFIX = 'php-integration-multipart-test';
     const VERSIONED_RESOURCE_POSTFIX = 'php-integration-multipart-versioned';
 
-    private static $tempFile;
-    /** @var StreamInterface */
-    private $stream;
+    private static string|bool|null $tempFile = null;
+    private ?StreamInterface $stream = null;
     /** @var ResultInterface */
     private $result;
     /** @var S3Client */

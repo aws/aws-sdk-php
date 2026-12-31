@@ -27,7 +27,7 @@ class ResultPaginator implements \Iterator
     private $nextToken;
 
     /** @var int Number of operations/requests performed. */
-    private $requestCount = 0;
+    private int $requestCount = 0;
 
     /**
      * @param string             $operation

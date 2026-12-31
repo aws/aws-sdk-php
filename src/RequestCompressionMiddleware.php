@@ -18,7 +18,7 @@ class RequestCompressionMiddleware
     private $nextHandler;
     private $encodings;
     private $encoding;
-    private $encodingMap = [
+    private array $encodingMap = [
         'gzip' => 'gzencode'
     ];
 

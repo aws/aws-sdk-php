@@ -34,8 +34,7 @@ class SignatureV4 implements SignatureInterface
     /** @var bool */
     private $unsigned;
 
-    /** @var bool */
-    private $useV4a;
+    private bool $useV4a;
 
     /**
      * The following headers are not signed because signing these headers

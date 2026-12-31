@@ -19,12 +19,11 @@ class BatchingContext implements
 {
     use IntegUtils;
 
-    private static $resource;
+    private static ?string $resource = null;
 
     /** @var DynamoDbClient|SqsClient */
     private $client;
-    /** @var WriteRequestBatch */
-    private $batch;
+    private ?WriteRequestBatch $batch = null;
     /** @var int */
     private $flushCount;
     /** @var Result */

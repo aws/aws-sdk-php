@@ -65,7 +65,7 @@ class ClientResolver
     private const DPOP_SIGNATURE = 'dpop';
 
     /** @var array Map of types to a corresponding function */
-    private static $typeMap = [
+    private static array $typeMap = [
         'resource' => 'is_resource',
         'callable' => 'is_callable',
         'int'      => 'is_int',
@@ -76,7 +76,7 @@ class ClientResolver
         'array'    => 'is_array',
     ];
 
-    private static $defaultArgs = [
+    private static array $defaultArgs = [
         'service' => [
             'type'     => 'value',
             'valid'    => ['string'],

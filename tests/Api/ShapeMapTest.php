@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ShapeMap::class)]
 class ShapeMapTest extends TestCase
 {
-    private $shapeMap;
+    private ?ShapeMap $shapeMap = null;
 
     protected function setUp(): void
     {

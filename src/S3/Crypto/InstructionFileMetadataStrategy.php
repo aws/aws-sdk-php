@@ -22,7 +22,7 @@ class InstructionFileMetadataStrategy implements MetadataStrategyInterface
 {
     const DEFAULT_FILE_SUFFIX = '.instruction';
 
-    private $client;
+    private S3Client $client;
     private $suffix;
 
     /**

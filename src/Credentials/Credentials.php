@@ -11,8 +11,8 @@ class Credentials extends AwsCredentialIdentity implements
     CredentialsInterface,
     \Serializable
 {
-    private $key;
-    private $secret;
+    private string $key;
+    private string $secret;
     private $token;
     private $expires;
     private $accountId;

@@ -91,9 +91,9 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
 
     const CRYPTO_VERSION = '2.1';
 
-    private $client;
+    private S3Client $client;
     private $instructionFileSuffix;
-    private $legacyWarningCount;
+    private int $legacyWarningCount;
 
     /**
      * @param S3Client $client The S3Client to be used for true uploading and

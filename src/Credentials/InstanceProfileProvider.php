@@ -42,14 +42,12 @@ class InstanceProfileProvider
     /** @var int */
     private $retries;
 
-    /** @var int */
-    private $attempts;
+    private ?int $attempts = null;
 
     /** @var float|mixed */
     private $timeout;
 
-    /** @var bool */
-    private $secureMode = true;
+    private bool $secureMode = true;
 
     /** @var bool|null */
     private $ec2MetadataV1Disabled;
@@ -60,11 +58,9 @@ class InstanceProfileProvider
     /** @var string */
     private $endpointMode;
 
-    /** @var array */
-    private $config;
+    private ?array $config = null;
 
-    /** @var bool */
-    private $legacyStaticStability = true;
+    private bool $legacyStaticStability = true;
 
     /**
      * The constructor accepts the following options:

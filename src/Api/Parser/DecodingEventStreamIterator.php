@@ -25,20 +25,20 @@ class DecodingEventStreamIterator implements Iterator
     const BYTES_PRELUDE = 12;
     const BYTES_TRAILING = 4;
 
-    private static $preludeFormat = [
+    private static array $preludeFormat = [
         self::LENGTH_TOTAL => 'decodeUint32',
         self::LENGTH_HEADERS => 'decodeUint32',
         self::CRC_PRELUDE => 'decodeUint32',
     ];
 
-    private static $lengthFormatMap = [
+    private static array $lengthFormatMap = [
         1 => 'decodeUint8',
         2 => 'decodeUint16',
         4 => 'decodeUint32',
         8 => 'decodeUint64',
     ];
 
-    private static $headerTypeMap = [
+    private static array $headerTypeMap = [
         0 => 'decodeBooleanTrue',
         1 => 'decodeBooleanFalse',
         2 => 'decodeInt8',

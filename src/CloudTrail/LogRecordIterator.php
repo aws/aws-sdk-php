@@ -23,11 +23,9 @@ class LogRecordIterator implements \OuterIterator
 
     private \Iterator $logFileIterator;
 
-    /** @var array */
-    private $records;
+    private array $records;
 
-    /** @var int */
-    private $recordIndex;
+    private int $recordIndex;
 
     /**
      * @return LogRecordIterator

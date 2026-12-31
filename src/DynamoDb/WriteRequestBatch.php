@@ -16,13 +16,13 @@ use Aws\ResultInterface;
 class WriteRequestBatch
 {
     /** @var DynamoDbClient DynamoDB client used to perform write operations. */
-    private $client;
+    private DynamoDbClient $client;
 
     /** @var array Configuration options for the batch. */
-    private $config;
+    private array $config;
 
     /** @var array Queue of pending put/delete requests in the batch. */
-    private $queue;
+    private array $queue;
 
     /**
      * Creates a WriteRequestBatch object that is capable of efficiently sending

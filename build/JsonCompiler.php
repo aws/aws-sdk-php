@@ -4,13 +4,13 @@ class JsonCompiler
 {
     use PhpFileLinterTrait;
 
-    private static $tokensToReplace = [
+    private static array $tokensToReplace = [
         '(' => '__OPEN_PARENTHESIS__',
         ')' => '__CLOSE_PARENTHESIS__',
     ];
 
     /** @var string */
-    private $path;
+    private string|bool $path;
 
     public function __construct($path)
     {

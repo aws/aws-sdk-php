@@ -19,18 +19,18 @@ class RateLimiter
 
     // Pre-set state variables
     private $currentCapacity = 0;
-    private $enabled = false;
+    private bool $enabled = false;
     private $lastMaxRate = 0;
     private $measuredTxRate = 0;
-    private $requestCount = 0;
+    private int $requestCount = 0;
 
     // Other state variables
     private $fillRate;
     private $lastThrottleTime;
     private $lastTimestamp;
-    private $lastTxRateBucket;
+    private ?float $lastTxRateBucket = null;
     private $maxCapacity;
-    private $timeWindow;
+    private ?float $timeWindow = null;
 
     public function __construct($options = [])
     {

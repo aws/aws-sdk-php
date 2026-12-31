@@ -16,14 +16,14 @@ class RetryMiddleware
 {
     use RetryHelperTrait;
 
-    private static $retryStatusCodes = [
+    private static array $retryStatusCodes = [
         500 => true,
         502 => true,
         503 => true,
         504 => true
     ];
 
-    private static $retryCodes = [
+    private static array $retryCodes = [
         // Throttling error
         'RequestLimitExceeded'                   => true,
         'Throttling'                             => true,
@@ -41,7 +41,7 @@ class RetryMiddleware
     private $decider;
     private $delay;
     private $nextHandler;
-    private $collectStats;
+    private bool $collectStats;
 
     public function __construct(
         callable $decider,

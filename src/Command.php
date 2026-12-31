@@ -11,14 +11,11 @@ class Command implements CommandInterface
     /** @var string */
     private $name;
 
-    /** @var HandlerList */
-    private $handlerList;
+    private HandlerList $handlerList;
 
-    /** @var array */
-    private $authSchemes;
+    private ?array $authSchemes = null;
 
-    /** @var MetricsBuilder */
-    private $metricsBuilder;
+    private MetricsBuilder $metricsBuilder;
 
     /**
      * Accepts an associative array of command options, including:

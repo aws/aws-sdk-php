@@ -19,8 +19,8 @@ class PostObjectV4
 
     private S3ClientInterface $client;
     private $bucket;
-    private $formAttributes;
-    private $formInputs;
+    private ?array $formAttributes = null;
+    private array $formInputs;
 
     /**
      * Constructs the PostObject.

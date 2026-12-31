@@ -38,7 +38,7 @@ use Aws\Exception\UnresolvedApiException;
 class ApiProvider
 {
     /** @var array A map of public API type names to their file suffix. */
-    private static $typeMap = [
+    private static array $typeMap = [
         'api'       => 'api-2',
         'paginator' => 'paginators-1',
         'waiter'    => 'waiters-2',
@@ -46,10 +46,10 @@ class ApiProvider
     ];
 
     /** @var array API manifest */
-    private $manifest;
+    private ?array $manifest = null;
 
     /** @var string The directory containing service models. */
-    private $modelsDir;
+    private string $modelsDir;
 
     /**
      * Resolves an API provider and ensures a non-null return value.

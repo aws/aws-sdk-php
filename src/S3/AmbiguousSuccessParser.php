@@ -16,7 +16,7 @@ use Psr\Http\Message\StreamInterface;
  */
 class AmbiguousSuccessParser extends AbstractParser
 {
-    private static $ambiguousSuccesses = [
+    private static array $ambiguousSuccesses = [
         'UploadPart' => true,
         'UploadPartCopy' => true,
         'CopyObject' => true,

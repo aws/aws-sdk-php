@@ -12,10 +12,10 @@ use Psr\Http\Message\UriInterface;
  */
 class S3UriParser
 {
-    private $pattern = '/^(.+\\.)?s3[.-]([A-Za-z0-9-]+)\\./';
-    private $streamWrapperScheme = 's3';
+    private string $pattern = '/^(.+\\.)?s3[.-]([A-Za-z0-9-]+)\\./';
+    private string $streamWrapperScheme = 's3';
 
-    private static $defaultResult = [
+    private static array $defaultResult = [
         'path_style' => true,
         'bucket'     => null,
         'key'        => null,

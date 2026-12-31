@@ -17,7 +17,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(AmbiguousSuccessParser::class)]
 class AmbiguousSuccessParserTest extends TestCase
 {
-    private $instance;
+    private ?AmbiguousSuccessParser $instance = null;
 
     public function set_up()
     {

@@ -6,10 +6,10 @@ namespace Aws\Build\Docs;
  */
 class ExampleBuilder
 {
-    private $buffer;
+    private string $buffer;
     private $operation;
-    private $skipLevel;
-    private $tabLevel;
+    private int $skipLevel;
+    private int $tabLevel;
     private $isInput;
 
     public function __construct($operation, $isInput = true)

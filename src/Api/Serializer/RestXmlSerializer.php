@@ -29,8 +29,7 @@ class RestXmlSerializer extends RestSerializer
         "\xE2\x80\xA8" => '&#8232;', // U+2028 LINE SEPARATOR
     ];
 
-    /** @var XmlBody */
-    private $xmlBody;
+    private XmlBody $xmlBody;
 
     /**
      * @param Service $api      Service API description

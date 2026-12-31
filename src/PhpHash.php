@@ -7,15 +7,14 @@ namespace Aws;
 class PhpHash implements HashInterface
 {
     /** @var resource|\HashContext */
-    private $context;
+    private ?\HashContext $context = null;
 
     /** @var string */
     private $algo;
 
     private array $options;
 
-    /** @var string */
-    private $hash;
+    private ?string $hash = null;
 
     /**
      * @param string $algo Hashing algorithm. One of PHP's hash_algos()

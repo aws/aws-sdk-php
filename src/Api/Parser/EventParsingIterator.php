@@ -17,17 +17,14 @@ class EventParsingIterator implements Iterator
     /** @var StreamInterface */
     private $decodingIterator;
 
-    /** @var StructureShape */
-    private $shape;
+    private ?StructureShape $shape = null;
 
-    /** @var AbstractParser */
-    private $parser;
+    private ?AbstractParser $parser = null;
 
-    /** @var StructureShape|null */
-    private $outputShape;
+    private ?StructureShape $outputShape = null;
 
     /** @var bool true when readInitialResponse() has read the first message */
-    private $primed = false;
+    private bool $primed = false;
 
     /**
      * @param StructureShape $shape the event stream shape

@@ -21,7 +21,7 @@ class Transfer implements PromisorInterface
 {
     private S3ClientInterface $client;
     private $promise;
-    private $source;
+    private string|Iterator|null $source = null;
     private $sourceMetadata;
     private $destination;
     private $concurrency;
@@ -30,7 +30,7 @@ class Transfer implements PromisorInterface
     private $before;
     private $after;
     private $s3Args = [];
-    private $addContentMD5;
+    private bool $addContentMD5;
 
     /**
      * When providing the $source argument, you may provide a string referencing

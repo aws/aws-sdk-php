@@ -13,8 +13,7 @@ use GuzzleHttp\Promise\EachPromise;
  */
 class CommandPool implements PromisorInterface
 {
-    /** @var EachPromise */
-    private $each;
+    private ?EachPromise $each = null;
 
     /**
      * The CommandPool constructor accepts a hash of configuration options:

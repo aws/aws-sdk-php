@@ -10,7 +10,7 @@ use Psr\Http\Message\UriInterface;
  */
 class UrlSigner
 {
-    private $signer;
+    private Signer $signer;
 
     /**
      * @param string     $keyPairId  ID of the key pair.

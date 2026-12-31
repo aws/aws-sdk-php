@@ -28,9 +28,9 @@ class EncryptionDecryptionTraitV3Test extends TestCase
     use UsesServiceTrait;
     use UsesEncryptionDecryptionV3Trait;
 
-    private $v1EncryptionClass;
-    private $encryptionClass;
-    private $decryptionClass;
+    private object $v1EncryptionClass;
+    private object $encryptionClass;
+    private object $decryptionClass;
 
     protected function setUp(): void
     {

@@ -38,8 +38,7 @@ use GuzzleHttp\Promise\Coroutine;
 class BatchDelete implements PromisorInterface
 {
     private $bucket;
-    /** @var AwsClientInterface */
-    private $client;
+    private ?AwsClientInterface $client = null;
     /** @var callable */
     private $before;
     /** @var PromiseInterface */
@@ -47,7 +46,7 @@ class BatchDelete implements PromisorInterface
     /** @var callable */
     private $promiseCreator;
     private $batchSize = 1000;
-    private $queue = [];
+    private ?array $queue = [];
 
     /**
      * Creates a BatchDelete object from all of the paginated results of a

@@ -3,7 +3,7 @@ namespace Aws\S3\RegionalEndpoint;
 
 class Configuration implements ConfigurationInterface
 {
-    private $endpointsType;
+    private string $endpointsType;
 
     public function __construct($endpointsType, private $isFallback = false)
     {

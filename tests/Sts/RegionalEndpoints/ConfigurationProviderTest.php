@@ -17,16 +17,16 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
 {
-    private static $originalEnv;
+    private static ?array $originalEnv = null;
 
-    private $iniFile = <<<EOT
+    private string $iniFile = <<<EOT
 [custom]
 sts_regional_endpoints = regional
 [default]
 sts_regional_endpoints = legacy
 EOT;
 
-    private $altIniFile = <<<EOT
+    private string $altIniFile = <<<EOT
 [custom]
 sts_regional_endpoints = legacy
 [default]

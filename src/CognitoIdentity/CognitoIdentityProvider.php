@@ -9,14 +9,12 @@ use GuzzleHttp\Promise;
 
 class CognitoIdentityProvider
 {
-    /** @var CognitoIdentityClient */
-    private $client;
+    private CognitoIdentityClient $client;
     /** @var string */
     private $identityPoolId;
     /** @var string|null */
     private $accountId;
-    /** @var array */
-    private $logins;
+    private array $logins;
 
     public function __construct(
         $poolId,

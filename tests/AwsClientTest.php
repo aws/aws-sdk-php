@@ -1165,7 +1165,7 @@ EOT
     private const SOCKET_TIMEOUT_GATE = 'AWS_ENABLE_DEFAULT_SOCKET_TIMEOUT_2026';
 
     /** @var string|false */
-    private $savedSocketTimeoutGate;
+    private string|bool|null $savedSocketTimeoutGate = null;
 
     private function socketTimeoutSetUp(): void
     {

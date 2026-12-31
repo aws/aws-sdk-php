@@ -17,17 +17,17 @@ class ObjectUploader implements PromisorInterface
     private S3ClientInterface $client;
     private $bucket;
     private $key;
-    private $body;
+    private ?StreamInterface $body = null;
     private $acl;
-    private $options;
-    private static $defaults = [
+    private array $options;
+    private static array $defaults = [
         'before_upload' => null,
         'concurrency'   => 3,
         'mup_threshold' => self::DEFAULT_MULTIPART_THRESHOLD,
         'params'        => [],
         'part_size'     => null,
     ];
-    private $addContentMD5;
+    private bool $addContentMD5;
 
     /**
      * @param S3ClientInterface $client         The S3 Client used to execute

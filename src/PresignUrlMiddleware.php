@@ -22,8 +22,7 @@ class PresignUrlMiddleware
     private $serviceName;
     /** @var string */
     private $presignParam;
-    /** @var bool */
-    private $requireDifferentRegion;
+    private bool $requireDifferentRegion;
 
     public function __construct(
         array $options,

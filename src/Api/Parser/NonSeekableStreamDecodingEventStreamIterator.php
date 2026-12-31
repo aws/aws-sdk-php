@@ -11,8 +11,7 @@ use Aws\Api\Parser\Exception\ParserException;
  */
 class NonSeekableStreamDecodingEventStreamIterator extends DecodingEventStreamIterator
 {
-    /** @var array $tempBuffer */
-    private $tempBuffer;
+    private ?array $tempBuffer = null;
 
     /**
      * NonSeekableStreamDecodingEventStreamIterator constructor.

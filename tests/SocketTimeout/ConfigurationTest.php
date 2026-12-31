@@ -18,7 +18,7 @@ class ConfigurationTest extends TestCase
     private const GATE = 'AWS_ENABLE_DEFAULT_SOCKET_TIMEOUT_2026';
 
     /** @var string|false Saved gate value, restored after each test. */
-    private $savedGate;
+    private string|bool $savedGate;
 
     public function setUp(): void
     {

@@ -22,8 +22,8 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(StsClient::class)]
 class StsClientTest extends TestCase
 {
-    private $originalEnv = [];
-    private $tempFiles = [];
+    private array $originalEnv = [];
+    private array $tempFiles = [];
 
     protected function setUp(): void
     {

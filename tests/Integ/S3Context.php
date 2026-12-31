@@ -24,15 +24,14 @@ class S3Context implements Context, SnippetAcceptingContext
 
     /** @var S3Client */
     private $s3Client;
-    /** @var StreamInterface */
-    private $stream;
-    private static $tempFile;
-    private $inputs;
+    private ?StreamInterface $stream = null;
+    private static string|bool|null $tempFile = null;
+    private ?array $inputs = null;
     private $attributes;
     // for post object
-    private $formInputs = [];
+    private array $formInputs = [];
     private $jsonPolicy;
-    private $options;
+    private ?array $options = null;
     private $expires;
 
     /**

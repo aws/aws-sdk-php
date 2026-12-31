@@ -7,7 +7,7 @@ namespace Aws\DynamoDb;
 class NumberValue implements \JsonSerializable
 {
     /** @var string Number value. */
-    private $value;
+    private string $value;
 
     /**
      * @param string|int|float $value A number value.

@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(RulesetStandardLibrary::class)]
 class RulesetStandardLibraryTest extends TestCase
 {
-    private $standardLibrary;
+    private ?RulesetStandardLibrary $standardLibrary = null;
 
     protected function set_up()
     {

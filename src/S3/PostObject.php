@@ -11,8 +11,8 @@ class PostObject
 {
     private S3ClientInterface $client;
     private $bucket;
-    private $formAttributes;
-    private $formInputs;
+    private ?array $formAttributes = null;
+    private array $formInputs;
     private $jsonPolicy;
 
     /**

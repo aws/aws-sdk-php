@@ -9,31 +9,31 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(ConfigurationResolver::class)]
 class ConfigurationResolverTest extends TestCase
 {
-    private static $configurationKey = 'foo_configuration_option';
-    private static $originalEnv;
+    private static string $configurationKey = 'foo_configuration_option';
+    private static ?array $originalEnv = null;
 
-    private $boolIniFile = <<<EOT
+    private string $boolIniFile = <<<EOT
 [custom]
 foo_configuration_option = false
 [default]
 foo_configuration_option = true
 EOT;
 
-    private $intIniFile = <<<EOT
+    private string $intIniFile = <<<EOT
 [custom]
 foo_configuration_option = 25
 [default]
 foo_configuration_option = 15
 EOT;
 
-    private $stringIniFile = <<<EOT
+    private string $stringIniFile = <<<EOT
 [custom]
 foo_configuration_option = experimental
 [default]
 foo_configuration_option = standard
 EOT;
 
-    private $servicesIniFile = <<<EOT
+    private string $servicesIniFile = <<<EOT
 [default]
 foo_configuration_option = standard
 services = my-services

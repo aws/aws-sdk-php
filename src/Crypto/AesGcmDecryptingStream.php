@@ -21,7 +21,7 @@ class AesGcmDecryptingStream implements AesStreamInterface
 
     private $keySize;
 
-    private $cipherText;
+    private StreamInterface $cipherText;
 
     private $tag;
 

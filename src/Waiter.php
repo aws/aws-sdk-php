@@ -32,13 +32,13 @@ class Waiter implements PromisorInterface
     private array $args;
 
     /** @var array Waiter configuration. */
-    private $config;
+    private array $config;
 
     /** @var array Default configuration options. */
-    private static $defaults = ['initDelay' => 0, 'before' => null];
+    private static array $defaults = ['initDelay' => 0, 'before' => null];
 
     /** @var array Required configuration options. */
-    private static $required = [
+    private static array $required = [
         'acceptors',
         'delay',
         'maxAttempts',

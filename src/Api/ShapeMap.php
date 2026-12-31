@@ -12,7 +12,7 @@ class ShapeMap implements \ArrayAccess
     private $simple;
 
     /** @var int Monotonically increasing graph generation. */
-    private $generation = 0;
+    private int $generation = 0;
 
     /**
      * @param array $shapeModels Associative array of shape definitions.

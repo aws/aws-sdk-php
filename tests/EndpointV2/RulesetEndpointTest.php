@@ -7,9 +7,9 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(RulesetEndpoint::class)]
 class RulesetEndpointTest extends TestCase
 {
-    private static $url = 'https://exmaple.com';
-    private static $properties = ['prop1' => 'value1', 'prop2' => 'value2'];
-    private static $headers = ['header1' => 'value1', 'header2' => 'value2'];
+    private static string $url = 'https://exmaple.com';
+    private static array $properties = ['prop1' => 'value1', 'prop2' => 'value2'];
+    private static array $headers = ['header1' => 'value1', 'header2' => 'value2'];
 
     public function testCanBeCreated()
     {

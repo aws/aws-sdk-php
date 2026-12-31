@@ -17,14 +17,11 @@ class SsoTokenProvider implements RefreshableTokenProviderInterface
     const REFRESH_WINDOW_IN_SECS = 300;
     const REFRESH_ATTEMPT_WINDOW_IN_SECS = 30;
 
-    /** @var string $profileName */
-    private $profileName;
+    private ?string $profileName = null;
 
-    /** @var string $configFilePath */
-    private $configFilePath;
+    private ?string $configFilePath = null;
 
-    /** @var SSOOIDCClient $ssoOidcClient */
-    private $ssoOidcClient;
+    private ?SSOOIDCClient $ssoOidcClient = null;
 
     /** @var string $ssoSessionName */
     private $ssoSessionName;

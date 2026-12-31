@@ -14,13 +14,11 @@ use GuzzleHttp\Promise\PromiseInterface;
 final class ScriptedSourceClosure
 {
     /** @var array Queue of Credentials or rejected PromiseInterface. */
-    private $queue = [];
+    private array $queue = [];
 
-    /** @var bool */
-    private $contacted = false;
+    private bool $contacted = false;
 
-    /** @var Credentials|null */
-    private $lastReturned;
+    private ?Credentials $lastReturned = null;
 
     /**
      * @param Credentials|PromiseInterface $response

@@ -33,11 +33,9 @@ abstract class RestSerializer
     /** @var Uri */
     private $endpoint;
 
-    /** @var bool */
-    private $isUseEndpointV2;
+    private ?bool $isUseEndpointV2 = null;
 
-    /** @var HttpRequestBindingPlanProvider */
-    private $bindingPlanProvider;
+    private ?HttpRequestBindingPlanProvider $bindingPlanProvider = null;
 
     /**
      * @param Service $api Service API description

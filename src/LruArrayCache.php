@@ -16,8 +16,7 @@ class LruArrayCache implements CacheInterface, \Countable
     /** @var int */
     private $maxItems;
 
-    /** @var array */
-    private $items = [];
+    private array $items = [];
 
     /**
      * @param int $maxItems Maximum number of allowed cache items.

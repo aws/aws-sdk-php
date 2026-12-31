@@ -15,8 +15,7 @@ class ChangelogBuilder
     /** @var string */
     private $baseDir;
 
-    /** @var boolean */
-    private $newServiceFlag = false;
+    private bool $newServiceFlag = false;
 
     const CHANGELOG_FEATURE = 'feature';
     const CHANGELOG_API_CHANGE = 'api-change';

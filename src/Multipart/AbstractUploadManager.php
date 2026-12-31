@@ -23,7 +23,7 @@ abstract class AbstractUploadManager implements Promise\PromisorInterface
     const DEFAULT_CONCURRENCY = 5;
 
     /** @var array Default values for base multipart configuration */
-    private static $defaultConfig = [
+    private static array $defaultConfig = [
         'part_size'           => null,
         'state'               => null,
         'concurrency'         => self::DEFAULT_CONCURRENCY,

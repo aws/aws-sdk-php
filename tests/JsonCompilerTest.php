@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(JsonCompiler::class)]
 class JsonCompilerTest extends TestCase
 {
-    private $models;
+    private string|bool|null $models = null;
 
     public function set_up()
     {

@@ -15,8 +15,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(AbstractConfigurationProvider::class)]
 class AbstractConfigurationProviderTest extends TestCase
 {
-    /** @var MockObject */
-    private $provider;
+    private MockObject $provider;
 
     protected function setUp(): void
     {

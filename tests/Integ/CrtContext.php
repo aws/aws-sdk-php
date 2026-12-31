@@ -19,18 +19,15 @@ class CrtContext implements Context, SnippetAcceptingContext
 {
     use IntegUtils;
 
-    private static $multiRegionAccessPoint;
-    private static $tempFile;
+    private static ?string $multiRegionAccessPoint = null;
+    private static string|bool|null $tempFile = null;
     private static $globalEndpoint;
 
-    /** @var EventBridgeClient */
-    private $eventBridgeClient;
-    /** @var array */
-    private $eventConfig;
+    private ?EventBridgeClient $eventBridgeClient = null;
+    private ?array $eventConfig = null;
     /** @var S3Client */
     private $s3Client;
-    /** @var StreamInterface */
-    private $stream;
+    private ?StreamInterface $stream = null;
     /** @var RequestInterface */
     private $presignedRequest;
     /** @var string */

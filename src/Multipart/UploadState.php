@@ -14,7 +14,7 @@ class UploadState
     const COMPLETED = 2;
     const PROGRESS_THRESHOLD_SIZE = 8;
 
-    private $progressBar = [
+    private array $progressBar = [
         "Transfer initiated...\n|                    | 0.0%\n",
         "|==                  | 12.5%\n",
         "|=====               | 25.0%\n",
@@ -27,22 +27,22 @@ class UploadState
     ];
 
     /** @var array Params used to identity the upload. */
-    private $id;
+    private array $id;
 
     /** @var int Part size being used by the upload. */
     private $partSize;
 
     /** @var array Parts that have been uploaded. */
-    private $uploadedParts = [];
+    private array $uploadedParts = [];
 
     /** @var int Identifies the status the upload. */
     private $status = self::CREATED;
 
     /** @var array Thresholds for progress of the upload. */
-    private $progressThresholds = [];
+    private array $progressThresholds = [];
 
     /** @var boolean Determines status for tracking the upload */
-    private $displayProgress = false;
+    private bool $displayProgress = false;
 
     /**
      * @var array Subset of upload-manager config retained for resume flows.

@@ -21,9 +21,9 @@ class ConfigurationResolver
     public static $envPrefix = 'AWS_';
 
     /** @var array<string, array|false>|null */
-    private static $iniCache = null;
+    private static ?array $iniCache = null;
 
-    private static $iniCacheDepth = 0;
+    private static int $iniCacheDepth = 0;
 
     /**
      * Runs a callable while reusing each parsed config file across ini()

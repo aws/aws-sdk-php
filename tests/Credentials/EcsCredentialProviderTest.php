@@ -27,9 +27,9 @@ class EcsCredentialProviderTest extends TestCase
 {
     use CreatesGuzzleExceptionsTrait;
 
-    private $uripath;
-    private $fulluripath;
-    private $authtokenpath;
+    private string|bool|null $uripath = null;
+    private string|bool|null $fulluripath = null;
+    private string|bool|null $authtokenpath = null;
 
     private function clearEnv()
     {

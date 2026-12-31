@@ -74,7 +74,7 @@ class StreamWrapper
     private $params = [];
 
     /** @var string Mode in which the stream was opened */
-    private $mode;
+    private ?string $mode = null;
 
     /** @var \Iterator Iterator used with opendir() related calls */
     private $objectIterator;
@@ -83,7 +83,7 @@ class StreamWrapper
     private $openedBucket;
 
     /** @var string The prefix of the bucket that was opened with opendir() */
-    private $openedBucketPrefix;
+    private ?string $openedBucketPrefix = null;
 
     /** @var string Opened bucket path */
     private $openedPath;
@@ -92,13 +92,13 @@ class StreamWrapper
     private $cache;
 
     /** @var string The opened protocol (e.g., "s3") */
-    private $protocol = 's3';
+    private string $protocol = 's3';
 
     /** @var bool Whether the upload may not replace an object */
     private $mustBeNew = false;
 
     /** @var bool Keeps track of whether stream has been flushed since opening */
-    private $isFlushed = false;
+    private bool $isFlushed = false;
 
     /** @var bool Whether or not to use V2 bucket and object existence methods */
     private static $useV2Existence = false;

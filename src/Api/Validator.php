@@ -9,11 +9,11 @@ use stdClass;
  */
 class Validator
 {
-    private $path = [];
-    private $errors = [];
-    private $constraints = [];
+    private array $path = [];
+    private array $errors = [];
+    private array $constraints = [];
 
-    private static $defaultConstraints = [
+    private static array $defaultConstraints = [
         'required' => true,
         'min'      => true,
         'max'      => false,

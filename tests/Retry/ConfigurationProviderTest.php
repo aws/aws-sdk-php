@@ -16,9 +16,9 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
 {
-    private static $originalEnv;
+    private static ?array $originalEnv = null;
 
-    private $iniFile = <<<EOT
+    private string $iniFile = <<<EOT
 [custom]
 max_attempts = 5
 retry_mode = adaptive
@@ -27,7 +27,7 @@ max_attempts = 10
 retry_mode = standard
 EOT;
 
-    private $altIniFile = <<<EOT
+    private string $altIniFile = <<<EOT
 [custom]
 max_attempts = 15
 retry_mode = legacy

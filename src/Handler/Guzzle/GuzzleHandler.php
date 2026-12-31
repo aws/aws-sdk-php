@@ -15,8 +15,7 @@ use GuzzleHttp\Promise\RejectedPromise;
  */
 class GuzzleHandler
 {
-    /** @var ClientInterface */
-    private $client;
+    private ClientInterface $client;
 
     public function __construct(
         ?ClientInterface $client = null,

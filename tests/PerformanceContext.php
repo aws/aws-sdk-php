@@ -22,14 +22,12 @@ class PerformanceContext implements Context, SnippetAcceptingContext
 {
     use UsesServiceTrait;
 
-    /** @var array */
-    private $resourceUsageSnapshot = [];
+    private array $resourceUsageSnapshot = [];
     /** @var string[] */
-    private $serviceList = [];
-    /** @var array */
-    private $clients = [];
+    private array $serviceList = [];
+    private array $clients = [];
     /** @var string */
-    private $tempFilePath;
+    private string|bool|null $tempFilePath = null;
     /** @var S3Client */
     private $s3Client;
 

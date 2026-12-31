@@ -7,8 +7,8 @@ namespace Aws\CloudFront;
 class Signer
 {
     private $keyPairId;
-    private $pkHandle;
-    private $algorithm;
+    private \OpenSSLAsymmetricKey|bool|null $pkHandle = null;
+    private string $algorithm;
 
     public const DEFAULT_ALGORITHM = 'SHA1';
 

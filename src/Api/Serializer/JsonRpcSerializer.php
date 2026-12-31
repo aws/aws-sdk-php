@@ -16,8 +16,7 @@ class JsonRpcSerializer
 {
     use EndpointV2SerializerTrait;
 
-    /** @var JsonBody */
-    private $jsonFormatter;
+    private JsonBody $jsonFormatter;
 
     /** @var string */
     private $endpoint;

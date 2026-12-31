@@ -17,7 +17,7 @@ class MultipartUploader extends AbstractUploader
 {
     const PART_MIN_SIZE = 1048576;
 
-    private static $validPartSizes = [
+    private static array $validPartSizes = [
         1048576,    //   1 MB
         2097152,    //   2 MB
         4194304,    //   4 MB

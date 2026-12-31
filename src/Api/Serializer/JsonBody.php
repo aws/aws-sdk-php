@@ -17,8 +17,7 @@ class JsonBody
 {
     private Service $api;
 
-    /** @var JsonEncodePlanProvider */
-    private $planProvider;
+    private JsonEncodePlanProvider $planProvider;
 
     public function __construct(Service $api)
     {

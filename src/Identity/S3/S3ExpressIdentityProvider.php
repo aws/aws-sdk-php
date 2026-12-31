@@ -8,9 +8,9 @@ use GuzzleHttp\Promise;
 
 class S3ExpressIdentityProvider
 {
-    private $cache;
+    private ?LruArrayCache $cache = null;
     private $region;
-    private $config;
+    private ?array $config = null;
     private $s3Client;
 
     /**

@@ -193,7 +193,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         $initiated = false;
         $capturedSnapshot = null;
         $listener = new class($initiated, $capturedSnapshot) extends AbstractTransferListener {
-            private $initiated;
+            private ?bool $initiated = null;
             private $capturedSnapshot;
             public function __construct(&$initiated, &$capturedSnapshot) {
                 $this->initiated = &$initiated;
@@ -221,7 +221,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         $completed = false;
         $capturedSnapshot = null;
         $listener = new class($completed, $capturedSnapshot) extends AbstractTransferListener {
-            private $completed;
+            private ?bool $completed = null;
             private $capturedSnapshot;
             public function __construct(&$completed, &$capturedSnapshot) {
                 $this->completed = &$completed;
@@ -264,7 +264,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
         $failed = false;
         $capturedReason = null;
         $listener = new class($failed, $capturedReason) extends AbstractTransferListener {
-            private $failed;
+            private ?bool $failed = null;
             private $capturedReason;
             public function __construct(&$failed, &$capturedReason) {
                 $this->failed = &$failed;
@@ -288,7 +288,7 @@ final class DirectoryTransferProgressAggregatorTest extends TestCase
     {
         $initiated = false;
         $tracker = new class($initiated) extends AbstractTransferListener {
-            private $initiated;
+            private ?bool $initiated = null;
             public function __construct(&$initiated) {
                 $this->initiated = &$initiated;
             }

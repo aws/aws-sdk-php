@@ -41,7 +41,7 @@ class SessionHandler implements \SessionHandlerInterface
     private $sessionWritten = false;
 
     /** @var string|null ID returned by create_sid() that PHP has not used yet. */
-    private $generatedSessionId;
+    private string|bool|null $generatedSessionId = null;
 
     /**
      * Creates a new DynamoDB Session Handler.

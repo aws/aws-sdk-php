@@ -9,7 +9,7 @@ use GuzzleHttp\Psr7;
 class BinaryValue implements \JsonSerializable
 {
     /** @var string Binary value. */
-    private $value;
+    private string $value;
 
     /**
      * @param mixed $value A binary value compatible with Guzzle streams.

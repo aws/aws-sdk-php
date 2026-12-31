@@ -9,9 +9,8 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(Signer::class)]
 class SignerTest extends TestCase
 {
-    /** @var Signer */
-    private $instance;
-    private $testKeyFile;
+    private ?Signer $instance = null;
+    private ?string $testKeyFile = null;
 
     const PASSPHRASE = "1234";
 

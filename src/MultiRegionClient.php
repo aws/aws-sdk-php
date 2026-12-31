@@ -11,7 +11,7 @@ class MultiRegionClient implements AwsClientInterface
     use AwsClientTrait;
 
     /** @var AwsClientInterface[] A pool of clients keyed by region. */
-    private $clientPool = [];
+    private array $clientPool = [];
 
     /** @var callable */
     private $factory;
@@ -19,14 +19,12 @@ class MultiRegionClient implements AwsClientInterface
     /** @var PartitionInterface */
     private $partition;
 
-    /** @var array */
-    private $args;
+    private ?array $args = null;
 
     /** @var array */
     private $config;
 
-    /** @var HandlerList */
-    private $handlerList;
+    private ?HandlerList $handlerList = null;
 
     /** @var array */
     private $aliases;

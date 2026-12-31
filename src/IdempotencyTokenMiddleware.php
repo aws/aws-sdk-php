@@ -9,8 +9,7 @@ use Psr\Http\Message\RequestInterface;
  */
 class IdempotencyTokenMiddleware
 {
-    /** @var Service */
-    private $service;
+    private ?Service $service = null;
 
     /** @var string */
     private $bytesGenerator;

@@ -3,10 +3,10 @@ namespace Aws\ClientSideMonitoring;
 
 class Configuration implements ConfigurationInterface
 {
-    private $clientId;
-    private $enabled;
+    private ?string $clientId = null;
+    private bool $enabled;
     private $host;
-    private $port;
+    private int|bool $port;
 
     /**
      * Constructs a new Configuration object with the specified CSM options set.

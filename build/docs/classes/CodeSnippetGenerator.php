@@ -15,7 +15,7 @@ class CodeSnippetGenerator
     private SdkService $service;
 
     /** @var bool[][] */
-    private $issues = [];
+    private array $issues = [];
 
     public function __construct(SdkService $service)
     {

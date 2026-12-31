@@ -26,8 +26,7 @@ class StreamWrapperTest extends TestCase
     /** @var S3Client */
     private $client;
 
-    /** @var LruArrayCache */
-    private $cache;
+    private ?LruArrayCache $cache = null;
 
     public function set_up()
     {
