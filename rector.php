@@ -7,6 +7,7 @@ use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php55\Rector\FuncCall\GetCalledClassToStaticClassRector;
 use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
+use Rector\Php80\Rector\ClassConstFetch\ClassOnThisVariableObjectRector;
 use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
 
 return RectorConfig::configure()
@@ -22,6 +23,7 @@ return RectorConfig::configure()
     ->withRules([
         ClassConstantToSelfClassRector::class,
         ClassOnObjectRector::class,
+        ClassOnThisVariableObjectRector::class,
         GetCalledClassToStaticClassRector::class,
         RemoveUselessParamTagRector::class,
         RemoveUselessReturnTagRector::class,
