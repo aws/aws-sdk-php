@@ -1250,7 +1250,7 @@ EOT;
         ], new HandlerList());
 
         if ($configKey === 'endpoint') {
-            $this->assertTrue(isset($conf['config']['configured_endpoint_url']));
+            $this->assertArrayHasKey('configured_endpoint_url', $conf['config']);
         }
 
         if ($configType === 'args') {
@@ -1373,8 +1373,8 @@ EOT;
             'version' => 'latest',
             'ignore_configured_endpoint_urls' => true
         ], new HandlerList());
-        $this->assertFalse(isset($conf['config']['configured_endpoint_url']));
-        $this->assertFalse(isset($conf['config']['endpoint']));
+        $this->assertArrayNotHasKey('configured_endpoint_url', $conf['config']);
+        $this->assertArrayNotHasKey('endpoint', $conf['config']);
         unlink($dir . '/config');
         putenv("HOME=$home");
         putenv('AWS_ENDPOINT_URL' . '=');

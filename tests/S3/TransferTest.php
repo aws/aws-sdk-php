@@ -236,7 +236,7 @@ class TransferTest extends TestCase
             function (CommandInterface $cmd, RequestInterface $req): void {
                 $name = $cmd->getName();
                 if ($name === 'UploadPart') {
-                    $this->assertTrue(isset($command['ContentMD5']));
+                    $this->assertArrayHasKey('ContentMD5', $command);
                 }
             }
         ));
@@ -633,7 +633,7 @@ class TransferTest extends TestCase
             $this->expectExceptionMessage('S3 no longer supports MD5 checksums.');
             $s3->getHandlerList()->appendSign(Middleware::tap(
                 function (CommandInterface $cmd, RequestInterface $req): void {
-                    $this->assertTrue(isset($command['x-amz-checksum-crc32']));
+                    $this->assertArrayHasKey('x-amz-checksum-crc32', $command);
                 }
             ));
 

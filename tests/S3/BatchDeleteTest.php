@@ -202,7 +202,7 @@ class BatchDeleteTest extends TestCase
         $batch->delete();
         $last = $mock->getLastCommand();
         $this->assertSame('ListObjects', $last->getName());
-        $this->assertFalse(isset($last['Delete']['Objects']));
+        $this->assertArrayNotHasKey('Delete', $last);
         $this->assertSame('foo', $last['Bucket']);
     }
 }
