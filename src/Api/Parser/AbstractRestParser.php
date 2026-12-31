@@ -9,7 +9,9 @@ use Aws\Api\Shape;
 use Aws\Api\StructureShape;
 use Aws\Result;
 use Aws\CommandInterface;
+use GuzzleHttp\Psr7\Stream;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
 
 /**
  * @internal
@@ -79,7 +81,8 @@ abstract class AbstractRestParser extends AbstractParser
                 $response = AbstractParser::getResponseWithCachingStream(
                     $response
                 );
-                $result[$plan->payloadName] = $body;
+                $result[$plan->payloadName]
+                    = self::checkStreamedBody($body, $response);
                 break;
             case HttpResponseBindingPlan::PAYLOAD_STRUCTURE:
                 $response = AbstractParser::getResponseWithCachingStream(
@@ -381,5 +384,27 @@ abstract class AbstractRestParser extends AbstractParser
         array &$result
     ) {
         $result[$name] = (int) $response->getStatusCode();
+    }
+
+    /**
+     * Makes a body that is still being received fail when it ends early. Only
+     * PHP's own HTTP stream has to be checked, which Guzzle before 8.3 returns
+     * as it is. A decorated body can have another length than the response.
+     */
+    private static function checkStreamedBody(
+        StreamInterface $body,
+        ResponseInterface $response
+    ): StreamInterface
+    {
+        $length = $response->getHeaderLine('Content-Length');
+
+        if (!$body instanceof Stream
+            || $body->getMetadata('wrapper_type') !== 'http'
+            || $length !== (string) (int) $length
+        ) {
+            return $body;
+        }
+
+        return new CompleteBodyStream($body, (int) $length);
     }
 }
