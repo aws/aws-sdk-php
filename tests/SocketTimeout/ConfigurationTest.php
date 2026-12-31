@@ -7,6 +7,7 @@ use Aws\Result;
 use Aws\SocketTimeout\Configuration;
 use Aws\Test\UsesServiceTrait;
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(Configuration::class)]
@@ -55,9 +56,7 @@ class ConfigurationTest extends TestCase
         $this->assertNull(Configuration::resolve('S3'));
     }
 
-    /**
-     * @dataProvider nonTrueGateValues
-     */
+    #[DataProvider('nonTrueGateValues')]
     public function testGateOffForAnyValueOtherThanExactlyTrue(string $value): void
     {
         putenv(self::GATE . '=' . $value);
