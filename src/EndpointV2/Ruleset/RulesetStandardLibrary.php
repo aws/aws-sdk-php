@@ -81,7 +81,7 @@ class RulesetStandardLibrary
         foreach ($parts as $part) {
             $sliceIdx = strpos($part, '[');
             if ($sliceIdx !== false) {
-                if (substr($part, -1) !== ']') {
+                if (!str_ends_with($part, ']')) {
                     return null;
                 }
                 $slice = (int) substr($part, $sliceIdx + 1, strlen($part) - 1);

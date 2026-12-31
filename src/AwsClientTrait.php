@@ -66,7 +66,7 @@ trait AwsClientTrait
 
     public function __call($name, array $args)
     {
-        if (substr($name, -5) === 'Async') {
+        if (str_ends_with($name, 'Async')) {
             $name = substr($name, 0, -5);
             $isAsync = true;
         }

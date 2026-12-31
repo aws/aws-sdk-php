@@ -240,7 +240,7 @@ class SqsClient extends AwsClient
         ]);
 
         // Cope with SQS' .fifo / :fifo arn inconsistency
-        if (substr($queueArn, -5) === ':fifo') {
+        if (str_ends_with($queueArn, ':fifo')) {
             $queueArn = substr_replace($queueArn, '.fifo', -5);
         }
         return $queueArn;

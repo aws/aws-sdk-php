@@ -3395,7 +3395,7 @@ class S3Client extends AwsClient implements S3ClientInterface
         // Ensure `Expires` type remains timestamp
         foreach ($api['shapes'] as $key => &$value) {
             $suffix = 'Output';
-            if (substr($key, -strlen($suffix)) === $suffix) {
+            if (str_ends_with($key, $suffix)) {
                 if (isset($value['members']['Expires'])) {
                     $value['members']['Expires']['deprecated'] = true;
                     $value['members']['ExpiresString'] = [

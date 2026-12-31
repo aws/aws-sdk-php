@@ -191,7 +191,7 @@ class Burgomaster
                 $shouldCopyFile = true;
             } else {
                 foreach ($extensions as $extension) {
-                    if (substr($file->getFilename(), -strlen($extension)) == $extension) {
+                    if (str_ends_with($file->getFilename(), $extension)) {
                         $shouldCopyFile = true;
                     }
                 }

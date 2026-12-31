@@ -363,7 +363,7 @@ class Transfer implements PromisorInterface
                 return "s3://{$listArgs['Bucket']}/$key";
             });
             return Aws\filter($files, function ($key): bool {
-                return substr($key, -1, 1) !== '/';
+                return !str_ends_with($key, '/');
             });
         }
 
