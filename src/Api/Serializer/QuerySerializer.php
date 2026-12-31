@@ -18,7 +18,7 @@ class QuerySerializer
     use EndpointV2SerializerTrait;
 
     private $endpoint;
-    private $api;
+    private Service $api;
     private $paramBuilder;
 
     public function __construct(

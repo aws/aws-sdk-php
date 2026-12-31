@@ -5,6 +5,7 @@ use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
 use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
+use Rector\TypeDeclaration\Rector\Property\TypedPropertyFromStrictConstructorRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -21,4 +22,5 @@ return RectorConfig::configure()
         RemoveUselessReturnTagRector::class,
         RemoveUselessVarTagRector::class,
         TernaryToNullCoalescingRector::class,
+        TypedPropertyFromStrictConstructorRector::class,
     ]);

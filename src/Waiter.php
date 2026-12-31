@@ -23,13 +23,13 @@ use GuzzleHttp\Promise\RejectedPromise;
 class Waiter implements PromisorInterface
 {
     /** @var AwsClientInterface Client used to execute each attempt. */
-    private $client;
+    private AwsClientInterface $client;
 
     /** @var string Name of the waiter. */
     private $name;
 
     /** @var array Params to use with each attempt operation. */
-    private $args;
+    private array $args;
 
     /** @var array Waiter configuration. */
     private $config;

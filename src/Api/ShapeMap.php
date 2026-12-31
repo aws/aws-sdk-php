@@ -6,8 +6,7 @@ namespace Aws\Api;
  */
 class ShapeMap implements \ArrayAccess
 {
-    /** @var array */
-    private $definitions;
+    private array $definitions;
 
     /** @var Shape[] */
     private $simple;

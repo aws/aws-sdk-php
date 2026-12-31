@@ -14,7 +14,7 @@ class ObjectUploader implements PromisorInterface
 {
     const DEFAULT_MULTIPART_THRESHOLD = 16777216;
 
-    private $client;
+    private S3ClientInterface $client;
     private $bucket;
     private $key;
     private $body;

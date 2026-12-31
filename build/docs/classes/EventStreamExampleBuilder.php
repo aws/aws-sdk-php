@@ -8,9 +8,9 @@ class EventStreamExampleBuilder
 {
     private $buffer;
     private $shapeName;
-    private $skipLevel;
-    private $elseRequired;
-    private $closed;
+    private int $skipLevel;
+    private bool $elseRequired;
+    private bool $closed;
     private $tabLevel;
 
     public function __construct($shapeName)

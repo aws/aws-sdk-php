@@ -12,8 +12,7 @@ class PhpHash implements HashInterface
     /** @var string */
     private $algo;
 
-    /** @var array */
-    private $options;
+    private array $options;
 
     /** @var string */
     private $hash;

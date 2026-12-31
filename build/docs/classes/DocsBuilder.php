@@ -30,8 +30,7 @@ class DocsBuilder
     /** @var string */
     private $outputDir;
 
-    /** @var ApiProvider */
-    private $apiProvider;
+    private ApiProvider $apiProvider;
 
     /** @var \SplObjectStorage Hash of members to skip when generating shape docs. */
     private $skipMembers;
@@ -40,10 +39,10 @@ class DocsBuilder
     private $baseUrl;
 
     /** @var string[] */
-    private $quickLinks;
+    private array $quickLinks;
 
     /** @var string[] */
-    private $sources;
+    private array $sources;
 
     /** @var bool[][][] */
     private $issues = [];

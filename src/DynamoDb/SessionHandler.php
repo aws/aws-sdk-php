@@ -23,7 +23,7 @@ use Aws\DynamoDb\Exception\DynamoDbException;
 class SessionHandler implements \SessionHandlerInterface
 {
     /** @var SessionConnectionInterface Session save logic.*/
-    private $connection;
+    private SessionConnectionInterface $connection;
 
     /** @var string Session save path. */
     private $savePath;

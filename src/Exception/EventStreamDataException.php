@@ -8,7 +8,7 @@ class EventStreamDataException extends \RuntimeException
 {
     private $errorCode;
     private $errorMessage;
-    private $data;
+    private array $data;
 
     /**
      * @param string $code the exception type of the event

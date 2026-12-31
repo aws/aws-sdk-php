@@ -19,7 +19,7 @@ use Iterator;
  */
 class Transfer implements PromisorInterface
 {
-    private $client;
+    private S3ClientInterface $client;
     private $promise;
     private $source;
     private $sourceMetadata;

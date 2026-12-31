@@ -17,7 +17,7 @@ class PostObjectV4
 {
     use SignatureTrait;
 
-    private $client;
+    private S3ClientInterface $client;
     private $bucket;
     private $formAttributes;
     private $formInputs;

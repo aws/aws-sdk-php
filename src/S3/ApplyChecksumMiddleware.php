@@ -43,11 +43,9 @@ class ApplyChecksumMiddleware
         'UploadPart' => true,
     ];
 
-    /** @var Service */
-    private $api;
+    private Service $api;
 
-    /** @var array */
-    private $config;
+    private array $config;
 
     /** @var callable */
     private $nextHandler;

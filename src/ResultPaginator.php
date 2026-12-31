@@ -9,16 +9,16 @@ use GuzzleHttp\Promise;
 class ResultPaginator implements \Iterator
 {
     /** @var AwsClientInterface Client performing operations. */
-    private $client;
+    private AwsClientInterface $client;
 
     /** @var string Name of the operation being paginated. */
     private $operation;
 
     /** @var array Args for the operation. */
-    private $args;
+    private array $args;
 
     /** @var array Configuration for the paginator. */
-    private $config;
+    private array $config;
 
     /** @var Result Most recent result from the client. */
     private $result;

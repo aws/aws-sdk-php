@@ -22,8 +22,7 @@ class JsonRpcSerializer
     /** @var string */
     private $endpoint;
 
-    /** @var Service */
-    private $api;
+    private Service $api;
 
     /** @var string */
     private $contentType;

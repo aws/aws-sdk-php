@@ -24,11 +24,9 @@ final class ValidateResponseChecksumResultMutator implements S3ResultMutator
 
     public const DEFAULT_VALIDATION_MODE = 'when_supported';
 
-    /** @var Service $api */
-    private $api;
+    private Service $api;
 
-    /** @var array $api */
-    private $config;
+    private array $config;
 
     public function __construct(Service $api, array $config = [])
     {

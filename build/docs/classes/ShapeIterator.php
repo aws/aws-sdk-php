@@ -31,8 +31,7 @@ class ShapeIterator implements \Iterator
         'timestamp' => 'timestamp',
     ];
 
-    /** @var DocModel */
-    private $docs;
+    private DocModel $docs;
 
     /** @var array */
     private $shapes;

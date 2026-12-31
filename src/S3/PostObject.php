@@ -9,7 +9,7 @@ use GuzzleHttp\Psr7\Uri;
  */
 class PostObject
 {
-    private $client;
+    private S3ClientInterface $client;
     private $bucket;
     private $formAttributes;
     private $formInputs;

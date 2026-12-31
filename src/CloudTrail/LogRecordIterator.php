@@ -19,11 +19,9 @@ use Aws\S3\S3Client;
  */
 class LogRecordIterator implements \OuterIterator
 {
-    /** @var LogFileReader */
-    private $logFileReader;
+    private LogFileReader $logFileReader;
 
-    /** @var \Iterator */
-    private $logFileIterator;
+    private \Iterator $logFileIterator;
 
     /** @var array */
     private $records;

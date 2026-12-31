@@ -34,11 +34,9 @@ class EndpointV2Middleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var EndpointProviderV2 */
-    private $endpointProvider;
+    private EndpointProviderV2 $endpointProvider;
 
-    /** @var Service */
-    private $api;
+    private Service $api;
 
     /** @var array */
     private $clientArgs;
