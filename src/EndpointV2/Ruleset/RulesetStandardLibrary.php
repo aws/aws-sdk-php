@@ -214,7 +214,7 @@ class RulesetStandardLibrary
     public function isValidHostLabel($hostLabel, $allowSubDomains)
     {
         if (!isset($hostLabel)
-            || (!$allowSubDomains && strpos($hostLabel, '.') != false)
+            || (!$allowSubDomains && str_contains($hostLabel, '.'))
         ) {
             return false;
         }

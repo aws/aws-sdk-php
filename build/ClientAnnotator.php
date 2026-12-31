@@ -213,7 +213,7 @@ class ClientAnnotator
     ): array {
         $methodName = lcfirst($method);
 
-        if (strpos($renderedShape, "\n") === false) {
+        if (!str_contains($renderedShape, "\n")) {
             // Single-line shape: emit one line with the full annotation.
             return [
                 " * @phpstan-method {$returnType} {$methodName}({$renderedShape} \$args = [])",

@@ -1037,7 +1037,7 @@ class InstanceProfileProviderTest extends TestCase
             )->wait();
             $this->fail('Did not throw expected CredentialException.');
         } catch (CredentialsException $e) {
-            if (strstr($e->getMessage(), 'EC2 metadata service access disabled') === false) {
+            if (!str_contains($e->getMessage(), 'EC2 metadata service access disabled')) {
                 $this->fail('Did not throw expected CredentialException when '
                     . 'provider is disabled.');
             }

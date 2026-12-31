@@ -438,7 +438,7 @@ function parse_ini_file(
     // values as raw strings while retaining the requested mode for other keys.
     $protectedValues = [];
     $tokenPrefix = '__AWS_SDK_PHP_INI_VALUE_';
-    while (strpos($contents, $tokenPrefix) !== false) {
+    while (str_contains($contents, $tokenPrefix)) {
         $tokenPrefix .= '_';
     }
 
@@ -530,7 +530,7 @@ function parse_ini_file(
             continue;
         }
 
-        $hasAdditionalEquals = strpos($assignmentValue, '=') !== false;
+        $hasAdditionalEquals = str_contains($assignmentValue, '=');
         if (!$hasAdditionalEquals) {
             $multilineQuote = $updateQuoteState($assignmentValue);
             continue;
@@ -552,7 +552,7 @@ function parse_ini_file(
             INI_SCANNER_RAW
         );
         if ($parsed === false
-            || strpos($parsed['value'], '=') === false
+            || !str_contains($parsed['value'], '=')
         ) {
             continue;
         }
@@ -715,7 +715,7 @@ function is_valid_epoch($input)
  */
 function is_fips_pseudo_region($region)
 {
-    return strpos($region, 'fips-') !== false || strpos($region, '-fips') !== false;
+    return str_contains($region, 'fips-') || str_contains($region, '-fips');
 }
 
 /**

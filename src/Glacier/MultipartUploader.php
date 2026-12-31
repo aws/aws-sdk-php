@@ -268,7 +268,7 @@ class MultipartUploader extends AbstractUploader
     private static function parseRange($range, $partSize)
     {
         // Strip away the prefix and suffix.
-        if (strpos($range, 'bytes') !== false) {
+        if (str_contains($range, 'bytes')) {
             $range = substr($range, 6, -2);
         }
 

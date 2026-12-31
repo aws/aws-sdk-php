@@ -223,7 +223,7 @@ class InstanceProfileProvider
                     );
                 } catch (TransferException $e) {
                     if (($this->getExceptionStatusCode($e) === 500
-                            || strpos($e->getMessage(), "cURL error 28") !== false)
+                            || str_contains($e->getMessage(), "cURL error 28"))
                         && $previousCredentials instanceof Credentials
                     ) {
                         goto generateCredentials;

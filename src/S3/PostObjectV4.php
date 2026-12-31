@@ -149,7 +149,7 @@ class PostObjectV4
 
         if ($this->client->getConfig('use_path_style_endpoint') === true
             || ($uri->getScheme() === 'https'
-            && strpos($this->bucket, '.') !== false)
+            && str_contains($this->bucket, '.'))
         ) {
             // Use path-style URLs
             $uri = $uri->withPath("/{$this->bucket}");

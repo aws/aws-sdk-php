@@ -257,7 +257,7 @@ class ComplianceTest extends TestCase
 
     private function isValidXml(string $string): bool
     {
-        if (empty($string) || strpos($string, '<') === false) {
+        if (empty($string) || !str_contains($string, '<')) {
             return false;
         }
 
@@ -280,7 +280,7 @@ class ComplianceTest extends TestCase
                 return $value;
             }
 
-            if (strpos($value, ',') !== false || strpos($value, '"') !== false) {
+            if (str_contains($value, ',') || str_contains($value, '"')) {
                 return '"' . str_replace('"', '\"', $value) . '"';
             }
             return $value;

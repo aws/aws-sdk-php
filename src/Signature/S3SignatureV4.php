@@ -32,8 +32,7 @@ class S3SignatureV4 extends SignatureV4
             );
         }
         $useCrt =
-            strpos($request->getUri()->getHost(), "accesspoint.s3-global")
-            !== false;
+            str_contains($request->getUri()->getHost(), "accesspoint.s3-global");
         if (!$useCrt) {
             if (strpos($request->getUri()->getHost(), "s3-object-lambda")) {
                 return parent::signRequest($request, $credentials, "s3-object-lambda");

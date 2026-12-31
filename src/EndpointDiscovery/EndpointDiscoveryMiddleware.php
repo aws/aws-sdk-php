@@ -354,7 +354,7 @@ class EndpointDiscoveryMiddleware
         $parsed = $this->parseEndpoint($endpoint);
         if (!empty($request->getHeader('User-Agent'))) {
             $userAgent = $request->getHeader('User-Agent')[0];
-            if (strpos($userAgent, 'endpoint-discovery') === false) {
+            if (!str_contains($userAgent, 'endpoint-discovery')) {
                 $userAgent = $userAgent . ' endpoint-discovery';
             }
         } else {

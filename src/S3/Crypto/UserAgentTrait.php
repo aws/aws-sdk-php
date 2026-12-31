@@ -16,7 +16,7 @@ trait UserAgentTrait
                     && !empty($req->getHeader('User-Agent')[0])
                 ) {
                     $userAgent = $req->getHeader('User-Agent')[0];
-                    if (strpos($userAgent, $agentString) === false) {
+                    if (!str_contains($userAgent, $agentString)) {
                         $userAgent .= " {$agentString}";
                     };
                 } else {

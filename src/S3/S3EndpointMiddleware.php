@@ -128,7 +128,7 @@ class S3EndpointMiddleware
         return S3Client::isBucketDnsCompatible($command['Bucket'])
             && (
                 $request->getUri()->getScheme() === 'http'
-                || strpos($command['Bucket'], '.') === false
+                || !str_contains($command['Bucket'], '.')
             )
             && filter_var($request->getUri()->getHost(), FILTER_VALIDATE_IP) === false;
     }

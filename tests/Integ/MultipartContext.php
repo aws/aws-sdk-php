@@ -158,7 +158,7 @@ class MultipartContext implements Context, SnippetAcceptingContext
     {
         $bucketName = self::getResourceName();
         //if it has a question mark, use overloaded source parameter
-        $source = strpos($filename, '?') !== false
+        $source = str_contains($filename, '?')
             ? ['source_key' => $filename, 'source_bucket' => $bucketName]
             : '/' . $bucketName . '/' . $filename;
 

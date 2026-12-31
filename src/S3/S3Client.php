@@ -3256,10 +3256,10 @@ class S3Client extends AwsClient implements S3ClientInterface
     {
         $response = $error->getResponse();
         if (!empty($response) && $response->getStatusCode() >= 400) {
-            return strpos(
+            return str_contains(
                 (string) $response->getBody(),
                 'Your socket connection to the server'
-            ) !== false;
+            );
         }
 
         // All commands except CompleteMultipartUpload are idempotent and may
