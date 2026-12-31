@@ -390,7 +390,7 @@ class EndpointDiscoveryMiddleware
             $split = explode('/', $parsed['path'], 2);
             $parsed['host'] = $split[0];
             if (isset($split[1])) {
-                if (substr($split[1], 0 , 1) !== '/') {
+                if (!str_starts_with($split[1], '/')) {
                     $split[1] = '/' . $split[1];
                 }
                 $parsed['path'] = $split[1];

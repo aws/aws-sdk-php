@@ -272,7 +272,7 @@ class SqsClient extends AwsClient
         foreach ($message['MessageAttributes'] as $name => $details) {
             $attributeValues .= self::getEncodedStringPiece($name);
             $attributeValues .= self::getEncodedStringPiece($details['DataType']);
-            if (substr($details['DataType'], 0, 6) === 'Binary') {
+            if (str_starts_with($details['DataType'], 'Binary')) {
                 $attributeValues .= pack('c', 0x02);
                 $attributeValues .= self::getEncodedBinaryPiece(
                     $details['BinaryValue']

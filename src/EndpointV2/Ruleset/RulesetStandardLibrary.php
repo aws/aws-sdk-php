@@ -239,7 +239,7 @@ class RulesetStandardLibrary
     public function parseArn($arnString)
     {
         if (!is_string($arnString)
-            || strncmp($arnString, 'arn', 3) !== 0
+            || !str_starts_with($arnString, 'arn')
         ) {
             return null;
         }
@@ -554,7 +554,7 @@ class RulesetStandardLibrary
 
     private function isValidIp($hostName)
     {
-        $isWrapped = strpos($hostName, '[') === 0
+        $isWrapped = str_starts_with($hostName, '[')
             && strrpos($hostName, ']') === strlen($hostName) - 1;
 
         return preg_match(

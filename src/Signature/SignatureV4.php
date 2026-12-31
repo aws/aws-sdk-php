@@ -483,7 +483,7 @@ class SignatureV4 implements SignatureInterface
             // Move x-amz-* headers into the query string, but skip those that
             // must not appear in presigned URLs (e.g. x-amz-user-agent), and
             // those that must stay signed request headers (e.g. SSE-C keys).
-            if (substr($lname, 0, 5) == 'x-amz'
+            if (str_starts_with($lname, 'x-amz')
                 && !isset($presignDenyList[$lname])
                 && !isset($queryExempt[$lname])
             ) {

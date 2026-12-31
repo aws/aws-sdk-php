@@ -442,7 +442,7 @@ class Transfer implements PromisorInterface
                 case 'CreateMultipartUpload':
                 case 'CompleteMultipartUpload':
                     $sourceKey = $command['Key'];
-                    if (isset($s3Args['Key']) && strpos($sourceKey, $s3Args['Key']) === 0) {
+                    if (isset($s3Args['Key']) && str_starts_with($sourceKey, $s3Args['Key'])) {
                         $sourceKey = substr($sourceKey, strlen($s3Args['Key']) + 1);
                     }
                     $source = "{$sourcePath}/{$sourceKey}";

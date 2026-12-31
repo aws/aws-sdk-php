@@ -155,7 +155,7 @@ class PostObjectV4
             $uri = $uri->withPath("/{$this->bucket}");
         } else {
             // Use virtual-style URLs if haven't been set up already
-            if (strpos($uri->getHost(), $this->bucket . '.') !== 0) {
+            if (!str_starts_with($uri->getHost(), $this->bucket . '.')) {
                 $uri = $uri->withHost($this->bucket . '.' . $uri->getHost());
             }
         }

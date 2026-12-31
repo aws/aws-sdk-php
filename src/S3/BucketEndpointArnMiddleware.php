@@ -105,7 +105,7 @@ class BucketEndpointArnMiddleware
                         $len = strlen($encoded) + 1;
                         if (trim(substr($path, 0, $len), '/') === "{$encoded}") {
                             $path = substr($path, $len);
-                            if (substr($path, 0, 1) !== "/") {
+                            if (!str_starts_with($path, "/")) {
                                 $path = '/' . $path;
                             }
                         }

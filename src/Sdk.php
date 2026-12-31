@@ -948,11 +948,11 @@ class Sdk
     public function __call($name, array $args)
     {
         $args = $args[0] ?? [];
-        if (strpos($name, 'createMultiRegion') === 0) {
+        if (str_starts_with($name, 'createMultiRegion')) {
             return $this->createMultiRegionClient(substr($name, 17), $args);
         }
 
-        if (strpos($name, 'create') === 0) {
+        if (str_starts_with($name, 'create')) {
             return $this->createClient(substr($name, 6), $args);
         }
 

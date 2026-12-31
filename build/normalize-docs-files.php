@@ -94,7 +94,7 @@ function updateHtmlHrefs($directory) {
 
                 // Check each pre tag in the current div
                 foreach ($preTags as $pre) {
-                    if ($pre->hasAttribute('data-src') && strpos($pre->getAttribute('data-src'), 'files/') === 0) {
+                    if ($pre->hasAttribute('data-src') && str_starts_with($pre->getAttribute('data-src'), 'files/')) {
                         // If condition is met, remove the div from its parent
                         $div->parentNode->removeChild($div);
                         break; // Stop checking other pre tags if one meets the criteria

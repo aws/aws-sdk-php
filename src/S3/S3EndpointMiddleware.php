@@ -279,7 +279,7 @@ class S3EndpointMiddleware
     {
         $pattern = '/^\\/' . preg_quote($command['Bucket'], '/') . '/';
         $path = preg_replace($pattern, '', $path) ?: '/';
-        if (substr($path, 0 , 1) !== '/') {
+        if (!str_starts_with($path, '/')) {
             $path = '/' . $path;
         }
         return $path;
