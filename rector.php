@@ -4,6 +4,7 @@ use Rector\Config\RectorConfig;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessParamTagRector;
 use Rector\DeadCode\Rector\ClassMethod\RemoveUselessReturnTagRector;
 use Rector\DeadCode\Rector\Property\RemoveUselessVarTagRector;
+use Rector\Php55\Rector\Class_\ClassConstantToSelfClassRector;
 use Rector\Php70\Rector\Ternary\TernaryToNullCoalescingRector;
 use Rector\Php80\Rector\FuncCall\ClassOnObjectRector;
 
@@ -18,6 +19,7 @@ return RectorConfig::configure()
         __DIR__ . '/tests/bootstrap',
     ])
     ->withRules([
+        ClassConstantToSelfClassRector::class,
         ClassOnObjectRector::class,
         RemoveUselessParamTagRector::class,
         RemoveUselessReturnTagRector::class,

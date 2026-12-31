@@ -10,8 +10,8 @@ trait AesEncryptionStreamTestTrait
     public static function cartesianJoinInputCipherMethodProvider(): array
     {
         $toReturn = [];
-        $plainTexts = self::unwrapProvider([__CLASS__, 'plainTextProvider']);
-        $ivs = self::unwrapProvider([__CLASS__, 'cipherMethodProvider']);
+        $plainTexts = self::unwrapProvider([self::class, 'plainTextProvider']);
+        $ivs = self::unwrapProvider([self::class, 'cipherMethodProvider']);
 
         for ($i = 0; $i < count($plainTexts); $i++) {
             for ($j = 0; $j < count($ivs); $j++) {
@@ -25,8 +25,8 @@ trait AesEncryptionStreamTestTrait
     public static function cartesianJoinInputKeySizeProvider(): array
     {
         $toReturn = [];
-        $plainTexts = self::unwrapProvider([__CLASS__, 'plainTextProvider']);
-        $keySizes = self::unwrapProvider([__CLASS__, 'keySizeProvider']);
+        $plainTexts = self::unwrapProvider([self::class, 'plainTextProvider']);
+        $keySizes = self::unwrapProvider([self::class, 'keySizeProvider']);
 
         for ($i = 0; $i < count($plainTexts); $i++) {
             for ($j = 0; $j < count($keySizes); $j++) {
@@ -43,7 +43,7 @@ trait AesEncryptionStreamTestTrait
     public static function cipherMethodProvider(): array
     {
         $toReturn = [];
-        foreach (self::unwrapProvider([__CLASS__, 'keySizeProvider']) as $keySize) {
+        foreach (self::unwrapProvider([self::class, 'keySizeProvider']) as $keySize) {
             $toReturn []= [new Cbc(
                 openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc')),
                 $keySize

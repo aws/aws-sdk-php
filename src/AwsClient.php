@@ -402,7 +402,7 @@ class AwsClient implements AwsClientInterface
     {
         $klass = $this::class;
 
-        if ($klass === __CLASS__) {
+        if ($klass === self::class) {
             return ['', AwsException::class];
         }
 

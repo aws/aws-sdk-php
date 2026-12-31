@@ -111,7 +111,7 @@ EOT;
     public function testCreatesFromCache()
     {
         $cache = new LruArrayCache;
-        $key = __CLASS__ . 'tokenCache';
+        $key = self::class . 'tokenCache';
         $token = new Token('string', PHP_INT_MAX);
         $saved = ['token' => $token];
         $cache->set($key, $saved, $token->getExpiration() - time());
@@ -273,7 +273,7 @@ EOT;
         $_SERVER['aws_time'] = \strtotime('2021-12-25T13:30:00Z');
         $_SERVER['aws_str_to_time'] = \strtotime('2021-12-25T13:25:00Z');
         $cache = new LruArrayCache;
-        $key = __CLASS__ . 'tokenCache';
+        $key = self::class . 'tokenCache';
 
         $ssooidc = $this->getTestClient('ssooidc', ['credentials' => false]);
         $fiveMinAgo = date(DATE_ISO8601, strtotime("-5min"));
@@ -398,7 +398,7 @@ EOT;
     public function testTokenProviderFailureCases($cachedToken, $expectedException)
     {
         $cache = new LruArrayCache;
-        $key = __CLASS__ . 'tokenCache';
+        $key = self::class . 'tokenCache';
         $token = new SsoToken(
             'string',
             PHP_INT_MAX,

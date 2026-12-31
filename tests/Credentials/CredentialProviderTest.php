@@ -269,7 +269,7 @@ EOT;
     public function testCreatesFromCache(): void
     {
         $cache = new LruArrayCache();
-        $key = __CLASS__ . 'credentialsCache';
+        $key = self::class . 'credentialsCache';
         $saved = new Credentials('foo', 'bar', 'baz', PHP_INT_MAX, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved, $saved->getExpiration() - time());
 
@@ -290,7 +290,7 @@ EOT;
     public function testRefreshesCacheWhenCredsExpired(): void
     {
         $cache = new LruArrayCache();
-        $key = __CLASS__ . 'credentialsCache';
+        $key = self::class . 'credentialsCache';
         $saved = new Credentials('foo', 'bar', 'baz', time() - 1, null, CredentialSources::STS_ASSUME_ROLE);
         $cache->set($key, $saved);
 
@@ -310,7 +310,7 @@ EOT;
     public function testPersistsToCache(): void
     {
         $cache = new LruArrayCache();
-        $key = __CLASS__ . 'credentialsCache';
+        $key = self::class . 'credentialsCache';
         $creds = new Credentials('foo', 'bar', 'baz', PHP_INT_MAX, null, CredentialSources::STS_ASSUME_ROLE);
 
         $timesCalled = 0;

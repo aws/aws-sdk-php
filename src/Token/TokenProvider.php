@@ -78,7 +78,7 @@ class TokenProvider
 
         return self::memoize(
             call_user_func_array(
-                [__CLASS__, 'chain'],
+                [self::class, 'chain'],
                 array_values($defaultChain)
             )
         );

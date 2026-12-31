@@ -254,7 +254,7 @@ class StsClient extends AwsClient
     {
         $args = parent::getArguments();
         // Adds IDPCommunicationError as a transient error.
-        $args['retries']['fn'] = [__CLASS__, '_applyRetryConfig'];
+        $args['retries']['fn'] = [self::class, '_applyRetryConfig'];
         return $args;
     }
 

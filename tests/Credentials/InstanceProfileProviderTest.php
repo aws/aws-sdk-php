@@ -202,7 +202,7 @@ class InstanceProfileProviderTest extends TestCase
                                 [],
                                 Psr7\Utils::streamFor(
                                     json_encode(call_user_func_array(
-                                        [__CLASS__, 'getCredentialArray'],
+                                        [self::class, 'getCredentialArray'],
                                         array_values($creds)
                                     ))
                                 )
@@ -299,7 +299,7 @@ class InstanceProfileProviderTest extends TestCase
                                 [],
                                 Psr7\Utils::streamFor(
                                     json_encode(call_user_func_array(
-                                        [__CLASS__, 'getCredentialArray'],
+                                        [self::class, 'getCredentialArray'],
                                         $creds
                                     ))
                                 )
@@ -394,7 +394,7 @@ class InstanceProfileProviderTest extends TestCase
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [__CLASS__, 'getCredentialArray'],
+                    [self::class, 'getCredentialArray'],
                     $creds
                 )))
             )
@@ -1138,7 +1138,7 @@ class InstanceProfileProviderTest extends TestCase
         $promiseCreds = Promise\Create::promiseFor(
             new Response(200, [], Psr7\Utils::streamFor(
                 json_encode(call_user_func_array(
-                    [__CLASS__, 'getCredentialArray'],
+                    [self::class, 'getCredentialArray'],
                     $expiredCreds
                 )))
             )
