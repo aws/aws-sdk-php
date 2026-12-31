@@ -26,7 +26,7 @@ class TransferTest extends TestCase
     /**
      * Helper method to recursively delete a directory
      */
-    private function deleteDirectory($dir)
+    private function deleteDirectory($dir): void
     {
         if (!is_dir($dir)) {
             return;

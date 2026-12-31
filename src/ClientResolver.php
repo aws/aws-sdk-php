@@ -524,7 +524,7 @@ class ClientResolver
      * @param mixed  $provided The provided value.
      * @throws \InvalidArgumentException
      */
-    private function invalidType($name, $provided)
+    private function invalidType($name, $provided): void
     {
         $expected = implode('|', $this->argDefinitions[$name]['valid']);
         $msg = "Invalid configuration value "
@@ -540,7 +540,7 @@ class ClientResolver
      * @param array $args Passed in arguments.
      * @throws \InvalidArgumentException
      */
-    private function throwRequired(array $args)
+    private function throwRequired(array $args): void
     {
         $missing = [];
         foreach ($this->argDefinitions as $k => $a) {
@@ -1409,7 +1409,7 @@ EOT;
         return is_valid_hostlabel($region);
     }
 
-    private function _apply_client_context_params(array $args)
+    private function _apply_client_context_params(array $args): void
     {
         if (isset($args['api'])
             && !empty($args['api']->getClientContextParams()))

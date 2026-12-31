@@ -229,7 +229,7 @@ class EventParsingIterator implements Iterator
         );
     }
 
-    private function parseException(array $event)
+    private function parseException(array $event): void
     {
         if ($this->outputShape !== null) {
             $this->parseModeledException($event);

@@ -79,7 +79,7 @@ class ShapeIterator implements \Iterator
         $this->index = 0;
     }
 
-    private function walkComplexMember(Shape $shape, array $visited, array $path)
+    private function walkComplexMember(Shape $shape, array $visited, array $path): void
     {
         // Store the path associated with this shape to aid in recursion detection.
         $visited[$shape->getName()] = $path;
@@ -104,7 +104,7 @@ class ShapeIterator implements \Iterator
         $this->shapes[$this->index++] = ['name' => 'closer', 'type' => $shape->getType()];
     }
 
-    private function walkStructure(StructureShape $shape, array $visited, array $path)
+    private function walkStructure(StructureShape $shape, array $visited, array $path): void
     {
         $shapeMembers = $shape->getMembers();
         ksort($shapeMembers);
@@ -131,7 +131,7 @@ class ShapeIterator implements \Iterator
         }
     }
 
-    private function walkMap(MapShape $shape, array $visited, array $path)
+    private function walkMap(MapShape $shape, array $visited, array $path): void
     {
         $key = $shape->getKey();
         $value = $shape->getValue();
@@ -152,7 +152,7 @@ class ShapeIterator implements \Iterator
         }
     }
 
-    private function walkList(ListShape $shape, array $visited, array $path)
+    private function walkList(ListShape $shape, array $visited, array $path): void
     {
         $member = $shape->getMember();
 

@@ -26,7 +26,7 @@ class Composer
         self::removeUnusedServicesWithConfig($event, $filesystem, false);
     }
 
-    private static function removeUnusedServicesWithConfig(Event $event, ?Filesystem $filesystem = null, $isDev = false)
+    private static function removeUnusedServicesWithConfig(Event $event, ?Filesystem $filesystem = null, $isDev = false): void
     {
         if ($isDev && !$event->isDevMode()){
             return;
@@ -67,7 +67,7 @@ class Composer
         return $serviceMapping;
     }
 
-    private static function verifyListedServices($serviceMapping, $listedServices)
+    private static function verifyListedServices($serviceMapping, $listedServices): void
     {
         foreach ($listedServices as $serviceToKeep) {
             if (!isset($serviceMapping[$serviceToKeep])) {
@@ -84,7 +84,7 @@ class Composer
         $serviceMapping,
         $listedServices,
         $vendorPath
-    ) {
+    ): void {
         $unsafeForDeletion = self::$unsafeForDeletion;
         if (in_array('DynamoDbStreams', $listedServices)) {
             $unsafeForDeletion['DynamoDb'] = true;

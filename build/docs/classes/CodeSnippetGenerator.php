@@ -23,7 +23,7 @@ class CodeSnippetGenerator
         $this->service = $service;
     }
 
-    private function logIssue($shapeName, $message, $level=E_WARNING)
+    private function logIssue($shapeName, $message, $level=E_WARNING): void
     {
         if (!isset($this->issues[$shapeName])) {
             $this->issues[$shapeName] = [];

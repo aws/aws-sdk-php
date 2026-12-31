@@ -142,7 +142,7 @@ trait UsesServiceTrait
         $client,
         $operation,
         $params
-    ) {
+    ): void {
         $this->addMockResults($client, [new Result()]);
         $output = $client->{$operation}($params);
         if (substr($operation, -5) === 'Async') {

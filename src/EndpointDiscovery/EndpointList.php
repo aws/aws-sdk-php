@@ -76,7 +76,7 @@ class EndpointList
         return $expired;
     }
 
-    private function increment(&$array)
+    private function increment(&$array): void
     {
         if (next($array) === false) {
             reset($array);

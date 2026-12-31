@@ -100,7 +100,7 @@ class ChangelogBuilder
         return implode(".", $tag);
     }
 
-    private function createChangelogJson($changelog, $tag)
+    private function createChangelogJson($changelog, $tag): void
     {
         if (!preg_match('/^\d+\.\d+\.\d+$/', $tag)) {
             throw new \InvalidArgumentException('Invalid tag value.');
@@ -111,7 +111,7 @@ class ChangelogBuilder
         fclose($fp);
     }
 
-    private function writeToChangelog($changelog, $changelogFile)
+    private function writeToChangelog($changelog, $changelogFile): void
     {
         if (!file_exists($changelogFile)) {
             throw new \InvalidArgumentException('Changelog File Not Found', 2);

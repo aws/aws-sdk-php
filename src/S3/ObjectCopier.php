@@ -144,7 +144,7 @@ class ObjectCopier implements PromisorInterface
         return $this->promise()->wait();
     }
 
-    private function validateLocation(array $location)
+    private function validateLocation(array $location): void
     {
         if (empty($location['Bucket']) || empty($location['Key'])) {
             throw new \InvalidArgumentException('Locations provided to an'

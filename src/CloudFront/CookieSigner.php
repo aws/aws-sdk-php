@@ -64,7 +64,7 @@ class CookieSigner
         return $cookieParameters;
     }
 
-    private function validateUrl($url)
+    private function validateUrl($url): void
     {
         $scheme = str_replace('*', '', explode('://', $url)[0]);
         if (empty(self::$schemes[strtolower($scheme)])) {

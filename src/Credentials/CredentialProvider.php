@@ -747,7 +747,7 @@ class CredentialProvider
         return $now + mt_rand(self::MIN_ERROR_CACHE, self::MAX_ERROR_CACHE);
     }
 
-    private static function warnRefreshFailed($error, $backoff)
+    private static function warnRefreshFailed($error, $backoff): void
     {
         // Messages that end in a period would otherwise end up with two.
         $error = rtrim((string) $error, '.');

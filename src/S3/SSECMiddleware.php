@@ -59,7 +59,7 @@ class SSECMiddleware
         return $f($command, $request);
     }
 
-    private function prepareSseParams(CommandInterface $command, $prefix = '')
+    private function prepareSseParams(CommandInterface $command, $prefix = ''): void
     {
         // Base64 encode the provided key
         $key = $command[$prefix . 'SSECustomerKey'];

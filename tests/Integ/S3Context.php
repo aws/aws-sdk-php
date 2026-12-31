@@ -260,7 +260,7 @@ class S3Context implements Context, SnippetAcceptingContext
     /**
      * Prepare form inputs and attribute for POST
      */
-    private function preparePostData($postObject)
+    private function preparePostData($postObject): void
     {
         $this->attributes = $postObject->getFormAttributes();
         foreach ($postObject->getFormInputs() as $name => $contents) {

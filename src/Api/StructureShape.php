@@ -87,7 +87,7 @@ class StructureShape extends Shape
         return $this->shapeMap[$name] ?? null;
     }
 
-    private function generateMembersHash()
+    private function generateMembersHash(): void
     {
         $this->members = [];
 

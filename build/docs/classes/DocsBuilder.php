@@ -150,13 +150,13 @@ class DocsBuilder
         $this->updateMetadataInFiles($this->outputDir);
     }
 
-    private function updateHomepage(array $services)
+    private function updateHomepage(array $services): void
     {
         $this->updateServiceTable($services);
         $this->updateQuickLinks($services);
     }
 
-    private function updateServiceTable(array $services)
+    private function updateServiceTable(array $services): void
     {
         fwrite(STDOUT, "Building homepage service table\n");
         // Build up the list of services for the homepage.
@@ -179,7 +179,7 @@ class DocsBuilder
         $this->replaceInner('index', $servicesTable, ':services:');
     }
 
-    private function updateQuickLinks(array $services)
+    private function updateQuickLinks(array $services): void
     {
         fwrite(STDOUT, "Updating homepage quick links\n");
 
@@ -253,7 +253,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/build-issues.log", $text);
     }
 
-    private function renderService(Service $service, $examples)
+    private function renderService(Service $service, $examples): void
     {
         $html = new HtmlDocument;
         $html->open('div', 'page-header');
@@ -366,7 +366,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/{$name}", $html);
     }
 
-    private function replaceInner($name, $replace, $search = '{{ contents }}')
+    private function replaceInner($name, $replace, $search = '{{ contents }}'): void
     {
         $name = str_replace('.html', '', $name);
         fwrite(STDOUT, "Updating file: {$name}.\n");
@@ -494,7 +494,7 @@ EOT;
         return $services;
     }
 
-    private function updateClients(array $services)
+    private function updateClients(array $services): void
     {
         fwrite(STDOUT, "Updating client pages with service links\n");
 
@@ -565,7 +565,7 @@ EOT;
         }
     }
 
-    private function updateExceptions(array $services)
+    private function updateExceptions(array $services): void
     {
         fwrite(STDOUT, "Updating exception pages with modeled exception data...\n");
 
@@ -604,7 +604,7 @@ EOT;
         }
     }
 
-    private function updateAliases(array $services, array $compatibleVersions)
+    private function updateAliases(array $services, array $compatibleVersions): void
     {
         fwrite(STDOUT, "Updating redirects for forward-compatible service versions\n");
 
@@ -629,7 +629,7 @@ EOHTML;
         }
     }
 
-    private function updateSearch(array $services)
+    private function updateSearch(array $services): void
     {
         fwrite(STDOUT, "Updating search index\n");
 
@@ -789,7 +789,7 @@ EOHTML;
         return array_shift($comment);
     }
 
-    private function createHtmlForWaiters(HtmlDocument $html, Api $service)
+    private function createHtmlForWaiters(HtmlDocument $html, Api $service): void
     {
         $waiters = $service->getWaiters();
 
@@ -833,7 +833,7 @@ EOT;
         $html->close();
     }
 
-    private function createHtmlForPaginators(HtmlDocument $html, Api $service)
+    private function createHtmlForPaginators(HtmlDocument $html, Api $service): void
     {
         $paginators = $service->getPaginators();
 
@@ -1020,7 +1020,7 @@ EOT;
         return $html;
     }
 
-    private function logIssues($serviceName, $serviceVersion, $issuesToLog)
+    private function logIssues($serviceName, $serviceVersion, $issuesToLog): void
     {
         if (!isset($this->issues[$serviceName][$serviceVersion])) {
             $this->issues[$serviceName][$serviceVersion] = [];
@@ -1192,7 +1192,7 @@ EOT;
         return '<a href="#' . $this->memberSlug($name) . '" aria-label="' . $name . '">' . $name . '</a>';
     }
 
-    private function updateSitemap()
+    private function updateSitemap(): void
     {
         fwrite(STDOUT, "Updating sitemap\n");
 
