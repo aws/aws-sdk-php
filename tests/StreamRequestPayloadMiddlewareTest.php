@@ -9,7 +9,6 @@ use Aws\HandlerList;
 use Aws\Middleware;
 use Aws\Result;
 use Aws\StreamRequestPayloadMiddleware;
-use DMS\PHPUnitExtensions\ArraySubset\ArraySubsetAsserts;
 use GuzzleHttp\Psr7;
 use GuzzleHttp\Psr7\Request;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
@@ -20,8 +19,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(StreamRequestPayloadMiddleware::class)]
 class StreamRequestPayloadMiddlewareTest extends TestCase
 {
-    use ArraySubsetAsserts;
-
     #[DataProvider('addsProperHeadersDataProvider')]
     public function testAddsProperHeaders(
         array $commandDef,
@@ -43,7 +40,8 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
             $expectedHeaders,
             $expectedNonHeaders
         ): Result {
-            $this->assertArraySubset($expectedHeaders, $request->getHeaders());
+            $headers = $request->getHeaders();
+            $this->assertEquals(array_replace_recursive($headers, $expectedHeaders), $headers);
             foreach ($expectedNonHeaders as $header) {
                 $this->assertArrayNotHasKey($header, $request->getHeaders());
             }

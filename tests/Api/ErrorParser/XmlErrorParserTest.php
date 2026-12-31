@@ -3,7 +3,6 @@ namespace Aws\Test\Api\ErrorParser;
 
 use Aws\Api\ErrorParser\XmlErrorParser;
 use Aws\Test\TestServiceTrait;
-use DMS\PHPUnitExtensions\ArraySubset\ArraySubsetAsserts;
 use GuzzleHttp\Psr7;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -12,7 +11,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(XmlErrorParser::class)]
 class XmlErrorParserTest extends TestCase
 {
-    use ArraySubsetAsserts;
     use TestServiceTrait;
 
     /**
@@ -33,7 +31,7 @@ class XmlErrorParserTest extends TestCase
 
         $response = Psr7\Message::parseResponse($response);
         $result = $parser($response, $command);
-        $this->assertArraySubset($expected, $result);
+        $this->assertEquals(array_replace_recursive($result, $expected), $result);
 
         if (is_null($expectedParsedType)) {
             $this->assertNull($result['parsed']);
