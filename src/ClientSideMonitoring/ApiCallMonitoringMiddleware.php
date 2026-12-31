@@ -86,7 +86,8 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
         return $data + self::getFinalAttemptData($klass);
     }
 
-    private static function getResultAttemptCount(ResultInterface $result): int {
+    private static function getResultAttemptCount(ResultInterface $result): int
+    {
         if (isset($result['@metadata']['transferStats']['http'])) {
             return count($result['@metadata']['transferStats']['http']);
         }

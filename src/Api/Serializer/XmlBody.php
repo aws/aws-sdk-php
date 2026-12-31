@@ -59,7 +59,8 @@ class XmlBody
         $name,
         $value,
         XMLWriter $xml
-    ): void {
+    ): void
+    {
         switch ($plan->type) {
             case XmlShapeType::STRUCTURE:
                 $this->startElementPlan($plan, $name, $xml);
@@ -299,7 +300,8 @@ class XmlBody
         $key,
         $value,
         XMLWriter $xml
-    ): void {
+    ): void
+    {
         $member = $plan->members[$key];
         $type = $member[XmlEncodePlan::M_TYPE];
         $name = $member[XmlEncodePlan::M_ELEMENT];
@@ -382,7 +384,8 @@ class XmlBody
         ?array $ns,
         ?string $timestampFormat,
         XMLWriter $xml
-    ): void {
+    ): void
+    {
         switch ($type) {
             case XmlShapeType::STRUCTURE:
             case XmlShapeType::LIST:
@@ -439,7 +442,8 @@ class XmlBody
         ?array $ns,
         bool $raw,
         XMLWriter $xml
-    ): void {
+    ): void
+    {
         if ($ns === null) {
             $xml->writeElement($name, (string) $value);
             return;

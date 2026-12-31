@@ -541,7 +541,7 @@ class RulesetStandardLibrary
         );
     }
 
-    private function validateHostLabel ($hostLabel): bool
+    private function validateHostLabel($hostLabel): bool
     {
         if (empty($hostLabel) || strlen($hostLabel) > 63) {
             return false;

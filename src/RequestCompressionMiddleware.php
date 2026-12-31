@@ -109,7 +109,8 @@ class RequestCompressionMiddleware
         CommandInterface $command,
         $operation,
         $request
-    ): bool{
+    ): bool
+    {
         if ($compressionInfo) {
             if (isset($command['@disable_request_compression'])
                 && $command['@disable_request_compression'] === true

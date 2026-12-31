@@ -53,7 +53,8 @@ trait EndpointRegionHelperTrait
         $clientRegion,
         $service,
         PartitionEndpointProvider $provider
-    ): bool {
+    ): bool
+    {
         $arnRegion = \Aws\strip_fips_pseudo_regions(strtolower($arnRegion));
         $clientRegion = strtolower($clientRegion);
         if ($arnRegion === $clientRegion) {

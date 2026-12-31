@@ -89,7 +89,7 @@ class Validator
         }
     }
 
-    private function check_structure(StructureShape $shape, $value): void
+    private function check_structure(StructureShape $shape, $value)
     {
         $isDocument = (isset($shape['document']) && $shape['document']);
         $isUnion = (isset($shape['union']) && $shape['union']);
@@ -130,7 +130,7 @@ class Validator
         }
     }
 
-    private function check_list(ListShape $shape, $value): void
+    private function check_list(ListShape $shape, $value)
     {
         if (!is_array($value)) {
             $this->addError('must be an array. Found '
@@ -148,7 +148,7 @@ class Validator
         }
     }
 
-    private function check_map(MapShape $shape, $value): void
+    private function check_map(MapShape $shape, $value)
     {
         if (!$this->checkAssociativeArray($value)) {
             return;
@@ -162,7 +162,7 @@ class Validator
         }
     }
 
-    private function check_blob(Shape $shape, $value): void
+    private function check_blob(Shape $shape, $value)
     {
         static $valid = [
             'string' => true,
@@ -182,7 +182,7 @@ class Validator
         }
     }
 
-    private function check_numeric(Shape $shape, $value): void
+    private function check_numeric(Shape $shape, $value)
     {
         if (!is_numeric($value)) {
             $this->addError('must be numeric. Found '
@@ -193,7 +193,7 @@ class Validator
         $this->validateRange($shape, $value, "numeric value");
     }
 
-    private function check_boolean(Shape $shape, $value): void
+    private function check_boolean(Shape $shape, $value)
     {
         if (!is_bool($value)) {
             $this->addError('must be a boolean. Found '
@@ -201,7 +201,7 @@ class Validator
         }
     }
 
-    private function check_string(Shape $shape, $value): void
+    private function check_string(Shape $shape, $value)
     {
         if ($shape['jsonvalue']) {
             if (!self::canJsonEncode($value)) {

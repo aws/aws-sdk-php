@@ -207,7 +207,8 @@ class TraceMiddleware
     private function responseArray(
         ?ResponseInterface $response = null,
         ?string $opName = null
-    ): array {
+    ): array
+    {
         return !$response ? [] : [
             'instance'   => spl_object_id($response),
             'statusCode' => $response->getStatusCode(),

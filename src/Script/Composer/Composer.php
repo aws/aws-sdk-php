@@ -84,7 +84,8 @@ class Composer
         $serviceMapping,
         $listedServices,
         $vendorPath
-    ): void {
+    ): void
+    {
         $unsafeForDeletion = self::$unsafeForDeletion;
         if (in_array('DynamoDbStreams', $listedServices)) {
             $unsafeForDeletion['DynamoDb'] = true;

@@ -315,7 +315,8 @@ class InstanceProfileProvider
         \Exception $e,
         array $retryOptions,
         $message
-    ): void {
+    ): void
+    {
         $isRetryable = true;
         if (!empty($status = $this->getExceptionStatusCode($e))
             && isset($retryOptions['blacklist'])

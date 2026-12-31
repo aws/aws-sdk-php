@@ -301,7 +301,7 @@ class DecodingEventStreamIterator implements Iterator
         return unpack('J', $bytes);
     }
 
-    private function decodeBytes($lengthBytes=2): array
+    private function decodeBytes($lengthBytes = 2): array
     {
         if (!isset(self::$lengthFormatMap[$lengthBytes])) {
             throw new ParserException('Undefined variable length format.');
@@ -311,7 +311,7 @@ class DecodingEventStreamIterator implements Iterator
         return [$this->readAndHashBytes($len), $len + $bytes];
     }
 
-    private function decodeString(int $lengthBytes=2): array
+    private function decodeString(int $lengthBytes = 2): array
     {
         if (!isset(self::$lengthFormatMap[$lengthBytes])) {
             throw new ParserException('Undefined variable length format.');

@@ -1407,7 +1407,7 @@ EOT;
         return is_valid_hostlabel($region);
     }
 
-    private function _apply_client_context_params(array $args): void
+    private function _apply_client_context_params(array $args)
     {
         if (isset($args['api'])
             && !empty($args['api']->getClientContextParams()))

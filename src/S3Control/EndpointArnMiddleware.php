@@ -256,7 +256,8 @@ class EndpointArnMiddleware
     private function generateOutpostsArnHost(
         OutpostsArnInterface $arn,
         RequestInterface $req
-    ): string {
+    ): string
+    {
         if (!empty($this->config['use_arn_region']->isUseArnRegion())) {
             $region = $arn->getRegion();
         } else {
