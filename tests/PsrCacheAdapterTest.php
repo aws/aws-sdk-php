@@ -28,7 +28,7 @@ class PsrCacheAdapterTest extends TestCase
      * @param mixed $value
      */
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesGetCallsToPsrCache($key, $value)
+    public function testProxiesGetCallsToPsrCache($key, $value): void
     {
         $item = $this->createMock(CacheItemInterface::class);
         $item->expects($this->once())
@@ -52,7 +52,7 @@ class PsrCacheAdapterTest extends TestCase
      * @param int|\DateInterval $ttl
      */
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesSetCallsToPsrCache($key, $value, $ttl)
+    public function testProxiesSetCallsToPsrCache($key, $value, $ttl): void
     {
         $item = $this->createMock(CacheItemInterface::class);
         $item->expects($this->once())
@@ -80,7 +80,7 @@ class PsrCacheAdapterTest extends TestCase
      * @param string $key
      */
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesRemoveCallsToPsrCache($key)
+    public function testProxiesRemoveCallsToPsrCache($key): void
     {
         $this->wrapped->expects($this->once())
             ->method('deleteItem')

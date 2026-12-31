@@ -25,7 +25,7 @@ class XmlErrorParserTest extends TestCase
         string $parser,
         array $expected,
         ?string $expectedParsedType
-    ) {
+    ): void {
         $service = $this->generateTestService($protocol);
         $client = $this->generateTestClient($service);
         $command = $client->getCommand('TestOperation');
@@ -322,7 +322,7 @@ class XmlErrorParserTest extends TestCase
         ];
     }
 
-    public function testParsesResponsesWithNoBodyAndNoRequestId()
+    public function testParsesResponsesWithNoBodyAndNoRequestId(): void
     {
         $response = Psr7\Message::parseResponse(
             "HTTP/1.1 400 Bad Request\r\n\r\n"
@@ -333,7 +333,7 @@ class XmlErrorParserTest extends TestCase
         $this->assertNull($result['parsed']);
     }
 
-    public function testParsesResponsesWithNoBody()
+    public function testParsesResponsesWithNoBody(): void
     {
         $response = $response = Psr7\Message::parseResponse(
             "HTTP/1.1 400 Bad Request\r\nX-Amz-Request-ID: Foo\r\n\r\n"
@@ -344,7 +344,7 @@ class XmlErrorParserTest extends TestCase
         $this->assertSame('Foo', $result['request_id']);
     }
 
-    public function testUsesNotFoundWhen404()
+    public function testUsesNotFoundWhen404(): void
     {
         $response = $response = Psr7\Message::parseResponse(
             "HTTP/1.1 404 Not Found\r\nX-Amz-Request-ID: Foo\r\n\r\n"
@@ -354,7 +354,7 @@ class XmlErrorParserTest extends TestCase
         $this->assertSame('NotFound', $result['code']);
     }
 
-    public function testThrowsParserExceptionForBodyWithNullByte()
+    public function testThrowsParserExceptionForBodyWithNullByte(): void
     {
         $this->expectException(\Aws\Api\Parser\Exception\ParserException::class);
         $this->expectExceptionMessage('Error parsing XML:');

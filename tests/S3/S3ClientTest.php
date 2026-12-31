@@ -42,7 +42,7 @@ class S3ClientTest extends TestCase
     use UsesServiceTrait;
     const OPERATIONS_WITH_PARAMS_LOCATION = __DIR__ . '/fixtures/operations-with-params.json';
 
-    public function testCanUseBucketEndpoint()
+    public function testCanUseBucketEndpoint(): void
     {
         $c = new S3Client([
             'region'          => 'us-standard',
@@ -84,12 +84,12 @@ class S3ClientTest extends TestCase
     }
 
     #[DataProvider('bucketNameProvider')]
-    public function testValidatesDnsBucketNames($bucket, $valid)
+    public function testValidatesDnsBucketNames($bucket, $valid): void
     {
         $this->assertEquals($valid, S3Client::isBucketDnsCompatible($bucket));
     }
 
-    public function testCreatesPresignedRequests()
+    public function testCreatesPresignedRequests(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -104,7 +104,7 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testCreatesPresignedRequestsWithAccessPointArn()
+    public function testCreatesPresignedRequestsWithAccessPointArn(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -153,7 +153,7 @@ class S3ClientTest extends TestCase
         string $operation,
         array $args,
         string $key
-    ) {
+    ): void {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
             'region'      => 'us-east-1',
@@ -188,7 +188,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testCreatesPresignedRequestsWithStartTime()
+    public function testCreatesPresignedRequestsWithStartTime(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -207,7 +207,7 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=61a9940ecdd901be8e36833f6d47123c0c719fc6aa82042144a6c5cf44a25988', $url);
     }
 
-    public function testCreatesPresignedRequestsWithPathStyleFallback()
+    public function testCreatesPresignedRequestsWithPathStyleFallback(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -222,7 +222,7 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testCreatesPresignedRequestsWithPathStyle()
+    public function testCreatesPresignedRequestsWithPathStyle(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -238,7 +238,7 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testCreatingPresignedUrlDoesNotPermanentlyRemoveSigner()
+    public function testCreatingPresignedUrlDoesNotPermanentlyRemoveSigner(): void
     {
         $sent = false;
         $client = new S3Client([
@@ -259,7 +259,7 @@ class S3ClientTest extends TestCase
         $this->assertTrue($sent);
     }
 
-    public function testCreatesPresignedUrlsWithSpecialCharactersWithPathStyleFallback()
+    public function testCreatesPresignedUrlsWithSpecialCharactersWithPathStyleFallback(): void
     {
         $client = new S3Client([
             'region'      => 'us-east-1',
@@ -277,7 +277,7 @@ class S3ClientTest extends TestCase
         $this->assertArrayHasKey('X-Amz-Signature', $query);
     }
 
-    public function testCreatesPresignedUrlsWithSpecialCharactersWithPathStyle()
+    public function testCreatesPresignedUrlsWithSpecialCharactersWithPathStyle(): void
     {
         $client = new S3Client([
             'region'      => 'us-east-1',
@@ -296,7 +296,7 @@ class S3ClientTest extends TestCase
         $this->assertArrayHasKey('X-Amz-Signature', $query);
     }
 
-    public function testCreatesPresignedRequestsForObjectLambdaService()
+    public function testCreatesPresignedRequestsForObjectLambdaService(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -317,7 +317,7 @@ class S3ClientTest extends TestCase
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testRegistersStreamWrapper()
+    public function testRegistersStreamWrapper(): void
     {
         $s3 = $this->getTestClient('S3', ['region' => 'us-east-1']);
         $s3->registerStreamWrapper();
@@ -385,7 +385,7 @@ class S3ClientTest extends TestCase
         $V2 = false,
         $accept403 = false,
         $acceptDeleteMarkers = false
-    )
+    ): void
     {
         /** @var S3Client $s3 */
         $s3 = $this->getTestClient('S3', ['region' => 'us-east-1']);
@@ -409,7 +409,7 @@ class S3ClientTest extends TestCase
         }
     }
 
-    public function testReturnsObjectUrl()
+    public function testReturnsObjectUrl(): void
     {
         $s3 = $this->getTestClient('S3', [
             'region'      => 'us-east-1',
@@ -421,7 +421,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testReturnsObjectUrlWithPathStyleFallback()
+    public function testReturnsObjectUrlWithPathStyleFallback(): void
     {
         $s3 = $this->getTestClient('S3', [
             'region'      => 'us-east-1',
@@ -433,7 +433,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testReturnsObjectUrlWithPathStyle()
+    public function testReturnsObjectUrlWithPathStyle(): void
     {
         $s3 = $this->getTestClient('S3', [
             'region'      => 'us-east-1',
@@ -446,7 +446,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testReturnsObjectUrlViaPath()
+    public function testReturnsObjectUrlViaPath(): void
     {
         /** @var S3Client $s3 */
         $s3 = $this->getTestClient('S3', [
@@ -459,7 +459,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testReturnsObjectUrlViaPathWithPathStyleFallback()
+    public function testReturnsObjectUrlViaPathWithPathStyleFallback(): void
     {
         /** @var S3Client $s3 */
         $s3 = $this->getTestClient('S3', [
@@ -472,7 +472,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testReturnsObjectUrlViaPathWithPathStyle()
+    public function testReturnsObjectUrlViaPathWithPathStyle(): void
     {
         /** @var S3Client $s3 */
         $s3 = $this->getTestClient('S3', [
@@ -486,7 +486,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testEnsuresMandatoryInputVariables()
+    public function testEnsuresMandatoryInputVariables(): void
     {
         $this->expectExceptionMessage("The DeleteObject operation requires non-empty parameter: Bucket");
         $this->expectException(\InvalidArgumentException::class);
@@ -498,7 +498,7 @@ class S3ClientTest extends TestCase
         );
     }
 
-    public function testEnsuresPrefixOrRegexSuppliedForDeleteMatchingObjects()
+    public function testEnsuresPrefixOrRegexSuppliedForDeleteMatchingObjects(): void
     {
         $this->expectException(\RuntimeException::class);
         /** @var S3Client $client */
@@ -506,7 +506,7 @@ class S3ClientTest extends TestCase
         $client->deleteMatchingObjects('foo');
     }
 
-    public function testDeletesMatchingObjectsByPrefixAndRegex()
+    public function testDeletesMatchingObjectsByPrefixAndRegex(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3');
@@ -538,7 +538,7 @@ class S3ClientTest extends TestCase
         $this->assertEquals(['foo/bar/baz', 'foo/bar/bam'], $agg);
     }
 
-    public function testProxiesToTransferObjectPut()
+    public function testProxiesToTransferObjectPut(): void
     {
         $this->expectExceptionMessage("Mock queue is empty. Trying to send a PutObject");
         $this->expectException(\RuntimeException::class);
@@ -546,7 +546,7 @@ class S3ClientTest extends TestCase
         $client->uploadDirectory(__DIR__, 'test');
     }
 
-    public function testProxiesToTransferObjectGet()
+    public function testProxiesToTransferObjectGet(): void
     {
         $this->expectExceptionMessage("Mock queue is empty. Trying to send a ListObjects");
         $this->expectException(\RuntimeException::class);
@@ -554,7 +554,7 @@ class S3ClientTest extends TestCase
         $client->downloadBucket(__DIR__, 'test');
     }
 
-    public function testProxiesToObjectUpload()
+    public function testProxiesToObjectUpload(): void
     {
         $this->expectExceptionMessage("Mock queue is empty. Trying to send a PutObject");
         $this->expectException(\RuntimeException::class);
@@ -562,7 +562,7 @@ class S3ClientTest extends TestCase
         $client->upload('bucket', 'key', 'body');
     }
 
-    public function testProxiesToObjectCopy()
+    public function testProxiesToObjectCopy(): void
     {
         $this->expectExceptionMessage("Mock queue is empty. Trying to send a HeadObject");
         $this->expectException(\RuntimeException::class);
@@ -571,7 +571,7 @@ class S3ClientTest extends TestCase
     }
 
     #[DataProvider('getTestCasesForLocationConstraints')]
-    public function testAddsLocationConstraintAutomatically($region, $target, $command, $contains)
+    public function testAddsLocationConstraintAutomatically($region, $target, $command, $contains): void
     {
         $client = $this->getTestClient('S3', ['region' => $region]);
         $params = [
@@ -636,7 +636,7 @@ class S3ClientTest extends TestCase
         ];
     }
 
-    public function testSaveAsParamAddsSink()
+    public function testSaveAsParamAddsSink(): void
     {
         $client = $this->getTestClient('S3', [
             'http_handler' => function ($request, array $options): PromiseInterface {
@@ -656,7 +656,7 @@ class S3ClientTest extends TestCase
         $this->assertSame('sink=baz', (string) $result['Body']);
     }
 
-    public function testRequestSucceedsWithColon()
+    public function testRequestSucceedsWithColon(): void
     {
         $key = 'aaa:bbb';
         $s3 = $this->getTestClient('S3', [
@@ -681,7 +681,7 @@ class S3ClientTest extends TestCase
      * @param array $retrySettings
      */
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testRetriesConnectionErrors($retrySettings)
+    public function testRetriesConnectionErrors($retrySettings): void
     {
         $retries = $retrySettings['max_attempts'] - 1;
         $client = new S3Client([
@@ -737,7 +737,7 @@ class S3ClientTest extends TestCase
         string $operation,
         array $payload,
         array $retryOptions
-    ) {
+    ): void {
         $retries = $retryOptions['max_attempts'];
         $client = new S3Client([
             'version' => 'latest',
@@ -833,7 +833,7 @@ EOXML;
      * @param array $retrySettings
      */
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testClientSocketTimeoutErrorsAreNotRetriedIndefinitely($retrySettings)
+    public function testClientSocketTimeoutErrorsAreNotRetriedIndefinitely($retrySettings): void
     {
         $this->expectExceptionMessageMatches("/Your socket connection to the server/");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
@@ -873,7 +873,7 @@ EOXML;
     #[DataProvider('clientRetrySettingsProvider')]
     public function testNetworkingErrorsAreRetriedOnIdempotentCommands(
         array $retrySettings
-    )
+    ): void
     {
         $networkingError = new RequestException(
             'networking error',
@@ -911,7 +911,7 @@ EOXML;
      * @param array $retrySettings
      */
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testNetworkingErrorsAreNotRetriedOnNonIdempotentCommands($retrySettings)
+    public function testNetworkingErrorsAreNotRetriedOnNonIdempotentCommands($retrySettings): void
     {
         $this->expectExceptionMessageMatches("/CompleteMultipartUpload/");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
@@ -952,7 +952,7 @@ EOXML;
      * @param array $retrySettings
      */
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testErrorsWithUnparseableBodiesCanBeRetried($retrySettings)
+    public function testErrorsWithUnparseableBodiesCanBeRetried($retrySettings): void
     {
         $networkingError = new RequestException(
             'networking error',
@@ -986,7 +986,7 @@ EOXML;
     }
 
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testRetriesFailOn400Errors($retrySettings) {
+    public function testRetriesFailOn400Errors($retrySettings): void {
         $retryCount = 0;
         $client = new S3Client([
             'version' => 'latest',
@@ -1009,7 +1009,7 @@ EOXML;
         $this->assertSame(1, $retryCount);
     }
 
-    public function testListObjectsAppliesUrlEncodingWhenNoneSupplied()
+    public function testListObjectsAppliesUrlEncodingWhenNoneSupplied(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1026,7 +1026,7 @@ EOXML;
         $client->listObjects(['Bucket' => 'bucket']);
     }
 
-    public function testListObjectsUrlDecodesEncodedKeysWhenEncodingNotSupplied()
+    public function testListObjectsUrlDecodesEncodedKeysWhenEncodingNotSupplied(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1045,7 +1045,7 @@ EOXML;
         $this->assertSame('test/yearmonth=201601/', $response['CommonPrefixes'][0]['Prefix']);
     }
 
-    public function testListObjectsDefaultEncodingDoesNotCreateReferences()
+    public function testListObjectsDefaultEncodingDoesNotCreateReferences(): void
     {
         $listObjects = $this->getUrlEncodedListObjectsResponse();
         $client = new S3Client([
@@ -1072,7 +1072,7 @@ EOXML;
         $this->assertSame('test/yearmonth=201601/', $response['CommonPrefixes'][0]['Prefix']);
     }
 
-    public function testListObjectsDoesNotUrlDecodeEncodedKeysWhenEncodingSupplied()
+    public function testListObjectsDoesNotUrlDecodeEncodedKeysWhenEncodingSupplied(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1115,7 +1115,7 @@ EOXML;
 EOXML;
     }
 
-    public function testHeadObjectDisablesContentDecodingByDefault()
+    public function testHeadObjectDisablesContentDecodingByDefault(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1131,7 +1131,7 @@ EOXML;
         $client->headObject(['Bucket' => 'bucket', 'Key' => 'key']);
     }
 
-    public function testContentDecodingCanBeDisabled()
+    public function testContentDecodingCanBeDisabled(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1148,7 +1148,7 @@ EOXML;
         $client->getObject(['Bucket' => 'bucket', 'Key' => 'key']);
     }
 
-    public function testContentDecodingCanBeDisabledOnCommands()
+    public function testContentDecodingCanBeDisabledOnCommands(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1168,7 +1168,7 @@ EOXML;
         ]);
     }
 
-    public function testS3ExpressAuth()
+    public function testS3ExpressAuth(): void
     {
         $client = new S3Client([
             'region' => 'us-east-1',
@@ -1196,7 +1196,7 @@ EOXML;
         $client->getObject(['Bucket' => 'bucket--use1-az2--x-s3', 'Key' => 'key']);
     }
 
-    public function testS3ExpressAuthCanBeDisabled()
+    public function testS3ExpressAuthCanBeDisabled(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1221,7 +1221,7 @@ EOXML;
         $client->getObject(['Bucket' => 'bucket--use1-az2--x-s3', 'Key' => 'key']);
     }
 
-    public function testS3ExpressDisabledPresignedUrl()
+    public function testS3ExpressDisabledPresignedUrl(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1242,7 +1242,7 @@ EOXML;
         $this->assertStringContainsString('X-Amz-Security-Token', $url);
     }
 
-    public function testS3ExpressPresignedUrl()
+    public function testS3ExpressPresignedUrl(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -1339,7 +1339,7 @@ EOXML;
         $this->assertSame(1, $calls);
     }
 
-    public function testCanDetermineRegionOfBucket()
+    public function testCanDetermineRegionOfBucket(): void
     {
         $client = new S3Client([
             'region' => 'us-west-2',
@@ -1368,7 +1368,7 @@ EOXML;
         $this->assertSame('us-west-2', $client->determineBucketRegion('bucket'));
     }
 
-    public function testDetermineBucketRegionExposeException()
+    public function testDetermineBucketRegionExposeException(): void
     {
         $this->expectException(\Aws\Exception\AwsException::class);
         $client = new S3Client([
@@ -1385,7 +1385,7 @@ EOXML;
         $client->determineBucketRegion('bucket');
     }
 
-    public function testAppliesS3EndpointMiddlewareDualstackAccelerate()
+    public function testAppliesS3EndpointMiddlewareDualstackAccelerate(): void
     {
         // test applies s3-accelerate.dualstack for valid operations
         $handler = function (RequestInterface $req): PromiseInterface {
@@ -1425,7 +1425,7 @@ EOXML;
         ]);
     }
 
-    public function testAppliesS3EndpointMiddlewareAccelerate()
+    public function testAppliesS3EndpointMiddlewareAccelerate(): void
     {
         // test applies s3-accelerate for valid operations
         $handler = function (RequestInterface $req): PromiseInterface {
@@ -1459,7 +1459,7 @@ EOXML;
         ]);
     }
 
-    public function testAppliesS3EndpointMiddlewareDualstack()
+    public function testAppliesS3EndpointMiddlewareDualstack(): void
     {
         // test applies dualstack
         $handler = function (RequestInterface $req): PromiseInterface {
@@ -1495,7 +1495,7 @@ EOXML;
         ]);
     }
 
-    public function testAppliesS3EndpointMiddlewareDualstackWithPathStyle()
+    public function testAppliesS3EndpointMiddlewareDualstackWithPathStyle(): void
     {
         // test applies dualstack with path style
         $handler = function (RequestInterface $req): PromiseInterface {
@@ -1533,7 +1533,7 @@ EOXML;
         ]);
     }
 
-    public function testAddsUseArnRegionArgument()
+    public function testAddsUseArnRegionArgument(): void
     {
         $this->expectExceptionMessage("Invalid configuration value provided for \"use_arn_region\"");
         $this->expectException(\InvalidArgumentException::class);
@@ -1544,7 +1544,7 @@ EOXML;
         ]);
     }
 
-    public function testAddsUseArnRegionCacheArgument()
+    public function testAddsUseArnRegionCacheArgument(): void
     {
         // Create cache object
         $cache = new LruArrayCache();
@@ -1578,7 +1578,7 @@ EOXML;
         $client->execute($command);
     }
 
-    public function testCopyOperationCorrectlyPopulates()
+    public function testCopyOperationCorrectlyPopulates(): void
     {
         $client = new S3Client([
             'region' => 'us-west-2',
@@ -1611,7 +1611,7 @@ EOXML;
         $client->execute($command);
     }
 
-    public function testAddsS3RegionalEndpointArgument()
+    public function testAddsS3RegionalEndpointArgument(): void
     {
         $this->expectExceptionMessage("Configuration parameter must either be 'legacy' or 'regional'.");
         $this->expectException(\InvalidArgumentException::class);
@@ -1622,7 +1622,7 @@ EOXML;
         ]);
     }
 
-    public function testAddsS3RegionalEndpointsCacheArgument()
+    public function testAddsS3RegionalEndpointsCacheArgument(): void
     {
         // Create cache object
         $cache = new LruArrayCache();
@@ -1649,7 +1649,7 @@ EOXML;
      * Tests that S3 client configuration options lead to correct endpoints
      */
     #[DataProvider('optionsToEndpointsCases')]
-    public function testResolvesOptionsToProperEndpoints($options, $host)
+    public function testResolvesOptionsToProperEndpoints($options, $host): void
     {
         $client = new S3Client($options);
         $client->getHandlerList()->appendSign(
@@ -1721,7 +1721,7 @@ EOXML;
         ];
     }
 
-    public function testAppliesAmbiguousSuccessParsing()
+    public function testAppliesAmbiguousSuccessParsing(): void
     {
         $this->expectExceptionMessage("Error parsing response for CopyObject: AWS parsing error: Error parsing XML: String could not be parsed as XML");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
@@ -1744,7 +1744,7 @@ EOXML;
         ]);
     }
 
-    public function testRetriesAmbiguousSuccesses()
+    public function testRetriesAmbiguousSuccesses(): void
     {
         $counter = 0;
         $httpHandler = function ($request, array $options) use (&$counter): PromiseInterface {
@@ -1796,7 +1796,7 @@ EOXML;
         $disableMraps,
         $expectedEndpoint,
         $expectedHeaders
-    ) {
+    ): void {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped();
         }
@@ -1867,7 +1867,7 @@ EOXML;
         $useArnRegion,
         $disableMraps,
         $expectedException
-    ) {
+    ): void {
         $client = new S3Client([
             'region' => $clientRegion,
             'use_arn_region' => $useArnRegion,
@@ -1903,7 +1903,7 @@ EOXML;
         $useArnRegion,
         $disableMraps,
         $expectedException
-    ){
+    ): void{
         $client = new S3Client([
             'region' => $clientRegion,
             'use_arn_region' => $useArnRegion,
@@ -1968,7 +1968,7 @@ EOXML;
         ];
     }
 
-    public function testPresignedMrapSuccess ()
+    public function testPresignedMrapSuccess (): void
     {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped();
@@ -1994,7 +1994,7 @@ EOXML;
         $this->assertStringContainsString('X-Amz-Algorithm=AWS4-ECDSA-P256-SHA256', $url);
     }
 
-    public function testPresignedMrapFailure ()
+    public function testPresignedMrapFailure (): void
     {
         $arn = 'arn:aws:s3::123456789012:accesspoint:mfzwi23gnjvgw.mrap';
         $expectedException = "Invalid configuration: Multi-Region Access Point ARNs are disabled.";
@@ -2039,7 +2039,7 @@ EOXML;
         $region,
         $useDualstack,
         $useS3Accelerate
-    ) {
+    ): void {
         $key = 'key';
         $client = new S3Client([
             'region' => $region,
@@ -2070,7 +2070,7 @@ EOXML;
         $additionalFlags,
         $useArnRegion,
         $endpointUrl,
-        $expectedEndpoint)
+        $expectedEndpoint): void
     {
         //additional flags is not used yet, will be in the future if dualstack support is added
         $clientConfig = [
@@ -2135,7 +2135,7 @@ EOXML;
         $additionalFlags,
         $useArnRegion,
         $endpointUrl,
-        $expectedException)
+        $expectedException): void
     {
         $clientConfig = [
             'region' => $clientRegion,
@@ -2254,7 +2254,7 @@ EOXML;
         $route,
         $endpointUrl,
         $expectedEndpoint
-    )
+    ): void
     {
         $clientConfig = [
             'region' => $clientRegion,
@@ -2290,7 +2290,7 @@ EOXML;
         ];
     }
 
-    public function testLeadingForwardSlashIsEncoded()
+    public function testLeadingForwardSlashIsEncoded(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -2304,7 +2304,7 @@ EOXML;
         $s3->execute($command);
     }
 
-    public function testHandlesTrailingForwardSlashInCustomEndpoint()
+    public function testHandlesTrailingForwardSlashInCustomEndpoint(): void
     {
         $s3 = $this->getTestClient('s3', ['endpoint' => 'https://test.com/']);
         $this->addMockResults($s3, [[]]);
@@ -2318,7 +2318,7 @@ EOXML;
         $s3->execute($command);
     }
 
-    public function testAddsForwardSlashIfEmptyPathAndQuery()
+    public function testAddsForwardSlashIfEmptyPathAndQuery(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -2352,7 +2352,7 @@ EOXML;
     }
 
     #[DataProvider('addMD5Provider')]
-    public function testAddContentMd5EmitsDeprecationNotice($options, $operation)
+    public function testAddContentMd5EmitsDeprecationNotice($options, $operation): void
     {
         set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
@@ -2371,7 +2371,7 @@ EOXML;
     }
 
     #[DataProvider('dotSegmentProvider')]
-    public function testHandlesDotSegmentsInKey($key, $expectedUri)
+    public function testHandlesDotSegmentsInKey($key, $expectedUri): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -2396,7 +2396,7 @@ EOXML;
     }
 
     #[DataProvider('dotSegmentPathStyleProvider')]
-    public function testHandlesDotSegmentsInKeyWithPathStyle($key, $expectedUri)
+    public function testHandlesDotSegmentsInKeyWithPathStyle($key, $expectedUri): void
     {
         $s3 = $this->getTestClient('s3', ['use_path_style_endpoint' => true]);
         $this->addMockResults($s3, [[]]);
@@ -2423,7 +2423,7 @@ EOXML;
     #[DataProvider('builtinRegionProvider')]
     public function testCorrectlyResolvesGlobalEndpointWithoutRegionInConstructor(
         $region, $expected
-    ){
+    ): void{
         putenv('AWS_REGION=' . $region);
 
         $s3Client = new S3Client([]);
@@ -2442,7 +2442,7 @@ EOXML;
         putenv('AWS_REGION=');
     }
 
-    public function testExpiresStringInResult()
+    public function testExpiresStringInResult(): void
     {
         $client = new S3Client([
             'region' => 'us-east-1',
@@ -2458,7 +2458,7 @@ EOXML;
         $this->assertEquals('1989-08-05', $result['ExpiresString']);
     }
 
-    public function testEmitsWarningWhenExpiresUnparseable()
+    public function testEmitsWarningWhenExpiresUnparseable(): void
     {
         set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
@@ -2487,7 +2487,7 @@ EOXML;
         }
     }
 
-    public function testExpiresRemainsTimestamp() {
+    public function testExpiresRemainsTimestamp(): void {
         //S3 will be changing `Expires` type from `timestamp` to `string`
         // soon.  This test ensures backward compatibility
         $apiProvider = static function (): array {
@@ -2514,7 +2514,7 @@ EOXML;
         $this->assertEquals('timestamp', $expiresType);
     }
 
-    public function testBucketNotModifiedWithLegacyEndpointProvider()
+    public function testBucketNotModifiedWithLegacyEndpointProvider(): void
     {
         $client = new S3Client([
             'region' => 'us-west-2',
@@ -2540,11 +2540,9 @@ EOXML;
     /**
      * This test makes sure that not parsable xml errors are retried.
      * This handling is specified in the s3 parser implementation.
-     *
-     * @return void
      */
     #[DataProvider('clientRetrySettingsProvider')]
-    public function testS3RetriesOnNotParsableBody(array $retrySettings)
+    public function testS3RetriesOnNotParsableBody(array $retrySettings): void
     {
         $retries = $retrySettings['max_attempts'];
         $client = new S3Client([
@@ -2588,7 +2586,7 @@ EOXML;
         ];
     }
 
-    public function testAddCrc32ForDirectoryBucketsAsAppropriate()
+    public function testAddCrc32ForDirectoryBucketsAsAppropriate(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -2606,7 +2604,7 @@ EOXML;
     }
 
     #[DataProvider('getContentSha256UseCases')]
-    public function testAddsContentSHA256AsAppropriate($operation, $args, $hashAdded, $hashValue)
+    public function testAddsContentSHA256AsAppropriate($operation, $args, $hashAdded, $hashValue): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -2650,7 +2648,7 @@ EOXML;
     }
 
     #[DataProvider('getFlexibleChecksumUseCases')]
-    public function testAddsFlexibleChecksumAsAppropriate($operation, $clientArgs, $operationArgs, $headerAdded, $headerValue)
+    public function testAddsFlexibleChecksumAsAppropriate($operation, $clientArgs, $operationArgs, $headerAdded, $headerValue): void
     {
         if (isset($operationArgs['ChecksumAlgorithm'])
             && $operationArgs['ChecksumAlgorithm'] === 'crc32c'
@@ -2901,7 +2899,7 @@ EOXML;
         ];
     }
 
-    public function testCreatesPresignedRequestsWithoutChecksumByDefault()
+    public function testCreatesPresignedRequestsWithoutChecksumByDefault(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -2914,7 +2912,7 @@ EOXML;
         $this->assertStringNotContainsString('x-amz-sdk-checksum-', $url);
     }
 
-    public function testCreatesPresignedGetRequestsWithoutChecksumModeByDefault()
+    public function testCreatesPresignedGetRequestsWithoutChecksumModeByDefault(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -2934,7 +2932,7 @@ EOXML;
         );
     }
 
-    public function testCreatesPresignedRequestsWithRequestedChecksumAlgorithm()
+    public function testCreatesPresignedRequestsWithRequestedChecksumAlgorithm(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -2950,7 +2948,7 @@ EOXML;
         $this->assertStringContainsString('x-amz-sdk-checksum-algorithm=crc32', $url);
     }
 
-    public function testCreatesPresignedRequestsWithContentSha256Value()
+    public function testCreatesPresignedRequestsWithContentSha256Value(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -2967,7 +2965,7 @@ EOXML;
         $this->assertStringNotContainsString('x-amz-checksum', $url);
     }
 
-    public function testCreatesPresignedPutRequestsWithChecksumValue()
+    public function testCreatesPresignedPutRequestsWithChecksumValue(): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', [
@@ -3125,7 +3123,7 @@ EOXML;
         ];
     }
 
-    public function testEmptyPayloadIsAlwaysDeserializedAsStream()
+    public function testEmptyPayloadIsAlwaysDeserializedAsStream(): void
     {
         $client = $this->getTestClient('S3', [
             'http_handler' => function ($request, array $options): PromiseInterface {

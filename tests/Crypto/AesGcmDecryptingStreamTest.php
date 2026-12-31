@@ -17,7 +17,7 @@ class AesGcmDecryptingStreamTest extends TestCase
     public function testStreamOutputSameAsOpenSSL(
         StreamInterface $plainText,
         $keySize
-    ) {
+    ): void {
         $plainText->rewind();
         $plainText = (string) $plainText;
         $key = 'foo';
@@ -56,7 +56,7 @@ class AesGcmDecryptingStreamTest extends TestCase
     public function testThrowsForInvalidTag(
         StreamInterface $plainText,
         $keySize
-    ) {
+    ): void {
         $this->expectExceptionMessage("The requested object could not be decrypted due to an invalid authentication tag");
         $this->expectException(\Aws\Exception\CryptoException::class);
         $plainText->rewind();
@@ -88,7 +88,7 @@ class AesGcmDecryptingStreamTest extends TestCase
         $decryptingStream->getContents();
     }
 
-    public function testThrowsForUnsupportedTagLength()
+    public function testThrowsForUnsupportedTagLength(): void
     {
         $this->expectExceptionMessage('Unsupported GCM tag length');
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -105,7 +105,7 @@ class AesGcmDecryptingStreamTest extends TestCase
         $decryptingStream->getContents();
     }
 
-    public function testIsNotWritable()
+    public function testIsNotWritable(): void
     {
         $decryptingStream = new AesGcmDecryptingStream(
             Psr7\Utils::streamFor(''),

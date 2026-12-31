@@ -11,7 +11,7 @@ class SessionConnectionConfigTraitTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testStandardConfig()
+    public function testStandardConfig(): void
     {
         $scc = $this->getMockForTrait(SessionConnectionConfigTrait::class);
         $scc->setSessionLifetime((int) ini_get('session.gc_maxlifetime'));
@@ -29,7 +29,7 @@ class SessionConnectionConfigTraitTest extends TestCase
         $this->assertSame(50000, $scc->getMaxLockRetryMicrotime());
     }
 
-    public function testCustomConfig()
+    public function testCustomConfig(): void
     {
         $config = [
             'table_name'                    => 'sessions_custom',

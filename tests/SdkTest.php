@@ -12,13 +12,13 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Sdk::class)]
 class SdkTest extends TestCase
 {
-    public function testEnsuresMissingMethodThrowsException()
+    public function testEnsuresMissingMethodThrowsException(): void
     {
         $this->expectException(\BadMethodCallException::class);
         (new Sdk)->foo();
     }
 
-    public function testHasMagicMethods()
+    public function testHasMagicMethods(): void
     {
         $sdk = $this->getMockBuilder(Sdk::class)
             ->onlyMethods(['createClient'])
@@ -29,7 +29,7 @@ class SdkTest extends TestCase
         $sdk->createFoo(['bar' => 'baz']);
     }
 
-    public function testCreatesClients()
+    public function testCreatesClients(): void
     {
         $this->assertInstanceOf(
             AwsClientInterface::class,
@@ -40,7 +40,7 @@ class SdkTest extends TestCase
         );
     }
 
-    public function testCreatesMultiRegionClients()
+    public function testCreatesMultiRegionClients(): void
     {
         $multiregionS3 = (new Sdk)->createMultiRegionS3([
             'version' => 'latest',
@@ -51,7 +51,7 @@ class SdkTest extends TestCase
         $this->assertInstanceOf(S3MultiRegionClient::class, $multiregionS3);
     }
 
-    public function testCreatesClientsWithAlias()
+    public function testCreatesClientsWithAlias(): void
     {
         $this->assertInstanceOf(
             AwsClientInterface::class,
@@ -62,7 +62,7 @@ class SdkTest extends TestCase
         );
     }
 
-    public function testClonesWithExtraArgs()
+    public function testClonesWithExtraArgs(): void
     {
         $sdk = new Sdk([
             'version'  => 'latest',
@@ -90,7 +90,7 @@ class SdkTest extends TestCase
         );
     }
 
-    public function testAppliesTransportSharingToSharedHttpHandler()
+    public function testAppliesTransportSharingToSharedHttpHandler(): void
     {
         $sdk = new Sdk([
             'region' => 'us-east-1',
@@ -104,7 +104,7 @@ class SdkTest extends TestCase
         );
     }
 
-    public function testSdkConsumesTransportSharingWhenCreatingSharedHandler()
+    public function testSdkConsumesTransportSharingWhenCreatingSharedHandler(): void
     {
         if (!class_exists(TransportSharing::class)) {
             $this->markTestSkipped('Transport sharing requires Guzzle 7.11+.');

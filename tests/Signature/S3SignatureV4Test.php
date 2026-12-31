@@ -30,7 +30,7 @@ class S3SignatureV4Test extends TestCase
         return [$request, $credentials, $signature];
     }
 
-    public function testAlwaysAddsContentSha256()
+    public function testAlwaysAddsContentSha256(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $result = $signature->signRequest($request, $credentials);
@@ -40,7 +40,7 @@ class S3SignatureV4Test extends TestCase
         );
     }
 
-    public function testAddsContentSha256WhenBodyIsPresent()
+    public function testAddsContentSha256WhenBodyIsPresent(): void
     {
         $request = new Request('PUT', 'http://foo.com', [], 'foo');
         $credentials = new Credentials('foo', 'bar');
@@ -52,7 +52,7 @@ class S3SignatureV4Test extends TestCase
         );
     }
 
-    public function testDoesNotRemoveDotSegments()
+    public function testDoesNotRemoveDotSegments(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $uri = $request->getUri()->withPath('/.././foo');
@@ -67,7 +67,7 @@ class S3SignatureV4Test extends TestCase
         );
     }
 
-    public function testDoesNotRemoveMultiplePrecedingSlashes()
+    public function testDoesNotRemoveMultiplePrecedingSlashes(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $uri = $request->getUri()->withPath('//foo');
@@ -82,7 +82,7 @@ class S3SignatureV4Test extends TestCase
         );
     }
 
-    public function testCreatesPresignedDatesFromDateTime()
+    public function testCreatesPresignedDatesFromDateTime(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
@@ -93,7 +93,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testCreatesPresignedDatesFromUnixTimestamp()
+    public function testCreatesPresignedDatesFromUnixTimestamp(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
@@ -104,7 +104,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testCreatesPresignedDateFromStrtotime()
+    public function testCreatesPresignedDateFromStrtotime(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
@@ -115,7 +115,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testCreatesPresignedDateFromStrtotimeRelativeTimeBase()
+    public function testCreatesPresignedDateFromStrtotimeRelativeTimeBase(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $url = (string) $signature->presign(
@@ -127,7 +127,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testAddsSecurityTokenIfPresent()
+    public function testAddsSecurityTokenIfPresent(): void
     {
         [$request, $credentials, $signature] = $this->getFixtures();
         $credentials = new Credentials(
@@ -144,7 +144,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testUsesStartDateIfSpecified()
+    public function testUsesStartDateIfSpecified(): void
     {
         $options = ['start_time' => strtotime('December 5, 2013 00:00:00 UTC')];
         unset($_SERVER['aws_time']);
@@ -156,7 +156,7 @@ class S3SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testEnsuresSigV4DurationIsLessThanOneWeek()
+    public function testEnsuresSigV4DurationIsLessThanOneWeek(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         [$request, $credentials, $signature] = $this->getFixtures();

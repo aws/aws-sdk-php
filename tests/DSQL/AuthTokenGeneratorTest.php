@@ -15,7 +15,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 class AuthTokenGeneratorTest extends TestCase
 {
     #[DataProvider('generateAuthTokenProvider')]
-    public function testGeneratesAuthToken($credentials, $action)
+    public function testGeneratesAuthToken($credentials, $action): void
     {
         $tokenGenerator = new AuthTokenGenerator($credentials);
         $token = $tokenGenerator->$action('peccy.dsql.us-east-1.on.aws', 'us-east-1', 450);
@@ -52,7 +52,7 @@ class AuthTokenGeneratorTest extends TestCase
     }
 
     #[DataProvider('missingInputProvider')]
-    public function testThrowsOnMissingInput($action, $endpoint, $region)
+    public function testThrowsOnMissingInput($action, $endpoint, $region): void
     {
         $this->expectException(TypeError::class);
         $creds = new Credentials('foo', 'bar', 'baz');
@@ -74,7 +74,7 @@ class AuthTokenGeneratorTest extends TestCase
     }
 
     #[DataProvider('emptyInputProvider')]
-    public function testThrowsOnEmptyInput($action, $endpoint, $region)
+    public function testThrowsOnEmptyInput($action, $endpoint, $region): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('must be a non-empty string.');
@@ -107,7 +107,7 @@ class AuthTokenGeneratorTest extends TestCase
     }
 
     #[DataProvider('lifetimeFailureProvider')]
-    public function testThrowsExceptionWithInvalidLifetime($expiration, $action)
+    public function testThrowsExceptionWithInvalidLifetime($expiration, $action): void
     {
         $this->expectExceptionMessage("Lifetime must be a positive number, was");
         $this->expectException(\InvalidArgumentException::class);
@@ -120,7 +120,7 @@ class AuthTokenGeneratorTest extends TestCase
         );
     }
 
-    public function testTokenGenerationDefaultExpiration()
+    public function testTokenGenerationDefaultExpiration(): void
     {
         $accessKeyId = 'AKID';
         $secretKeyId = 'SECRET';

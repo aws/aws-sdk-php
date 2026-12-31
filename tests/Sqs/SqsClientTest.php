@@ -14,7 +14,7 @@ class SqsClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testGetQueueArn()
+    public function testGetQueueArn(): void
     {
         $url = 'https://sqs.us-east-1.amazonaws.com/057737625318/php-integ-sqs-queue-1359765974';
         $arn = 'arn:aws:sqs:us-east-1:057737625318:php-integ-sqs-queue-1359765974';
@@ -25,7 +25,7 @@ class SqsClientTest extends TestCase
         $this->assertSame($arn, $sqs->getQueueArn($url));
     }
 
-    public function testFifoQueueArn()
+    public function testFifoQueueArn(): void
     {
         $url = 'https://sqs.us-east-1.amazonaws.com/057737625318/php-integ-sqs-queue-1359765974.fifo';
         $arn = 'arn:aws:sqs:us-east-1:057737625318:php-integ-sqs-queue-1359765974.fifo';
@@ -36,7 +36,7 @@ class SqsClientTest extends TestCase
         $this->assertSame($arn, $sqs->getQueueArn($url));
     }
 
-    public function testValidatesMd5OfBody()
+    public function testValidatesMd5OfBody(): void
     {
         $this->expectExceptionMessage("MD5 mismatch. Expected foo, found ddc35f88fa71b6ef142ae61f35364653");
         $this->expectException(\Aws\Sqs\Exception\SqsException::class);
@@ -50,7 +50,7 @@ class SqsClientTest extends TestCase
         $client->receiveMessage(['QueueUrl' => 'http://foo.com']);
     }
 
-    public function testValidatesMd5OfMessageAttributes()
+    public function testValidatesMd5OfMessageAttributes(): void
     {
         $this->expectExceptionMessage("Attribute MD5 mismatch. Expected foo, found ee5a4b60facbcc4723c1b5b8baca2593");
         $this->expectException(\Aws\Sqs\Exception\SqsException::class);
@@ -106,7 +106,7 @@ class SqsClientTest extends TestCase
         ]);
     }
 
-    public function testValidatesMd5OfMessageAttributesExists()
+    public function testValidatesMd5OfMessageAttributesExists(): void
     {
         $this->expectExceptionMessage("No Attribute MD5 found. Expected 0408bb33aa149494a6a4683d58a7133f");
         $this->expectException(\Aws\Sqs\Exception\SqsException::class);
@@ -133,7 +133,7 @@ class SqsClientTest extends TestCase
         ]);
     }
 
-    public function testValidatesMessageAttributesExistWithMd5()
+    public function testValidatesMessageAttributesExistWithMd5(): void
     {
         $this->expectExceptionMessage("Attribute MD5 mismatch. Expected foo, found No Attributes");
         $this->expectException(\Aws\Sqs\Exception\SqsException::class);
@@ -156,7 +156,7 @@ class SqsClientTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testSkipsCommandsThatAreNotReceiveMessage()
+    public function testSkipsCommandsThatAreNotReceiveMessage(): void
     {
         $client = new SqsClient([
             'region'  => 'us-west-2',
@@ -166,7 +166,7 @@ class SqsClientTest extends TestCase
         $client->listQueues();
     }
 
-    public function testDoesNotValidateEmptyMessageAttributes()
+    public function testDoesNotValidateEmptyMessageAttributes(): void
     {
         $client = new SqsClient([
             'region'  => 'us-west-2',

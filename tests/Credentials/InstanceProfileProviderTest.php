@@ -321,7 +321,7 @@ class InstanceProfileProviderTest extends TestCase
         array $clientDefinition,
         CredentialsInterface $expected,
         ?int $expectedAttempts
-    ) {
+    ): void {
         $clientParameters = [
             $clientDefinition['responses'],
             'MockProfile',
@@ -558,7 +558,7 @@ class InstanceProfileProviderTest extends TestCase
     public function testHandlesFailureScenarios(
         array $clientDefinition,
         \Exception $expected
-    )
+    ): void
     {
         $clientParameters = [
             $clientDefinition['responses'],
@@ -828,7 +828,7 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    public function testSwitchesBackToSecureModeOn401()
+    public function testSwitchesBackToSecureModeOn401(): void
     {
         $this->expectExceptionMessage("Error retrieving credentials from the instance profile metadata service. (999 Expected Exception)");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -915,7 +915,7 @@ class InstanceProfileProviderTest extends TestCase
         return $provider();
     }
 
-    public function testSeedsInitialCredentials()
+    public function testSeedsInitialCredentials(): void
     {
         $t = time() + 1000;
         $c = $this->getTestCreds(
@@ -928,7 +928,7 @@ class InstanceProfileProviderTest extends TestCase
         $this->assertSame($t, $c->getExpiration());
     }
 
-    public function testThrowsExceptionOnInvalidMetadata()
+    public function testThrowsExceptionOnInvalidMetadata(): void
     {
         $this->expectExceptionMessage("Unexpected instance profile response");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -939,12 +939,12 @@ class InstanceProfileProviderTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testDoesNotRequireConfig()
+    public function testDoesNotRequireConfig(): void
     {
         new InstanceProfileProvider();
     }
 
-    public function testChainsCauseWhenRequestIsCancelled()
+    public function testChainsCauseWhenRequestIsCancelled(): void
     {
         $provider = new InstanceProfileProvider([
             'client' => new GuzzleHandler(new Client([
@@ -968,7 +968,7 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    public function testChainsCauseAfterRetriesAreExhausted()
+    public function testChainsCauseAfterRetriesAreExhausted(): void
     {
         $provider = new InstanceProfileProvider([
             'client' => function (RequestInterface $request): PromiseInterface {
@@ -987,7 +987,7 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    public function testNormalizesConfiguredTimeout()
+    public function testNormalizesConfiguredTimeout(): void
     {
         $originalTimeout = getenv(InstanceProfileProvider::ENV_TIMEOUT);
         putenv(InstanceProfileProvider::ENV_TIMEOUT);
@@ -1025,7 +1025,7 @@ class InstanceProfileProviderTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testEnvDisableFlag()
+    public function testEnvDisableFlag(): void
     {
         $flag = getenv(InstanceProfileProvider::ENV_DISABLE);
 
@@ -1046,7 +1046,7 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    public function testRetriesEnvVarIsUsed()
+    public function testRetriesEnvVarIsUsed(): void
     {
         putenv(InstanceProfileProvider::ENV_RETRIES . '=1');
         $retries = (int) getenv(InstanceProfileProvider::ENV_RETRIES);
@@ -1083,7 +1083,7 @@ class InstanceProfileProviderTest extends TestCase
      * no expiration extension and no warning.
      */
     #[DataProvider('returnsExpiredCredsProvider')]
-    public function testRefreshLifecycleReturnsExpiredCredentialsAsIs($client)
+    public function testRefreshLifecycleReturnsExpiredCredentialsAsIs($client): void
     {
         $provider = (new InstanceProfileProvider([
             'client' => $client
@@ -1104,7 +1104,7 @@ class InstanceProfileProviderTest extends TestCase
      * extends expired IMDS credentials and warns, as before.
      */
     #[DataProvider('returnsExpiredCredsProvider')]
-    public function testDirectCallExtendsExpiredCredentials($client)
+    public function testDirectCallExtendsExpiredCredentials($client): void
     {
         $warnings = [];
         set_error_handler(function ($errno, $errstr) use (&$warnings): bool {
@@ -1177,7 +1177,7 @@ class InstanceProfileProviderTest extends TestCase
      * so the failure surfaces without the retry backoff sleeps.
      */
     #[DataProvider('imdsUnavailableProvider')]
-    public function testRefreshLifecycleThrowsWhenImdsUnavailable($client)
+    public function testRefreshLifecycleThrowsWhenImdsUnavailable($client): void
     {
         $this->expectException(\Aws\Exception\CredentialsException::class);
 
@@ -1207,7 +1207,7 @@ class InstanceProfileProviderTest extends TestCase
      * expiration and a warning, as before.
      */
     #[DataProvider('imdsUnavailableProvider')]
-    public function testDirectCallReusesPreviousCredentialsWhenImdsUnavailable($client)
+    public function testDirectCallReusesPreviousCredentialsWhenImdsUnavailable($client): void
     {
         $previous = new Credentials('foo', 'baz', null, time() - 1000);
         $warnings = [];
@@ -1315,7 +1315,7 @@ class InstanceProfileProviderTest extends TestCase
         ];
     }
 
-    public function testFailuresAreRecoverable()
+    public function testFailuresAreRecoverable(): void
     {
         $responseClass = self::getResponseClass();
         $getRequest = new (self::getRequestClass())(
@@ -1346,7 +1346,7 @@ class InstanceProfileProviderTest extends TestCase
         }
     }
 
-    public function testResetsAttempts()
+    public function testResetsAttempts(): void
     {
         $now = time() + 10000;
         $creds = ['foo', 'baz', null, "@{$now}"];
@@ -1368,10 +1368,8 @@ class InstanceProfileProviderTest extends TestCase
 
     /**
      * This test checks for disabling IMDSv1 fallback by explicit client config passing.
-     *
-     * @return void
      */
-    public function testIMDSv1DisabledByExplicitConfig() {
+    public function testIMDSv1DisabledByExplicitConfig(): void {
         $config = [InstanceProfileProvider::CFG_EC2_METADATA_V1_DISABLED => true];
         $wereCredentialsFetched = $this->fetchMockedCredentialsAndAlwaysExpectAToken($config);
 
@@ -1380,10 +1378,8 @@ class InstanceProfileProviderTest extends TestCase
 
     /**
      * This test checks for disabling IMDSv1 fallback by setting AWS_EC2_METADATA_V1_DISABLED to true.
-     *
-     * @return void
      */
-    public function testIMDSv1DisabledByEnvironment() {
+    public function testIMDSv1DisabledByEnvironment(): void {
         $ec2MetadataV1Disabled = ConfigurationResolver::env(InstanceProfileProvider::CFG_EC2_METADATA_V1_DISABLED, 'string');
         putenv('AWS_' . strtoupper(InstanceProfileProvider::CFG_EC2_METADATA_V1_DISABLED) . '=' . 'true');
         try {
@@ -1397,10 +1393,8 @@ class InstanceProfileProviderTest extends TestCase
     /**
      * This test checks for disabling IMDSv1 fallback by looking into the config file
      * for the property aws_ec2_metadata_v1_disabled expected set to true.
-     *
-     * @return void
      */
-    public function testIMDSv1DisabledByConfigFile() {
+    public function testIMDSv1DisabledByConfigFile(): void {
         $currentConfigFile = getenv(ConfigurationResolver::ENV_CONFIG_FILE);
         $mockConfigFile = "./mock-config";
         try {
@@ -1419,10 +1413,8 @@ class InstanceProfileProviderTest extends TestCase
      * This test checks for having IMDSv1 fallback enabled by default.
      * In this case credentials will not be fetched since it is expected to
      * always use the secure mode, which means the assertion will be done against false.
-     *
-     * @return void
      */
-    public function testIMDSv1EnabledByDefault() {
+    public function testIMDSv1EnabledByDefault(): void {
         $wereCredentialsFetched = $this->fetchMockedCredentialsAndAlwaysExpectAToken();
         $this->assertFalse($wereCredentialsFetched);
     }
@@ -1722,7 +1714,7 @@ class InstanceProfileProviderTest extends TestCase
     }
 
 
-    public function testEndpointNotValid()
+    public function testEndpointNotValid(): void
     {
         $invalidEndpoint = 'htt://10.0.0.1';
         $this->expectExceptionMessage(
@@ -1739,7 +1731,7 @@ class InstanceProfileProviderTest extends TestCase
         $instanceProfileProvider()->wait();
     }
 
-    public function testResolveCredentialsWithAccountId()
+    public function testResolveCredentialsWithAccountId(): void
     {
         $testAccountId = 'foo';
         $expiration = time() + 1000;

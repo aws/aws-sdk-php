@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(CloudSearchDomainClient::class)]
 class CloudSearchDomainTest extends TestCase
 {
-    public function testRequiresEndpoint()
+    public function testRequiresEndpoint(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new CloudSearchDomainClient([
@@ -18,7 +18,7 @@ class CloudSearchDomainTest extends TestCase
         ]);
     }
 
-    public function testGetsRegionFromEndpoint()
+    public function testGetsRegionFromEndpoint(): void
     {
         $client = new CloudSearchDomainClient([
             'service'   => 'cloudsearchdomain',
@@ -29,7 +29,7 @@ class CloudSearchDomainTest extends TestCase
         $this->assertSame('us-west-2', $client->getRegion());
     }
 
-    public function testConvertGetToPost()
+    public function testConvertGetToPost(): void
     {
         $request = new Request(
             'GET',

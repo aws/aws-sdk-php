@@ -14,7 +14,7 @@ require_once __DIR__ . '/../Signature/sig_hack.php';
 #[CoversClass(AuthTokenGenerator::class)]
 class AuthTokenGeneratorTest extends TestCase
 {
-    public function testCanCreateAuthTokenWthCredentialInstance()
+    public function testCanCreateAuthTokenWthCredentialInstance(): void
     {
         $creds = new Credentials('foo', 'bar', 'baz');
         $connect = new AuthTokenGenerator($creds);
@@ -33,7 +33,7 @@ class AuthTokenGeneratorTest extends TestCase
         $this->assertStringContainsString('Action=connect', $token);
     }
 
-    public function testTokenIsValidFor15MinutesDuringDstChange()
+    public function testTokenIsValidFor15MinutesDuringDstChange(): void
     {
         // 2026-10-25 01:45 CEST: "+15 minutes" falls into the repeated hour.
         $defaultTimezone = date_default_timezone_get();
@@ -56,7 +56,7 @@ class AuthTokenGeneratorTest extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=900', $token);
     }
 
-    public function testCanCreateAuthTokenWthCredentialProvider()
+    public function testCanCreateAuthTokenWthCredentialProvider(): void
     {
         $accessKeyId = 'AKID';
         $secretKeyId = 'SECRET';
@@ -93,7 +93,7 @@ class AuthTokenGeneratorTest extends TestCase
     }
 
     #[DataProvider('lifetimeProvider')]
-    public function testCanCreateAuthTokenWthNonDefaultLifetime($lifetime)
+    public function testCanCreateAuthTokenWthNonDefaultLifetime($lifetime): void
     {
         $creds = new Credentials('foo', 'bar', 'baz');
         $connect = new AuthTokenGenerator($creds);
@@ -127,7 +127,7 @@ class AuthTokenGeneratorTest extends TestCase
     }
 
     #[DataProvider('lifetimeFailureProvider')]
-    public function testThrowsExceptionWithInvalidLifetime($lifetime)
+    public function testThrowsExceptionWithInvalidLifetime($lifetime): void
     {
         $this->expectExceptionMessage("Lifetime must be a positive number less than or equal to 15, was");
         $this->expectException(\InvalidArgumentException::class);

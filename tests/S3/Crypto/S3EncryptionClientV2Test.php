@@ -68,7 +68,7 @@ class S3EncryptionClientV2Test extends TestCase
     public function testPutObjectTakesValidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -104,7 +104,7 @@ class S3EncryptionClientV2Test extends TestCase
     public function testPutObjectRejectsInvalidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -129,7 +129,7 @@ class S3EncryptionClientV2Test extends TestCase
         $strategy,
         $exception,
         $s3MockCount
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -168,7 +168,7 @@ class S3EncryptionClientV2Test extends TestCase
     }
 
     #[DataProvider('getInvalidMetadataStrategies')]
-    public function testPutObjectRejectsInvalidMetadataStrategy($strategy, $exception)
+    public function testPutObjectRejectsInvalidMetadataStrategy($strategy, $exception): void
     {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
@@ -194,7 +194,7 @@ class S3EncryptionClientV2Test extends TestCase
         ]);
     }
 
-    public function testPutObjectWithClientInstructionFileSuffix()
+    public function testPutObjectWithClientInstructionFileSuffix(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -229,7 +229,7 @@ class S3EncryptionClientV2Test extends TestCase
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testPutObjectWithOperationInstructionFileSuffix()
+    public function testPutObjectWithOperationInstructionFileSuffix(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -266,7 +266,7 @@ class S3EncryptionClientV2Test extends TestCase
     public function testPutObjectValidatesCipher(
         $cipher,
         $exception = null
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         } else {
@@ -305,7 +305,7 @@ class S3EncryptionClientV2Test extends TestCase
     public function testPutObjectValidatesKeySize(
         $keySize,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         } else {
@@ -361,7 +361,7 @@ class S3EncryptionClientV2Test extends TestCase
 EOXML;
     }
 
-    public function testPutObjectWrapsBodyInAesGcmEncryptingStream()
+    public function testPutObjectWrapsBodyInAesGcmEncryptingStream(): void
     {
         $s3 = new S3Client([
             'region' => 'us-west-2',
@@ -408,7 +408,7 @@ EOXML;
      * this warning unless configured otherwise. PHPUnit throws it as an
      * exception here for testing.
      */
-    public function testTriggersWarningForGcmEncryptionWithAad()
+    public function testTriggersWarningForGcmEncryptionWithAad(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("'Aad' has been supplied for content encryption with AES/GCM/NoPadding");
@@ -456,7 +456,7 @@ EOXML;
         }
     }
 
-    public function testAddsEncryptionContextForKms()
+    public function testAddsEncryptionContextForKms(): void
     {
         $s3 = new S3Client([
             'region' => 'us-west-2',
@@ -507,7 +507,7 @@ EOXML;
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testGetObjectThrowsOnInvalidCipher()
+    public function testGetObjectThrowsOnInvalidCipher(): void
     {
         $this->expectExceptionMessage("Unrecognized or unsupported AESName for reverse lookup.");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -542,7 +542,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectThrowsOnInvalidKeywrap()
+    public function testGetObjectThrowsOnInvalidKeywrap(): void
     {
         $this->expectExceptionMessage("The requested object is encrypted with the keywrap schema 'my_first_keywrap'");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -576,7 +576,7 @@ EOXML;
         ]);
     }
 
-    public function testGetObjectThrowsOnLegacyKeywrap()
+    public function testGetObjectThrowsOnLegacyKeywrap(): void
     {
         $this->expectExceptionMessage("The requested object is encrypted with V1 encryption schemas that have been disabled by client configuration @SecurityProfile=V2");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -610,7 +610,7 @@ EOXML;
         ]);
     }
 
-    public function testGetObjectThrowsOnMismatchAlgorithm()
+    public function testGetObjectThrowsOnMismatchAlgorithm(): void
     {
         $this->expectExceptionMessage("There is a mismatch in specified content encryption algrithm between the materials description value and the metadata envelope value");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -644,7 +644,7 @@ EOXML;
         ]);
     }
 
-    public function testGetObjectWithLegacyCbcMetadata()
+    public function testGetObjectWithLegacyCbcMetadata(): void
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
@@ -693,7 +693,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithLegacyGcmMetadata()
+    public function testGetObjectWithLegacyGcmMetadata(): void
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
@@ -738,7 +738,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithV2GcmMetadata()
+    public function testGetObjectWithV2GcmMetadata(): void
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
@@ -782,7 +782,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithClientInstructionFileSuffix()
+    public function testGetObjectWithClientInstructionFileSuffix(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProviderV2($kms, 'foo');
@@ -831,7 +831,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithOperationInstructionFileSuffix()
+    public function testGetObjectWithOperationInstructionFileSuffix(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProviderV2($kms, 'foo');
@@ -879,7 +879,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectSavesFile()
+    public function testGetObjectSavesFile(): void
     {
         $file = sys_get_temp_dir() . '/CSE_Save_Test.txt';
         $kms = $this->getKmsClient();
@@ -914,7 +914,7 @@ EOXML;
         $this->assertStringEqualsFile($file, (string)$result['Body']);
     }
 
-    public function testEmitsWarningForLegacySecurityProfile()
+    public function testEmitsWarningForLegacySecurityProfile(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("This S3 Encryption Client operation is configured to read encrypted data with legacy encryption modes");
@@ -967,7 +967,7 @@ EOXML;
         }
     }
 
-    public function testThrowsForV2ProfileAndLegacyObject()
+    public function testThrowsForV2ProfileAndLegacyObject(): void
     {
         $this->expectExceptionMessage("The requested object is encrypted with V1 encryption schemas that have been disabled by client configuration @SecurityProfile=V2");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -1014,7 +1014,7 @@ EOXML;
         ]);
     }
 
-    public function testThrowsForNoSecurityProfile()
+    public function testThrowsForNoSecurityProfile(): void
     {
         $this->expectExceptionMessage("@SecurityProfile is required and must be set to 'V2' or 'V2_AND_LEGACY'");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -1034,7 +1034,7 @@ EOXML;
         ]);
     }
 
-    public function testThrowsForIncorrectSecurityProfile()
+    public function testThrowsForIncorrectSecurityProfile(): void
     {
         $this->expectExceptionMessage("@SecurityProfile is required and must be set to 'V2' or 'V2_AND_LEGACY'");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -1055,7 +1055,7 @@ EOXML;
         ]);
     }
 
-    public function testAppendsMetricsCaptureMiddleware()
+    public function testAppendsMetricsCaptureMiddleware(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProviderV2($kms, 'foo');

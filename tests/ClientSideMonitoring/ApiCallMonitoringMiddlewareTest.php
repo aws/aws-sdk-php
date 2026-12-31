@@ -191,7 +191,7 @@ class ApiCallMonitoringMiddlewareTest extends TestCase
         ];
     }
 
-    public function testDisablesMiddlewareForUnwrapErrors()
+    public function testDisablesMiddlewareForUnwrapErrors(): void
     {
         $middleware = new ApiCallMonitoringMiddleware(
             function(): void {},

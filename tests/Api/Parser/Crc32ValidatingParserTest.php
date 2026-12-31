@@ -23,7 +23,7 @@ class Crc32ValidatingParserTest extends TestCase
         return new Crc32ValidatingParser($parser);
     }
 
-    public function testSkipsIfNoCrcHeader()
+    public function testSkipsIfNoCrcHeader(): void
     {
         $wrapped = $this->getWrapped();
         $command = new Command('GetItem');
@@ -31,7 +31,7 @@ class Crc32ValidatingParserTest extends TestCase
         $this->assertInstanceOf(ResultInterface::class, $wrapped($command, $response));
     }
 
-    public function testThrowsWhenMismatch()
+    public function testThrowsWhenMismatch(): void
     {
         $wrapped = $this->getWrapped();
         $command = new Command('GetItem');
@@ -45,7 +45,7 @@ class Crc32ValidatingParserTest extends TestCase
         }
     }
 
-    public function testNothingWhenValidChecksum()
+    public function testNothingWhenValidChecksum(): void
     {
         $wrapped = $this->getWrapped();
         $command = new Command('GetItem');

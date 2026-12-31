@@ -25,7 +25,7 @@ class ObjectCopierTest extends TestCase
     public function testDoesCorrectOperation(
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, $mockedResults);
@@ -44,7 +44,7 @@ class ObjectCopierTest extends TestCase
     public function testDoesCorrectOperationWithPathStyle(
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'use_path_style_endpoint' => true
@@ -65,7 +65,7 @@ class ObjectCopierTest extends TestCase
     public function testDoesCorrectOperationWithAccessPointArn(
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'region' => 'us-west-2'
@@ -139,7 +139,7 @@ class ObjectCopierTest extends TestCase
     public function testDoesCorrectOperationAsynchronously(
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, $mockedResults);
@@ -160,7 +160,7 @@ class ObjectCopierTest extends TestCase
     public function testDoesCorrectOperationAsynchronouslyWithPathStyle(
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'use_path_style_endpoint' => true
@@ -245,7 +245,7 @@ class ObjectCopierTest extends TestCase
         ];
     }
 
-    public function testCanCopyVersions()
+    public function testCanCopyVersions(): void
     {
         $client = $this->getMockBuilder(S3Client::class)
             ->disableOriginalConstructor()
@@ -292,7 +292,7 @@ class ObjectCopierTest extends TestCase
         ))->copy();
     }
 
-    public function testS3ObjectCopierCopyObjectParams()
+    public function testS3ObjectCopierCopyObjectParams(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -325,7 +325,7 @@ class ObjectCopierTest extends TestCase
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testS3ObjectCopierMultipartParams()
+    public function testS3ObjectCopierMultipartParams(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -365,7 +365,7 @@ class ObjectCopierTest extends TestCase
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testS3ObjectCopierDoesTransformUnicodeKeyToEncodedURL()
+    public function testS3ObjectCopierDoesTransformUnicodeKeyToEncodedURL(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -400,7 +400,7 @@ class ObjectCopierTest extends TestCase
     }
 
     #[DataProvider('MultipartCopierProvider')]
-    public function testS3ObjectMultipartCopier(string $input, string $expectedOutput)
+    public function testS3ObjectMultipartCopier(string $input, string $expectedOutput): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');

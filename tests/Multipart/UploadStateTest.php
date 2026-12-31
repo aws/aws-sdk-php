@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(UploadState::class)]
 class UploadStateTest extends TestCase
 {
-    public function testCanManageStatusAndUploadId()
+    public function testCanManageStatusAndUploadId(): void
     {
         $state = new UploadState(['a' => true]);
         $this->assertArrayHasKey('a', $state->getId());
@@ -30,7 +30,7 @@ class UploadStateTest extends TestCase
         $this->assertTrue($state->isCompleted());
     }
 
-    public function testCanStorePartSize()
+    public function testCanStorePartSize(): void
     {
         $state = new UploadState([]);
         $this->assertNull($state->getPartSize());
@@ -38,7 +38,7 @@ class UploadStateTest extends TestCase
         $this->assertSame(50000000, $state->getPartSize());
     }
 
-    public function testCanTrackUploadedParts()
+    public function testCanTrackUploadedParts(): void
     {
         $state = new UploadState([]);
         $this->assertEmpty($state->getUploadedParts());
@@ -54,7 +54,7 @@ class UploadStateTest extends TestCase
         $this->assertSame([1, 2, 3], array_keys($state->getUploadedParts()));
     }
 
-    public function testSerializationWorks()
+    public function testSerializationWorks(): void
     {
         $state = new UploadState([]);
         $state->setPartSize(5);
@@ -71,7 +71,7 @@ class UploadStateTest extends TestCase
         $this->assertArrayHasKey('foo', $newState->getId());
     }
 
-    public function testEmptyUploadStateOutputWithConfigFalse()
+    public function testEmptyUploadStateOutputWithConfigFalse(): void
     {
         $state = new UploadState([], ['display_progress' => false]);
         $state->getDisplayProgress(13);
@@ -83,7 +83,7 @@ class UploadStateTest extends TestCase
         $totalSize,
         $totalUploaded,
         $progressBar
-    ) {
+    ): void {
         $state = new UploadState([], ['display_progress' => true]);
         $state->setProgressThresholds($totalSize);
         $state->getDisplayProgress($totalUploaded);
@@ -172,7 +172,7 @@ class UploadStateTest extends TestCase
     }
 
     #[DataProvider('getThresholdCases')]
-    public function testUploadThresholds($totalSize)
+    public function testUploadThresholds($totalSize): void
     {
         $state = new UploadState([]);
         $threshold = $state->setProgressThresholds($totalSize);
@@ -191,7 +191,7 @@ class UploadStateTest extends TestCase
     }
 
     #[DataProvider('getInvalidIntCases')]
-    public function testSetProgressThresholdsThrowsException($totalSize)
+    public function testSetProgressThresholdsThrowsException($totalSize): void
     {
         $state = new UploadState([]);
         $this->expectExceptionMessage('The total size of the upload must be a number.');
@@ -201,7 +201,7 @@ class UploadStateTest extends TestCase
     }
 
     #[DataProvider('getInvalidIntCases')]
-    public function testDisplayProgressThrowsException($totalUploaded)
+    public function testDisplayProgressThrowsException($totalUploaded): void
     {
         $state = new UploadState([]);
         $this->expectExceptionMessage('The size of the bytes being uploaded must be a number.');

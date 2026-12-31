@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class OutpostsAccessPointArnTest extends TestCase
 {
     #[DataProvider('parsedArnProvider')]
-    public function testParsesArnString(string $string, array $expected, string $expectedString)
+    public function testParsesArnString(string $string, array $expected, string $expectedString): void
     {
         $arn = new OutpostsAccessPointArn($string);
         $this->assertEquals($expected, $arn->toArray());
@@ -108,7 +108,7 @@ class OutpostsAccessPointArnTest extends TestCase
     }
 
     #[DataProvider('badArnProvider')]
-    public function testThrowsForBadArn(string $string, \Exception $expected)
+    public function testThrowsForBadArn(string $string, \Exception $expected): void
     {
         try {
             $arn = new OutpostsAccessPointArn($string);

@@ -103,7 +103,7 @@ class JsonParserTest extends TestCase
         $timestamp,
         $commandName,
         $expectedValue
-    )
+    ): void
     {
         $service = $this->generateTestService('json');
         $client = $this->generateTestClient(
@@ -123,7 +123,7 @@ class JsonParserTest extends TestCase
         $commandName,
         $expectedException,
         $expectedMessage
-    )
+    ): void
     {
         $service = $this->generateTestService('json');
         $client = $this->generateTestClient(

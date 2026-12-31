@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(History::class)]
 class HistoryTest extends TestCase
 {
-    public function testIsCountable()
+    public function testIsCountable(): void
     {
         $h = new History();
         $this->assertCount(0, $h);
@@ -22,7 +22,7 @@ class HistoryTest extends TestCase
         $this->assertCount(0, $h);
     }
 
-    public function testIsIterable()
+    public function testIsIterable(): void
     {
         $h = new History();
         $h->start(new Command('foo'), new Request('GET', 'http://foo.com'));
@@ -31,7 +31,7 @@ class HistoryTest extends TestCase
         $this->assertCount(2, $results);
     }
 
-    public function testIsArrayable()
+    public function testIsArrayable(): void
     {
         $h = new History();
         $h->start(new Command('foo'), new Request('GET', 'http://foo.com'));
@@ -40,7 +40,7 @@ class HistoryTest extends TestCase
         $this->assertCount(2, $results);
     }
 
-    public function testCanAddResult()
+    public function testCanAddResult(): void
     {
         $h = new History();
         $ticket = $h->start(new Command('foo'), new Request('GET', 'http://foo.com'));
@@ -51,7 +51,7 @@ class HistoryTest extends TestCase
         $this->assertSame($res, $h->getLastReturn());
     }
 
-    public function testCanAddException()
+    public function testCanAddException(): void
     {
         $h = new History();
         $cmd = new Command('foo');
@@ -63,14 +63,14 @@ class HistoryTest extends TestCase
         $this->assertSame($e, $h->getLastReturn());
     }
 
-    public function testThrowsWhenNoEntriesForLastResult()
+    public function testThrowsWhenNoEntriesForLastResult(): void
     {
         $this->expectException(\LogicException::class);
         $h = new History();
         $h->getLastReturn();
     }
 
-    public function testThrowsWhenNoReturnForLastReturn()
+    public function testThrowsWhenNoReturnForLastReturn(): void
     {
         $this->expectException(\LogicException::class);
         $h = new History();
@@ -78,7 +78,7 @@ class HistoryTest extends TestCase
         $h->getLastReturn();
     }
 
-    public function testThrowsWhenTicketAlreadyComplete()
+    public function testThrowsWhenTicketAlreadyComplete(): void
     {
         $this->expectException(\LogicException::class);
         $h = new History();
@@ -87,14 +87,14 @@ class HistoryTest extends TestCase
         $h->finish($t, new Aws\Result());
     }
 
-    public function testThrowsWhenTicketIsNotFound()
+    public function testThrowsWhenTicketIsNotFound(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $h = new History();
         $h->finish('foo', new Aws\Result());
     }
 
-    public function testPrunesUnderLimit()
+    public function testPrunesUnderLimit(): void
     {
         $h = new History(5);
         $c = new Command('foo');
@@ -108,7 +108,7 @@ class HistoryTest extends TestCase
         $this->assertLessThanOrEqual(5, count($h));
     }
 
-    public function testReturnsLastCommand()
+    public function testReturnsLastCommand(): void
     {
         $h = new History();
         $c = new Command('foo');
@@ -117,7 +117,7 @@ class HistoryTest extends TestCase
         $this->assertSame($c, $h->getLastCommand());
     }
 
-    public function testReturnsLastRequest()
+    public function testReturnsLastRequest(): void
     {
         $h = new History();
         $c = new Command('foo');
@@ -126,14 +126,14 @@ class HistoryTest extends TestCase
         $this->assertSame($r, $h->getLastRequest());
     }
 
-    public function testThrowsWhenNoCommands()
+    public function testThrowsWhenNoCommands(): void
     {
         $this->expectException(\LogicException::class);
         $h = new History();
         $h->getLastCommand();
     }
 
-    public function testThrowsWhenNoRequests()
+    public function testThrowsWhenNoRequests(): void
     {
         $this->expectException(\LogicException::class);
         $h = new History();

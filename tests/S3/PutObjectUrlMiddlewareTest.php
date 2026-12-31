@@ -11,7 +11,7 @@ class PutObjectUrlMiddlewareTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testAddsObjectUrl()
+    public function testAddsObjectUrl(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -25,7 +25,7 @@ class PutObjectUrlMiddlewareTest extends TestCase
         $this->assertSame('http://foo.com', $result['ObjectURL']);
     }
 
-    public function testAddsObjectUrlToCompleteMultipart()
+    public function testAddsObjectUrlToCompleteMultipart(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -47,7 +47,7 @@ class PutObjectUrlMiddlewareTest extends TestCase
         );
     }
 
-    public function testDecodesEncodedUrl()
+    public function testDecodesEncodedUrl(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [

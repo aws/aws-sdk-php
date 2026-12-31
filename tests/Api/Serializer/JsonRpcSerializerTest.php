@@ -16,7 +16,7 @@ class JsonRpcSerializerTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testPreparesRequests()
+    public function testPreparesRequests(): void
     {
         $service = new Service(
             [
@@ -53,7 +53,7 @@ class JsonRpcSerializerTest extends TestCase
         $this->assertSame('{"baz":"bam"}', (string) $request->getBody());
     }
 
-    public function testDoesNotOverrideScheme()
+    public function testDoesNotOverrideScheme(): void
     {
         $service = new Service(
             [

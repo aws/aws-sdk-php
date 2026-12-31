@@ -58,7 +58,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     public function testPutObjectTakesValidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -104,7 +104,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     public function testPutObjectRejectsInvalidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -132,7 +132,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $strategy,
         $exception,
         $s3MockCount
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -185,7 +185,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     public function testPutObjectRejectsInvalidMetadataStrategy(
         $strategy,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -213,7 +213,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $uploader->upload();
     }
 
-    public function testPutObjectWithClientInstructionFileSuffix()
+    public function testPutObjectWithClientInstructionFileSuffix(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -260,7 +260,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     public function testPutObjectValidatesCipher(
         $cipher,
         $exception = null
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -308,7 +308,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
     public function testPutObjectValidatesKeySize(
         $keySize,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -363,7 +363,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $this->assertSame(self::TEST_URL, $result['ObjectURL']);
     }
 
-    public function testPutObjectAppliesParams()
+    public function testPutObjectAppliesParams(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -412,7 +412,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $this->assertSame(self::TEST_URL, $result['ObjectURL']);
     }
 
-    public function testCanLoadStateFromService()
+    public function testCanLoadStateFromService(): void
     {
         $s3 = $this->getS3Client();
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -461,7 +461,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testAddsCryptoUserAgent()
+    public function testAddsCryptoUserAgent(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -505,7 +505,7 @@ class S3EncryptionMultipartUploaderV2Test extends TestCase
         $uploader->upload();
     }
 
-    public function testAddsUpdatedEncryptionContext()
+    public function testAddsUpdatedEncryptionContext(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [

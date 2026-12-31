@@ -10,14 +10,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(StructureShape::class)]
 class StructureShapeTest extends TestCase
 {
-    public function testReturnsWhenMembersAreEmpty()
+    public function testReturnsWhenMembersAreEmpty(): void
     {
         $s = new StructureShape([], new ShapeMap([]));
         $this->assertFalse($s->hasMember('foo'));
         $this->assertSame([], $s->getMembers());
     }
 
-    public function testReturnsMember()
+    public function testReturnsMember(): void
     {
         $s = new StructureShape([
             'members' => ['foo' => ['type' => 'string']]
@@ -27,7 +27,7 @@ class StructureShapeTest extends TestCase
         $this->assertSame('string', $s->getMember('foo')->getType());
     }
 
-    public function testReturnsAllMembers()
+    public function testReturnsAllMembers(): void
     {
         $s = new StructureShape([
             'members' => [
@@ -43,7 +43,7 @@ class StructureShapeTest extends TestCase
         $this->assertSame('integer', $members['baz']->getType());
     }
 
-    public function testEnsuresMemberExists()
+    public function testEnsuresMemberExists(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         (new StructureShape([], new ShapeMap([])))->getMember('foo');

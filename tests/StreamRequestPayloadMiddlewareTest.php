@@ -27,7 +27,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         array $commandDef,
         array $expectedHeaders,
         array $expectedNonHeaders
-    ) {
+    ): void {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
         $command = $client->getCommand(
@@ -102,7 +102,7 @@ class StreamRequestPayloadMiddlewareTest extends TestCase
         ];
     }
 
-    public function testThrowsExceptionOnIncalculableSize()
+    public function testThrowsExceptionOnIncalculableSize(): void
     {
         $this->expectExceptionMessage("Payload content length is required and can not be calculated.");
         $this->expectException(\Aws\Exception\IncalculablePayloadException::class);

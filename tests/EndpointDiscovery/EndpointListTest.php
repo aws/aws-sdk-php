@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(EndpointList::class)]
 class EndpointListTest extends TestCase
 {
-    public function testStoresRetrievesAndCyclesActiveEndpoints()
+    public function testStoresRetrievesAndCyclesActiveEndpoints(): void
     {
         $list = new EndpointList([
             'endpoint_1' => time() + 100,
@@ -22,7 +22,7 @@ class EndpointListTest extends TestCase
         $this->assertSame('endpoint_2', $list->getActive());
     }
 
-    public function testMovesToAndRetrievesFromExpiredEndpoints()
+    public function testMovesToAndRetrievesFromExpiredEndpoints(): void
     {
         $list = new EndpointList([
             'endpoint_1' => time() + 2,
@@ -40,7 +40,7 @@ class EndpointListTest extends TestCase
         $this->assertSame('endpoint_2', $list->getEndpoint());
     }
 
-    public function testGetEndpointSelectsActiveThenExpired()
+    public function testGetEndpointSelectsActiveThenExpired(): void
     {
         $list = new EndpointList([
             'endpoint_1' => time() - 100,
@@ -55,7 +55,7 @@ class EndpointListTest extends TestCase
         $this->assertSame('endpoint_1', $list->getEndpoint());
     }
 
-    public function testRemovesEndpoints()
+    public function testRemovesEndpoints(): void
     {
         $list = new EndpointList([
             'endpoint_1' => time() - 100,

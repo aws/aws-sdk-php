@@ -15,7 +15,7 @@ class StandardSessionConnectionTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testStandardConfig()
+    public function testStandardConfig(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $scc = new StandardSessionConnection($client);
@@ -32,7 +32,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertSame(50000, $scc->getMaxLockRetryMicrotime());
     }
 
-    public function testCustomConfig()
+    public function testCustomConfig(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $config = [
@@ -63,7 +63,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertSame(2019, $scc->getMaxLockRetryMicrotime());
     }
 
-    public function testReadRetrievesItemData()
+    public function testReadRetrievesItemData(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -92,7 +92,7 @@ class StandardSessionConnectionTest extends TestCase
         );
     }
 
-    public function testReadReturnsEmptyArrayIfNoItem()
+    public function testReadReturnsEmptyArrayIfNoItem(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -104,7 +104,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertEquals([], $data);
     }
 
-    public function testWriteUpdatesItemData()
+    public function testWriteUpdatesItemData(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [new Result([])]);
@@ -120,7 +120,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertTrue($return);
     }
 
-    public function testWriteUpdatesItemDataAsBinary()
+    public function testWriteUpdatesItemDataAsBinary(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [new Result([])]);
@@ -136,7 +136,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertTrue($return);
     }
 
-    public function testWriteReturnsFalseOnFailure()
+    public function testWriteReturnsFalseOnFailure(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -154,7 +154,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertFalse($return);
     }
 
-    public function testWriteTriggersWarningOnFailure()
+    public function testWriteTriggersWarningOnFailure(): void
     {
         $this->expectException(\RuntimeException::class);
         set_error_handler(function ($errno, $errstr): void {
@@ -178,7 +178,7 @@ class StandardSessionConnectionTest extends TestCase
         }
     }
 
-    public function testWriteWarningOmitsSessionId()
+    public function testWriteWarningOmitsSessionId(): void
     {
         $message = $this->captureWarning(function ($connection) {
             $connection->write('secret-session-id', '', true);
@@ -188,7 +188,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertStringNotContainsString('secret-session-id', $message);
     }
 
-    public function testDeleteWarningOmitsSessionId()
+    public function testDeleteWarningOmitsSessionId(): void
     {
         $message = $this->captureWarning(function ($connection) {
             $connection->delete('secret-session-id');
@@ -216,7 +216,7 @@ class StandardSessionConnectionTest extends TestCase
         return $message;
     }
 
-    public function testDeleteReturnsBoolBasedOnSuccess()
+    public function testDeleteReturnsBoolBasedOnSuccess(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -233,7 +233,7 @@ class StandardSessionConnectionTest extends TestCase
         $this->assertFalse($return);
     }
 
-    public function testDeleteTriggersWarningOnFailure()
+    public function testDeleteTriggersWarningOnFailure(): void
     {
         $this->expectException(\RuntimeException::class);
         set_error_handler(function ($errno, $errstr): void {
@@ -257,7 +257,7 @@ class StandardSessionConnectionTest extends TestCase
         }
     }
 
-    public function testDeleteExpiredReturnsBoolBasedOnSuccess()
+    public function testDeleteExpiredReturnsBoolBasedOnSuccess(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [

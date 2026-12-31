@@ -9,13 +9,13 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Configuration::class)]
 class ConfigurationTest extends TestCase
 {
-    public function testGetsCorrectValues()
+    public function testGetsCorrectValues(): void
     {
         $config = new Configuration('standard');
         $this->assertSame('standard', $config->getMode());
     }
 
-    public function testToArray()
+    public function testToArray(): void
     {
         $config = new Configuration('standard');
         $configArray = $config->toArray();
@@ -27,7 +27,7 @@ class ConfigurationTest extends TestCase
         $this->assertArrayHasKey('http_request_timeout_in_milliseconds', $configArray);
     }
 
-    public function testToArrayWithLegacy()
+    public function testToArrayWithLegacy(): void
     {
         $config = new Configuration('legacy');
         $expected = [
@@ -41,7 +41,7 @@ class ConfigurationTest extends TestCase
         $this->assertEquals($expected, $config->toArray());
     }
 
-    public function testHandlesInvalidMode()
+    public function testHandlesInvalidMode(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage("'foo' is not a valid mode");

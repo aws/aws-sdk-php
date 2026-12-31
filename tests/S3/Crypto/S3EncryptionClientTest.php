@@ -69,7 +69,7 @@ class S3EncryptionClientTest extends TestCase
     public function testPutObjectTakesValidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -101,7 +101,7 @@ class S3EncryptionClientTest extends TestCase
     public function testPutObjectRejectsInvalidMaterialsProviders(
         $provider,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -125,7 +125,7 @@ class S3EncryptionClientTest extends TestCase
         $strategy,
         $exception,
         $s3MockCount
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         }
@@ -160,7 +160,7 @@ class S3EncryptionClientTest extends TestCase
     }
 
     #[DataProvider('getInvalidMetadataStrategies')]
-    public function testPutObjectRejectsInvalidMetadataStrategy($strategy, $exception)
+    public function testPutObjectRejectsInvalidMetadataStrategy($strategy, $exception): void
     {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
@@ -185,7 +185,7 @@ class S3EncryptionClientTest extends TestCase
         ]);
     }
 
-    public function testPutObjectWithClientInstructionFileSuffix()
+    public function testPutObjectWithClientInstructionFileSuffix(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -216,7 +216,7 @@ class S3EncryptionClientTest extends TestCase
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testPutObjectWithOperationInstructionFileSuffix()
+    public function testPutObjectWithOperationInstructionFileSuffix(): void
     {
         $s3 = $this->getS3Client();
         $this->addMockResults($s3, [
@@ -249,7 +249,7 @@ class S3EncryptionClientTest extends TestCase
     public function testPutObjectValidatesCipher(
         $cipher,
         $exception = null,
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         } else {
@@ -284,7 +284,7 @@ class S3EncryptionClientTest extends TestCase
     public function testPutObjectValidatesKeySize(
         $keySize,
         $exception
-    ) {
+    ): void {
         if ($exception) {
             $this->setupProvidedExpectedException($exception);
         } else {
@@ -330,7 +330,7 @@ class S3EncryptionClientTest extends TestCase
 EOXML;
     }
 
-    public function testPutObjectWrapsBodyInAesEncryptingStream()
+    public function testPutObjectWrapsBodyInAesEncryptingStream(): void
     {
         $s3 = new S3Client([
             'region' => 'us-west-2',
@@ -368,7 +368,7 @@ EOXML;
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testPutObjectWrapsBodyInAesGcmEncryptingStream()
+    public function testPutObjectWrapsBodyInAesGcmEncryptingStream(): void
     {
         $s3 = new S3Client([
             'region' => 'us-west-2',
@@ -406,7 +406,7 @@ EOXML;
         $this->assertTrue($this->mockQueueEmpty());
     }
 
-    public function testGetObjectThrowsOnInvalidCipher()
+    public function testGetObjectThrowsOnInvalidCipher(): void
     {
         $this->expectExceptionMessage("Unrecognized or unsupported AESName for reverse lookup.");
         $this->expectException(\RuntimeException::class);
@@ -439,7 +439,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testFromDecryptionEnvelopeEmptyKmsMaterialException()
+    public function testFromDecryptionEnvelopeEmptyKmsMaterialException(): void
     {
         $this->expectExceptionMessage("Not able to detect the materials description.");
         $this->expectException(\RuntimeException::class);
@@ -451,7 +451,7 @@ EOXML;
         $provider->fromDecryptionEnvelope($envelope);
     }
 
-    public function testFromDecryptionEnvelopeInvalidKmsMaterialException()
+    public function testFromDecryptionEnvelopeInvalidKmsMaterialException(): void
     {
         $this->expectExceptionMessage("Not able to detect kms_cmk_id (legacy implementation)");
         $this->expectException(\RuntimeException::class);
@@ -464,7 +464,7 @@ EOXML;
         $provider->fromDecryptionEnvelope($envelope);
     }
 
-    public function testGetObjectWithMetadataStrategy()
+    public function testGetObjectWithMetadataStrategy(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProvider($kms);
@@ -495,7 +495,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithClientInstructionFileSuffix()
+    public function testGetObjectWithClientInstructionFileSuffix(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProvider($kms);
@@ -542,7 +542,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithOperationInstructionFileSuffix()
+    public function testGetObjectWithOperationInstructionFileSuffix(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProvider($kms);
@@ -588,7 +588,7 @@ EOXML;
         $this->assertInstanceOf(AesDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWithV2GcmMetadata()
+    public function testGetObjectWithV2GcmMetadata(): void
     {
         $kms = $this->getKmsClient();
         $list = $kms->getHandlerList();
@@ -631,7 +631,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectWrapsBodyInAesGcmDecryptingStream()
+    public function testGetObjectWrapsBodyInAesGcmDecryptingStream(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProvider($kms);
@@ -662,7 +662,7 @@ EOXML;
         $this->assertInstanceOf(AesGcmDecryptingStream::class, $result['Body']);
     }
 
-    public function testGetObjectSavesFile()
+    public function testGetObjectSavesFile(): void
     {
         $file = sys_get_temp_dir() . '/CSE_Save_Test.txt';
         $kms = $this->getKmsClient();
@@ -700,7 +700,7 @@ EOXML;
      * this warning unless configured otherwise. PHPUnit throws it as an
      * exception here for testing.
      */
-    public function testTriggersWarningForGcmEncryptionWithAad()
+    public function testTriggersWarningForGcmEncryptionWithAad(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("'Aad' has been supplied for content encryption with AES/GCM/NoPadding");
@@ -747,7 +747,7 @@ EOXML;
         }
     }
 
-    public function testAppendsMetricsCaptureMiddleware()
+    public function testAppendsMetricsCaptureMiddleware(): void
     {
         $kms = $this->getKmsClient();
         $provider = new KmsMaterialsProvider($kms);

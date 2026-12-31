@@ -27,7 +27,7 @@ class S3EndpointMiddlewareTest extends TestCase
     ];
     use UsesServiceTrait;
 
-    public function testAppliesAccelerateDualStackEndpointToCommand()
+    public function testAppliesAccelerateDualStackEndpointToCommand(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -53,7 +53,7 @@ class S3EndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('excludedCommandProvider')]
-    public function testAppliesDualStackToCommandForInvalidOperationsWhenEnableBoth(CommandInterface $command)
+    public function testAppliesDualStackToCommandForInvalidOperationsWhenEnableBoth(CommandInterface $command): void
     {
         $middleware = new S3EndpointMiddleware(
             $this->dualStackAssertingHandler($command),
@@ -68,7 +68,7 @@ class S3EndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('excludedCommandProvider')]
-    public function testAppliesDualStackWithPathStyleToCommandForInvalidOperationsWhenEnableBoth(CommandInterface $command)
+    public function testAppliesDualStackWithPathStyleToCommandForInvalidOperationsWhenEnableBoth(CommandInterface $command): void
     {
         $middleware = new S3EndpointMiddleware(
             $this->dualStackWithPathStyleAssertingHandler($command),
@@ -83,7 +83,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getPathStyleRequest($command));
     }
 
-    public function testDoesNothingWithoutOptIn()
+    public function testDoesNothingWithoutOptIn(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -113,7 +113,7 @@ class S3EndpointMiddlewareTest extends TestCase
         }
     }
 
-    public function testAppliesAccelerateDualStackEndpointWithOperationalLevelOptIn()
+    public function testAppliesAccelerateDualStackEndpointWithOperationalLevelOptIn(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -141,7 +141,7 @@ class S3EndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('excludedCommandProvider')]
-    public function testAppliesDualStackForInvalidOperationsWhenEnableBothAtOperationalLevel(CommandInterface $command)
+    public function testAppliesDualStackForInvalidOperationsWhenEnableBothAtOperationalLevel(CommandInterface $command): void
     {
         $middleware = new S3EndpointMiddleware(
             $this->dualStackAssertingHandler($command),
@@ -155,7 +155,7 @@ class S3EndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('excludedCommandProvider')]
-    public function testAppliesDualStackForInvalidOperationsWhenEnableBothWithPathStyleAtOperationalLevel(CommandInterface $command)
+    public function testAppliesDualStackForInvalidOperationsWhenEnableBothWithPathStyleAtOperationalLevel(CommandInterface $command): void
     {
         $middleware = new S3EndpointMiddleware(
             $this->dualStackWithPathStyleAssertingHandler($command),
@@ -169,7 +169,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getPathStyleRequest($command));
     }
 
-    public function testDoesNothingWhenDisabledBothOnOperationLevel()
+    public function testDoesNothingWhenDisabledBothOnOperationLevel(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -208,7 +208,7 @@ class S3EndpointMiddlewareTest extends TestCase
     }
 
     #[DataProvider('excludedCommandProvider')]
-    public function testIgnoresExcludedCommands(CommandInterface $command)
+    public function testIgnoresExcludedCommands(CommandInterface $command): void
     {
         $middleware = new S3EndpointMiddleware(
             $this->noAcceleratePatternAssertingHandler($command, 's3-accelerate'),
@@ -219,7 +219,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getRequest($command));
     }
 
-    public function testAppliesAccelerateEndpointToCommands()
+    public function testAppliesAccelerateEndpointToCommands(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -241,7 +241,7 @@ class S3EndpointMiddlewareTest extends TestCase
         }
     }
 
-    public function testDoesNothingWhenAccelerationDisabledOnOperationLevel()
+    public function testDoesNothingWhenAccelerationDisabledOnOperationLevel(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -264,7 +264,7 @@ class S3EndpointMiddlewareTest extends TestCase
         }
     }
 
-    public function testAppliesDualStackEndpointToCommand()
+    public function testAppliesDualStackEndpointToCommand(): void
     {
         $s3Operations = $this->getTestClient('s3')->getApi()->getOperations();
         foreach (self::$excludedOperations as $excludedOperation) {
@@ -285,7 +285,7 @@ class S3EndpointMiddlewareTest extends TestCase
         }
     }
 
-    public function testAppliesDualStackWithPathStyleEndpointToCommand()
+    public function testAppliesDualStackWithPathStyleEndpointToCommand(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'bucket']);
         $middleware = new S3EndpointMiddleware(
@@ -299,7 +299,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getPathStyleRequest($command));
     }
 
-    public function testAppliesDualStackWithOperationLevelOptIn()
+    public function testAppliesDualStackWithOperationLevelOptIn(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'bucket']);
         $middleware = new S3EndpointMiddleware(
@@ -312,7 +312,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getRequest($command));
     }
 
-    public function testAppliesDualStackWithPathStyleWithOperationLevelOptIn()
+    public function testAppliesDualStackWithPathStyleWithOperationLevelOptIn(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'bucket']);
         $middleware = new S3EndpointMiddleware(
@@ -326,7 +326,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getPathStyleRequest($command));
     }
 
-    public function testDoesNothingForDualStackWithoutOptIn()
+    public function testDoesNothingForDualStackWithoutOptIn(): void
     {
         $command = new Command('DeleteBucket', ['Bucket' => 'bucket']);
         $middleware = new S3EndpointMiddleware(
@@ -337,7 +337,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getRequest($command));
     }
 
-    public function testDoesNothingWhenDualStackDisabledOnOperationLevel()
+    public function testDoesNothingWhenDualStackDisabledOnOperationLevel(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'bucket']);
         $middleware = new S3EndpointMiddleware(
@@ -350,7 +350,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getRequest($command));
     }
 
-    public function testIncompatibleHostStyleBucketNameFallback()
+    public function testIncompatibleHostStyleBucketNameFallback(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'a.']);
         $middleware = new S3EndpointMiddleware(
@@ -361,7 +361,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getPathStyleRequest($command));
     }
 
-    public function testIncompatibleHostStyleIpAddressFallback()
+    public function testIncompatibleHostStyleIpAddressFallback(): void
     {
         $command = new Command('CreateBucket', ['Bucket' => 'abc']);
         $middleware = new S3EndpointMiddleware(
@@ -372,7 +372,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $middleware($command, $this->getIpAddressPathStyleRequest($command));
     }
 
-    public function testApplyingEndpointWhenEndpointOptionAndPathStyleAreSet()
+    public function testApplyingEndpointWhenEndpointOptionAndPathStyleAreSet(): void
     {
         $nextHandler = function ($command, Request $request): void {
             $uri = $request->getUri();
@@ -524,7 +524,7 @@ class S3EndpointMiddlewareTest extends TestCase
         $region,
         $useDualstack,
         $useS3Accelerate
-    ) {
+    ): void {
         $key = 'key';
         $client = new S3Client([
             'region' => $region,
@@ -555,7 +555,7 @@ class S3EndpointMiddlewareTest extends TestCase
         string|array $additionalFlags,
         bool $useArnRegion,
         $endpointUrl,
-        string $expectedEndpoint)
+        string $expectedEndpoint): void
     {
         //additional flags is not used yet, will be in the future if dualstack support is added
         $clientConfig = [
@@ -620,7 +620,7 @@ class S3EndpointMiddlewareTest extends TestCase
         string $additionalFlags,
         ?bool $useArnRegion,
         $endpointUrl,
-        string $expectedException)
+        string $expectedException): void
     {
         $clientConfig = [
             'region' => $clientRegion,
@@ -737,7 +737,7 @@ class S3EndpointMiddlewareTest extends TestCase
         string $route,
         $endpointUrl,
         string $expectedEndpoint
-    )
+    ): void
     {
         $clientConfig = [
             'region' => $clientRegion,

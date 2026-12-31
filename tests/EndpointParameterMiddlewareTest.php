@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(EndpointParameterMiddleware::class)]
 class EndpointParameterMiddlewareTest extends TestCase
 {
-    public function testThrowsExceptionForMissingParameter()
+    public function testThrowsExceptionForMissingParameter(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -38,7 +38,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         }
     }
 
-    public function testThrowsExceptionForInvalidParameter()
+    public function testThrowsExceptionForInvalidParameter(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -73,7 +73,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         $params,
         $endpoint,
         $expectedHost
-    ) {
+    ): void {
         $service = $this->generateTestService();
         if ($cmdName === 'NoEndpointOp') {
             $this->addToAssertionCount(1); // To be replaced with $this->expectNotToPerformAssertions();

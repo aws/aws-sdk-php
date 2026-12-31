@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(DeleteMultipleObjectsException::class)]
 class DeleteMultipleObjectsExceptionTest extends TestCase
 {
-    public function testReturnsData()
+    public function testReturnsData(): void
     {
         $del = [['Key' => 'foo']];
         $err = [['Key' => 'bar']];

@@ -16,7 +16,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(IdempotencyTokenMiddleware::class)]
 class IdempotencyTokenMiddlewareTest extends TestCase
 {
-    public function testAutoFillsMemberWithIdempotencyTrait()
+    public function testAutoFillsMemberWithIdempotencyTrait(): void
     {
         $list = new HandlerList();
         $list->setHandler(function ($command, $request) use (&$called): PromiseInterface {
@@ -43,7 +43,7 @@ class IdempotencyTokenMiddlewareTest extends TestCase
         $this->assertTrue($called);
     }
 
-    public function testAllowsCustomRandomSourceToBeProvided()
+    public function testAllowsCustomRandomSourceToBeProvided(): void
     {
         $fakeRandomSource = function ($byteLength): string {
             return str_repeat(chr(0x00), $byteLength);

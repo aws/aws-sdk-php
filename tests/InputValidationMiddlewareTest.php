@@ -43,7 +43,7 @@ class InputValidationMiddlewareTest extends TestCase
     }
 
     #[DataProvider('getInvalidEndpointExceptions')]
-    public function testThrowsExceptions(?string $input)
+    public function testThrowsExceptions(?string $input): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -71,7 +71,7 @@ class InputValidationMiddlewareTest extends TestCase
     }
 
     #[DataProvider('getInvalidEndpointExceptions')]
-    public function testNoValidationWithoutInputList(?string $input)
+    public function testNoValidationWithoutInputList(?string $input): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -90,7 +90,7 @@ class InputValidationMiddlewareTest extends TestCase
     }
 
     #[DataProvider('getValidInputs')]
-    public function testPassingValidations($input)
+    public function testPassingValidations($input): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);

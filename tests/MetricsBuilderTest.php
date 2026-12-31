@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(MetricsBuilder::class)]
 class MetricsBuilderTest extends TestCase
 {
-    public function testAppendMetrics()
+    public function testAppendMetrics(): void
     {
         $metricsBuilder = new MetricsBuilder();
         $expectedMetrics = [];
@@ -29,7 +29,7 @@ class MetricsBuilderTest extends TestCase
         );
     }
 
-    public function testEncodeMetrics()
+    public function testEncodeMetrics(): void
     {
         $metricsBuilder = new MetricsBuilder();
         $expectedMetrics = "A,B,C"; // encoding format
@@ -43,7 +43,7 @@ class MetricsBuilderTest extends TestCase
         );
     }
 
-    public function testConstraintsAppendToMetricsSize()
+    public function testConstraintsAppendToMetricsSize(): void
     {
         set_error_handler(static function ( $errno, $errstr ): void {});
         try {
@@ -59,14 +59,14 @@ class MetricsBuilderTest extends TestCase
         }
     }
 
-    public function testGetMetricsBuilderFromCommand()
+    public function testGetMetricsBuilderFromCommand(): void
     {
         $command = new Command('TestCommand', [], new HandlerList());
         $metricsBuilder = MetricsBuilder::fromCommand($command);
         $this->assertInstanceOf( MetricsBuilder::class, $metricsBuilder);
     }
 
-    public function testAppendMetricsCaptureMiddleware()
+    public function testAppendMetricsCaptureMiddleware(): void
     {
         $handlerList = new HandlerList(function (): void{});
         $metric = "Foo";
@@ -97,14 +97,12 @@ class MetricsBuilderTest extends TestCase
 
     /**
      * Tests resolves and appends metrics from client args.
-     *
-     * @return void
      */
     #[DataProvider('resolveAndAppendFromArgsProvider')]
     public function testResolveAndAppendFromArgs(
         array $args,
         string $expectedMetrics,
-    ) {
+    ): void {
         $builder = new MetricsBuilder();
         $builder->resolveAndAppendFromArgs($args);
 

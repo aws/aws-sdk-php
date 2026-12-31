@@ -8,13 +8,13 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(Cbc::class)]
 class CbcTest extends TestCase
 {
-    public function testShouldReportCipherMethodOfCBC()
+    public function testShouldReportCipherMethodOfCBC(): void
     {
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
         $this->assertSame('aes-256-cbc', (new Cbc($ivString))->getOpenSslName());
     }
 
-    public function testShouldReturnInitialIvStringForCurrentIvBeforeUpdate()
+    public function testShouldReturnInitialIvStringForCurrentIvBeforeUpdate(): void
     {
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
         $iv = new Cbc($ivString);
@@ -22,7 +22,7 @@ class CbcTest extends TestCase
         $this->assertSame($ivString, $iv->getCurrentIv());
     }
 
-    public function testUpdateShouldSetCurrentIvToEndOfCipherBlock()
+    public function testUpdateShouldSetCurrentIvToEndOfCipherBlock(): void
     {
         $ivLength = openssl_cipher_iv_length('aes-256-cbc');
         $ivString = openssl_random_pseudo_bytes($ivLength);
@@ -37,13 +37,13 @@ class CbcTest extends TestCase
         );
     }
 
-    public function testShouldThrowWhenIvOfInvalidLengthProvided()
+    public function testShouldThrowWhenIvOfInvalidLengthProvided(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new Cbc(openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc') + 1));
     }
 
-    public function testShouldSupportSeekingToBeginning()
+    public function testShouldSupportSeekingToBeginning(): void
     {
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
         $iv = new Cbc($ivString);
@@ -54,7 +54,7 @@ class CbcTest extends TestCase
         $this->assertSame($ivString, $iv->getCurrentIv());
     }
 
-    public function testShouldThrowWhenNonZeroOffsetProvidedToSeek()
+    public function testShouldThrowWhenNonZeroOffsetProvidedToSeek(): void
     {
         $this->expectException(\LogicException::class);
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
@@ -65,7 +65,7 @@ class CbcTest extends TestCase
         $iv->seek(1);
     }
 
-    public function testShouldThrowWhenSeekCurProvidedToSeek()
+    public function testShouldThrowWhenSeekCurProvidedToSeek(): void
     {
         $this->expectException(\LogicException::class);
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));
@@ -76,7 +76,7 @@ class CbcTest extends TestCase
         $iv->seek(0, SEEK_CUR);
     }
 
-    public function testShouldThrowWhenSeekEndProvidedToSeek()
+    public function testShouldThrowWhenSeekEndProvidedToSeek(): void
     {
         $this->expectException(\LogicException::class);
         $ivString = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));

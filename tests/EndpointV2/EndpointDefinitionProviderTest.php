@@ -13,7 +13,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(EndpointDefinitionProvider::class)]
 class EndpointDefinitionProviderTest extends TestCase
 {
-    public function testProvidesRuleset()
+    public function testProvidesRuleset(): void
     {
         $rulesetDefinition = EndpointDefinitionProvider::getEndpointRuleset(
             's3', 'latest'
@@ -22,7 +22,7 @@ class EndpointDefinitionProviderTest extends TestCase
         $this->assertArrayHasKey('parameters', $rulesetDefinition);
     }
 
-    public function testProvidesRulesetTests()
+    public function testProvidesRulesetTests(): void
     {
         $testsDefinition = EndpointDefinitionProvider::getEndpointTests(
             's3', 'latest'
@@ -31,21 +31,21 @@ class EndpointDefinitionProviderTest extends TestCase
         $this->assertArrayHasKey('testCases', $testsDefinition);
     }
 
-    public function testProvidesPartitions()
+    public function testProvidesPartitions(): void
     {
         $partitions = EndpointDefinitionProvider::getPartitions();
         $this->assertIsArray($partitions);
         $this->assertArrayHasKey('partitions', $partitions);
     }
 
-    public function testThrowsExceptionOnInvalidService()
+    public function testThrowsExceptionOnInvalidService(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid service name.');
         EndpointDefinitionProvider::getEndpointRuleset('foo', 'latest');
     }
 
-    public function testThrowsExceptionOnInvalidApiVersion()
+    public function testThrowsExceptionOnInvalidApiVersion(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid api version.');
@@ -61,7 +61,7 @@ class EndpointDefinitionProviderTest extends TestCase
     }
 
     #[DataProvider('getEndpointFileProvider')]
-    public function testThrowsExceptionOnMissingFiles($type)
+    public function testThrowsExceptionOnMissingFiles($type): void
     {
         $method = 'getEndpoint' . $type;
         $type = strtolower($type);
@@ -77,7 +77,7 @@ class EndpointDefinitionProviderTest extends TestCase
         rmdir($tmpdir . 'data');
     }
 
-    public function testGetParsedRulesetReturnsTreeRulesetForTreeService()
+    public function testGetParsedRulesetReturnsTreeRulesetForTreeService(): void
     {
         $baseDir = sys_get_temp_dir() . '/aws-tree-parsed-' . uniqid();
         $serviceDir = $baseDir . '/widget/2024-01-01';
@@ -113,7 +113,7 @@ class EndpointDefinitionProviderTest extends TestCase
         }
     }
 
-    public function testGetParsedRulesetReturnsBddRulesetWhenBddShipped()
+    public function testGetParsedRulesetReturnsBddRulesetWhenBddShipped(): void
     {
         $baseDir = sys_get_temp_dir() . '/aws-bdd-parsed-' . uniqid();
         $serviceDir = $baseDir . '/widget/2024-01-01';
@@ -166,7 +166,7 @@ class EndpointDefinitionProviderTest extends TestCase
     }
 
     #[DataProvider('traversalApiVersionProvider')]
-    public function testRejectsTraversalInApiVersion($apiVersion)
+    public function testRejectsTraversalInApiVersion($apiVersion): void
     {
         $root = sys_get_temp_dir() . '/aws-traversal-' . uniqid();
         $baseDir = $root . '/data';
@@ -230,7 +230,7 @@ class EndpointDefinitionProviderTest extends TestCase
     }
 
     #[DataProvider('traversalServiceProvider')]
-    public function testRejectsTraversalInServiceName($service)
+    public function testRejectsTraversalInServiceName($service): void
     {
         try {
             EndpointDefinitionProvider::getEndpointBdd(
@@ -246,7 +246,7 @@ class EndpointDefinitionProviderTest extends TestCase
         EndpointDefinitionProvider::getEndpointRuleset($service, '2006-03-01');
     }
 
-    public function testAcceptsEveryShippedServiceAndVersion()
+    public function testAcceptsEveryShippedServiceAndVersion(): void
     {
         $dataDir = __DIR__ . '/../../src/data';
         $checked = 0;

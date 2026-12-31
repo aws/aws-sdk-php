@@ -11,13 +11,13 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class SupportedProtocolsTest extends TestCase
 {
     #[DataProvider('validProtocolsProvider')]
-    public function testIsSupportedReturnsTrueForValidProtocols(string $protocol)
+    public function testIsSupportedReturnsTrueForValidProtocols(string $protocol): void
     {
         $this->assertTrue(SupportedProtocols::isSupported($protocol));
     }
 
     #[DataProvider('invalidProtocolsProvider')]
-    public function testIsSupportedReturnsFalseForInvalidProtocols(string $protocol)
+    public function testIsSupportedReturnsFalseForInvalidProtocols(string $protocol): void
     {
         $this->assertFalse(SupportedProtocols::isSupported($protocol));
     }

@@ -37,7 +37,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         return $dir;
     }
 
-    public function testEnsureRoleArnProvidedForAssumeRole()
+    public function testEnsureRoleArnProvidedForAssumeRole(): void
     {
         $this->expectExceptionMessage("Missing required 'AssumeRoleWithWebIdentityCredentialProvider' configuration option:");
         $this->expectException(\InvalidArgumentException::class);
@@ -47,7 +47,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         new AssumeRoleWithWebIdentityCredentialProvider($config);
     }
 
-    public function testEnsureWebIdentityTokenFileProvidedForAssumeRole()
+    public function testEnsureWebIdentityTokenFileProvidedForAssumeRole(): void
     {
         $this->expectExceptionMessage("Missing required 'AssumeRoleWithWebIdentityCredentialProvider' configuration option:");
         $this->expectException(\InvalidArgumentException::class);
@@ -57,7 +57,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         new AssumeRoleWithWebIdentityCredentialProvider($config);
     }
 
-    public function testEnsureWebIdentityTokenFileIsAbsolutePath()
+    public function testEnsureWebIdentityTokenFileIsAbsolutePath(): void
     {
         $this->expectExceptionMessage("'WebIdentityTokenFile' must be an absolute path.");
         $this->expectException(\InvalidArgumentException::class);
@@ -68,7 +68,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         new AssumeRoleWithWebIdentityCredentialProvider($config);
     }
 
-    public function testCanLoadAssumeRoleWithWebIdentityCredentials()
+    public function testCanLoadAssumeRoleWithWebIdentityCredentials(): void
     {
         $dir = $this->clearEnv();
         $result = [
@@ -117,7 +117,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         }
     }
 
-    public function testSetsSessionNameWhenNotProvided()
+    public function testSetsSessionNameWhenNotProvided(): void
     {
         $dir = $this->clearEnv();
         $result = [
@@ -148,7 +148,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         unlink($tokenPath);
     }
 
-    public function testThrowsExceptionWhenReadingTokenFileFails()
+    public function testThrowsExceptionWhenReadingTokenFileFails(): void
     {
         $this->expectExceptionMessage("Error reading WebIdentityTokenFile");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -159,7 +159,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         $provider()->wait();
     }
 
-    public function testThrowsExceptionWhenEmptyTokenFile()
+    public function testThrowsExceptionWhenEmptyTokenFile(): void
     {
         $dir = $this->clearEnv();
         $tokenPath = $dir . '/emptyTokenFile';
@@ -180,7 +180,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         }
     }
 
-    public function testThrowsExceptionWhenRetrievingAssumeRoleCredentialFails()
+    public function testThrowsExceptionWhenRetrievingAssumeRoleCredentialFails(): void
     {
         $this->expectExceptionMessage("Error assuming role from web identity credentials");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -214,7 +214,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         }
     }
 
-    public function testThrowsNonAwsExceptionWhenRetrievingAssumeRoleCredentialFails()
+    public function testThrowsNonAwsExceptionWhenRetrievingAssumeRoleCredentialFails(): void
     {
         $this->expectExceptionMessage("Error retrieving web identity credentials: Found 1 error while validating the input provided for the AssumeRoleWithWebIdentity operation:");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -249,7 +249,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('stsErrorCodeProvider')]
-    public function testClassifiesStsErrorCodes(string $code, bool $nonRecoverable)
+    public function testClassifiesStsErrorCodes(string $code, bool $nonRecoverable): void
     {
         $dir = $this->clearEnv();
         $sts = new StsClient([
@@ -300,7 +300,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         ];
     }
 
-    public function testInvalidIdentityTokenIsNonRecoverableAndNotRetried()
+    public function testInvalidIdentityTokenIsNonRecoverableAndNotRetried(): void
     {
         $dir = $this->clearEnv();
         $calls = 0;
@@ -352,7 +352,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
     }
 
     #[DataProvider('retryableStsErrorProvider')]
-    public function testRetriesRetryableStsErrorsAndRereadsToken(string $code)
+    public function testRetriesRetryableStsErrorsAndRereadsToken(string $code): void
     {
         $dir = $this->clearEnv();
         $tokenPath = $dir . '/my-token.jwt';
@@ -403,7 +403,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         }
     }
 
-    public function testIdpCommunicationErrorIsRetriedOnlyByTheStsClient()
+    public function testIdpCommunicationErrorIsRetriedOnlyByTheStsClient(): void
     {
         $dir = $this->clearEnv();
         $tokenPath = $dir . '/my-token.jwt';
@@ -446,7 +446,7 @@ class AssumeRoleWithWebIdentityCredentialProviderTest extends TestCase
         }
     }
 
-    public function testExpiredWebIdentityTokenIsRecoverableOnceRetriesAreExhausted()
+    public function testExpiredWebIdentityTokenIsRecoverableOnceRetriesAreExhausted(): void
     {
         $dir = $this->clearEnv();
         $tokenPath = $dir . '/my-token.jwt';

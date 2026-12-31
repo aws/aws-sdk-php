@@ -30,7 +30,7 @@ class PostObjectTest extends TestCase
         );
     }
 
-    public function testSignsPostPolicy()
+    public function testSignsPostPolicy(): void
     {
         $policy = [
             'expiration' => '2007-12-01T12:00:00.000Z',
@@ -51,7 +51,7 @@ class PostObjectTest extends TestCase
         );
     }
 
-    public function testClientAndBucketGetters()
+    public function testClientAndBucketGetters(): void
     {
         $postObject = new PostObject($this->client, 'foo', [], '');
         $this->assertSame($this->client, $postObject->getClient());
@@ -63,7 +63,7 @@ class PostObjectTest extends TestCase
         $this->assertSame('', $postObject->getJsonPolicy());
     }
 
-    public function testCanHandleDomainsWithDots()
+    public function testCanHandleDomainsWithDots(): void
     {
         $postObject = new PostObject($this->client, 'foo.bar', [], '');
         $formAttrs = $postObject->getFormAttributes();
@@ -74,7 +74,7 @@ class PostObjectTest extends TestCase
     }
 
     #[DataProvider('pathStyleProvider')]
-    public function testCanHandleForcedPathStyleEndpoint($endpoint, $bucket, $expected)
+    public function testCanHandleForcedPathStyleEndpoint($endpoint, $bucket, $expected): void
     {
         $s3 = new S3Client([
             'version' => 'latest',

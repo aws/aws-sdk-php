@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Credentials::class)]
 class CredentialsTest extends TestCase
 {
-    public function testHasGetters()
+    public function testHasGetters(): void
     {
         $exp = time() + 500;
         $accountId = 'foo';
@@ -32,7 +32,7 @@ class CredentialsTest extends TestCase
         ], $creds->toArray());
     }
 
-    public function testDeterminesIfExpired()
+    public function testDeterminesIfExpired(): void
     {
         $this->assertFalse((new Credentials('foo', 'baz'))->isExpired());
         $this->assertFalse(
@@ -43,7 +43,7 @@ class CredentialsTest extends TestCase
         );
     }
 
-    public function testSerialization()
+    public function testSerialization(): void
     {
         $credentials = new Credentials('key-value', 'secret-value');
         $actual = unserialize(serialize($credentials))->toArray();
@@ -69,13 +69,13 @@ class CredentialsTest extends TestCase
         ], $actual);
     }
 
-    public function testIsInstanceOfIdentity()
+    public function testIsInstanceOfIdentity(): void
     {
         $credentials = new Credentials('key-value', 'secret-value');
         $this->assertInstanceOf(AwsCredentialIdentity::class, $credentials);
     }
 
-    public function testCanUnserializeWithoutAccountId()
+    public function testCanUnserializeWithoutAccountId(): void
     {
         $oldSerializedData = json_encode([
             'key'     => 'test-key',

@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(QuotaManager::class)]
 class QuotaManagerTest extends TestCase
 {
-    public function testAcquireReturnsCapacityForNonThrottling()
+    public function testAcquireReturnsCapacityForNonThrottling(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 500]);
         $cost = $quota->acquireRetryQuota(false);
@@ -17,7 +17,7 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(486, $quota->getAvailableCapacity());
     }
 
-    public function testAcquireReturnsCapacityForThrottling()
+    public function testAcquireReturnsCapacityForThrottling(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 500]);
         $cost = $quota->acquireRetryQuota(true);
@@ -25,13 +25,13 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(495, $quota->getAvailableCapacity());
     }
 
-    public function testAcquireReturnsFalseWhenInsufficient()
+    public function testAcquireReturnsFalseWhenInsufficient(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 10]);
         $this->assertFalse($quota->acquireRetryQuota(false));
     }
 
-    public function testReleaseQuotaWithCapacity()
+    public function testReleaseQuotaWithCapacity(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 500]);
         $cost = $quota->acquireRetryQuota(false);
@@ -42,7 +42,7 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(500, $quota->getAvailableCapacity());
     }
 
-    public function testReleaseQuotaWithNullUsesIncrement()
+    public function testReleaseQuotaWithNullUsesIncrement(): void
     {
         $quota = new QuotaManager([
             'initial_retry_tokens' => 500,
@@ -53,7 +53,7 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(487, $quota->getAvailableCapacity());
     }
 
-    public function testCapacityNeverExceedsMax()
+    public function testCapacityNeverExceedsMax(): void
     {
         $quota = new QuotaManager([
             'initial_retry_tokens' => 500,
@@ -67,7 +67,7 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(500, $quota->getAvailableCapacity());
     }
 
-    public function testCustomCosts()
+    public function testCustomCosts(): void
     {
         $quota = new QuotaManager([
             'initial_retry_tokens' => 100,
@@ -88,13 +88,13 @@ class QuotaManagerTest extends TestCase
         $this->assertSame(75, $quota->getAvailableCapacity());
     }
 
-    public function testThrottlingAcquireWithInsufficientQuota()
+    public function testThrottlingAcquireWithInsufficientQuota(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 3]);
         $this->assertFalse($quota->acquireRetryQuota(true));
     }
 
-    public function testMultipleAcquiresDepleteQuota()
+    public function testMultipleAcquiresDepleteQuota(): void
     {
         $quota = new QuotaManager(['initial_retry_tokens' => 30]);
 

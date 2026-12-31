@@ -16,11 +16,9 @@ class GetBucketLocationResultMutatorTest extends TestCase
     /**
      * Test that the bucket location is extracted from the response
      * and added to the result as the LocationConstraint field.
-     *
-     * @return void
      */
     #[DataProvider('getTestCases')]
-    public function testInjectsLocationConstraint(string $operationName, string $responseBody, ?string $expectedValue)
+    public function testInjectsLocationConstraint(string $operationName, string $responseBody, ?string $expectedValue): void
     {
         $mutator = new GetBucketLocationResultMutator();
         $response = new Response(200, [], $responseBody);
@@ -46,10 +44,8 @@ class GetBucketLocationResultMutatorTest extends TestCase
     /**
      * Test that the GetBucketLocationResultMutator ignores any operation
      * that is not GetBucketLocation.
-     *
-     * @return void
      */
-    public function testMutatorDoesNotApplyToOtherOperations()
+    public function testMutatorDoesNotApplyToOtherOperations(): void
     {
         $bucketTestLocation = 'us-test-1';
         $response = new Response(
@@ -69,7 +65,7 @@ class GetBucketLocationResultMutatorTest extends TestCase
         }
     }
 
-    public function testUsEast1LocationAppliedAfterMultipleInvocations()
+    public function testUsEast1LocationAppliedAfterMultipleInvocations(): void
     {
         $mutator = new GetBucketLocationResultMutator();
         static $operationName = 'GetBucketLocation';

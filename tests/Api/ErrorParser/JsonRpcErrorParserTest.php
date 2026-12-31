@@ -21,7 +21,7 @@ class JsonRpcErrorParserTest extends TestCase
         ?string $commandName,
         bool $parserWithService,
         array $expected
-    ) {
+    ): void {
         $service = $this->generateTestService('json');
         $awsQueryCompatibleService = $this->generateTestService(
             'json',

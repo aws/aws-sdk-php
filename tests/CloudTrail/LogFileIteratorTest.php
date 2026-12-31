@@ -16,7 +16,7 @@ class LogFileIteratorTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testFactoryCanCreateForTrail()
+    public function testFactoryCanCreateForTrail(): void
     {
         $s3Client = $this->getMockS3Client();
         $cloudTrailClient = new CloudTrailClient([
@@ -30,7 +30,7 @@ class LogFileIteratorTest extends TestCase
         $this->assertInstanceOf(LogFileIterator::class, $files);
     }
 
-    public function testFactoryErrorsOnUnknownBucket()
+    public function testFactoryErrorsOnUnknownBucket(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $s3Client = $this->getMockS3Client();
@@ -45,14 +45,14 @@ class LogFileIteratorTest extends TestCase
         LogFileIterator::forTrail($s3Client, $cloudTrailClient);
     }
 
-    public function testConstructorWorksWithMinimumParams()
+    public function testConstructorWorksWithMinimumParams(): void
     {
         $s3Client = $this->getMockS3Client();
         $files = new LogFileIterator($s3Client, 'test-bucket');
         $this->assertInstanceOf(LogFileIterator::class, $files);
     }
 
-    public function testConstructorWorksWithDates()
+    public function testConstructorWorksWithDates(): void
     {
         $s3Client = $this->getMockS3Client();
         $files = new LogFileIterator($s3Client, 'test-bucket', [
@@ -62,7 +62,7 @@ class LogFileIteratorTest extends TestCase
         $this->assertInstanceOf(LogFileIterator::class, $files);
     }
 
-    public function testConstructorErrorsOnInvalidDate()
+    public function testConstructorErrorsOnInvalidDate(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $s3Client = $this->getMockS3Client();
@@ -72,7 +72,7 @@ class LogFileIteratorTest extends TestCase
         ]);
     }
 
-    public function testCanIterateThroughFiles()
+    public function testCanIterateThroughFiles(): void
     {
         $s3Client = $this->getMockS3Client();
         $files = new LogFileIterator($s3Client, 'test-bucket', [

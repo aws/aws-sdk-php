@@ -9,7 +9,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(HttpTransportSharing::class)]
 class HttpTransportSharingTest extends TestCase
 {
-    public function testResolvesNullAndNoneToNull()
+    public function testResolvesNullAndNoneToNull(): void
     {
         $this->assertNull(HttpTransportSharing::resolve(null));
         $this->assertNull(HttpTransportSharing::resolve('none'));
@@ -17,7 +17,7 @@ class HttpTransportSharingTest extends TestCase
         $this->assertSame([], HttpTransportSharing::toClientConfig('none'));
     }
 
-    public function testRejectsInvalidMode()
+    public function testRejectsInvalidMode(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('The provided transport sharing mode "always" is invalid.');
@@ -25,7 +25,7 @@ class HttpTransportSharingTest extends TestCase
         HttpTransportSharing::resolve('always');
     }
 
-    public function testDetectsRequiredModes()
+    public function testDetectsRequiredModes(): void
     {
         $this->assertTrue(HttpTransportSharing::isRequired('handler_require'));
         $this->assertTrue(HttpTransportSharing::isRequired('persistent_require'));
@@ -35,7 +35,7 @@ class HttpTransportSharingTest extends TestCase
         $this->assertFalse(HttpTransportSharing::isRequired(null));
     }
 
-    public function testPassesHandlerModesThroughWhenSupported()
+    public function testPassesHandlerModesThroughWhenSupported(): void
     {
         if (!class_exists(TransportSharing::class)) {
             $this->markTestSkipped('Transport sharing requires Guzzle 7.11+.');
@@ -49,7 +49,7 @@ class HttpTransportSharingTest extends TestCase
         );
     }
 
-    public function testPreferModesDegradeToNullWhenUnsupported()
+    public function testPreferModesDegradeToNullWhenUnsupported(): void
     {
         if (class_exists(TransportSharing::class)) {
             $this->markTestSkipped('Transport sharing is supported by the installed Guzzle.');
@@ -59,7 +59,7 @@ class HttpTransportSharingTest extends TestCase
         $this->assertNull(HttpTransportSharing::resolve('persistent_prefer'));
     }
 
-    public function testHandlerRequireThrowsWhenUnsupported()
+    public function testHandlerRequireThrowsWhenUnsupported(): void
     {
         if (class_exists(TransportSharing::class)) {
             $this->markTestSkipped('Transport sharing is supported by the installed Guzzle.');
@@ -71,7 +71,7 @@ class HttpTransportSharingTest extends TestCase
         HttpTransportSharing::resolve('handler_require');
     }
 
-    public function testPersistentPreferDegradesToHandlerPreferOnGuzzle7()
+    public function testPersistentPreferDegradesToHandlerPreferOnGuzzle7(): void
     {
         if (!class_exists(TransportSharing::class)
             || defined(TransportSharing::class . '::PERSISTENT_PREFER')
@@ -82,7 +82,7 @@ class HttpTransportSharingTest extends TestCase
         $this->assertSame('handler_prefer', HttpTransportSharing::resolve('persistent_prefer'));
     }
 
-    public function testPersistentModesPassThroughOnGuzzle8()
+    public function testPersistentModesPassThroughOnGuzzle8(): void
     {
         if (!defined(TransportSharing::class . '::PERSISTENT_PREFER')) {
             $this->markTestSkipped('Persistent transport sharing is only available in Guzzle 8.');
@@ -92,7 +92,7 @@ class HttpTransportSharingTest extends TestCase
         $this->assertSame('persistent_require', HttpTransportSharing::resolve('persistent_require'));
     }
 
-    public function testPersistentRequireThrowsWithoutGuzzle8()
+    public function testPersistentRequireThrowsWithoutGuzzle8(): void
     {
         if (defined(TransportSharing::class . '::PERSISTENT_PREFER')) {
             $this->markTestSkipped('Persistent transport sharing is available in the installed Guzzle.');

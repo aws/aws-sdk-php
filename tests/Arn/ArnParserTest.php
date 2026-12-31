@@ -17,7 +17,7 @@ class ArnParserTest extends TestCase
 {
 
     #[DataProvider('isArnCases')]
-    public function testDeterminesShouldAttemptToParseAsArn(?string $string, bool $expected)
+    public function testDeterminesShouldAttemptToParseAsArn(?string $string, bool $expected): void
     {
         $this->assertEquals($expected, ArnParser::isArn($string));
     }
@@ -53,7 +53,7 @@ class ArnParserTest extends TestCase
     }
 
     #[DataProvider('parsedArnCases')]
-    public function testCorrectlyChoosesArnClass(string $string, $expected)
+    public function testCorrectlyChoosesArnClass(string $string, $expected): void
     {
         $this->assertInstanceOf($expected, ArnParser::parse($string));
     }

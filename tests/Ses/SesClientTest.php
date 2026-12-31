@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(SesClient::class)]
 class SesClientTest extends TestCase
 {
-    public function testCanGenerateSmtpPasswordFromCredentials()
+    public function testCanGenerateSmtpPasswordFromCredentials(): void
     {
         $testCreds = new Credentials(
             'AKIAIOSFODNN7EXAMPLE',
@@ -24,7 +24,7 @@ class SesClientTest extends TestCase
         );
     }
 
-    public function testCanGenerateSmtpPasswordV4FromCredentials()
+    public function testCanGenerateSmtpPasswordV4FromCredentials(): void
     {
         $testCreds = new Credentials(
             'AKIAIOSFODNN7EXAMPLE',

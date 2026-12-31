@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(MapShape::class)]
 class MapShapeTest extends TestCase
 {
-    public function testReturnsValue()
+    public function testReturnsValue(): void
     {
         $s = new MapShape(['value' => ['type' => 'string']], new ShapeMap([]));
         $v = $s->getValue();
@@ -19,13 +19,13 @@ class MapShapeTest extends TestCase
         $this->assertSame($v, $s->getValue());
     }
 
-    public function testFailsWhenValueIsMissing()
+    public function testFailsWhenValueIsMissing(): void
     {
         $this->expectException(\RuntimeException::class);
         (new MapShape([], new ShapeMap([])))->getValue();
     }
 
-    public function testReturnsKey()
+    public function testReturnsKey(): void
     {
         $s = new MapShape(['key' => ['type' => 'string']], new ShapeMap([]));
         $k = $s->getKey();
@@ -33,7 +33,7 @@ class MapShapeTest extends TestCase
         $this->assertSame('string', $k->getType());
     }
 
-    public function testReturnsEmptyKey()
+    public function testReturnsEmptyKey(): void
     {
         $s = new MapShape([], new ShapeMap([]));
         $this->assertInstanceOf(Shape::class, $s->getKey());

@@ -9,14 +9,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(EventStreamDataException::class)]
 class EventStreamDataExceptionTest extends TestCase
 {
-    public function testAccessors()
+    public function testAccessors(): void
     {
         $e = new EventStreamDataException('Code', 'This is a message.');
         $this->assertSame('Code', $e->getAwsErrorCode());
         $this->assertSame('This is a message.', $e->getAwsErrorMessage());
     }
 
-    public function testCarriesModeledMembers()
+    public function testCarriesModeledMembers(): void
     {
         $e = new EventStreamDataException('Code', 'A message.', ['message' => 'A message.', 'code' => 57]);
         $this->assertSame('Code', $e->getAwsErrorCode());

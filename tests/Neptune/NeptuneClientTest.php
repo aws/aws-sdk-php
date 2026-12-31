@@ -46,7 +46,7 @@ class NeptuneClientTest extends TestCase
         $sourceRegion,
         $expectedUrl,
         $expectedSignature
-    ) {
+    ): void {
         $neptune = new NeptuneClient([
             'region'  => 'us-west-2',
             'version' => 'latest',

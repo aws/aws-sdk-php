@@ -14,7 +14,7 @@ class CurrentChangesTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testVerifyDotChangesFolder()
+    public function testVerifyDotChangesFolder(): void
     {
         $files = glob(__DIR__ . '/../../../.changes/*');
         foreach ($files as $file) {
@@ -33,7 +33,7 @@ class CurrentChangesTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testVerifyNextreleaseContents()
+    public function testVerifyNextreleaseContents(): void
     {
         if (!is_dir(__DIR__ . '/../../../.changes/nextrelease/')) {
             return;

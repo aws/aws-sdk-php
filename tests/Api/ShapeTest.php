@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(AbstractModel::class)]
 class ShapeTest extends TestCase
 {
-    public function testImplementsArray()
+    public function testImplementsArray(): void
     {
         $s = new Shape(['metadata' => ['foo' => 'bar']], new ShapeMap([]));
         $this->assertSame(['foo' => 'bar'], $s['metadata']);
@@ -27,7 +27,7 @@ class ShapeTest extends TestCase
         $this->assertArrayNotHasKey('abc', $s);
     }
 
-    public function testValidatesShapeAt()
+    public function testValidatesShapeAt(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $s = new Shape([], new ShapeMap([]));
@@ -35,14 +35,14 @@ class ShapeTest extends TestCase
         $m->invoke($s, 'not_there');
     }
 
-    public function testReturnsShapesFor()
+    public function testReturnsShapesFor(): void
     {
         $s = new Shape(['foo' => ['type' => 'string']], new ShapeMap([]));
         $m = new \ReflectionMethod($s, 'shapeAt');
         $this->assertInstanceOf(Shape::class, $m->invoke($s, 'foo'));
     }
 
-    public function testReturnsNestedShapeReferences()
+    public function testReturnsNestedShapeReferences(): void
     {
         $s = new Shape(
             ['foo' => ['shape' => 'bar']],
@@ -54,7 +54,7 @@ class ShapeTest extends TestCase
         $this->assertSame('string', $result->getType());
     }
 
-    public function testCreatesNestedShapeReferences()
+    public function testCreatesNestedShapeReferences(): void
     {
         $s = Shape::create(
             ['shape' => 'bar'],
@@ -64,7 +64,7 @@ class ShapeTest extends TestCase
         $this->assertSame('float', $s->getType());
     }
 
-    public function testValidatesShapeTypes()
+    public function testValidatesShapeTypes(): void
     {
         $this->expectExceptionMessage("Invalid type");
         $this->expectException(\RuntimeException::class);
@@ -76,7 +76,7 @@ class ShapeTest extends TestCase
         $m->invoke($s, 'foo');
     }
 
-    public function testGetContextParam()
+    public function testGetContextParam(): void
     {
         $s = new Shape(
             [

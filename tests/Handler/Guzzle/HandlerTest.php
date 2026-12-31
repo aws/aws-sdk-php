@@ -23,7 +23,7 @@ class HandlerTest extends TestCase
 {
     use CreatesGuzzleExceptionsTrait;
 
-    public function testHandlerWorksWithSuccessfulRequest()
+    public function testHandlerWorksWithSuccessfulRequest(): void
     {
         $mock = new MockHandler([new Response(200, [], Psr7\Utils::streamFor('foo'))]);
         $client = new Client(['handler' => $mock]);
@@ -40,7 +40,7 @@ class HandlerTest extends TestCase
         $this->assertSame('foo', $response->getBody()->getContents());
     }
 
-    public function testHandlerWorksWithFailedRequest()
+    public function testHandlerWorksWithFailedRequest(): void
     {
         $wasRejected = false;
         $request = new Request('PUT', 'http://example.com');
@@ -71,7 +71,7 @@ class HandlerTest extends TestCase
         $this->assertTrue($wasRejected, 'Reject callback was not triggered.');
     }
 
-    public function testHandlerMarksConnectExceptionAsConnectionError()
+    public function testHandlerMarksConnectExceptionAsConnectionError(): void
     {
         $request = new Request('PUT', 'http://example.com');
         $mock = new MockHandler([
@@ -92,7 +92,7 @@ class HandlerTest extends TestCase
         }
     }
 
-    public function testHandlerMarksCurlRecvErrorAsConnectionError()
+    public function testHandlerMarksCurlRecvErrorAsConnectionError(): void
     {
         $request = new Request('PUT', 'http://example.com');
         $exception = new class ('message', $request) extends RequestException {
@@ -117,7 +117,7 @@ class HandlerTest extends TestCase
         }
     }
 
-    public function testHandlerMarksNetworkExceptionAsConnectionError()
+    public function testHandlerMarksNetworkExceptionAsConnectionError(): void
     {
         if (!class_exists(NetworkException::class)) {
             $this->markTestSkipped('NetworkException is only available in Guzzle 8.');
@@ -142,7 +142,7 @@ class HandlerTest extends TestCase
         }
     }
 
-    public function testHandlerMarksResponseTransferExceptionAsConnectionError()
+    public function testHandlerMarksResponseTransferExceptionAsConnectionError(): void
     {
         if (!class_exists(ResponseTransferException::class)) {
             $this->markTestSkipped('ResponseTransferException is only available in Guzzle 8.');
@@ -168,7 +168,7 @@ class HandlerTest extends TestCase
         }
     }
 
-    public function testHandlerWillInvokeOnTransferStatsCallback()
+    public function testHandlerWillInvokeOnTransferStatsCallback(): void
     {
         $mock = new MockHandler([new Response(200, [], Psr7\Utils::streamFor('foo'))]);
         $client = new Client(['handler' => $mock]);
@@ -187,7 +187,7 @@ class HandlerTest extends TestCase
         $this->assertTrue($wasCalled);
     }
 
-    public function testHandlerWillStillInvokeOnStatsCallback()
+    public function testHandlerWillStillInvokeOnStatsCallback(): void
     {
         $mock = new MockHandler([new Response(200, [], Psr7\Utils::streamFor('foo'))]);
         $client = new Client(['handler' => $mock]);
@@ -206,7 +206,7 @@ class HandlerTest extends TestCase
         $this->assertTrue($wasCalled);
     }
 
-    public function testTransportSharingCannotRequireWithProvidedClient()
+    public function testTransportSharingCannotRequireWithProvidedClient(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('cannot require sharing when a client is provided');
@@ -214,7 +214,7 @@ class HandlerTest extends TestCase
         new GuzzleHandler(new Client(), 'handler_require');
     }
 
-    public function testTransportSharingPreferIsIgnoredWithProvidedClient()
+    public function testTransportSharingPreferIsIgnoredWithProvidedClient(): void
     {
         $mock = new MockHandler([new Response(200)]);
         $client = new Client(['handler' => $mock]);
@@ -224,7 +224,7 @@ class HandlerTest extends TestCase
         $this->assertSame(200, $response->getStatusCode());
     }
 
-    public function testCreatesClientWithTransportSharing()
+    public function testCreatesClientWithTransportSharing(): void
     {
         $this->assertInstanceOf(
             GuzzleHandler::class,
@@ -232,7 +232,7 @@ class HandlerTest extends TestCase
         );
     }
 
-    public function testGuzzleEnforcesPersistentRequireEagerly()
+    public function testGuzzleEnforcesPersistentRequireEagerly(): void
     {
         if (!defined(TransportSharing::class . '::PERSISTENT_REQUIRE')) {
             $this->markTestSkipped('Persistent transport sharing is only available in Guzzle 8.');

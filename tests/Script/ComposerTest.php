@@ -23,7 +23,7 @@ class ComposerTest extends TestCase
     }
 
     #[DataProvider('invalidServiceNameProvider')]
-    public function testListInvalidServiceName($serviceList, $invalidService)
+    public function testListInvalidServiceName($serviceList, $invalidService): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(
@@ -33,7 +33,7 @@ class ComposerTest extends TestCase
         Composer::removeUnusedServices($this->getMockEvent($serviceList));
     }
 
-    public function testNoListedServices()
+    public function testNoListedServices(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(
@@ -56,7 +56,7 @@ class ComposerTest extends TestCase
     }
 
     #[DataProvider('servicesToKeepProvider')]
-    public function testRemoveServices($servicesToKeep)
+    public function testRemoveServices($servicesToKeep): void
     {
         $filesystem = new Filesystem();
 
@@ -108,7 +108,7 @@ class ComposerTest extends TestCase
     }
 
     #[DataProvider('retryProvider')]
-    public function testRetriesOnException($success, $writeCalls)
+    public function testRetriesOnException($success, $writeCalls): void
     {
         if (!$success) {
             $this->expectException(IOException::class);

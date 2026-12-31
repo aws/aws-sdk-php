@@ -77,7 +77,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         array $clientArgs,
         ResultInterface $describeResult,
         RequestInterface $expected
-    ) {
+    ): void {
         $client = $this->generateTestClient(
             $this->generateTestService(),
             $clientArgs
@@ -296,7 +296,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         CommandInterface $mainCmd,
         CommandInterface $expectedCmd,
         RequestInterface $expectedReq
-    ) {
+    ): void {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
         $list->setHandler(function (
@@ -356,7 +356,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ];
     }
 
-    public function testThrowsExceptionOnUnparsableEndpoint()
+    public function testThrowsExceptionOnUnparsableEndpoint(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
@@ -389,7 +389,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         }
     }
 
-    public function testCachesDiscoveredEndpoints()
+    public function testCachesDiscoveredEndpoints(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
@@ -420,7 +420,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         $this->assertSame(5, $operationCounter);
     }
 
-    public function testCachesOnlyUpToCacheLimit()
+    public function testCachesOnlyUpToCacheLimit(): void
     {
         $client = $this->generateTestClient(
             $this->generateTestService(),
@@ -476,7 +476,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         $this->assertSame(6, $operationCounter);
     }
 
-    public function testUsesRegionalEndpointOnDescribeFailure()
+    public function testUsesRegionalEndpointOnDescribeFailure(): void
     {
         $client = $this->generateTestClient(
             $this->generateTestService(),
@@ -506,7 +506,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         $client->execute($command);
     }
 
-    public function testThrowsExceptionOnDescribeFailure()
+    public function testThrowsExceptionOnDescribeFailure(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
@@ -541,7 +541,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidEndpointExceptionsDataProvider')]
-    public function testUsesCachedEndpointForInvalidEndpointException($exception)
+    public function testUsesCachedEndpointForInvalidEndpointException($exception): void
     {
         $callOrder = [];
         $handler = function (
@@ -573,7 +573,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidEndpointExceptionsDataProvider')]
-    public function testUseRegionalEndpointForInvalidEndpointException($exception)
+    public function testUseRegionalEndpointForInvalidEndpointException($exception): void
     {
         $callOrder = [];
         $handler = function (
@@ -613,7 +613,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidEndpointExceptionsDataProvider')]
-    public function testThrowsExceptionOnInvalidEndpointException($exception)
+    public function testThrowsExceptionOnInvalidEndpointException($exception): void
     {
         $callOrder = [];
         $handler = function (
@@ -651,7 +651,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidEndpointExceptionsDataProvider')]
-    public function testCallsDiscoveryApiOnInvalidEndpointException($exception)
+    public function testCallsDiscoveryApiOnInvalidEndpointException($exception): void
     {
         // Use Reflection to set private static discoveryCooldown variable to 0
         // to avoid having to wait for default 60 seconds for testing
@@ -718,7 +718,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         ];
     }
 
-    public function testThrowsExceptionWhenMarkedAsEndpointOperation()
+    public function testThrowsExceptionWhenMarkedAsEndpointOperation(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $command = $client->getCommand('TestContradictoryOperation', []);
@@ -746,7 +746,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         }
     }
 
-    public function testThrowsExceptionForRequiredOpWhenDisabled()
+    public function testThrowsExceptionForRequiredOpWhenDisabled(): void
     {
         $this->expectExceptionMessage("This operation requires the use of endpoint discovery, but this has been disabled");
         $this->expectException(\Aws\Exception\UnresolvedEndpointException::class);
@@ -762,7 +762,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         $handler($command, new Request('POST', 'https://foo.com'));
     }
 
-    public function testThrowsExceptionOnBadDiscoveryData()
+    public function testThrowsExceptionOnBadDiscoveryData(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
@@ -793,7 +793,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         }
     }
 
-    public function testThrowsExceptionForBadModel()
+    public function testThrowsExceptionForBadModel(): void
     {
         $client = $this->generateTestClient($this->generateFaultyService());
         $list = $client->getHandlerList();
@@ -1145,7 +1145,7 @@ class EndpointDiscoveryMiddlewareTest extends TestCase
         );
     }
 
-    public function testEndpointDiscoveryUsedOnRequiredOperations()
+    public function testEndpointDiscoveryUsedOnRequiredOperations(): void
     {
         $timestreamClient = $this->getTestClient('timestream-write');
         $this->addMockResults($timestreamClient, [

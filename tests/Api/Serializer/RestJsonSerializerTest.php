@@ -1282,7 +1282,7 @@ class RestJsonSerializerTest extends TestCase
         );
     }
 
-    public function testPreservesSubSecondTimestampPrecisionInHttpBindings()
+    public function testPreservesSubSecondTimestampPrecisionInHttpBindings(): void
     {
         $service = new Service(
             [

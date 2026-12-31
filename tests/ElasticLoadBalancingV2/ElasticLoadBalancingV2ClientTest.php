@@ -11,13 +11,13 @@ class ElasticLoadBalancingV2ClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testSignningServiceNameIsElb()
+    public function testSignningServiceNameIsElb(): void
     {
         $elbV2 = $this->getTestClient('ElasticLoadBalancingV2', [ 'region' => 'us-east-1' ]);
         $this->assertSame('elasticloadbalancing', $elbV2->getConfig('signing_name'));
     }
 
-    public function testEndpointSetToElb()
+    public function testEndpointSetToElb(): void
     {
         $elbV2 = $this->getTestClient('ElasticLoadBalancingV2', [ 'region' => 'us-east-1' ]);
         $this->assertSame(

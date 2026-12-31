@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ListShape::class)]
 class ListShapeTest extends TestCase
 {
-    public function testReturnsMember()
+    public function testReturnsMember(): void
     {
         $s = new ListShape(
             ['member' => ['type' => 'string']],
@@ -23,7 +23,7 @@ class ListShapeTest extends TestCase
         $this->assertSame('string', $m->getType());
     }
 
-    public function testFailsWhenMemberIsMissing()
+    public function testFailsWhenMemberIsMissing(): void
     {
         $this->expectException(\RuntimeException::class);
         (new ListShape([], new ShapeMap([])))->getMember();

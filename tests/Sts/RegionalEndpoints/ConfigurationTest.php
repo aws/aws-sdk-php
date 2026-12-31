@@ -9,13 +9,13 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Configuration::class)]
 class ConfigurationTest extends TestCase
 {
-    public function testGetsCorrectValues()
+    public function testGetsCorrectValues(): void
     {
         $config = new Configuration('regional');
         $this->assertSame('regional', $config->getEndpointsType());
     }
 
-    public function testToArray()
+    public function testToArray(): void
     {
         $config = new Configuration('regional');
         $expected = [
@@ -24,7 +24,7 @@ class ConfigurationTest extends TestCase
         $this->assertEquals($expected, $config->toArray());
     }
 
-    public function testThrowsOnInvalidEndpointsType()
+    public function testThrowsOnInvalidEndpointsType(): void
     {
         $this->expectExceptionMessage("Configuration parameter must either be 'legacy' or 'regional'.");
         $this->expectException(\InvalidArgumentException::class);

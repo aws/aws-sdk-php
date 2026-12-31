@@ -67,7 +67,7 @@ EOT;
         putenv('HOME=' . self::$originalEnv['home']);
     }
 
-    public function testCreatesFromEnvironmentVariables()
+    public function testCreatesFromEnvironmentVariables(): void
     {
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_USE_DUAL_STACK_ENDPOINT . '=true');
@@ -77,7 +77,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testRejectsOnNoEnvironmentVars()
+    public function testRejectsOnNoEnvironmentVars(): void
     {
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_USE_DUAL_STACK_ENDPOINT);
@@ -95,7 +95,7 @@ EOT;
         $promise->wait();
     }
 
-    public function testCreatesDefaultFromFallback()
+    public function testCreatesDefaultFromFallback(): void
     {
         $this->clearEnv();
         $expected  = new Configuration(false, "us-east-1");
@@ -104,7 +104,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testUsesIniWithUseAwsConfigFileTrue()
+    public function testUsesIniWithUseAwsConfigFileTrue(): void
     {
         $dir = $this->clearEnv();
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=' . $dir . "/alt_config");
@@ -119,7 +119,7 @@ EOT;
         unlink($dir . '/alt_config');
     }
 
-    public function testIgnoresIniWithUseAwsConfigFileFalse()
+    public function testIgnoresIniWithUseAwsConfigFileFalse(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(false, "us-east-1");
@@ -133,7 +133,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromIniFileWithDefaultProfile()
+    public function testCreatesFromIniFileWithDefaultProfile(): void
     {
         $dir = $this->clearEnv();
         $expected  = new Configuration(false, "us-east-1");
@@ -145,7 +145,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromIniFileWithDifferentDefaultFilename()
+    public function testCreatesFromIniFileWithDifferentDefaultFilename(): void
     {
         $dir = $this->clearEnv();
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=' . $dir . "/alt_config");
@@ -160,7 +160,7 @@ EOT;
         unlink($dir . '/alt_config');
     }
 
-    public function testCreatesFromIniFileWithSpecifiedProfile()
+    public function testCreatesFromIniFileWithSpecifiedProfile(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(true, "us-east-1");
@@ -173,7 +173,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testEnsuresIniFileExists()
+    public function testEnsuresIniFileExists(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->clearEnv();
@@ -181,7 +181,7 @@ EOT;
         call_user_func(ConfigurationProvider::ini('us-east-1'))->wait();
     }
 
-    public function testEnsuresProfileIsNotEmpty()
+    public function testEnsuresProfileIsNotEmpty(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $dir = $this->clearEnv();
@@ -197,7 +197,7 @@ EOT;
         }
     }
 
-    public function testEnsuresFileIsNotEmpty()
+    public function testEnsuresFileIsNotEmpty(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->expectExceptionMessage("'foo' not found in");
@@ -213,7 +213,7 @@ EOT;
         }
     }
 
-    public function testEnsuresIniFileIsValid()
+    public function testEnsuresIniFileIsValid(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->expectExceptionMessage("Invalid config file:");
@@ -229,7 +229,7 @@ EOT;
         }
     }
 
-    public function testUsesClassDefaultOptions()
+    public function testUsesClassDefaultOptions(): void
     {
         $this->clearEnv();
         $expected = new Configuration(
@@ -242,7 +242,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testGetsHomeDirectoryForWindowsUsers()
+    public function testGetsHomeDirectoryForWindowsUsers(): void
     {
         putenv('HOME=');
         putenv('HOMEDRIVE=C:');
@@ -252,7 +252,7 @@ EOT;
         $this->assertSame('C:\\My\\Home', $meth->invoke(null));
     }
 
-    public function testMemoizes()
+    public function testMemoizes(): void
     {
         $called = 0;
         $expected = new Configuration(true, "us-east-1");
@@ -267,7 +267,7 @@ EOT;
         $this->assertSame(1, $called);
     }
 
-    public function testChainsConfiguration()
+    public function testChainsConfiguration(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(true, "us-east-1");
@@ -285,13 +285,13 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testChainThrowsExceptionOnEmptyArgs()
+    public function testChainThrowsExceptionOnEmptyArgs(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         ConfigurationProvider::chain();
     }
 
-    public function testSelectsEnvironmentOverIniConfiguration()
+    public function testSelectsEnvironmentOverIniConfiguration(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(false, "us-east-1");
@@ -307,7 +307,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testsPersistsToCache()
+    public function testsPersistsToCache(): void
     {
         $cache = new LruArrayCache();
         $expected = new Configuration(true, "us-east-1");
@@ -335,7 +335,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testCreatesFromCache()
+    public function testCreatesFromCache(): void
     {
         $expected = new Configuration(true, "us-east-1");
         $cacheBuilder = $this->getMockBuilder(CacheInterface::class);

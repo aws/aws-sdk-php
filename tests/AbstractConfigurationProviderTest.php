@@ -25,7 +25,7 @@ class AbstractConfigurationProviderTest extends TestCase
         );
     }
 
-    public function testGetsHomeDirectoryForWindowsUsers()
+    public function testGetsHomeDirectoryForWindowsUsers(): void
     {
         putenv('HOME=');
         putenv('HOMEDRIVE=C:');
@@ -35,7 +35,7 @@ class AbstractConfigurationProviderTest extends TestCase
         $this->assertSame('C:\\My\\Home', $meth->invoke(null));
     }
 
-    public function testMemoizes()
+    public function testMemoizes(): void
     {
         $called = 0;
         $expected = ['expected', 'value'];
@@ -50,7 +50,7 @@ class AbstractConfigurationProviderTest extends TestCase
         $this->assertSame(1, $called);
     }
 
-    public function testChainsConfiguration()
+    public function testChainsConfiguration(): void
     {
         $expected = ['expected', 'value'];
         $a = function (): PromiseInterface {
@@ -67,13 +67,13 @@ class AbstractConfigurationProviderTest extends TestCase
         $this->assertSame($expected, $result);
     }
 
-    public function testChainThrowsExceptionOnEmptyArgs()
+    public function testChainThrowsExceptionOnEmptyArgs(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         call_user_func([$this->provider, 'chain']);
     }
 
-    public function testsPersistsToCache()
+    public function testsPersistsToCache(): void
     {
         $cache = new LruArrayCache();
         $expected = new Result(['expected_key' => 'expected_value']);

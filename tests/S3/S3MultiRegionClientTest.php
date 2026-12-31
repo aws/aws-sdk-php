@@ -26,7 +26,7 @@ class S3MultiRegionClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testWillRecoverFromPermanentRedirect()
+    public function testWillRecoverFromPermanentRedirect(): void
     {
         $triedDefaultRegion = false;
         $instance = new S3MultiRegionClient([
@@ -89,7 +89,7 @@ EOXML;
 EOXML;
     }
 
-    public function testCreatesPresignedRequestsForCorrectRegion()
+    public function testCreatesPresignedRequestsForCorrectRegion(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -115,7 +115,7 @@ EOXML;
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testRethrowsOnNoResponseException()
+    public function testRethrowsOnNoResponseException(): void
     {
         $this->expectExceptionMessageMatches("/AWS HTTP error/");
         $this->expectException(\Aws\Exception\AwsException::class);
@@ -138,7 +138,7 @@ EOXML;
         $client->createPresignedRequest($command, 1342138769)->getUri();
     }
 
-    public function testRethrowsOnAuthHeaderMalformedWithoutRegion()
+    public function testRethrowsOnAuthHeaderMalformedWithoutRegion(): void
     {
         $this->expectExceptionMessageMatches("/The authorization header is malformed/");
         $this->expectException(\Aws\Exception\AwsException::class);
@@ -162,7 +162,7 @@ EOXML;
         $client->createPresignedRequest($command, 1342138769)->getUri();
     }
 
-    public function testRedirectsOnNonRedirectExceptionWithHeader()
+    public function testRedirectsOnNonRedirectExceptionWithHeader(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -192,7 +192,7 @@ EOXML;
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testCreatesPresignedRequestsForCorrectRegionWithPathStyle()
+    public function testCreatesPresignedRequestsForCorrectRegionWithPathStyle(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -216,7 +216,7 @@ EOXML;
         $this->assertStringContainsString('X-Amz-Signature=', $url);
     }
 
-    public function testCreatesObjectUrlsForCorrectRegion()
+    public function testCreatesObjectUrlsForCorrectRegion(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -238,7 +238,7 @@ EOXML;
         $this->assertSame('https://foo.s3.us-west-2.amazonaws.com/bar', $url);
     }
 
-    public function testCreatesObjectUrlsForCorrectRegionWithPathStyle()
+    public function testCreatesObjectUrlsForCorrectRegionWithPathStyle(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -258,7 +258,7 @@ EOXML;
         $this->assertSame('https://s3.us-west-2.amazonaws.com/foo/bar', $url);
     }
 
-    public function testCachesBucketLocation()
+    public function testCachesBucketLocation(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -280,7 +280,7 @@ EOXML;
         $this->assertSame('us-west-2', $this->getPropertyValue($client, 'cache')->get('aws:s3:foo:location'));
     }
 
-    public function testRethrowsAwsExceptionViaMiddleware()
+    public function testRethrowsAwsExceptionViaMiddleware(): void
     {
         $this->expectExceptionMessageMatches("/Your socket connection to the server was not read from or written to within the timeout period./");
         $this->expectException(\Aws\Exception\AwsException::class);
@@ -303,7 +303,7 @@ EOXML;
         $client->getObject(['Bucket' => 'foo', 'Key' => 'bar']);
     }
 
-    public function testRethrowsOnAuthHeaderMalformedWithoutRegionViaMiddleware()
+    public function testRethrowsOnAuthHeaderMalformedWithoutRegionViaMiddleware(): void
     {
         $this->expectExceptionMessageMatches("/The authorization header is malformed/");
         $this->expectException(\Aws\Exception\AwsException::class);
@@ -326,7 +326,7 @@ EOXML;
         $client->getObject(['Bucket' => 'foo', 'Key' => 'bar']);
     }
 
-    public function testCachesBucketLocationAfterLookupWithPathStyle()
+    public function testCachesBucketLocationAfterLookupWithPathStyle(): void
     {
         $redirected = false;
         $client = new S3MultiRegionClient([
@@ -353,7 +353,7 @@ EOXML;
         $this->assertSame('us-west-2', $this->getPropertyValue($client, 'cache')->get('aws:s3:foo:location'));
     }
 
-    public function testCachesBucketLocationWithPathStyle()
+    public function testCachesBucketLocationWithPathStyle(): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',
@@ -375,7 +375,7 @@ EOXML;
         $this->assertSame('us-west-2', $this->getPropertyValue($client, 'cache')->get('aws:s3:foo:location'));
     }
 
-    public function testReadsBucketLocationFromCache()
+    public function testReadsBucketLocationFromCache(): void
     {
         $cache = $this->createMock(CacheInterface::class);
         $cache->expects($this->once())
@@ -400,7 +400,7 @@ EOXML;
         $client->getObject(['Bucket' => 'foo', 'Key' => 'bar']);
     }
 
-    public function testReadsBucketLocationFromCacheWithPathStyle()
+    public function testReadsBucketLocationFromCacheWithPathStyle(): void
     {
         $cache = $this->createMock(CacheInterface::class);
         $cache->expects($this->once())
@@ -426,7 +426,7 @@ EOXML;
         $client->getObject(['Bucket' => 'foo', 'Key' => 'bar']);
     }
 
-    public function testCorrectsErroneousEntriesInCache()
+    public function testCorrectsErroneousEntriesInCache(): void
     {
         $cache = new LruArrayCache;
         $cache->set('aws:s3:foo:location', 'us-east-1');
@@ -452,7 +452,7 @@ EOXML;
         $this->assertSame('us-west-2', $cache->get('aws:s3:foo:location'));
     }
 
-    public function testCorrectsErroneousEntriesInCacheWithPathStyle()
+    public function testCorrectsErroneousEntriesInCacheWithPathStyle(): void
     {
         $cache = new LruArrayCache;
         $cache->set('aws:s3:foo:location', 'us-east-1');
@@ -478,7 +478,7 @@ EOXML;
         $this->assertSame('us-west-2', $cache->get('aws:s3:foo:location'));
     }
 
-    public function testWillDefaultToRegionInPartition()
+    public function testWillDefaultToRegionInPartition(): void
     {
         $client = new S3MultiRegionClient([
             'version' => 'latest',
@@ -515,7 +515,7 @@ EOXML;
         $client->getObject(['Bucket' => 'foo', 'Key' => 'bar']);
     }
 
-    public function testWillDefaultToRegionInPartitionWithPathStyle()
+    public function testWillDefaultToRegionInPartitionWithPathStyle(): void
     {
         $client = new S3MultiRegionClient([
             'version' => 'latest',
@@ -555,7 +555,7 @@ EOXML;
     }
 
     #[DataProvider('booleanProvider')]
-    public function testCallbacksAttachedToCommandHandlerListsAreInvoked($regionalized)
+    public function testCallbacksAttachedToCommandHandlerListsAreInvoked($regionalized): void
     {
         /** @var S3ClientInterface $client */
         $client = new S3MultiRegionClient([
@@ -590,7 +590,7 @@ EOXML;
         return [[true], [false]];
     }
 
-    public function testRejectsPathTraversalInVersion()
+    public function testRejectsPathTraversalInVersion(): void
     {
         $plantedDir = sys_get_temp_dir() . '/aws-traversal-' . uniqid();
         $marker = $plantedDir . '/marker';
@@ -638,7 +638,7 @@ EOXML;
     }
 
     #[DataProvider('validVersionProvider')]
-    public function testConstructsWithValidVersion($version)
+    public function testConstructsWithValidVersion($version): void
     {
         $client = new S3MultiRegionClient([
             'region' => 'us-east-1',

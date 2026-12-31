@@ -13,7 +13,7 @@ class KmsMaterialsProviderTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testProviderBasics()
+    public function testProviderBasics(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
@@ -28,7 +28,7 @@ class KmsMaterialsProviderTest extends TestCase
         $this->assertSame('kms', $provider->getWrapAlgorithmName());
     }
 
-    public function testEncryptCek()
+    public function testEncryptCek(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
@@ -47,7 +47,7 @@ class KmsMaterialsProviderTest extends TestCase
         );
     }
 
-    public function testDecryptCek()
+    public function testDecryptCek(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);

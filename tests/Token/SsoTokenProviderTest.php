@@ -55,7 +55,7 @@ class SsoTokenProviderTest extends TestCase
         putenv('HOMEPATH=' . $this->homepath);
     }
 
-    public function testSsoTokenProviderSuccess()
+    public function testSsoTokenProviderSuccess(): void
     {
         $dir = $this->clearEnv();
         $expiration = time() + 1000;
@@ -120,7 +120,7 @@ EOT;
         }
     }
 
-    public function testThrowsExceptionWithOnlyStartUrl()
+    public function testThrowsExceptionWithOnlyStartUrl(): void
     {
         $dir = $this->clearEnv();
         $ssoSessionName = "admin";
@@ -145,7 +145,7 @@ EOT;
         }
     }
 
-    public function testThrowsExceptionWithOnlySsoRegion()
+    public function testThrowsExceptionWithOnlySsoRegion(): void
     {
         $dir = $this->clearEnv();
         $ssoSessionName = "admin";
@@ -170,7 +170,7 @@ EOT;
         }
     }
 
-    public function testThrowsExceptionWithNonExistingSession()
+    public function testThrowsExceptionWithNonExistingSession(): void
     {
         $dir = $this->clearEnv();
         $ini = <<<EOT
@@ -192,7 +192,7 @@ EOT;
         }
     }
 
-    public function testTransientRefreshFailureIsNotConvertedToTokenException()
+    public function testTransientRefreshFailureIsNotConvertedToTokenException(): void
     {
         $dir = $this->clearEnv();
         $configFilename = $dir . '/config';
@@ -249,7 +249,7 @@ EOT
         }
     }
 
-    public function testTokenFileThatIsNotJsonThrowsTokenException()
+    public function testTokenFileThatIsNotJsonThrowsTokenException(): void
     {
         $dir = $this->clearEnv();
         $configFilename = $dir . '/config';
@@ -319,7 +319,7 @@ EOT
     public function testExpiredTokenThatCannotBeRefreshedThrowsSsoTokenExpired(
         array $refreshMetadata,
         ?AwsException $refreshError
-    ) {
+    ): void {
         $dir = $this->clearEnv();
         $configFilename = $dir . '/config';
         file_put_contents($configFilename, <<<EOT
@@ -372,7 +372,7 @@ EOT
         }
     }
 
-    public function testSsoSessionUnspecified()
+    public function testSsoSessionUnspecified(): void
     {
         $dir = $this->clearEnv();
         $ini = <<<EOT

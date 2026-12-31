@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(LruArrayCache::class)]
 class LruArrayCacheTest extends TestCase
 {
-    public function testSetRemoveAndRetrieve()
+    public function testSetRemoveAndRetrieve(): void
     {
         $c = new LruArrayCache();
         $c->set('foo', 'baz');
@@ -18,7 +18,7 @@ class LruArrayCacheTest extends TestCase
         $this->assertNull($c->get('foo'));
     }
 
-    public function testLimitsSize()
+    public function testLimitsSize(): void
     {
         $c = new LruArrayCache(3);
         $c->set('a', 1);
@@ -33,7 +33,7 @@ class LruArrayCacheTest extends TestCase
         $this->assertSame(5, $c->get('e'));
     }
 
-    public function testRemovesLru()
+    public function testRemovesLru(): void
     {
         $c = new LruArrayCache(3);
         $c->set('a', 1);
@@ -49,7 +49,7 @@ class LruArrayCacheTest extends TestCase
         $this->assertSame(5, $c->get('e'));
     }
 
-    public function testFiltersBasedOnTtl()
+    public function testFiltersBasedOnTtl(): void
     {
         $c = new LruArrayCache();
         // Create a cache item with an expired TTL

@@ -16,7 +16,7 @@ class DocsBuilderTest extends TestCase
     public function testRendersServiceDescriptionWhenPresent(
         array $docs,
         ?string $expected
-    ) {
+    ): void {
         $api = new Api(
             [
                 'metadata' => [

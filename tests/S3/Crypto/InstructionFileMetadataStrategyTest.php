@@ -17,7 +17,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
     use UsesMetadataEnvelopeTrait, UsesServiceTrait;
 
     #[DataProvider('getMetadataFields')]
-    public function testSave($fields)
+    public function testSave($fields): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', []);
@@ -108,7 +108,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
     }
 
     #[DataProvider('getMetadataResult')]
-    public function testLoad($args, $metadata)
+    public function testLoad($args, $metadata): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', []);
@@ -160,7 +160,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
     }
 
     #[DataProvider('getV3MetadataResult')]
-    public function testLoadV3FromInstructionFileAndMetadataCorruptInstructionFile($args, $instructionFile)
+    public function testLoadV3FromInstructionFileAndMetadataCorruptInstructionFile($args, $instructionFile): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', []);
@@ -176,7 +176,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
     }
 
     #[DataProvider('getMetadataResult')]
-    public function testLoadV2FromInstructionFileAndMetadataCorruptInstructionFile($args, $instructionFile)
+    public function testLoadV2FromInstructionFileAndMetadataCorruptInstructionFile($args, $instructionFile): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', []);
@@ -194,7 +194,7 @@ class InstructionFileMetadataStrategyTest extends TestCase
     }
 
     #[DataProvider('getMetadataResult')]
-    public function testLoadV2FromInstructionFileAndMetadataInvalidJson($args, $instructionFile)
+    public function testLoadV2FromInstructionFileAndMetadataInvalidJson($args, $instructionFile): void
     {
         /** @var S3Client $client */
         $client = $this->getTestClient('S3', []);

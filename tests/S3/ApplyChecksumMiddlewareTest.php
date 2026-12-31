@@ -22,7 +22,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         $body,
         $headerAdded,
         $headerValue
-    ){
+    ): void{
         if (isset($commandArgs['ChecksumAlgorithm'])
             && $commandArgs['ChecksumAlgorithm'] === 'crc32c'
             && !extension_loaded('awscrt')
@@ -197,7 +197,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     }
 
     #[DataProvider('getContentSha256UseCases')]
-    public function testAddsContentSHA256($operation, $args, $hashAdded, $hashValue)
+    public function testAddsContentSHA256($operation, $args, $hashAdded, $hashValue): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($cmd, $request) use ($hashAdded, $hashValue): void {
@@ -241,7 +241,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         ];
     }
 
-    public function testAddContentMd5EmitsDeprecationWarning()
+    public function testAddContentMd5EmitsDeprecationWarning(): void
     {
         set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
@@ -264,7 +264,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         }
     }
 
-    public function testInvalidChecksumThrows()
+    public function testInvalidChecksumThrows(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(
@@ -282,7 +282,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         $mw($command, $request);
     }
 
-    public function testDoesNotCalculateChecksumIfHeaderProvided()
+    public function testDoesNotCalculateChecksumIfHeaderProvided(): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($cmd, $request): void {
@@ -297,7 +297,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         $mw($command, $request);
     }
 
-    public function testEnablesModeledResponseChecksumValidationByDefault()
+    public function testEnablesModeledResponseChecksumValidationByDefault(): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($command, $request): void {
@@ -322,7 +322,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         );
     }
 
-    public function testDoesNotEnableResponseChecksumValidationWhenRequired()
+    public function testDoesNotEnableResponseChecksumValidationWhenRequired(): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($command, $request): void {
@@ -347,7 +347,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         );
     }
 
-    public function testPreservesExplicitResponseChecksumValidationMode()
+    public function testPreservesExplicitResponseChecksumValidationMode(): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($command, $request): void {
@@ -374,7 +374,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         );
     }
 
-    public function testDoesNotEnableResponseValidationForUnsupportedAlgorithms()
+    public function testDoesNotEnableResponseValidationForUnsupportedAlgorithms(): void
     {
         $client = $this->getTestClient('s3');
         $definition = $client->getApi()->getDefinition();
@@ -408,7 +408,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     #[DataProvider('nonChecksumValueHeaderProvider')]
     public function testNonChecksumValueHeadersDoNotSuppressCalculation(
         string $header
-    ) {
+    ): void {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($command, $request): void {
             $this->assertSame(
@@ -444,7 +444,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
         ];
     }
 
-    public function testUnknownChecksumHeaderSuppressesCalculation()
+    public function testUnknownChecksumHeaderSuppressesCalculation(): void
     {
         $client = $this->getTestClient('s3');
         $nextHandler = function ($command, $request): void {
@@ -478,7 +478,7 @@ class ApplyChecksumMiddlewareTest extends TestCase
     #[DataProvider('crtChecksumAlgorithmProvider')]
     public function testCrtChecksumCalculationPreservesStreamPosition(
         string $algorithm
-    ) {
+    ): void {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped('Cannot test CRT checksums without awscrt');
         }

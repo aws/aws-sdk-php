@@ -21,7 +21,7 @@ class RestJsonErrorParserTest extends TestCase
         ?string $commandName,
         bool $parserWithService,
         array $expected
-    ) {
+    ): void {
         $service = $this->generateTestService('rest-json');
         $shapes = $service->getErrorShapes();
         $errorShape = $shapes[0];

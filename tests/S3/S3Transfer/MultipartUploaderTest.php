@@ -630,10 +630,7 @@ EOF;
         ];
     }
 
-    /**
-     * @return void
-     */
-    public function testMultipartUploadAbort()
+    public function testMultipartUploadAbort(): void
     {
         $this->expectException(S3TransferException::class);
         $this->expectExceptionMessage('Upload failed');

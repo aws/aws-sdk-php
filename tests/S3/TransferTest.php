@@ -44,7 +44,7 @@ class TransferTest extends TestCase
         rmdir($dir);
     }
 
-    public function testEnsuresBaseDirIsAvailable()
+    public function testEnsuresBaseDirIsAvailable(): void
     {
         $this->expectExceptionMessage("base_dir");
         $this->expectException(\InvalidArgumentException::class);
@@ -52,7 +52,7 @@ class TransferTest extends TestCase
         new Transfer($s3, new \ArrayIterator([]), 's3://foo/bar');
     }
 
-    public function testCannotCopyS3ToS3()
+    public function testCannotCopyS3ToS3(): void
     {
         $this->expectExceptionMessage("You cannot copy from s3 to s3.");
         $this->expectException(\InvalidArgumentException::class);
@@ -60,7 +60,7 @@ class TransferTest extends TestCase
         new Transfer($s3, 's3://baz/bam', 's3://foo/bar');
     }
 
-    public function testCannotCopyLocal()
+    public function testCannotCopyLocal(): void
     {
         $this->expectExceptionMessage("You cannot copy from file to file.");
         $this->expectException(\InvalidArgumentException::class);
@@ -68,7 +68,7 @@ class TransferTest extends TestCase
         new Transfer($s3, __DIR__, __DIR__);
     }
 
-    public function testEnsuresMupSizeIsValid()
+    public function testEnsuresMupSizeIsValid(): void
     {
         $this->expectExceptionMessage("mup_threshold must be >= 5MB");
         $this->expectException(\InvalidArgumentException::class);
@@ -77,7 +77,7 @@ class TransferTest extends TestCase
     }
 
     #[DataProvider('invalidPartSizeProvider')]
-    public function testEnsuresPartSizeIsValid($partSize)
+    public function testEnsuresPartSizeIsValid($partSize): void
     {
         $this->expectExceptionMessage(
             'The part size must be no less than 5 MB and no greater than 5 GB.'
@@ -95,7 +95,7 @@ class TransferTest extends TestCase
         ];
     }
 
-    public function testEnsuresSourceIsValid()
+    public function testEnsuresSourceIsValid(): void
     {
         $this->expectExceptionMessage("source must be the path to a directory or an iterator that yields file names");
         $this->expectException(\InvalidArgumentException::class);
@@ -103,7 +103,7 @@ class TransferTest extends TestCase
         new Transfer($s3, false, 's3://foo/bar');
     }
 
-    public function testEnsuresValidScheme()
+    public function testEnsuresValidScheme(): void
     {
         $this->expectExceptionMessage("Scheme must be \"s3\" or \"file\"");
         $this->expectException(\InvalidArgumentException::class);
@@ -111,7 +111,7 @@ class TransferTest extends TestCase
         new Transfer($s3, __DIR__, 'monkey://foo/bar');
     }
 
-    public function testEnsuresBeforeIsCallable()
+    public function testEnsuresBeforeIsCallable(): void
     {
         $this->expectExceptionMessage("before must be a callable");
         $this->expectException(\InvalidArgumentException::class);
@@ -119,7 +119,7 @@ class TransferTest extends TestCase
         new Transfer($s3, __DIR__, 's3://foo/bar', ['before' => 'cheese']);
     }
 
-    public function testCanSetBeforeOptionForUploadsAndUsedWithDebug()
+    public function testCanSetBeforeOptionForUploadsAndUsedWithDebug(): void
     {
         $s3 = $this->getTestClient('s3');
         $s3->getHandlerList()->appendSign(
@@ -159,7 +159,7 @@ class TransferTest extends TestCase
         }
     }
 
-    public function testEnsuresAfterIsCallable()
+    public function testEnsuresAfterIsCallable(): void
     {
         $this->expectExceptionMessage("after must be a callable");
         $this->expectException(\InvalidArgumentException::class);
@@ -167,7 +167,7 @@ class TransferTest extends TestCase
         new Transfer($s3, __DIR__, 's3://foo/bar', ['after' => 'cheese']);
     }
 
-    public function testCanSetAfterOptionForUploads()
+    public function testCanSetAfterOptionForUploads(): void
     {
         $s3 = $this->getTestClient('s3');
         $s3->getHandlerList()->appendInit(
@@ -222,7 +222,7 @@ class TransferTest extends TestCase
         }
     }
 
-    public function testDoesMultipartForLargeFiles()
+    public function testDoesMultipartForLargeFiles(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [
@@ -266,7 +266,7 @@ class TransferTest extends TestCase
         $this->deleteDirectory($dir);
     }
 
-    public function testDoesMultipartForLargeFilesWithFileInfoAsSource()
+    public function testDoesMultipartForLargeFilesWithFileInfoAsSource(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [
@@ -301,7 +301,7 @@ class TransferTest extends TestCase
         $this->deleteDirectory($dir);
     }
 
-    public function testMultipartForLargeFilesDoesUsePartSize()
+    public function testMultipartForLargeFilesDoesUsePartSize(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [
@@ -340,7 +340,7 @@ class TransferTest extends TestCase
         $this->deleteDirectory($dir);
     }
 
-    public function testDownloadsObjects()
+    public function testDownloadsObjects(): void
     {
         $s3 = $this->getTestClient('s3');
         $lso = [
@@ -367,7 +367,7 @@ class TransferTest extends TestCase
         $this->deleteDirectory($dir);
     }
 
-    public function testDebugFalse()
+    public function testDebugFalse(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [
@@ -392,7 +392,7 @@ class TransferTest extends TestCase
         $this->assertNull($t->transfer());
     }
 
-    public function testDownloadsObjectsWithAccessPointArn()
+    public function testDownloadsObjectsWithAccessPointArn(): void
     {
         if (PHP_OS_FAMILY === 'Windows') {
             $this->markTestSkipped('S3 access point ARN downloads have path handling issues on Windows');
@@ -439,7 +439,7 @@ class TransferTest extends TestCase
     }
 
     #[DataProvider('providedPathsOutsideTarget')]
-    public function testCannotDownloadObjectsOutsideTarget($key)
+    public function testCannotDownloadObjectsOutsideTarget($key): void
     {
         $this->expectException(\Aws\Exception\AwsException::class);
         $s3 = $this->getTestClient('s3');
@@ -491,7 +491,7 @@ class TransferTest extends TestCase
      * the backslash traversal.
      */
     #[DataProvider('providedBackslashKeysOutsideTarget')]
-    public function testCannotDownloadObjectsWithBackslashTraversal($key)
+    public function testCannotDownloadObjectsWithBackslashTraversal($key): void
     {
         $this->expectException(\Aws\Exception\AwsException::class);
         $s3 = $this->getTestClient('s3');
@@ -530,7 +530,7 @@ class TransferTest extends TestCase
         ];
     }
 
-    public function testCanUploadToBareBucket()
+    public function testCanUploadToBareBucket(): void
     {
         $s3 = $this->getMockS3Client();
         $filesInDirectory = array_filter(
@@ -569,7 +569,7 @@ class TransferTest extends TestCase
             ->transfer();
     }
 
-    public function testCanUploadFilesYieldedBySourceIterator()
+    public function testCanUploadFilesYieldedBySourceIterator(): void
     {
         $s3 = $this->getMockS3Client();
         $justThisFile = array_filter(
@@ -598,7 +598,7 @@ class TransferTest extends TestCase
         $uploader->transfer();
     }
 
-    public function testCanDownloadFilesYieldedBySourceIterator()
+    public function testCanDownloadFilesYieldedBySourceIterator(): void
     {
         $s3 = $this->getMockS3Client();
         $justOneFile = new \ArrayIterator(['s3://bucket/path/to/key']);
@@ -621,7 +621,7 @@ class TransferTest extends TestCase
         $downloader->transfer();
     }
 
-    public function testAddContentMd5EmitsDeprecationWarning()
+    public function testAddContentMd5EmitsDeprecationWarning(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, []);
@@ -663,7 +663,7 @@ class TransferTest extends TestCase
     }
 
     #[DataProvider('flexibleChecksumsProvider')]
-    public function testAddsFlexibleChecksums($checksumAlgorithm)
+    public function testAddsFlexibleChecksums($checksumAlgorithm): void
     {
         if ($checksumAlgorithm === 'crc32c'
             && !extension_loaded('awscrt')

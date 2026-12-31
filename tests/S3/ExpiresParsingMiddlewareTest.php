@@ -16,7 +16,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testEmitsWarningWhenMissingExpires()
+    public function testEmitsWarningWhenMissingExpires(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -43,7 +43,7 @@ class ExpiresParsingMiddlewareTest extends TestCase
         }
     }
 
-    public function testDoesNotEmitWarningWhenExpiresPresent()
+    public function testDoesNotEmitWarningWhenExpiresPresent(): void
     {
         $command = $this->createStub(CommandInterface::class);
         $request = $this->createStub(RequestInterface::class);

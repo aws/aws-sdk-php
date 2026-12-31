@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(PatternEndpointProvider::class)]
 class PatternEndpointProviderTest extends TestCase
 {
-    public function testReturnsNullWhenUnresolved()
+    public function testReturnsNullWhenUnresolved(): void
     {
         $e = new PatternEndpointProvider(['foo' => ['rules' => []]]);
         $this->assertNull($e(['service' => 'foo', 'region' => 'bar']));
@@ -73,7 +73,7 @@ class PatternEndpointProviderTest extends TestCase
     }
 
     #[DataProvider('endpointProvider')]
-    public function testResolvesEndpoints(array $input, array $output)
+    public function testResolvesEndpoints(array $input, array $output): void
     {
         $p = EndpointProvider::patterns([
             '*/*' => ['endpoint' => '{service}.{region}.amazonaws.com'],

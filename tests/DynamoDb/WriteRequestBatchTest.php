@@ -16,7 +16,7 @@ class WriteRequestBatchTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testInstantiateWriteRequestBatch()
+    public function testInstantiateWriteRequestBatch(): void
     {
         // Ensure threshold is correctly calculated
         $batch = new WriteRequestBatch($this->getTestClient('DynamoDb'), ['pool_size' => 2]);
@@ -24,7 +24,7 @@ class WriteRequestBatchTest extends TestCase
     }
 
     #[DataProvider('getInvalidArgUseCases')]
-    public function testInstantiationFailsOnInvalidArgs($config)
+    public function testInstantiationFailsOnInvalidArgs($config): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new WriteRequestBatch($this->getTestClient('DynamoDb'), $config);
@@ -39,7 +39,7 @@ class WriteRequestBatchTest extends TestCase
         ];
     }
 
-    public function testAddItems()
+    public function testAddItems(): void
     {
         $batch = new WriteRequestBatch($this->getTestClient('DynamoDb'), [
             'autoflush' => false,
@@ -63,14 +63,14 @@ class WriteRequestBatchTest extends TestCase
         );
     }
 
-    public function testMustProvideTable()
+    public function testMustProvideTable(): void
     {
         $this->expectException(\RuntimeException::class);
         $batch = new WriteRequestBatch($this->getTestClient('DynamoDb'));
         $batch->put(['a' => 'b']);
     }
 
-    public function testCreateCommandsFromQueueViaAutoflush()
+    public function testCreateCommandsFromQueueViaAutoflush(): void
     {
         $commandCount = [];
 
@@ -107,7 +107,7 @@ class WriteRequestBatchTest extends TestCase
         $this->assertCount(1, $this->getPropertyValue($batch, 'queue'));
     }
 
-    public function testUnprocessedItemsAreRequeued()
+    public function testUnprocessedItemsAreRequeued(): void
     {
         // Setup client with successful (200) responses, but the first one will
         // return UnprocessedItems
@@ -145,7 +145,7 @@ class WriteRequestBatchTest extends TestCase
         $this->assertCount(0, $this->getPropertyValue($batch, 'queue'));
     }
 
-    public function testErrorsAreHandled()
+    public function testErrorsAreHandled(): void
     {
         $unhandledErrors = 0;
 

@@ -28,7 +28,7 @@ class SignerTest extends TestCase
     /**
      * Assert that the key variable contents are parsed during construction
      */
-    public function testBadPrivateKeyContents() {
+    public function testBadPrivateKeyContents(): void {
         $this->expectExceptionMessageMatches("/PK .*Not a real private key/");
         $this->expectException(\InvalidArgumentException::class);
         $privateKey = "Not a real private key";
@@ -41,7 +41,7 @@ class SignerTest extends TestCase
     /**
      * Assert that the key file is parsed during construction
      */
-    public function testBadPrivateKeyPath() {
+    public function testBadPrivateKeyPath(): void {
         $this->expectException(\InvalidArgumentException::class);
         $filename = tempnam(sys_get_temp_dir(), 'cloudfront-fake-key');
         file_put_contents($filename, "-----BEGIN PRIVATE KEY-----\nInvalidKeyContent\n-----END PRIVATE KEY-----");
@@ -55,14 +55,14 @@ class SignerTest extends TestCase
         }
     }
 
-    public function testEnsuresPkFileExists()
+    public function testEnsuresPkFileExists(): void
     {
         $this->expectExceptionMessage("PK file not found");
         $this->expectException(\InvalidArgumentException::class);
         new Signer('a', 'b');
     }
 
-    public function testEnsuresExpiresIsSetWhenUsingCannedPolicy()
+    public function testEnsuresExpiresIsSetWhenUsingCannedPolicy(): void
     {
         $this->expectExceptionMessage("Either a policy or a resource and an expiration time must be provided.");
         $this->expectException(\InvalidArgumentException::class);
@@ -70,7 +70,7 @@ class SignerTest extends TestCase
         $s->getSignature('http://foo/bar');
     }
 
-    public function testReturnsSignatureAndKeyPairId()
+    public function testReturnsSignatureAndKeyPairId(): void
     {
         $signature = $this->instance->getSignature('test.mp4', time() + 1000);
 
@@ -78,7 +78,7 @@ class SignerTest extends TestCase
         $this->assertArrayHasKey('Key-Pair-Id', $signature);
     }
 
-    public function testSignsWithAlternativeAlgorithm()
+    public function testSignsWithAlternativeAlgorithm(): void
     {
         $sha256Signer = new Signer(
             'test',
@@ -109,7 +109,7 @@ class SignerTest extends TestCase
         );
     }
 
-    public function testSignsWithUnsupportedAlgorithmThrowsException()
+    public function testSignsWithUnsupportedAlgorithmThrowsException(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Unsupported signature algorithm: SHA512');
@@ -117,14 +117,14 @@ class SignerTest extends TestCase
         new Signer('test', $this->testKeyFile, self::PASSPHRASE, 'sha512');
     }
 
-    public function testSha1SignatureOmitsHashAlgorithmParam()
+    public function testSha1SignatureOmitsHashAlgorithmParam(): void
     {
         $signature = $this->instance->getSignature('test.mp4', time() + 1000);
 
         $this->assertArrayNotHasKey('Hash-Algorithm', $signature);
     }
 
-    public function testAcceptsEcdsaP256Key()
+    public function testAcceptsEcdsaP256Key(): void
     {
         $key = openssl_pkey_new([
             'private_key_type' => OPENSSL_KEYTYPE_EC,
@@ -155,7 +155,7 @@ class SignerTest extends TestCase
         $this->assertSame(1, openssl_verify($policy, $decoded, $pubPem, OPENSSL_ALGO_SHA256));
     }
 
-    public function testRejectsEcdsaKeyOnNonP256Curve()
+    public function testRejectsEcdsaKeyOnNonP256Curve(): void
     {
         $key = @openssl_pkey_new([
             'private_key_type' => OPENSSL_KEYTYPE_EC,
@@ -171,7 +171,7 @@ class SignerTest extends TestCase
         new Signer('kp', $pem);
     }
 
-    public function testRejectsDsaKey()
+    public function testRejectsDsaKey(): void
     {
         $key = @openssl_pkey_new([
             'private_key_type' => OPENSSL_KEYTYPE_DSA,
@@ -204,7 +204,7 @@ class SignerTest extends TestCase
     }
 
     #[DataProvider('getExpiresCases')]
-    public function testReturnsExpiresForCannedPolicies($expires)
+    public function testReturnsExpiresForCannedPolicies($expires): void
     {
         $signature = $this->instance->getSignature('test.mp4', $expires);
 
@@ -212,7 +212,7 @@ class SignerTest extends TestCase
         $this->assertIsInt($signature['Expires']);
     }
 
-    public function testReturnsPolicyForCustomPolicies()
+    public function testReturnsPolicyForCustomPolicies(): void
     {
         $signature = $this->instance
             ->getSignature(null, null, $this->getCustomPolicy());
@@ -220,7 +220,7 @@ class SignerTest extends TestCase
         $this->assertArrayHasKey('Policy', $signature);
     }
 
-    public function testNormalizesCustomPolicies()
+    public function testNormalizesCustomPolicies(): void
     {
         $normalizedPolicy = $this->getCustomPolicy();
         $policy = json_encode(json_decode($normalizedPolicy), JSON_UNESCAPED_SLASHES|JSON_PRETTY_PRINT);
@@ -236,14 +236,14 @@ class SignerTest extends TestCase
         $this->assertSame($normalizedPolicy, $policyAsSigned);
     }
 
-    public function testSignatureContainsNoForbiddenCharacters()
+    public function testSignatureContainsNoForbiddenCharacters(): void
     {
         $signature = $this->instance->getSignature('test.mp4', time() + 1000);
 
         $this->assertDoesNotMatchRegularExpression('/[\+\=\/]/', $signature['Signature']);
     }
 
-    public function testPolicyContainsNoForbiddenCharacters()
+    public function testPolicyContainsNoForbiddenCharacters(): void
     {
         $signature = $this->instance
             ->getSignature(null, null, $this->getCustomPolicy());
@@ -252,7 +252,7 @@ class SignerTest extends TestCase
     }
 
     #[DataProvider('cannedPolicyParameterProvider')]
-    public function testCreatesCannedPolicies($resource, $ts)
+    public function testCreatesCannedPolicies($resource, $ts): void
     {
         $m = new \ReflectionMethod(Signer::class, 'createCannedPolicy');
         $result = $m->invoke($this->instance, $resource, $ts);
@@ -286,7 +286,7 @@ class SignerTest extends TestCase
     }
 
     #[DataProvider('invalidResourceUrlProvider')]
-    public function testValidatesCustomPolicy(string $resourceUrl)
+    public function testValidatesCustomPolicy(string $resourceUrl): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('URL contains invalid characters: ", \\, or control characters');
@@ -299,7 +299,7 @@ class SignerTest extends TestCase
     }
 
     #[DataProvider('invalidResourceUrlProvider')]
-    public function testValidatesInvalidURLs(string $resourceUrl)
+    public function testValidatesInvalidURLs(string $resourceUrl): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('URL contains invalid characters: ", \\, or control characters');

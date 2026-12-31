@@ -32,7 +32,7 @@ class ClientResolverTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testEnsuresRequiredArgumentsAreProvided()
+    public function testEnsuresRequiredArgumentsAreProvided(): void
     {
         $this->expectExceptionMessage("Missing required client configuration options");
         $this->expectException(\InvalidArgumentException::class);
@@ -41,7 +41,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testAddsValidationSubscriber()
+    public function testAddsValidationSubscriber(): void
     {
         $c = new DynamoDbClient([
             'region' => 'x',
@@ -57,7 +57,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanDisableValidation()
+    public function testCanDisableValidation(): void
     {
         $c = new DynamoDbClient([
             'region' => 'x',
@@ -71,7 +71,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanDisableSpecificValidationConstraints()
+    public function testCanDisableSpecificValidationConstraints(): void
     {
         $c = new DynamoDbClient([
             'region' => 'x',
@@ -88,7 +88,7 @@ class ClientResolverTest extends TestCase
         $c->execute($command);
     }
 
-    public function testAppliesLegacyDefaults()
+    public function testAppliesLegacyDefaults(): void
     {
         $c = new DynamoDbClient([
             'region' => 'us-east-1',
@@ -98,7 +98,7 @@ class ClientResolverTest extends TestCase
         self::assertArrayNotHasKey('sts_regional_endpoints', $c->getConfig());
     }
 
-    public function testAppliesApiProvider()
+    public function testAppliesApiProvider(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $provider = function (): array {
@@ -115,7 +115,7 @@ class ClientResolverTest extends TestCase
         $this->assertArrayHasKey('serializer', $conf);
     }
 
-    public function testAppliesApiProviderSigningNameToConfig()
+    public function testAppliesApiProviderSigningNameToConfig(): void
     {
         $signingName = 'foo';
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -133,7 +133,7 @@ class ClientResolverTest extends TestCase
         $this->assertSame($conf['config']['signing_name'], $signingName);
     }
 
-    public function testAppliesUseAwsSharedFilesTOConfig()
+    public function testAppliesUseAwsSharedFilesTOConfig(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -145,7 +145,7 @@ class ClientResolverTest extends TestCase
         $this->assertFalse($conf['use_aws_shared_config_files']);
     }
 
-    public function testAppliesEndpointProviderV2()
+    public function testAppliesEndpointProviderV2(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -159,7 +159,7 @@ class ClientResolverTest extends TestCase
         );
     }
 
-    public function testAppliesClientContextParams()
+    public function testAppliesClientContextParams(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $this->expectException(\InvalidArgumentException::class);
@@ -176,7 +176,7 @@ class ClientResolverTest extends TestCase
         ], new HandlerList());
     }
 
-    public function testPrefersApiProviderNameToPartitionName()
+    public function testPrefersApiProviderNameToPartitionName(): void
     {
         $signingName = 'foo';
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -200,7 +200,7 @@ class ClientResolverTest extends TestCase
         $this->assertSame($conf['config']['signing_name'], $signingName);
     }
 
-    public function testValidatesInput()
+    public function testValidatesInput(): void
     {
         $this->expectExceptionMessage("Invalid configuration value provided for \"foo\". Expected string, but got int(-1)");
         $this->expectException(\InvalidArgumentException::class);
@@ -213,7 +213,7 @@ class ClientResolverTest extends TestCase
         $r->resolve(['foo' => -1], new HandlerList());
     }
 
-    public function testValidatesCallables()
+    public function testValidatesCallables(): void
     {
         $this->expectExceptionMessage("Invalid configuration value provided for \"foo\". Expected callable, but got string(1) \"c\"");
         $this->expectException(\InvalidArgumentException::class);
@@ -226,7 +226,7 @@ class ClientResolverTest extends TestCase
         $r->resolve(['foo' => 'c'], new HandlerList());
     }
 
-    public function testValidatesCallableClosure()
+    public function testValidatesCallableClosure(): void
     {
         $r = new ClientResolver([
             'foo' => [
@@ -246,7 +246,7 @@ class ClientResolverTest extends TestCase
         return "testcall";
     }
 
-    public function testValidatesNotInvokeStringCallable()
+    public function testValidatesNotInvokeStringCallable(): void
     {
         $callableFunction = '\Aws\Test\ClientResolverTest::checkCallable';
         $r = new ClientResolver([
@@ -264,7 +264,7 @@ class ClientResolverTest extends TestCase
         );
     }
 
-    public function testValidatesCredentials()
+    public function testValidatesCredentials(): void
     {
         $this->expectExceptionMessage("Credentials must be an");
         $this->expectException(\InvalidArgumentException::class);
@@ -274,7 +274,7 @@ class ClientResolverTest extends TestCase
         $r->resolve(['credentials' => []], new HandlerList());
     }
 
-    public function testLoadsFromDefaultChainIfNeeded()
+    public function testLoadsFromDefaultChainIfNeeded(): void
     {
         $key = getenv(CredentialProvider::ENV_KEY);
         $secret = getenv(CredentialProvider::ENV_SECRET);
@@ -294,7 +294,7 @@ class ClientResolverTest extends TestCase
         putenv(CredentialProvider::ENV_SECRET . "=$secret");
     }
 
-    public function testCreatesFromArray()
+    public function testCreatesFromArray(): void
     {
         $exp = time() + 500;
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -317,7 +317,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanDisableRetries()
+    public function testCanDisableRetries(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -329,7 +329,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanEnableRetries()
+    public function testCanEnableRetries(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -341,7 +341,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanEnableRetriesStandardMode()
+    public function testCanEnableRetriesStandardMode(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -356,7 +356,7 @@ class ClientResolverTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanEnableRetriesAdaptivedMode()
+    public function testCanEnableRetriesAdaptivedMode(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -370,7 +370,7 @@ class ClientResolverTest extends TestCase
         ], new HandlerList());
     }
 
-    public function testCanCreateNullCredentials()
+    public function testCanCreateNullCredentials(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -384,7 +384,7 @@ class ClientResolverTest extends TestCase
         $this->assertSame('anonymous', $conf['config']['signature_version']);
     }
 
-    public function testCanCreateNullCredentialsWithDpop()
+    public function testCanCreateNullCredentialsWithDpop(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -400,7 +400,7 @@ class ClientResolverTest extends TestCase
         $this->assertSame('dpop', $conf['config']['signature_version']);
     }
 
-    public function testCanCreateCredentialsFromProvider()
+    public function testCanCreateCredentialsFromProvider(): void
     {
         $c = new Credentials('foo', 'bar');
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -415,7 +415,7 @@ class ClientResolverTest extends TestCase
         $this->assertSame($c, call_user_func($conf['credentials'])->wait());
     }
 
-    public function testCanCreateCredentialsFromProfile()
+    public function testCanCreateCredentialsFromProfile(): void
     {
         $dir = sys_get_temp_dir() . '/.aws';
         if (!is_dir($dir)) {
@@ -445,7 +445,7 @@ EOT;
         putenv("HOME=$home");
     }
 
-    public function testCanUseCredentialsObject()
+    public function testCanUseCredentialsObject(): void
     {
         $c = new Credentials('foo', 'bar');
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -458,7 +458,7 @@ EOT;
         $this->assertSame($c, call_user_func($conf['credentials'])->wait());
     }
 
-    public function testCanUseCredentialsCache()
+    public function testCanUseCredentialsCache(): void
     {
         putenv('AWS_CONTAINER_CREDENTIALS_RELATIVE_URI');
         unset($_SERVER['AWS_CONTAINER_CREDENTIALS_RELATIVE_URI']);
@@ -495,7 +495,7 @@ EOT;
         $this->assertSame($c, $cached);
     }
 
-    public function testCanUseCsmConfigObject()
+    public function testCanUseCsmConfigObject(): void
     {
         $config = new Configuration(true, 'foohost', 1111, 'barid');
         $resolver = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -508,7 +508,7 @@ EOT;
         $this->assertEquals($config->toArray(), $conf['csm']->toArray());
     }
 
-    public function testCanUseCsmArray()
+    public function testCanUseCsmArray(): void
     {
         $config = new Configuration(true, 'foohost', 1111, 'barid');
         $configArray = $config->toArray();
@@ -522,7 +522,7 @@ EOT;
         $this->assertEquals($configArray, $conf['csm']);
     }
 
-    public function testCanUseCsmFalse()
+    public function testCanUseCsmFalse(): void
     {
         $config = new Configuration(
             false,
@@ -540,7 +540,7 @@ EOT;
         $this->assertEquals($config->toArray(), $conf['csm']->toArray());
     }
 
-    public function testCanUseCustomEndpointProviderWithExtraData()
+    public function testCanUseCustomEndpointProviderWithExtraData(): void
     {
         $p = function (): array {
             return [
@@ -558,7 +558,7 @@ EOT;
         $this->assertSame('v4', $conf['config']['signature_version']);
     }
 
-    public function testCanPassStsRegionalEndpointsToEndpointProvider()
+    public function testCanPassStsRegionalEndpointsToEndpointProvider(): void
     {
         $data = json_decode(
             file_get_contents(__DIR__ . '/Endpoint/fixtures/sts_regional_endpoints.json'),
@@ -587,7 +587,7 @@ EOT;
         $useFipsEndpoint,
         $region,
         $expectedEndpoint
-    )
+    ): void
     {
         $resolver = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $resolver->resolve([
@@ -628,7 +628,7 @@ EOT;
         ];
     }
 
-    public function testDualstackEndpointInIsoPartition()
+    public function testDualstackEndpointInIsoPartition(): void
     {
         $resolver = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $resolver->resolve([
@@ -644,7 +644,7 @@ EOT;
         );
     }
 
-    public function testDualstackEndpointFailureOnDualstackNotSupported()
+    public function testDualstackEndpointFailureOnDualstackNotSupported(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->expectExceptionMessage("Dual-stack is not supported in ISO regions");
@@ -659,7 +659,7 @@ EOT;
     }
 
     #[DataProvider('s3EndpointCases')]
-    public function testCanPassS3RegionalEndpointToEndpointProvider($config, $endpoint)
+    public function testCanPassS3RegionalEndpointToEndpointProvider($config, $endpoint): void
     {
         $data = json_decode(
             file_get_contents(__DIR__ . '/Endpoint/fixtures/s3_us_east_1_regional_endpoint.json'),
@@ -686,7 +686,7 @@ EOT;
     }
 
     #[DoesNotPerformAssertions]
-    public function testAddsLoggerWithDebugSettings()
+    public function testAddsLoggerWithDebugSettings(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -699,7 +699,7 @@ EOT;
     }
 
     #[DoesNotPerformAssertions]
-    public function testAddsDebugListener()
+    public function testAddsDebugListener(): void
     {
         $em = new HandlerList();
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
@@ -725,7 +725,7 @@ EOT;
         ], $em);
     }
 
-    public function testCanAddHttpClientDefaultOptions()
+    public function testCanAddHttpClientDefaultOptions(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -737,7 +737,7 @@ EOT;
         $this->assertSame('bar', $conf['http']['foo']);
     }
 
-    public function testAppliesTransportSharingToDefaultHandler()
+    public function testAppliesTransportSharingToDefaultHandler(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -750,7 +750,7 @@ EOT;
         $this->assertSame('handler_prefer', $conf['transport_sharing']);
     }
 
-    public function testPreservesRequestedTransportSharingMode()
+    public function testPreservesRequestedTransportSharingMode(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -763,7 +763,7 @@ EOT;
         $this->assertSame('persistent_prefer', $conf['transport_sharing']);
     }
 
-    public function testTransportSharingCannotRequireWithCustomHandler()
+    public function testTransportSharingCannotRequireWithCustomHandler(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('can only require transport sharing');
@@ -778,7 +778,7 @@ EOT;
     }
 
     #[DoesNotPerformAssertions]
-    public function testTransportSharingPreferIsIgnoredWithCustomHandler()
+    public function testTransportSharingPreferIsIgnoredWithCustomHandler(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $r->resolve([
@@ -790,7 +790,7 @@ EOT;
         ], new HandlerList());
     }
 
-    public function testTransportSharingRejectsInvalidMode()
+    public function testTransportSharingRejectsInvalidMode(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('The provided transport sharing mode "always" is invalid.');
@@ -803,7 +803,7 @@ EOT;
         ], new HandlerList());
     }
 
-    public function testTransportSharingRejectsNonStringValue()
+    public function testTransportSharingRejectsNonStringValue(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid configuration value provided for "transport_sharing". Expected string, but got int(1)');
@@ -816,7 +816,7 @@ EOT;
         ], new HandlerList());
     }
 
-    public function testCanAddConfigOptions()
+    public function testCanAddConfigOptions(): void
     {
         $c = new S3Client([
             'version' => 'latest',
@@ -827,7 +827,7 @@ EOT;
     }
 
     #[DoesNotPerformAssertions]
-    public function testSkipsNonRequiredKeys()
+    public function testSkipsNonRequiredKeys(): void
     {
         $r = new ClientResolver([
             'foo' => [
@@ -838,7 +838,7 @@ EOT;
         $r->resolve([], new HandlerList());
     }
 
-    public function testAppliesLatestAsDefaultVersionWithoutSuppliedVersion()
+    public function testAppliesLatestAsDefaultVersionWithoutSuppliedVersion(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -848,7 +848,7 @@ EOT;
         self::assertSame('latest', $conf['version']);
     }
 
-    public function testAppliesVersion()
+    public function testAppliesVersion(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([
@@ -859,7 +859,7 @@ EOT;
         self::assertSame('2015-10-01', $conf['version']);
     }
 
-    public function testHasSpecificMessageForMissingRegion()
+    public function testHasSpecificMessageForMissingRegion(): void
     {
         $this->expectExceptionMessage("A \"region\" configuration value is required for the \"foo\" service");
         $this->expectException(\InvalidArgumentException::class);
@@ -868,7 +868,7 @@ EOT;
         $r->resolve(['service' => 'foo'], new HandlerList());
     }
 
-    public function testHasSpecificMessageForNullRequiredRegion()
+    public function testHasSpecificMessageForNullRequiredRegion(): void
     {
         $this->expectExceptionMessage("A \"region\" configuration value is required for the \"foo\" service");
         $this->expectException(\InvalidArgumentException::class);
@@ -882,7 +882,7 @@ EOT;
         ], $list);
     }
 
-    public function testAddsTraceMiddleware()
+    public function testAddsTraceMiddleware(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $list = new HandlerList();
@@ -899,7 +899,7 @@ EOT;
         $this->assertIsCallable($value);
     }
 
-    public function testAppliesUserAgent()
+    public function testAppliesUserAgent(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $list = new HandlerList();
@@ -919,7 +919,7 @@ EOT;
      * @param bool|array $userValue
      */
     #[DataProvider('statValueProvider')]
-    public function testAcceptsBooleansAndArraysForSelectiveStatCollection($userValue, array $resolvedValue)
+    public function testAcceptsBooleansAndArraysForSelectiveStatCollection($userValue, array $resolvedValue): void
     {
         $list = new HandlerList;
         $args = [];
@@ -968,7 +968,7 @@ EOT;
               $argName,
               $expected,
               $override
-    )
+    ): void
     {
         $resolverArgs = array_intersect_key(
             ClientResolver::getDefaultArguments(),
@@ -1030,7 +1030,7 @@ EOT;
         array $args,
               $argName,
               $expected
-    )
+    ): void
     {
         $resolverArgs = array_intersect_key(
             ClientResolver::getDefaultArguments(),
@@ -1077,7 +1077,7 @@ EOT;
     public function testIdempotencyTokenMiddlewareAddedAsAppropriate(
         $value,
         $shouldAddIdempotencyMiddleware
-    )
+    ): void
     {
         $args = [
             'api' => new Service([], function (): array {
@@ -1105,7 +1105,7 @@ EOT;
     }
 
     #[DataProvider('validateRegionProvider')]
-    public function testValidatesRegion($region, $expected)
+    public function testValidatesRegion($region, $expected): void
     {
         $resolver = new ClientResolver(ClientResolver::getDefaultArguments());
         try {
@@ -1156,7 +1156,7 @@ EOT;
     }
 
     #[DataProvider('invalidDisableRequestCompressionValues')]
-    public function testInvalidDisableRequestCompressionTypeThrowsException($invalidType)
+    public function testInvalidDisableRequestCompressionTypeThrowsException($invalidType): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessageMatches('/Invalid configuration value provided/');
@@ -1173,7 +1173,7 @@ EOT;
         $this->assertFalse($conf['disable_request_compression']);
     }
 
-    public function testDisableRequestCompressionDefault()
+    public function testDisableRequestCompressionDefault(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $list = new HandlerList();
@@ -1199,7 +1199,7 @@ EOT;
     }
 
     #[DataProvider('invalidMinCompressionSizeValues')]
-    public function testInvalidMinCompressionSizeValues($invalidType)
+    public function testInvalidMinCompressionSizeValues($invalidType): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessageMatches('/Invalid configuration value provided/');
@@ -1214,7 +1214,7 @@ EOT;
         ], $list);
     }
 
-    public function testMinCompressionSizeDefault()
+    public function testMinCompressionSizeDefault(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $list = new HandlerList();
@@ -1229,7 +1229,7 @@ EOT;
     }
 
     #[DataProvider('configResolutionProvider')]
-    public function testConfigResolutionOrder($ini, $env, $expected, $configKey, $configType)
+    public function testConfigResolutionOrder($ini, $env, $expected, $configKey, $configType): void
     {
         $dir = sys_get_temp_dir() . '/.aws';
         if (!is_dir($dir)) {
@@ -1345,7 +1345,7 @@ EOT
         ];
     }
 
-    public function testIgnoreConfiguredEndpointUrls()
+    public function testIgnoreConfiguredEndpointUrls(): void
     {
         $ini = <<<EOT
 [default]
@@ -1381,7 +1381,7 @@ EOT;
         putenv('AWS_ENDPOINT_URL_S3' . '=');
     }
 
-    public function testResolvesAppIdFromClientConfig()
+    public function testResolvesAppIdFromClientConfig(): void
     {
         $appId = 'TestAppId';
         $s3 = new S3Client([
@@ -1400,7 +1400,7 @@ EOT;
         $s3->listBuckets();
     }
 
-    public function testResolvesAppIdSourcedFromEnv()
+    public function testResolvesAppIdSourcedFromEnv(): void
     {
         $currentAppIdFromEnv = getenv('AWS_SDK_UA_APP_ID');
         $deferTask = function () use ($currentAppIdFromEnv): void {
@@ -1430,7 +1430,7 @@ EOT;
         }
     }
 
-    public function testResolvesAppIdSourcedFromIniFile()
+    public function testResolvesAppIdSourcedFromIniFile(): void
     {
         $tempIniConfigFile = sys_get_temp_dir() . '/.aws/config';
         $currentAwsConfigFileFromEnv = getenv('AWS_CONFIG_FILE');
@@ -1466,7 +1466,7 @@ EOF;
         }
     }
 
-    public function testParsesSharedConfigFileOncePerResolve()
+    public function testParsesSharedConfigFileOncePerResolve(): void
     {
         $configFile = sys_get_temp_dir() . '/aws_config_' . uniqid();
         $previousConfigFile = getenv('AWS_CONFIG_FILE');
@@ -1510,7 +1510,7 @@ EOF;
         }
     }
 
-    public function testAppliesAuthSchemeResolver()
+    public function testAppliesAuthSchemeResolver(): void
     {
         $r = new ClientResolver(ClientResolver::getDefaultArguments());
         $conf = $r->resolve([

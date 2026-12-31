@@ -17,7 +17,7 @@ class MarshalerTest extends TestCase
     const ERROR = 'ERROR';
 
     #[DataProvider('getMarshalValueUseCases')]
-    public function testMarshalValueUseCases($value, $expectedResult, $options = [])
+    public function testMarshalValueUseCases($value, $expectedResult, $options = []): void
     {
         $m = new Marshaler($options);
         try {
@@ -183,7 +183,7 @@ class MarshalerTest extends TestCase
         ];
     }
 
-    public function testMarshalingJsonAndItems()
+    public function testMarshalingJsonAndItems(): void
     {
         $json = <<<JSON
 {
@@ -232,13 +232,13 @@ JSON;
         $this->assertEquals($expected, $m->marshalItem($array));
     }
 
-    public function testErrorIfMarshalingBadJsonDoc()
+    public function testErrorIfMarshalingBadJsonDoc(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         (new Marshaler)->marshalJson('foo');
     }
 
-    public function testUnmarshalingHandlesAllDynamoDbTypes()
+    public function testUnmarshalingHandlesAllDynamoDbTypes(): void
     {
         $item = [
             'S' => ['S' => 'S'],
@@ -283,7 +283,7 @@ JSON;
         $this->assertSame($json, json_encode($m->unmarshalItem($item)));
     }
 
-    public function testCanUnmarshalToObjectFormat()
+    public function testCanUnmarshalToObjectFormat(): void
     {
         $result = (new Marshaler)->unmarshalValue(
             ['M' => ['a' => ['S' => 'b']]],
@@ -294,14 +294,14 @@ JSON;
         $this->assertSame('b', $result->a);
     }
 
-    public function testErrorIfUnmarshalingUnknownType()
+    public function testErrorIfUnmarshalingUnknownType(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         $m = new Marshaler;
         $m->unmarshalValue(['BOMB' => 'BOOM']);
     }
 
-    public function testThatBinaryAndSetValuesGetRoundtrippedWithoutChanges()
+    public function testThatBinaryAndSetValuesGetRoundtrippedWithoutChanges(): void
     {
         $m = new Marshaler;
         $item = [
@@ -319,7 +319,7 @@ JSON;
         $this->assertEquals($formatted, $marshaled);
     }
 
-    public function testCanIgnoreInvalidValuesWithOption()
+    public function testCanIgnoreInvalidValuesWithOption(): void
     {
         $m = new Marshaler(['ignore_invalid' => true]);
         $result = $m->marshalItem([
@@ -334,7 +334,7 @@ JSON;
     public function testIgnoringInvalidValuesPreservesListAndMapTypes(
         array $value,
         array $expected
-    ) {
+    ): void {
         $m = new Marshaler(['ignore_invalid' => true]);
         $this->assertSame($expected, $m->marshalValue($value));
     }
@@ -375,7 +375,7 @@ JSON;
         ];
     }
 
-    public function testCanWrapLargeNumbersWithOption()
+    public function testCanWrapLargeNumbersWithOption(): void
     {
         $m = new Marshaler(['wrap_numbers' => true]);
         $result = $m->unmarshalItem([
@@ -387,14 +387,14 @@ JSON;
         $this->assertSame('99999999999999999999.99999999999999999999', (string) $result['bar']);
     }
 
-    public function testNumberValueCanBeFormattedAndSerialized()
+    public function testNumberValueCanBeFormattedAndSerialized(): void
     {
         $number = new NumberValue('99999999999999999999');
         $this->assertSame('99999999999999999999', (string) $number);
         $this->assertSame('"99999999999999999999"', json_encode($number));
     }
 
-    public function testBinaryValueCanBeFormattedAndSerialized()
+    public function testBinaryValueCanBeFormattedAndSerialized(): void
     {
         $resource = fopen('php://temp', 'w+');
         fwrite($resource, 'foo');
@@ -405,7 +405,7 @@ JSON;
         $this->assertSame('"foo"', json_encode($binary));
     }
 
-    public function testSetValueCanBeFormattedAndSerialized()
+    public function testSetValueCanBeFormattedAndSerialized(): void
     {
         $set = new SetValue(['foo', 'bar', 'baz']);
         $this->assertEquals(['foo', 'bar', 'baz'], $set->toArray());
@@ -414,7 +414,7 @@ JSON;
         $this->assertCount(3, $set);
     }
 
-    public function testUnmarshalItemDoesNotCreateReferences()
+    public function testUnmarshalItemDoesNotCreateReferences(): void
     {
         $m = new Marshaler();
         $result = $m->unmarshalItem([

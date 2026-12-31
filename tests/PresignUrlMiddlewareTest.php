@@ -16,7 +16,7 @@ class PresignUrlMiddlewareTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testDoesNotAddPresignedUrlForNonRequiredOperations()
+    public function testDoesNotAddPresignedUrlForNonRequiredOperations(): void
     {
         $ec2 = new Ec2Client([
             'region'  => 'us-east-1',
@@ -37,7 +37,7 @@ class PresignUrlMiddlewareTest extends TestCase
         $this->assertNull($cmd['PreSignedUrl']);
     }
 
-    public function testAddsPresignedUrlForRequiredOperations()
+    public function testAddsPresignedUrlForRequiredOperations(): void
     {
         $ec2 = new Ec2Client([
             'region'  => 'us-east-2',
@@ -84,7 +84,7 @@ class PresignUrlMiddlewareTest extends TestCase
         ]);
     }
 
-    public function testNoPreSignedUrlWhenDifferentSourceRegionRequired()
+    public function testNoPreSignedUrlWhenDifferentSourceRegionRequired(): void
     {
         $rds = new RdsClient([
             'region'  => 'us-east-2',

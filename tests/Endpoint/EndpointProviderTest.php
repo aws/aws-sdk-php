@@ -10,25 +10,25 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(EndpointProvider::class)]
 class EndpointProviderTest extends TestCase
 {
-    public function testThrowsWhenUnresolved()
+    public function testThrowsWhenUnresolved(): void
     {
         $this->expectException(\Aws\Exception\UnresolvedEndpointException::class);
         EndpointProvider::resolve(function(): void {}, []);
     }
 
-    public function testThrowsWhenNotArray()
+    public function testThrowsWhenNotArray(): void
     {
         $this->expectException(\Aws\Exception\UnresolvedEndpointException::class);
         EndpointProvider::resolve(function(): string { return 'foo'; }, []);
     }
 
-    public function testCreatesDefaultProvider()
+    public function testCreatesDefaultProvider(): void
     {
         $p = EndpointProvider::defaultProvider();
         $this->assertInstanceOf(PartitionEndpointProvider::class, $p);
     }
 
-    public function testCreatesProviderFromPatterns()
+    public function testCreatesProviderFromPatterns(): void
     {
         $p = EndpointProvider::patterns([
             '*/*' => ['endpoint' => 'foo.com']

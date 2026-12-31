@@ -71,7 +71,7 @@ class EcsCredentialProviderTest extends TestCase
         $this->authtokenpath = getenv(EcsCredentialProvider::ENV_AUTH_TOKEN);
     }
 
-    public function testRejectsIfUriPathIsNotAvailable()
+    public function testRejectsIfUriPathIsNotAvailable(): void
     {
         $this->expectExceptionMessage("Error retrieving credentials from container metadata");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -84,7 +84,7 @@ class EcsCredentialProviderTest extends TestCase
         $p()->wait();
     }
 
-    public function testThrowsExceptionOnInvalidEcsCredential()
+    public function testThrowsExceptionOnInvalidEcsCredential(): void
     {
         $this->expectExceptionMessage("Unexpected container metadata credentials value");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -93,7 +93,7 @@ class EcsCredentialProviderTest extends TestCase
         )->wait();
     }
 
-    public function testChainsCauseWhenRequestIsCancelled()
+    public function testChainsCauseWhenRequestIsCancelled(): void
     {
         $provider = new EcsCredentialProvider([
             'client' => new GuzzleHandler(new Client([
@@ -117,7 +117,7 @@ class EcsCredentialProviderTest extends TestCase
         }
     }
 
-    public function testFailuresAreRecoverable()
+    public function testFailuresAreRecoverable(): void
     {
         $client = function (): PromiseInterface {
             return Promise\Create::rejectionFor([
@@ -136,7 +136,7 @@ class EcsCredentialProviderTest extends TestCase
         }
     }
 
-    public function testLoadsCredentialsAndProfile()
+    public function testLoadsCredentialsAndProfile(): void
     {
         $t = time() + 1000;
         $c = $this->getTestCreds(
@@ -149,13 +149,13 @@ class EcsCredentialProviderTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testDoesNotRequireConfig()
+    public function testDoesNotRequireConfig(): void
     {
         new EcsCredentialProvider();
     }
 
     #[DataProvider('timeoutProvider')]
-    public function testNormalizesTimeout(array $config, $environmentTimeout)
+    public function testNormalizesTimeout(array $config, $environmentTimeout): void
     {
         $originalTimeout = getenv(EcsCredentialProvider::ENV_TIMEOUT);
         if ($environmentTimeout === null) {
@@ -195,7 +195,7 @@ class EcsCredentialProviderTest extends TestCase
         ];
     }
 
-    public function testRequestHeaderWithAuthorisationKey()
+    public function testRequestHeaderWithAuthorisationKey(): void
     {
         $TOKEN_VALUE = "GA%24102391AAA+BBBBB4==";
         $this->clearEnv();
@@ -209,7 +209,7 @@ class EcsCredentialProviderTest extends TestCase
         $provider()->wait();
     }
 
-    public function testNoProxying()
+    public function testNoProxying(): void
     {
         $http = getenv('HTTP_PROXY');
         $https = getenv('HTTPS_PROXY');
@@ -233,7 +233,7 @@ class EcsCredentialProviderTest extends TestCase
     }
 
     #[DataProvider('uriAndTokenResolutionProvider')]
-    public function testUriAndTokenResolution($case)
+    public function testUriAndTokenResolution($case): void
     {
         $dir = $this->clearEnv();
         $expect = $case['expect'];
@@ -383,7 +383,7 @@ class EcsCredentialProviderTest extends TestCase
         return new GuzzleHandler($baseClient);
     }
 
-    public function testResolveCredentialsWithAccountId()
+    public function testResolveCredentialsWithAccountId(): void
     {
         $testAccountId = 'foo';
         $expiration = time() + 1000;
@@ -416,7 +416,7 @@ EOF;
 
     }
 
-    public function testResolveCredentialsWithAccountIdFromArn()
+    public function testResolveCredentialsWithAccountIdFromArn(): void
     {
         $testAccountId = 'foo';
         $testArn = "arn:aws:iam::$testAccountId:role/role_name";
@@ -456,7 +456,7 @@ EOF;
     public function testHandlesSuccessScenarios(
         array $clientDef,
         CredentialsInterface $expected
-    ) {
+    ): void {
         $provider = new EcsCredentialProvider([
             'client' => $this->getTestClient(
                 $clientDef['responses'],
@@ -575,7 +575,7 @@ EOF;
         ];
     }
 
-    public function testRetriesOptedInErrorCode()
+    public function testRetriesOptedInErrorCode(): void
     {
         $expiry = time() + 1000;
         $creds = ['foo_key', 'baz_secret', 'qux_token', "@{$expiry}"];
@@ -610,7 +610,7 @@ EOF;
         $this->assertSame('baz_secret', $credentials->getSecretKey());
     }
 
-    public function testDoesNotRetry429ByDefault()
+    public function testDoesNotRetry429ByDefault(): void
     {
         $rejectionTooManyRequests = Promise\Create::rejectionFor([
             'exception' => self::createRequestException(
@@ -641,7 +641,7 @@ EOF;
         $this->assertSame(0, $provider->getAttempts());
     }
 
-    public function testRetriesOptedInExceptionClass()
+    public function testRetriesOptedInExceptionClass(): void
     {
         $expiry = time() + 1000;
         $creds = ['foo_key', 'baz_secret', 'qux_token', "@{$expiry}"];
@@ -671,7 +671,7 @@ EOF;
         $this->assertSame('foo_key', $credentials->getAccessKeyId());
     }
 
-    public function testCustomRetryableExceptionsAreAddedToDefaults()
+    public function testCustomRetryableExceptionsAreAddedToDefaults(): void
     {
         $expiry = time() + 1000;
         $creds = ['foo_key', 'baz_secret', 'qux_token', "@{$expiry}"];
@@ -711,7 +711,7 @@ EOF;
     public function testHandlesFailureScenarios(
         array $responses,
         \Exception $expected
-    )
+    ): void
     {
         $client = $this->getTestClient($responses);
         $provider = new EcsCredentialProvider([
@@ -780,7 +780,7 @@ EOF;
         ];
     }
 
-    public function testOptedInHTTP429RetryExhaustsAttempts()
+    public function testOptedInHTTP429RetryExhaustsAttempts(): void
     {
         $rejectionTooManyRequests = Promise\Create::rejectionFor([
             'exception' => self::createRequestException(
@@ -810,7 +810,7 @@ EOF;
         }
     }
 
-    public function testReadsRetriesFromEnvironment()
+    public function testReadsRetriesFromEnvironment(): void
     {
         putenv('AWS_METADATA_SERVICE_NUM_ATTEMPTS=1');
 
@@ -843,7 +843,7 @@ EOF;
         $this->clearEnv();
     }
 
-    public function testAttemptsAreResetWhenProviderIsWhenSameProviderIsReused()
+    public function testAttemptsAreResetWhenProviderIsWhenSameProviderIsReused(): void
     {
         // Test attempts are reset.
         $expiry = time() + 1000;

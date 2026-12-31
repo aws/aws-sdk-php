@@ -11,7 +11,7 @@ class ChangelogBuilderTest extends TestCase
     private static $resourceDir = 'tests/Build/Changelog/resources/';
     private static $invalidResourceDir = 'tests/Build/Changelog/resources/invalid/';
 
-    public function testBuildChangelogNoDirectory()
+    public function testBuildChangelogNoDirectory(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $params = [];
@@ -20,7 +20,7 @@ class ChangelogBuilderTest extends TestCase
         $obj->buildChangelog();
     }
 
-    public function testBuildChangelogNoReleaseNotes()
+    public function testBuildChangelogNoReleaseNotes(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $tempDir = sys_get_temp_dir() . "/";
@@ -35,7 +35,7 @@ class ChangelogBuilderTest extends TestCase
         unlink($tempDir . "/.changes/nextrelease/");
     }
 
-    public function testBuildChangelogInvalidChangelog()
+    public function testBuildChangelogInvalidChangelog(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $params = [];
@@ -45,7 +45,7 @@ class ChangelogBuilderTest extends TestCase
         $obj->buildChangelog();
     }
 
-    public function testBuildChangelogInvalidPathChangelog()
+    public function testBuildChangelogInvalidPathChangelog(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('Invalid tag value');
@@ -56,7 +56,7 @@ class ChangelogBuilderTest extends TestCase
         $obj->buildChangelog();
     }
 
-    public function testBuildChangelogValid()
+    public function testBuildChangelogValid(): void
     {
         $tempDir = sys_get_temp_dir() . "/";
         file_put_contents($tempDir . "CHANGELOG.md", "# CHANGELOG \n\n\n\n ");
@@ -84,7 +84,7 @@ class ChangelogBuilderTest extends TestCase
         unlink($tempDir . "/.changes/3.22.0");
     }
 
-    public function testCleanNextReleaseFolderValid()
+    public function testCleanNextReleaseFolderValid(): void
     {
         $tempDir = sys_get_temp_dir() . "/";
         if (!file_exists($tempDir . ".changes/nextrelease/")) {

@@ -22,7 +22,7 @@ class ApiProviderTest extends TestCase
             : ApiProvider::filesystem($dir);
     }
 
-    public function testCanResolveProvider()
+    public function testCanResolveProvider(): void
     {
         $p = function ($a, $b, $c): array {
             return [];
@@ -35,7 +35,7 @@ class ApiProviderTest extends TestCase
         ApiProvider::resolve($p, 't', 's', 'v');
     }
 
-    public function testCanGetServiceVersions()
+    public function testCanGetServiceVersions(): void
     {
         $mp = $this->getTestApiProvider();
         $this->assertEquals(
@@ -51,19 +51,19 @@ class ApiProviderTest extends TestCase
         );
     }
 
-    public function testCanGetDefaultProvider()
+    public function testCanGetDefaultProvider(): void
     {
         $p = ApiProvider::defaultProvider();
         $this->assertArrayHasKey('s3', $this->getPropertyValue($p, 'manifest'));
     }
 
-    public function testManifestProviderReturnsNullForMissingService()
+    public function testManifestProviderReturnsNullForMissingService(): void
     {
         $p = $this->getTestApiProvider();
         $this->assertNull($p('api', 'foo', '2015-02-02'));
     }
 
-    public function testManifestProviderCanLoadData()
+    public function testManifestProviderCanLoadData(): void
     {
         $p = $this->getTestApiProvider();
         $data = $p('api', 'dynamodb', 'latest');
@@ -71,31 +71,31 @@ class ApiProviderTest extends TestCase
         $this->assertArrayHasKey('foo', $data);
     }
 
-    public function testFilesystemProviderEnsuresDirectoryIsValid()
+    public function testFilesystemProviderEnsuresDirectoryIsValid(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         ApiProvider::filesystem('/path/to/invalid/dir');
     }
 
-    public function testNullOnMissingFile()
+    public function testNullOnMissingFile(): void
     {
         $p = $this->getTestApiProvider();
         $this->assertNull($p('api', 'nofile', 'latest'));
     }
 
-    public function testReturnsLatestServiceData()
+    public function testReturnsLatestServiceData(): void
     {
         $p = ApiProvider::filesystem(__DIR__ . '/api_provider_fixtures');
         $this->assertEquals(['foo' => 'bar'], $p('api', 'dynamodb', 'latest'));
     }
 
-    public function testReturnsNullWhenNoLatestVersionIsAvailable()
+    public function testReturnsNullWhenNoLatestVersionIsAvailable(): void
     {
         $p = ApiProvider::filesystem(__DIR__ . '/api_provider_fixtures');
         $this->assertnull($p('api', 'dodo', 'latest'));
     }
 
-    public function testReturnsPaginatorConfigsForLatestCompatibleVersion()
+    public function testReturnsPaginatorConfigsForLatestCompatibleVersion(): void
     {
         $p = $this->getTestApiProvider();
         $result = $p('paginator', 'dynamodb', 'latest');
@@ -104,7 +104,7 @@ class ApiProviderTest extends TestCase
         $this->assertEquals(['abc' => '123'], $result);
     }
 
-    public function testReturnsWaiterConfigsForLatestCompatibleVersion()
+    public function testReturnsWaiterConfigsForLatestCompatibleVersion(): void
     {
         $p = $this->getTestApiProvider();
         $result = $p('waiter', 'dynamodb', 'latest');
@@ -113,21 +113,21 @@ class ApiProviderTest extends TestCase
         $this->assertEquals(['abc' => '456'], $result);
     }
 
-    public function testThrowsOnBadType()
+    public function testThrowsOnBadType(): void
     {
         $this->expectException(UnresolvedApiException::class);
         $p = $this->getTestApiProvider();
         ApiProvider::resolve($p, 'foo', 's3', 'latest');
     }
 
-    public function testThrowsOnBadService()
+    public function testThrowsOnBadService(): void
     {
         $this->expectException(UnresolvedApiException::class);
         $p = $this->getTestApiProvider();
         ApiProvider::resolve($p, 'api', '', 'latest');
     }
 
-    public function testThrowsOnBadVersion()
+    public function testThrowsOnBadVersion(): void
     {
         $this->expectException(UnresolvedApiException::class);
         $p = $this->getTestApiProvider();

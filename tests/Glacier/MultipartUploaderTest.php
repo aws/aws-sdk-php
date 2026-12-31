@@ -28,7 +28,7 @@ class MultipartUploaderTest extends TestCase
         array $uploadOptions = [],
         ?StreamInterface $source = null,
         $error = false
-    ) {
+    ): void {
         $client = $this->getTestClient('glacier');
         $this->addMockResults($client, [
             new Result(['uploadId' => 'baz']),
@@ -86,7 +86,7 @@ class MultipartUploaderTest extends TestCase
         ];
     }
 
-    public function testCanLoadStateFromService()
+    public function testCanLoadStateFromService(): void
     {
         $client = $this->getTestClient('glacier');
         $hashA = hash('sha256', 'A');

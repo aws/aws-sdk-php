@@ -14,7 +14,7 @@ class LambdaClientTest extends TestCase
 {
     use ArraySubsetAsserts;
 
-    public function testsAddsDefaultCurlOptions()
+    public function testsAddsDefaultCurlOptions(): void
     {
         if (!extension_loaded('curl')) {
             $this->markTestSkipped('Test skipped on no cURL extension');
@@ -41,7 +41,7 @@ class LambdaClientTest extends TestCase
         $client->listFunctions();
     }
 
-    public function testsSkipsDefaultCurlOptionsWhenResponseIsStreamed()
+    public function testsSkipsDefaultCurlOptionsWhenResponseIsStreamed(): void
     {
         if (!extension_loaded('curl')) {
             $this->markTestSkipped('Test skipped on no cURL extension');

@@ -16,7 +16,7 @@ class Ec2ClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testAddsCopySnapshotMiddleware()
+    public function testAddsCopySnapshotMiddleware(): void
     {
         $ec2 = new Ec2Client([
             'region'  => 'us-east-1',
@@ -39,7 +39,7 @@ class Ec2ClientTest extends TestCase
         ]);
     }
 
-    public function testCanDisableAutoFillPerClient()
+    public function testCanDisableAutoFillPerClient(): void
     {
         $ec2 = new Ec2Client([
             'region'  => 'us-east-1',
@@ -65,7 +65,7 @@ class Ec2ClientTest extends TestCase
         ]);
     }
 
-    public function testCanOverwriteAutoFillToken()
+    public function testCanOverwriteAutoFillToken(): void
     {
         $ec2 = new Ec2Client([
             'region'  => 'us-east-1',
@@ -92,7 +92,7 @@ class Ec2ClientTest extends TestCase
         ]);
     }
 
-    public function testSkipEmptyListSerialization()
+    public function testSkipEmptyListSerialization(): void
     {
         $ec2Client = new Ec2Client([
             'region' => 'us-east-1',
@@ -115,7 +115,7 @@ EOF;
         ]);
     }
 
-    public function testDescribeInstanceStatusParsesInstanceStateCorrectly()
+    public function testDescribeInstanceStatusParsesInstanceStateCorrectly(): void
     {
         $xml = <<<XML
 <?xml version="1.0" encoding="UTF-8"?>

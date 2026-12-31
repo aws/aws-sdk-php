@@ -17,7 +17,7 @@ class CookieSignerTest extends TestCase
         $this->kp  = 'test';
     }
 
-    public function testEnsuresUriSchemeIsPresent()
+    public function testEnsuresUriSchemeIsPresent(): void
     {
         $this->expectExceptionMessage("Invalid or missing URI scheme");
         $this->expectException(\InvalidArgumentException::class);
@@ -25,7 +25,7 @@ class CookieSignerTest extends TestCase
         $s->getSignedCookie('bar.com');
     }
 
-    public function testEnsuresUriSchemeIsValid()
+    public function testEnsuresUriSchemeIsValid(): void
     {
         $this->expectExceptionMessage("Invalid or missing URI scheme");
         $this->expectException(\InvalidArgumentException::class);
@@ -33,7 +33,7 @@ class CookieSignerTest extends TestCase
         $s->getSignedCookie('foo://bar.com', strtotime('+10 minutes'));
     }
 
-    public function testAllowsHttpScheme()
+    public function testAllowsHttpScheme(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie('http://bar.com', strtotime('+10 minutes'));
@@ -41,7 +41,7 @@ class CookieSignerTest extends TestCase
         $this->assertNotEmpty($cookie);
     }
 
-    public function testAllowsHttpsScheme()
+    public function testAllowsHttpsScheme(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie('https://bar.com', strtotime('+10 minutes'));
@@ -49,7 +49,7 @@ class CookieSignerTest extends TestCase
         $this->assertNotEmpty($cookie);
     }
 
-    public function testAllowsWildcardScheme()
+    public function testAllowsWildcardScheme(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie(
@@ -61,7 +61,7 @@ class CookieSignerTest extends TestCase
         $this->assertNotEmpty($cookie);
     }
 
-    public function testReturnsHashWithCookieParameterNamesForCannedPolicy()
+    public function testReturnsHashWithCookieParameterNamesForCannedPolicy(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie('https://bar.com', strtotime('+10 minutes'));
@@ -72,7 +72,7 @@ class CookieSignerTest extends TestCase
         $this->assertArrayNotHasKey('CloudFront-Policy', $cookie);
     }
 
-    public function testSha256CookieIncludesHashAlgorithmAttribute()
+    public function testSha256CookieIncludesHashAlgorithmAttribute(): void
     {
         $s = new CookieSigner('a', $this->key, 'SHA256');
         $cookie = $s->getSignedCookie('https://bar.com', strtotime('+10 minutes'));
@@ -81,7 +81,7 @@ class CookieSignerTest extends TestCase
         $this->assertSame('SHA256', $cookie['CloudFront-Hash-Algorithm']);
     }
 
-    public function testSha256ConstantCookieIncludesHashAlgorithmAttribute()
+    public function testSha256ConstantCookieIncludesHashAlgorithmAttribute(): void
     {
         $s = new CookieSigner('a', $this->key, OPENSSL_ALGO_SHA256);
         $cookie = $s->getSignedCookie('https://bar.com', strtotime('+10 minutes'));
@@ -90,7 +90,7 @@ class CookieSignerTest extends TestCase
         $this->assertSame('SHA256', $cookie['CloudFront-Hash-Algorithm']);
     }
 
-    public function testSha1CookieOmitsHashAlgorithmAttribute()
+    public function testSha1CookieOmitsHashAlgorithmAttribute(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie('https://bar.com', strtotime('+10 minutes'));
@@ -98,7 +98,7 @@ class CookieSignerTest extends TestCase
         $this->assertArrayNotHasKey('CloudFront-Hash-Algorithm', $cookie);
     }
 
-    public function testReturnsHashWithCookieParameterNamesForCustomPolicy()
+    public function testReturnsHashWithCookieParameterNamesForCustomPolicy(): void
     {
         $s = new CookieSigner('a', $this->key);
         $cookie = $s->getSignedCookie(

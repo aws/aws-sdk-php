@@ -21,7 +21,7 @@ class ValidateResponseChecksumParserTest extends TestCase
     #[DataProvider('getChosenChecksumCases')]
     public function testValidatesChoosesRightChecksum(
         array $responseAlgorithms, array $checksumHeadersReturned, ?string $expectedChecksum
-    ) {
+    ): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
@@ -54,7 +54,7 @@ class ValidateResponseChecksumParserTest extends TestCase
         ];
     }
 
-    public function testValidatesChecksumFailsOnBadValue() {
+    public function testValidatesChecksumFailsOnBadValue(): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
@@ -76,7 +76,7 @@ class ValidateResponseChecksumParserTest extends TestCase
         $this->assertEquals("FAILED", $chosenChecksum['status']);
     }
 
-    public function testValidatesChecksumSucceeds() {
+    public function testValidatesChecksumSucceeds(): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
@@ -100,7 +100,7 @@ class ValidateResponseChecksumParserTest extends TestCase
         $this->assertEquals($expectedValue, $chosenChecksum['checksumHeaderValue']);
     }
 
-    public function testValidatesChecksumSkipsValidation() {
+    public function testValidatesChecksumSkipsValidation(): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
@@ -119,7 +119,7 @@ class ValidateResponseChecksumParserTest extends TestCase
         $this->assertEquals("SKIPPED", $chosenChecksum['status']);
     }
 
-    public function testSkipsGetObjectReturnsFullMultipart() {
+    public function testSkipsGetObjectReturnsFullMultipart(): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]
@@ -139,7 +139,7 @@ class ValidateResponseChecksumParserTest extends TestCase
         self::assertTrue(true);
     }
 
-    public function testValidatesSha256() {
+    public function testValidatesSha256(): void {
         $s3 = $this->getTestClient(
             's3',
             ['api_provider' => ApiProvider::filesystem(__DIR__ . '/fixtures')]

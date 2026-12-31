@@ -55,7 +55,7 @@ class AwsClientTest extends TestCase
         };
     }
 
-    public function testHasGetters()
+    public function testHasGetters(): void
     {
         $config = [
             'handler'      => function (): void {},
@@ -79,14 +79,14 @@ class AwsClientTest extends TestCase
         $this->assertisArray($client->getEndpointProviderArgs());
     }
 
-    public function testEnsuresOperationIsFoundWhenCreatingCommands()
+    public function testEnsuresOperationIsFoundWhenCreatingCommands(): void
     {
         $this->expectExceptionMessage("Operation not found: Foo");
         $this->expectException(\InvalidArgumentException::class);
         $this->createClient()->getCommand('foo');
     }
 
-    public function testReturnsCommandForOperation()
+    public function testReturnsCommandForOperation(): void
     {
         $client = $this->createClient([
             'operations' => [
@@ -102,7 +102,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testWrapsExceptions()
+    public function testWrapsExceptions(): void
     {
         $this->expectExceptionMessage("Error executing \"foo\" on \"http://us-east-1.foo.amazonaws.com/\"; AWS HTTP error:\nBaz Bar!");
         $this->expectException(S3Exception::class);
@@ -130,7 +130,7 @@ class AwsClientTest extends TestCase
         $client->execute($command);
     }
 
-    public function testChecksBothLowercaseAndUppercaseOperationNames()
+    public function testChecksBothLowercaseAndUppercaseOperationNames(): void
     {
         $client = $this->createClient(['operations' => ['Foo' => [
             'http' => ['method' => 'POST']
@@ -142,7 +142,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testReturnsAsyncResultsUsingMagicCall()
+    public function testReturnsAsyncResultsUsingMagicCall(): void
     {
         $client = $this->createClient(['operations' => ['Foo' => [
             'http' => ['method' => 'POST']
@@ -152,7 +152,7 @@ class AwsClientTest extends TestCase
         $this->assertInstanceOf('GuzzleHttp\Promise\PromiseInterface', $result);
     }
 
-    public function testCanGetIterator()
+    public function testCanGetIterator(): void
     {
         $provider = ApiProvider::filesystem(__DIR__ . '/fixtures/aws_client_test');
         $client = $this->getTestClient('ec2', ['api_provider' => $provider]);
@@ -162,7 +162,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testCanGetIteratorWithoutFullyDefinedPaginator()
+    public function testCanGetIteratorWithoutFullyDefinedPaginator(): void
     {
         $provider = ApiProvider::filesystem(__DIR__ . '/fixtures/aws_client_test');
         $client = $this->getTestClient('ec2', ['api_provider' => $provider]);
@@ -177,14 +177,14 @@ class AwsClientTest extends TestCase
         }
     }
 
-    public function testGetIteratorFailsForMissingConfig()
+    public function testGetIteratorFailsForMissingConfig(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         $client = $this->createClient();
         $client->getIterator('ListObjects');
     }
 
-    public function testCanGetPaginator()
+    public function testCanGetPaginator(): void
     {
         $client = $this->createClient(['pagination' => [
             'ListObjects' => [
@@ -199,14 +199,14 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testGetPaginatorFailsForMissingConfig()
+    public function testGetPaginatorFailsForMissingConfig(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         $client = $this->createClient();
         $client->getPaginator('ListObjects');
     }
 
-    public function testCanWaitSynchronously()
+    public function testCanWaitSynchronously(): void
     {
         $this->expectExceptionMessage("Operation not found");
         $this->expectException(\InvalidArgumentException::class);
@@ -220,14 +220,14 @@ class AwsClientTest extends TestCase
         $client->waitUntil('PigsFly');
     }
 
-    public function testGetWaiterFailsForMissingConfig()
+    public function testGetWaiterFailsForMissingConfig(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         $client = $this->createClient();
         $client->waitUntil('PigsFly');
     }
 
-    public function testGetWaiterPromisor()
+    public function testGetWaiterPromisor(): void
     {
         $s3 = new S3Client(['region' => 'us-east-1', 'version' => 'latest']);
         $s3->getHandlerList()->setHandler(new MockHandler([
@@ -246,7 +246,7 @@ class AwsClientTest extends TestCase
         $this->assertInstanceOf(PromiseInterface::class, $tokenPromise);
     }
 
-    public function testCreatesClientsFromConstructor()
+    public function testCreatesClientsFromConstructor(): void
     {
         $client = new StsClient([
             'region'  => 'us-west-2',
@@ -256,7 +256,7 @@ class AwsClientTest extends TestCase
         $this->assertSame('us-west-2', $client->getRegion());
     }
 
-    public function testCanGetEndpoint()
+    public function testCanGetEndpoint(): void
     {
         $client = $this->createClient();
         $this->assertSame(
@@ -265,7 +265,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testSignsRequestsUsingSigner()
+    public function testSignsRequestsUsingSigner(): void
     {
         $mock = new MockHandler([new Result([])]);
         $conf = [
@@ -286,7 +286,7 @@ class AwsClientTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testAllowsFactoryMethodForBc()
+    public function testAllowsFactoryMethodForBc(): void
     {
         Ec2Client::factory([
             'region'  => 'us-west-2',
@@ -295,7 +295,7 @@ class AwsClientTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanInstantiateAliasedClients()
+    public function testCanInstantiateAliasedClients(): void
     {
         new SesClient([
             'region'  => 'us-west-2',
@@ -303,7 +303,7 @@ class AwsClientTest extends TestCase
         ]);
     }
 
-    public function testCanGetSignatureProvider()
+    public function testCanGetSignatureProvider(): void
     {
         $client = $this->createClient([]);
         $ref = new \ReflectionMethod($client, 'getSignatureProvider');
@@ -311,7 +311,7 @@ class AwsClientTest extends TestCase
         $this->assertIsCallable($provider);
     }
 
-    public function testDoesNotPermitSerialization()
+    public function testDoesNotPermitSerialization(): void
     {
         $this->expectExceptionMessage("Instances of Aws\AwsClient cannot be serialized");
         $this->expectException(\RuntimeException::class);
@@ -319,7 +319,7 @@ class AwsClientTest extends TestCase
         \serialize($client);
     }
 
-    public function testDoesNotSignOperationsWithAnAuthTypeOfNone()
+    public function testDoesNotSignOperationsWithAnAuthTypeOfNone(): void
     {
         $client = $this->createClient(
             [
@@ -364,7 +364,7 @@ class AwsClientTest extends TestCase
         array $clientArguments,
         array $expectedHeaders,
         array $expectedHeaderValues
-    )
+    ): void
     {
         $clientArguments += [
             'handler' => function(CommandInterface $command,
@@ -432,7 +432,7 @@ class AwsClientTest extends TestCase
         ];
     }
 
-    public function testUsesCommandContextSigningRegionAndService()
+    public function testUsesCommandContextSigningRegionAndService(): void
     {
         $client = $this->createHttpsEndpointClient(
             [
@@ -472,7 +472,7 @@ class AwsClientTest extends TestCase
         $client->bar();
     }
 
-    public function testLoadsAliases()
+    public function testLoadsAliases(): void
     {
         $client = $this->createClient([
             'metadata' => [
@@ -493,7 +493,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testCallsAliasedFunction()
+    public function testCallsAliasedFunction(): void
     {
         $this->expectExceptionMessage("Operation not found: GetConfig");
         $this->expectException(\InvalidArgumentException::class);
@@ -513,7 +513,7 @@ class AwsClientTest extends TestCase
         $client->getConfigAlias();
     }
 
-    public function testVerifyGetConfig()
+    public function testVerifyGetConfig(): void
     {
         $client = $this->createClient([
             'metadata' => [
@@ -537,7 +537,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testUsesV2EndpointProviderByDefault()
+    public function testUsesV2EndpointProviderByDefault(): void
     {
         $client = new StsClient([
             'region'  => 'us-west-2',
@@ -550,7 +550,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testGetClientBuiltins()
+    public function testGetClientBuiltins(): void
     {
         $client = new StsClient([
             'region'  => 'us-west-2',
@@ -571,7 +571,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testGetEndpointProviderArgs()
+    public function testGetEndpointProviderArgs(): void
     {
         $client = new StsClient([
             'region'  => 'us-west-2',
@@ -592,7 +592,7 @@ class AwsClientTest extends TestCase
         );
     }
 
-    public function testIsUseGlobalEndpoint() {
+    public function testIsUseGlobalEndpoint(): void {
         $client = new StsClient([
             'region'  => 'us-west-2',
             'version' => 'latest',
@@ -615,7 +615,7 @@ class AwsClientTest extends TestCase
     }
 
     #[DataProvider('configuredEndpointUrlProvider')]
-    public function testAppliesConfiguredEndpointUrl($ini, $env, $expected)
+    public function testAppliesConfiguredEndpointUrl($ini, $env, $expected): void
     {
         $dir = sys_get_temp_dir() . '/.aws';
         if (!is_dir($dir)) {
@@ -646,7 +646,7 @@ class AwsClientTest extends TestCase
     }
 
     #[DataProvider('configuredEndpointUrlProvider')]
-    public function testDoesNotApplyConfiguredEndpointWhenConfiguredUrlsIgnored($ini, $env)
+    public function testDoesNotApplyConfiguredEndpointWhenConfiguredUrlsIgnored($ini, $env): void
     {
         putenv('AWS_IGNORE_CONFIGURED_ENDPOINT_URLS=true');
 
@@ -730,7 +730,7 @@ EOT
         ];
     }
 
-    public function testAppliesConfiguredSignatureVersionViaFalseCredentials()
+    public function testAppliesConfiguredSignatureVersionViaFalseCredentials(): void
     {
         $client = new S3Client([
             'region' => 'us-west-2',
@@ -754,7 +754,7 @@ EOT
         ]);
     }
 
-    public function testAppliesConfiguredSignatureVersionViaClientConfig() {
+    public function testAppliesConfiguredSignatureVersionViaClientConfig(): void {
         $client = $this->createClient(
             [
                 'metadata' => [
@@ -792,7 +792,7 @@ EOT
         $ini,
         $clientSetting,
         $expected
-    ){
+    ): void{
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped();
         }
@@ -963,7 +963,7 @@ EOT
         ]);
     }
 
-    public function testClientDefaultsAccountIdEndpointModeBuiltInsToPreferred()
+    public function testClientDefaultsAccountIdEndpointModeBuiltInsToPreferred(): void
     {
         $client = new S3Client([
             'region' => 'us-east-1'
@@ -973,7 +973,7 @@ EOT
         self::assertEquals('preferred', $builtIns['AWS::Auth::AccountIdEndpointMode']);
     }
 
-    public function testClientParameterOverridesDefaultAccountIdEndpointModeBuiltIns()
+    public function testClientParameterOverridesDefaultAccountIdEndpointModeBuiltIns(): void
     {
         $expectedAccountIdEndpointMode = 'required';
         $client = new S3Client([
@@ -998,7 +998,7 @@ EOT
         $client->TestOperation();
     }
 
-    public function testAppendsUserAgentMiddleware()
+    public function testAppendsUserAgentMiddleware(): void
     {
         $client = new S3Client([
             'region' => 'us-east-2',
@@ -1141,7 +1141,7 @@ EOT
         ];
     }
 
-    public function testSupportsNamedArgs()
+    public function testSupportsNamedArgs(): void
     {
         $client = new S3Client([
             'region' => 'us-east-2',

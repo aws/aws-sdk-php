@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(SsmClient::class)]
 class SsmClientTest extends TestCase
 {
-    public function testCanDisableAutoFillPerClient()
+    public function testCanDisableAutoFillPerClient(): void
     {
         $ec2 = new SsmClient([
             'region'  => 'us-east-1',
@@ -36,7 +36,7 @@ class SsmClientTest extends TestCase
         ]);
     }
 
-    public function testCanOverwriteAutoFillToken()
+    public function testCanOverwriteAutoFillToken(): void
     {
         $ec2 = new SsmClient([
             'region'  => 'us-east-1',

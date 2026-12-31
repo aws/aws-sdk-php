@@ -20,7 +20,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(ShapeMap::class)]
 class ShapePlanCacheTest extends TestCase
 {
-    public function testSlotsAreDistinct()
+    public function testSlotsAreDistinct(): void
     {
         $slots = [
             ShapePlanCache::JSON_ENCODE,
@@ -36,7 +36,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertCount(count($slots), array_unique($slots));
     }
 
-    public function testCachesAndReturnsPlan()
+    public function testCachesAndReturnsPlan(): void
     {
         $shape = new Shape(['type' => 'string', 'name' => 'S'], new ShapeMap([]));
         $plan = new \stdClass();
@@ -52,7 +52,7 @@ class ShapePlanCacheTest extends TestCase
         );
     }
 
-    public function testDirectionSpecificSlotsAreIndependent()
+    public function testDirectionSpecificSlotsAreIndependent(): void
     {
         $shape = new Shape(['type' => 'string', 'name' => 'S'], new ShapeMap([]));
         $encode = new \stdClass();
@@ -65,7 +65,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame($decode, $shape->getSerdePlan(ShapePlanCache::JSON_DECODE));
     }
 
-    public function testMutatingOneShapeInvalidatesPlansOnRelatedShapes()
+    public function testMutatingOneShapeInvalidatesPlansOnRelatedShapes(): void
     {
         $shapeMap = new ShapeMap([
             'A' => ['type' => 'string'],
@@ -84,7 +84,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertNull($a->getSerdePlan(ShapePlanCache::JSON_ENCODE));
     }
 
-    public function testMutatedShapeCanCacheAgainstNewGeneration()
+    public function testMutatedShapeCanCacheAgainstNewGeneration(): void
     {
         $shape = new Shape(['type' => 'string', 'name' => 'S'], new ShapeMap([]));
         $shape->cacheSerdePlan(ShapePlanCache::JSON_ENCODE, new \stdClass());
@@ -97,7 +97,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame($rebuilt, $shape->getSerdePlan(ShapePlanCache::JSON_ENCODE));
     }
 
-    public function testMutatingChildMemberLocationNameClearsResolvedMembersAndPlans()
+    public function testMutatingChildMemberLocationNameClearsResolvedMembersAndPlans(): void
     {
         $struct = $this->structShape();
         $struct->cacheSerdePlan(ShapePlanCache::JSON_ENCODE, new \stdClass());
@@ -109,7 +109,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertNull($struct->getSerdePlan(ShapePlanCache::JSON_ENCODE));
     }
 
-    public function testReplacingStructureMembersRebuildsResolvedMembers()
+    public function testReplacingStructureMembersRebuildsResolvedMembers(): void
     {
         $struct = $this->structShape();
         $this->assertSame(['A'], array_keys($struct->getMembers()));
@@ -122,7 +122,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame(['A', 'B'], array_keys($struct->getMembers()));
     }
 
-    public function testListMemberResolutionClearedOnMutation()
+    public function testListMemberResolutionClearedOnMutation(): void
     {
         $shapeMap = new ShapeMap([
             'List' => ['type' => 'list', 'member' => ['shape' => 'Str']],
@@ -137,7 +137,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame('integer', $list->getMember()->getType());
     }
 
-    public function testMapValueResolutionClearedOnMutation()
+    public function testMapValueResolutionClearedOnMutation(): void
     {
         $shapeMap = new ShapeMap([
             'Map' => [
@@ -156,7 +156,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame('integer', $map->getValue()->getType());
     }
 
-    public function testOperationOwnsHttpBindingPlans()
+    public function testOperationOwnsHttpBindingPlans(): void
     {
         $service = $this->service();
         $operation = $service->getOperation('Foo');
@@ -169,7 +169,7 @@ class ShapePlanCacheTest extends TestCase
         );
     }
 
-    public function testSetDefinitionReplacesOperationsButKeepsThemStable()
+    public function testSetDefinitionReplacesOperationsButKeepsThemStable(): void
     {
         $service = $this->service();
 
@@ -185,7 +185,7 @@ class ShapePlanCacheTest extends TestCase
         $this->assertSame($replaced, $service->getOperation('Foo'), 'new operation stays cached');
     }
 
-    public function testCacheIsSafeWithoutShapeMap()
+    public function testCacheIsSafeWithoutShapeMap(): void
     {
         // Mocks may construct model objects without a ShapeMap.
         $shape = (new \ReflectionClass(Shape::class))->newInstanceWithoutConstructor();

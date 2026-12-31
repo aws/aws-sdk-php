@@ -16,7 +16,7 @@ class EndpointV2SerializerTraitTest extends TestCase
      * Ensures SDK-level config options used for ruleset evaluation
      * are not overridden by a collision with a command argument
      */
-    public function testCommandEndpointDoesNotOverrideSdkEndpoint()
+    public function testCommandEndpointDoesNotOverrideSdkEndpoint(): void
     {
         $clientArgs = [
             'region' => 'us-east-1',
@@ -48,7 +48,7 @@ class EndpointV2SerializerTraitTest extends TestCase
      * Ensures SDK-level config options used for ruleset evaluation
      * are not overridden by a collision with a command argument
      */
-    public function testThrowsExceptionForInvalidAuthScheme()
+    public function testThrowsExceptionForInvalidAuthScheme(): void
     {
         $this->expectException(UnresolvedAuthSchemeException::class);
         $this->expectExceptionMessage(

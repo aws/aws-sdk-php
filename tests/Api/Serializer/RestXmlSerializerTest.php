@@ -26,7 +26,7 @@ class RestXmlSerializerTest extends TestCase
         return $xml($command);
     }
 
-    public function testPreparesRequestsWithContentType()
+    public function testPreparesRequestsWithContentType(): void
     {
         $request = $this->getRequest('PutObject', [
             'Bucket'      => 'foo',
@@ -37,7 +37,7 @@ class RestXmlSerializerTest extends TestCase
         $this->assertSame('abc', $request->getHeaderLine('Content-Type'));
     }
 
-    public function testEscapesAllXMLCharacters()
+    public function testEscapesAllXMLCharacters(): void
     {
         $request = $this->getRequest('DeleteObjects', [
             'Bucket' => 'foo',
@@ -54,7 +54,7 @@ class RestXmlSerializerTest extends TestCase
         );
     }
 
-    public function testPreservesLiteralBackslashSequencesInKeys()
+    public function testPreservesLiteralBackslashSequencesInKeys(): void
     {
         $key = 'literal\backslash\r\and\n\tsequences';
         $request = $this->getRequest('DeleteObjects', [
@@ -101,7 +101,7 @@ class RestXmlSerializerTest extends TestCase
         ];
     }
 
-    public function testKeysRoundTripThroughXmlParser()
+    public function testKeysRoundTripThroughXmlParser(): void
     {
         $keys = [
             "/@/#/=/;/:/ /,/?/'/\"/</>/&/",
@@ -153,7 +153,7 @@ class RestXmlSerializerTest extends TestCase
         return $document;
     }
 
-    public function testPreparesRequestsWithNoContentType()
+    public function testPreparesRequestsWithNoContentType(): void
     {
         $request = $this->getRequest('PutObject', [
             'Bucket'      => 'foo',
@@ -163,7 +163,7 @@ class RestXmlSerializerTest extends TestCase
         $this->assertSame('', $request->getHeaderLine('Content-Type'));
     }
 
-    public function testPreparesRequestsWithStructurePayloadXmlContentType()
+    public function testPreparesRequestsWithStructurePayloadXmlContentType(): void
     {
         $request = $this->getRequest('CompleteMultipartUpload', [
             'Bucket'      => 'foo',
@@ -187,7 +187,7 @@ class RestXmlSerializerTest extends TestCase
      * @param string $expected
      */
     #[DataProvider('boolProvider')]
-    public function testSerializesHeaderValueToBoolString($arg, $expected)
+    public function testSerializesHeaderValueToBoolString($arg, $expected): void
     {
         $request = $this->getRequest('PutObject', [
             'Bucket'      => 'foo',
@@ -209,7 +209,7 @@ class RestXmlSerializerTest extends TestCase
         ];
     }
 
-    public function testDoesNotOverrideScheme()
+    public function testDoesNotOverrideScheme(): void
     {
         $client = $this->getTestClient('s3', ['region' => 'us-east-1']);
         $serializer = new RestXmlSerializer($client->getApi(), 'http://test.com');
@@ -889,7 +889,7 @@ class RestXmlSerializerTest extends TestCase
         ];
     }
 
-    public function testPayloadMemberRootElement()
+    public function testPayloadMemberRootElement(): void
     {
         $client = $this->getTestClient('s3', ['region' => 'us-east-1']);
         $command = $client->getCommand('PutBucketLifecycleConfiguration', [
@@ -1014,7 +1014,7 @@ class RestXmlSerializerTest extends TestCase
         );
     }
 
-    public function testPreservesSubSecondTimestampPrecision()
+    public function testPreservesSubSecondTimestampPrecision(): void
     {
         // S3 lifecycle Transition.Date is an iso8601 timestamp in the XML body
         $dt = new \DateTimeImmutable('2024-01-01T12:00:00.123456Z');
@@ -1061,7 +1061,7 @@ class RestXmlSerializerTest extends TestCase
         array $encryption,
         string $expected,
         string $unexpected
-    ) {
+    ): void {
         // The members of InventoryEncryption name their elements, and their
         // target structures carry the same names at the structure level.
         $request = $this->getRequest('PutBucketInventoryConfiguration', [
@@ -1087,7 +1087,7 @@ class RestXmlSerializerTest extends TestCase
         $this->assertStringNotContainsString($unexpected, $body);
     }
 
-    public function testSerializesUnionMemberLocationName()
+    public function testSerializesUnionMemberLocationName(): void
     {
         $request = $this->getRequest('UpdateObjectEncryption', [
             'Bucket' => 'foo',
@@ -1105,7 +1105,7 @@ class RestXmlSerializerTest extends TestCase
         $this->assertStringNotContainsString('<SSEKMS>', $body);
     }
 
-    public function testMemberWithoutLocationNameKeepsMemberName()
+    public function testMemberWithoutLocationNameKeepsMemberName(): void
     {
         // A member with no locationName of its own is written with its member
         // name, also when its target structure has a locationName.

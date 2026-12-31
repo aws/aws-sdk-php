@@ -36,7 +36,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('isSetProvider')]
-    public function testIsSet($input, $expected)
+    public function testIsSet($input, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->is_set($input));
     }
@@ -56,7 +56,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('notProvider')]
-    public function testNot($input, $expected)
+    public function testNot($input, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->not($input));
     }
@@ -75,13 +75,13 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('getAttrProvider')]
-    public function testGetAttr($from, $path, $expected)
+    public function testGetAttr($from, $path, $expected): void
     {
         $from = json_decode($from, true);
         $this->assertSame($expected, $this->standardLibrary->getAttr($from, $path));
     }
 
-    public function testGetAttrFromArray()
+    public function testGetAttrFromArray(): void
     {
         $from = json_decode('["foo", "bar"]', true);
         $this->assertSame("foo", $this->standardLibrary->getAttr($from, 0));
@@ -100,7 +100,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('stringEqualsProvider')]
-    public function testStringEquals($string1, $string2, $expected)
+    public function testStringEquals($string1, $string2, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->stringEquals($string1, $string2));
     }
@@ -127,12 +127,12 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('booleanEqualsProvider')]
-    public function testBooleanEquals($boolean1, $boolean2, $expected)
+    public function testBooleanEquals($boolean1, $boolean2, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->booleanEquals($boolean1, $boolean2));
     }
 
-    public function testParseUrlReturnsNullWithQuery()
+    public function testParseUrlReturnsNullWithQuery(): void
     {
         $result = $this->standardLibrary->parseUrl('https://example.com:8443?foo=bar&faz=baz');
         $this->assertEquals(null, $result);
@@ -153,7 +153,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('isValidHostLabelProvider')]
-    public function testIsValidHostLabel($hostLabel, $allowSubDomains, $expected)
+    public function testIsValidHostLabel($hostLabel, $allowSubDomains, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->isValidHostLabel($hostLabel, $allowSubDomains));
     }
@@ -208,7 +208,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('resolveTemplateStringProvider')]
-    public function testResolveTemplateString($string, $inputParams, $expected)
+    public function testResolveTemplateString($string, $inputParams, $expected): void
     {
         $result = $this->standardLibrary->resolveTemplateString($string, $inputParams);
         $this->assertEquals($expected, $result);
@@ -239,7 +239,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('NullParamProvider')]
-    public function testResolveTemplateStringThrowsExceptionIfNullParam($string, $inputParams)
+    public function testResolveTemplateStringThrowsExceptionIfNullParam($string, $inputParams): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage(
@@ -249,44 +249,44 @@ class RulesetStandardLibraryTest extends TestCase
         $this->standardLibrary->resolveTemplateString($string, $inputParams);
     }
 
-    public function testParseArnReturnsNullIfInvalid() {
+    public function testParseArnReturnsNullIfInvalid(): void {
         $result = $this->standardLibrary->parseArn('arn:aws:this-is-not-an-arn:foo');
         $this->assertEquals(null, $result);
     }
 
-    public function testUriEncodeReturnsNullIfProvidedNull()
+    public function testUriEncodeReturnsNullIfProvidedNull(): void
     {
         $result = $this->standardLibrary->uriEncode(null);
         $this->assertEquals(null, $result);
     }
 
-    public function testParseUrlReturnsNullIfProvidedNull()
+    public function testParseUrlReturnsNullIfProvidedNull(): void
     {
         $result = $this->standardLibrary->parseUrl(null);
         $this->assertEquals(null, $result);
     }
 
-    public function testStringEqualsThrowsExceptionIfNotString()
+    public function testStringEqualsThrowsExceptionIfNotString(): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage('Values passed to StringEquals must be `string`.');
         $this->standardLibrary->stringEquals('foo', true);
     }
 
-    public function testPartitionThrowsExceptionIfNotString()
+    public function testPartitionThrowsExceptionIfNotString(): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage('Value passed to `partition` must be `string`.');
         $this->standardLibrary->partition(null);
     }
 
-    public function testSubstringThrowsExceptionIfInputNotString() {
+    public function testSubstringThrowsExceptionIfInputNotString(): void {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage('Input passed to `substring` must be `string`.');
         $this->standardLibrary->substring(null, null, null, null);
     }
 
-    public function testCallFunctionThrowsErrorIfAlreadyAssigned() {
+    public function testCallFunctionThrowsErrorIfAlreadyAssigned(): void {
         $condition = [
             'fn' => 'aws.parseArn',
             'argv' => ['{Bucket}'],
@@ -305,7 +305,7 @@ class RulesetStandardLibraryTest extends TestCase
         $this->standardLibrary->callFunction($condition, $inputParameters);
     }
 
-    public function testCallFunctionThrowsOnUnknownFunction()
+    public function testCallFunctionThrowsOnUnknownFunction(): void
     {
         $condition = [
             'fn' => 'aws.doesNotExist',
@@ -334,7 +334,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('coalesceProvider')]
-    public function testCoalesce($values, $expected)
+    public function testCoalesce($values, $expected): void
     {
         $this->assertSame($expected, $this->standardLibrary->coalesce(...$values));
     }
@@ -358,7 +358,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('splitProvider')]
-    public function testSplit($input, $delimiter, $limit, $expected)
+    public function testSplit($input, $delimiter, $limit, $expected): void
     {
         $this->assertSame(
             $expected,
@@ -382,7 +382,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('iteProvider')]
-    public function testIte($condition, $then, $else, $expected)
+    public function testIte($condition, $then, $else, $expected): void
     {
         $this->assertSame(
             $expected,
@@ -393,7 +393,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * Variable name with underscores
      */
-    public function testIsTemplateWithUnderscoreVariable()
+    public function testIsTemplateWithUnderscoreVariable(): void
     {
         $this->assertTrue(
             $this->standardLibrary->isTemplate('{access_point}'),
@@ -404,7 +404,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * Variable name with digits
      */
-    public function testIsTemplateWithDigitVariable()
+    public function testIsTemplateWithDigitVariable(): void
     {
         $this->assertTrue(
             $this->standardLibrary->isTemplate('{item2}'),
@@ -415,7 +415,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * Variable name with mixed underscores and digits
      */
-    public function testIsTemplateWithMixedUnderscoreAndDigitVariable()
+    public function testIsTemplateWithMixedUnderscoreAndDigitVariable(): void
     {
         $this->assertTrue(
             $this->standardLibrary->isTemplate('{bucket_name_v2}'),
@@ -426,7 +426,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * resolveTemplateString with underscore variable
      */
-    public function testResolveTemplateStringWithUnderscoreVariable()
+    public function testResolveTemplateStringWithUnderscoreVariable(): void
     {
         $params = ['bucket_name' => 'my-bucket'];
         $result = $this->standardLibrary->resolveTemplateString(
@@ -443,7 +443,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * resolveTemplateString with underscore+digit variable
      */
-    public function testResolveTemplateStringWithUnderscoreDigitVariable()
+    public function testResolveTemplateStringWithUnderscoreDigitVariable(): void
     {
         $params = ['access_point_1' => 'myAP'];
         $result = $this->standardLibrary->resolveTemplateString(
@@ -460,7 +460,7 @@ class RulesetStandardLibraryTest extends TestCase
     /**
      * shorthand syntax with underscores/digits
      */
-    public function testResolveTemplateStringShorthandWithUnderscoreDigit()
+    public function testResolveTemplateStringShorthandWithUnderscoreDigit(): void
     {
         $params = ['data_source' => ['key_1' => 'val']];
         $result = $this->standardLibrary->resolveTemplateString(
@@ -485,7 +485,7 @@ class RulesetStandardLibraryTest extends TestCase
     }
 
     #[DataProvider('nonTemplateStringProvider')]
-    public function testIsTemplateReturnsFalseForNonTemplateStrings($input)
+    public function testIsTemplateReturnsFalseForNonTemplateStrings($input): void
     {
         $this->assertFalse(
             $this->standardLibrary->isTemplate($input),

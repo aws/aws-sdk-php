@@ -53,13 +53,13 @@ class TimestampShapeTest extends TestCase
     }
 
     #[DataProvider('formatProvider')]
-    public function testFormatsData($value, $format, $result)
+    public function testFormatsData($value, $format, $result): void
     {
         $s = new TimestampShape([], new ShapeMap([]));
         $this->assertEquals($result, $s->format($value, $format));
     }
 
-    public function testUnixTimestampWithMicrosecondsIsRoundedOnce()
+    public function testUnixTimestampWithMicrosecondsIsRoundedOnce(): void
     {
         // 1 + 3691 / 10**6 gives 1.0036909999999999; the correctly rounded
         // value is 1.003691.
@@ -67,7 +67,7 @@ class TimestampShapeTest extends TestCase
         $this->assertSame(1.003691, TimestampShape::format($dt, 'unixTimestamp'));
     }
 
-    public function testUnixTimestampReturnsIntForWholeSeconds()
+    public function testUnixTimestampReturnsIntForWholeSeconds(): void
     {
         $this->assertSame(
             915494400,
@@ -100,19 +100,19 @@ class TimestampShapeTest extends TestCase
     }
 
     #[DataProvider('formatAsStringProvider')]
-    public function testFormatsDataAsString($value, $format, $result)
+    public function testFormatsDataAsString($value, $format, $result): void
     {
         $this->assertSame($result, TimestampShape::formatAsString($value, $format));
     }
 
-    public function testValidatesTimestampFormat()
+    public function testValidatesTimestampFormat(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         $s = new TimestampShape([], new ShapeMap([]));
         $s->format('now', 'foo');
     }
 
-    public function testValidatesTimestampValue()
+    public function testValidatesTimestampValue(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $s = new TimestampShape([], new ShapeMap([]));

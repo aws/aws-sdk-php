@@ -18,7 +18,7 @@ class SessionHandlerTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testCanCreateSessionHandler()
+    public function testCanCreateSessionHandler(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $sh1 = SessionHandler::fromClient($client);
@@ -34,7 +34,7 @@ class SessionHandlerTest extends TestCase
         );
     }
 
-    public function testHandlerFunctions()
+    public function testHandlerFunctions(): void
     {
         $data = ['fizz' => 'buzz'];
         $connection = $this->getMockForAbstractClass(
@@ -72,7 +72,7 @@ class SessionHandlerTest extends TestCase
         $this->assertTrue($sh->close());
     }
 
-    public function testHandlerWhenNothingWritten()
+    public function testHandlerWhenNothingWritten(): void
     {
         $connection = $this->getMockForAbstractClass(
             SessionConnectionInterface::class,
@@ -100,7 +100,7 @@ class SessionHandlerTest extends TestCase
         $this->assertTrue($sh->close());
     }
 
-    public function testSessionDataCanBeWrittenToNewIdWithNoChanges()
+    public function testSessionDataCanBeWrittenToNewIdWithNoChanges(): void
     {
         $data = 'serializedData';
         $connection = $this->getMockForAbstractClass(
@@ -133,7 +133,7 @@ class SessionHandlerTest extends TestCase
         $this->assertTrue($sh->write(session_id(), $data));
     }
 
-    public function testCreatesSessionId()
+    public function testCreatesSessionId(): void
     {
         $sh = new SessionHandler($this->createStub(SessionConnectionInterface::class));
 
@@ -161,7 +161,7 @@ class SessionHandlerTest extends TestCase
     }
 
     #[DataProvider('validateIdProvider')]
-    public function testValidateIdChecksTheSessionExists($locking, $item, $expected)
+    public function testValidateIdChecksTheSessionExists($locking, $item, $expected): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $result = $item === null
@@ -193,7 +193,7 @@ class SessionHandlerTest extends TestCase
         $this->assertTrue($commands[0]['ConsistentRead']);
     }
 
-    public function testValidateIdKeepsTheIdWhenTheLookupFails()
+    public function testValidateIdKeepsTheIdWhenTheLookupFails(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -210,7 +210,7 @@ class SessionHandlerTest extends TestCase
         $this->assertFalse($sh->validateId($sh->create_sid()));
     }
 
-    public function testReadWithoutLockReportsFailuresThatReadIgnores()
+    public function testReadWithoutLockReportsFailuresThatReadIgnores(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -230,7 +230,7 @@ class SessionHandlerTest extends TestCase
         $this->assertSame([], $connection->readWithoutLock('name_abc'));
     }
 
-    public function testValidateIdWithCustomConnections()
+    public function testValidateIdWithCustomConnections(): void
     {
         $connection = $this->getMockForAbstractClass(
             SessionConnectionInterface::class,

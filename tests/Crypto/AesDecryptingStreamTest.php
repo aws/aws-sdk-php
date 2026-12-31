@@ -22,7 +22,7 @@ class AesDecryptingStreamTest extends TestCase
     public function testStreamOutputSameAsOpenSSL(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $key = 'foo';
 
         $cipherText = openssl_encrypt(
@@ -59,7 +59,7 @@ class AesDecryptingStreamTest extends TestCase
     public function testReportsSizeOfPlaintextWherePossible(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $key = 'foo';
         $cipherText = openssl_encrypt(
             (string) $plainText,
@@ -85,7 +85,7 @@ class AesDecryptingStreamTest extends TestCase
     public function testSupportsRewinding(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $key = 'foo';
         $cipherText = openssl_encrypt(
             (string) $plainText,
@@ -101,7 +101,7 @@ class AesDecryptingStreamTest extends TestCase
     }
 
     #[DataProvider('cipherMethodProvider')]
-    public function testMemoryUsageRemainsConstant(CipherMethod $iv)
+    public function testMemoryUsageRemainsConstant(CipherMethod $iv): void
     {
         $memory = memory_get_usage();
 
@@ -115,7 +115,7 @@ class AesDecryptingStreamTest extends TestCase
         $this->assertLessThanOrEqual($memory + 2 * self::MB, memory_get_usage());
     }
 
-    public function testIsNotWritable()
+    public function testIsNotWritable(): void
     {
         $stream = new AesDecryptingStream(
             new RandomByteStream(124 * self::MB),
@@ -126,7 +126,7 @@ class AesDecryptingStreamTest extends TestCase
         $this->assertFalse($stream->isWritable());
     }
 
-    public function testDoesNotSupportArbitrarySeeking()
+    public function testDoesNotSupportArbitrarySeeking(): void
     {
         $this->expectException(\LogicException::class);
         $stream = new AesDecryptingStream(
@@ -141,7 +141,7 @@ class AesDecryptingStreamTest extends TestCase
     #[DataProvider('cipherMethodProvider')]
     public function testReturnsEmptyStringWhenSourceStreamEmpty(
         CipherMethod $cipherMethod
-    ) {
+    ): void {
         $stream = new AesDecryptingStream(Psr7\Utils::streamFor(''), 'foo', $cipherMethod);
 
         $this->assertEmpty($stream->read(self::MB));

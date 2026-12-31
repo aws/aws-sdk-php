@@ -31,14 +31,14 @@ class SignatureV4Test extends TestCase
         unset($_SERVER['aws_time']);
     }
 
-    public function testReturnsRegionAndService()
+    public function testReturnsRegionAndService(): void
     {
         $s = new SignatureV4('foo', 'bar');
         $this->assertSame('foo', $this->getPropertyValue($s, 'service'));
         $this->assertSame('bar', $this->getPropertyValue($s, 'region'));
     }
 
-    public function testAddsSecurityTokenIfPresent()
+    public function testAddsSecurityTokenIfPresent(): void
     {
         $s = new SignatureV4('foo', 'bar');
         $c = new Credentials('a', 'b', 'AddMe!');
@@ -47,7 +47,7 @@ class SignatureV4Test extends TestCase
         $this->assertSame('AddMe!', $signed->getHeaderLine('X-Amz-Security-Token'));
     }
 
-    public function testSignsRequestsWithMultiValuedHeaders()
+    public function testSignsRequestsWithMultiValuedHeaders(): void
     {
         $s = new SignatureV4('foo', 'bar');
         $r = new Request('GET', 'http://httpbin.org', ['X-amz-Foo' => ['baz', '  bar ']]);
@@ -59,7 +59,7 @@ class SignatureV4Test extends TestCase
         $this->assertSame("GET\n/\n\nhost:httpbin.org\nx-amz-foo:bar,baz\n\nhost;x-amz-foo\n123", $result['creq']);
     }
 
-    public function testUsesExistingSha256HashIfPresent()
+    public function testUsesExistingSha256HashIfPresent(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $req = new Request('PUT', 'http://foo.com', [
@@ -69,7 +69,7 @@ class SignatureV4Test extends TestCase
         $this->assertSame('123', $method->invoke($sig, $req));
     }
 
-    public function testMaintainsCappedCache()
+    public function testMaintainsCappedCache(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         // Hack the class so that it thinks it needs 3 more entries to be full
@@ -131,7 +131,7 @@ class SignatureV4Test extends TestCase
     }
 
     #[DataProvider('getExpiresDateTimeInterfaceInputs')]
-    public function testCreatesPresignedDatesFromDateTime($dateTime)
+    public function testCreatesPresignedDatesFromDateTime($dateTime): void
     {
         $_SERVER['override_v4_time'] = true;
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -145,7 +145,7 @@ class SignatureV4Test extends TestCase
 
     }
 
-    public function testCreatesPresignedDatesFromUnixTimestamp()
+    public function testCreatesPresignedDatesFromUnixTimestamp(): void
     {
         $_SERVER['override_v4_time'] = true;
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -154,7 +154,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400',$url);
     }
 
-    public function testCreatesPresignedDateFromStrtotime()
+    public function testCreatesPresignedDateFromStrtotime(): void
     {
         $_SERVER['override_v4_time'] = true;
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -167,7 +167,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400',$url);
     }
 
-    public function testAddsSecurityTokenIfPresentInPresigned()
+    public function testAddsSecurityTokenIfPresentInPresigned(): void
     {
         $_SERVER['override_v4_time'] = true;
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -192,7 +192,7 @@ class SignatureV4Test extends TestCase
     }
 
     #[DataProvider('getStartDateTimeInterfaceInputs')]
-    public function testUsesStartDateFromDateTimeIfPresent($dateTime)
+    public function testUsesStartDateFromDateTimeIfPresent($dateTime): void
     {
         $options = ['start_time' => $dateTime];
         unset($_SERVER['aws_time']);
@@ -204,7 +204,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testUsesStartDateFromUnixTimestampIfPresent()
+    public function testUsesStartDateFromUnixTimestampIfPresent(): void
     {
         $options = ['start_time' => strtotime('December 5, 2013 00:00:00 UTC')];
         unset($_SERVER['aws_time']);
@@ -216,7 +216,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=518400', $url);
     }
 
-    public function testUsesStartDateFromStrtotimeIfPresent()
+    public function testUsesStartDateFromStrtotimeIfPresent(): void
     {
         $options = ['start_time' => 'December 5, 2013 00:00:00 UTC'];
         unset($_SERVER['aws_time']);
@@ -250,7 +250,7 @@ class SignatureV4Test extends TestCase
         string $startTime,
         string $expires,
         int $expectedSeconds
-    ) {
+    ): void {
         $defaultTimezone = date_default_timezone_get();
         date_default_timezone_set($timezone);
         unset($_SERVER['aws_time']);
@@ -270,7 +270,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString("X-Amz-Expires={$expectedSeconds}", $url);
     }
 
-    public function testRelativeExpiresWithSubSecondUnitKeepsStrtotimeResult()
+    public function testRelativeExpiresWithSubSecondUnitKeepsStrtotimeResult(): void
     {
         unset($_SERVER['aws_time']);
 
@@ -285,7 +285,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=897', $url);
     }
 
-    public function testRelativeExpiresInDaysKeepsLocalTime()
+    public function testRelativeExpiresInDaysKeepsLocalTime(): void
     {
         $defaultTimezone = date_default_timezone_get();
         date_default_timezone_set('Europe/Berlin');
@@ -307,7 +307,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('X-Amz-Expires=90000', $url);
     }
 
-    public function testEnsuresSigV4DurationIsLessThanOneWeek()
+    public function testEnsuresSigV4DurationIsLessThanOneWeek(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $_SERVER['override_v4_time'] = true;
@@ -315,7 +315,7 @@ class SignatureV4Test extends TestCase
         $signature->presign($request, $credentials, 'December 31, 2013 00:00:00 UTC');
     }
 
-    public function testPresignerDowncasesSignedHeaderNames()
+    public function testPresignerDowncasesSignedHeaderNames(): void
     {
         $_SERVER['override_v4_time'] = true;
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -332,7 +332,7 @@ class SignatureV4Test extends TestCase
         );
     }
 
-    public function testConvertsPostToGet()
+    public function testConvertsPostToGet(): void
     {
         $request = new Request(
             'POST',
@@ -345,14 +345,14 @@ class SignatureV4Test extends TestCase
         $this->assertSame('foo=bar&baz=bam', $request->getUri()->getQuery());
     }
 
-    public function testEnsuresMethodIsPost()
+    public function testEnsuresMethodIsPost(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $request = new Request('PUT', 'http://foo.com');
         SignatureV4::convertPostToGet($request);
     }
 
-    public function testSignSpecificHeaders()
+    public function testSignSpecificHeaders(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -366,7 +366,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('content-md5;host;x-amz-date;x-amz-foo', $signed->getHeaderLine('Authorization'));
     }
 
-    public function testPresignSpecificHeaders()
+    public function testPresignSpecificHeaders(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -382,7 +382,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString(urlencode('content-md5;host;x-amz-foo;x-amz-meta-foo'), (string)$presigned->getUri());
     }
 
-    public function testPresignBlacklistedHeaders()
+    public function testPresignBlacklistedHeaders(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -406,7 +406,7 @@ class SignatureV4Test extends TestCase
      * Java, JS) sign `content-type` by default, so excluding it from the
      * PHP SDK breaks cross-SDK signature verification.
      */
-    public function testSignsContentTypeHeader()
+    public function testSignsContentTypeHeader(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -428,7 +428,7 @@ class SignatureV4Test extends TestCase
      * on a request that is signed (not presigned). It is an `x-amz-*`
      * header and AWS services require all such headers to be signed.
      */
-    public function testSignsXAmzUserAgentHeader()
+    public function testSignsXAmzUserAgentHeader(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -448,7 +448,7 @@ class SignatureV4Test extends TestCase
      * presigned URL SignedHeaders, since the consumer of the URL cannot
      * be expected to reproduce these header values when invoking the URL.
      */
-    public function testPresignExcludesContentTypeAndUserAgent()
+    public function testPresignExcludesContentTypeAndUserAgent(): void
     {
         $sig = new SignatureV4('foo', 'bar');
         $creds = new Credentials('a', 'b');
@@ -469,7 +469,7 @@ class SignatureV4Test extends TestCase
         $this->assertStringContainsString('x-amz-meta-foo', $uri);
     }
 
-    public function testPresignKeepsSseCustomerKeyHeadersOutOfQuery()
+    public function testPresignKeepsSseCustomerKeyHeadersOutOfQuery(): void
     {
         $sig = new SignatureV4('s3', 'us-east-1');
         $creds = new Credentials('a', 'b');
@@ -515,7 +515,7 @@ class SignatureV4Test extends TestCase
         );
     }
 
-    public function testPresignRemovesSseCustomerKeyAlreadyInQuery()
+    public function testPresignRemovesSseCustomerKeyAlreadyInQuery(): void
     {
         $sig = new SignatureV4('s3', 'us-east-1');
         $creds = new Credentials('a', 'b');
@@ -538,7 +538,7 @@ class SignatureV4Test extends TestCase
     }
 
 
-    public function testCanonicalQuerySortingOccursAfterEncoding()
+    public function testCanonicalQuerySortingOccursAfterEncoding(): void
     {
         $_SERVER['aws_time'] = '20110909T233600Z';
 
@@ -600,7 +600,7 @@ class SignatureV4Test extends TestCase
         $this->assertSame('parameter1=100&parameter1=50&parameter2=value', $query);
     }
 
-    public function testEnsuresContentSha256CanBeCalculated()
+    public function testEnsuresContentSha256CanBeCalculated(): void
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -608,7 +608,7 @@ class SignatureV4Test extends TestCase
         $signature->signRequest($request, $credentials);
     }
 
-    public function testEnsuresContentSha256CanBeCalculatedWhenSeekFails()
+    public function testEnsuresContentSha256CanBeCalculatedWhenSeekFails(): void
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
         [$request, $credentials, $signature] = $this->getFixtures();
@@ -676,7 +676,7 @@ class SignatureV4Test extends TestCase
     }
 
     #[DataProvider('unsignedPayloadProvider')]
-    public function testSignRequestUnsignedPayload($req, $sreq, $creq)
+    public function testSignRequestUnsignedPayload($req, $sreq, $creq): void
     {
         $_SERVER['aws_time'] = '20110909T233600Z';
         $credentials = new Credentials(self::DEFAULT_KEY, self::DEFAULT_SECRET);
@@ -796,7 +796,7 @@ class SignatureV4Test extends TestCase
     }
 
     #[DataProvider('provider')]
-    public function testSignsRequests($req, $sreq, $creq)
+    public function testSignsRequests($req, $sreq, $creq): void
     {
         $_SERVER['aws_time'] = '20110909T233600Z';
         $credentials = new Credentials(self::DEFAULT_KEY, self::DEFAULT_SECRET);
@@ -812,7 +812,7 @@ class SignatureV4Test extends TestCase
         $this->assertSame($sreq, Psr7\Message::toString($signature->signRequest($request, $credentials)));
     }
 
-    public function testRemovesIllegalV4aHeadersBeforeSigning()
+    public function testRemovesIllegalV4aHeadersBeforeSigning(): void
     {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped();
@@ -837,7 +837,7 @@ class SignatureV4Test extends TestCase
         }
     }
 
-    public function testSortHeadersAlphabetically()
+    public function testSortHeadersAlphabetically(): void
     {
         $signature = new SignatureV4('foo', 'bar');
         $credentials = new Credentials('a', 'b');

@@ -23,7 +23,7 @@ class RateLimiterTest extends TestCase
         unset($_SERVER['aws_retry_clock_offset'], $_SERVER['aws_retry_sleeps']);
     }
 
-    public function testGetsTokenInInitialState()
+    public function testGetsTokenInInitialState(): void
     {
         $rateLimiter = new RateLimiter();
         $time = microtime(true);
@@ -31,7 +31,7 @@ class RateLimiterTest extends TestCase
         $this->assertLessThan(self::TEST_TIMING_BUFFER, microtime(true) - $time);
     }
 
-    public function testCorrectlyCalculatesSendingRate()
+    public function testCorrectlyCalculatesSendingRate(): void
     {
         $rateLimiter = new RateLimiter([
             'time_provider' => function() {
@@ -71,7 +71,7 @@ class RateLimiterTest extends TestCase
     }
 
     #[DataProvider('cubicSuccessProvider')]
-    public function testCalculatesCubicSuccessValues(int $timestamp, int|float $expectedRate)
+    public function testCalculatesCubicSuccessValues(int $timestamp, int|float $expectedRate): void
     {
         $rateLimiter = new RateLimiter();
         $ref = new \ReflectionClass($rateLimiter);
@@ -88,7 +88,7 @@ class RateLimiterTest extends TestCase
         );
     }
 
-    public function testCalculatesCubicThrottleValues()
+    public function testCalculatesCubicThrottleValues(): void
     {
         $rateLimiter = new RateLimiter();
         $ref = new \ReflectionClass($rateLimiter);
@@ -129,7 +129,7 @@ class RateLimiterTest extends TestCase
         }
     }
 
-    public function testCorrectlySleepsForThrottling()
+    public function testCorrectlySleepsForThrottling(): void
     {
         $cases = [
             ['is_throttled' => false, 'sleep_time' => 0],
@@ -177,7 +177,7 @@ class RateLimiterTest extends TestCase
         }
     }
 
-    public function testUpdatesClientSendingRatesCorrectly()
+    public function testUpdatesClientSendingRatesCorrectly(): void
     {
         $times = [0, 0];
         for ($timestamp = 0.2; $timestamp <= 3.5; $timestamp += 0.2) {
@@ -233,7 +233,7 @@ class RateLimiterTest extends TestCase
         }
     }
 
-    public function testDefaultClockDoesNotFollowSystemClockSetBack()
+    public function testDefaultClockDoesNotFollowSystemClockSetBack(): void
     {
         $rateLimiter = new RateLimiter();
         $time = (new \ReflectionClass($rateLimiter))->getMethod('time');
@@ -245,7 +245,7 @@ class RateLimiterTest extends TestCase
         $this->assertGreaterThanOrEqual($before, $after);
     }
 
-    public function testSystemClockSetBackDoesNotStallRequests()
+    public function testSystemClockSetBackDoesNotStallRequests(): void
     {
         $requestAfterThrottle = function ($clockOffset): int|float {
             $_SERVER['aws_retry_sleeps'] = [];

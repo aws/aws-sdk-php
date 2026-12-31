@@ -16,7 +16,7 @@ class GlacierClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testAppliesAllMiddleware()
+    public function testAppliesAllMiddleware(): void
     {
         $client = new GlacierClient([
             'service' => 'glacier',
@@ -57,7 +57,7 @@ class GlacierClientTest extends TestCase
         $this->assertSame($hash, $request->getHeaderLine('x-amz-sha256-tree-hash'));
     }
 
-    public function testErrorWhenHashingNonSeekableStream()
+    public function testErrorWhenHashingNonSeekableStream(): void
     {
         $this->expectException(\Aws\Exception\CouldNotCreateChecksumException::class);
         $this->getTestClient('Glacier')->uploadArchive([

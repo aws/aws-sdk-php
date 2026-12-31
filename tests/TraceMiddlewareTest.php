@@ -27,7 +27,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(TraceMiddleware::class)]
 class TraceMiddlewareTest extends TestCase
 {
-    public function testEmitsDebugInfo()
+    public function testEmitsDebugInfo(): void
     {
         $str = '';
         $logfn = function ($value) use (&$str): void { $str .= $value; };
@@ -67,7 +67,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString("<- Leaving step validate, name ''", $str);
     }
 
-    public function testTracksExceptions()
+    public function testTracksExceptions(): void
     {
         $str = '';
         $logfn = function ($value) use (&$str): void { $str .= $value; };
@@ -99,7 +99,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('string(6) "Oh no!"', $str);
     }
 
-    public function testTracksAwsSpecificExceptions()
+    public function testTracksAwsSpecificExceptions(): void
     {
         $str = '';
         $logfn = function ($value) use (&$str): void { $str .= $value; };
@@ -135,7 +135,7 @@ class TraceMiddlewareTest extends TestCase
     }
 
     #[DataProvider('authStringProvider')]
-    public function testScrubsAuthStrings($key, $signature, array $headers)
+    public function testScrubsAuthStrings($key, $signature, array $headers): void
     {
         $str = '';
         $logfn = function ($value) use (&$str): void { $str .= $value; };
@@ -175,7 +175,7 @@ class TraceMiddlewareTest extends TestCase
         array $data,
         string $leaked,
         string $placeholder
-    ) {
+    ): void {
         $str = $this->traceOp('Op', $data, new Result());
 
         $this->assertStringContainsString('command was set to array', $str);
@@ -189,7 +189,7 @@ class TraceMiddlewareTest extends TestCase
         array $data,
         string $leaked,
         string $placeholder
-    ) {
+    ): void {
         $str = $this->traceOp('Op', [], new Result($data));
 
         $this->assertStringContainsString('result was set to array', $str);
@@ -240,7 +240,7 @@ class TraceMiddlewareTest extends TestCase
         ];
     }
 
-    public function testDoesNotRedactMapKeyMatchingSensitiveShapeName()
+    public function testDoesNotRedactMapKeyMatchingSensitiveShapeName(): void
     {
         $data = ['Plain' => ['SecretString' => 'plain-map-value']];
 
@@ -253,7 +253,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringNotContainsString('[SecretString]', $result);
     }
 
-    public function testDistinctSensitiveMapKeysStayDistinct()
+    public function testDistinctSensitiveMapKeysStayDistinct(): void
     {
         $str = $this->traceOp(
             'Op',
@@ -269,7 +269,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('value-b', $str);
     }
 
-    public function testMasksBodyOfOperationWithSensitiveInput()
+    public function testMasksBodyOfOperationWithSensitiveInput(): void
     {
         $body = '{"Password":"leak-body-secret"}';
         $str = $this->traceOp(
@@ -286,7 +286,7 @@ class TraceMiddlewareTest extends TestCase
         );
     }
 
-    public function testKeepsBodyOfOperationWithoutSensitiveData()
+    public function testKeepsBodyOfOperationWithoutSensitiveData(): void
     {
         $str = $this->traceOp(
             'PublicOp',
@@ -299,7 +299,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringNotContainsString('[REDACTED', $str);
     }
 
-    public function testMasksResponseBodyOfOperationWithSensitiveOutput()
+    public function testMasksResponseBodyOfOperationWithSensitiveOutput(): void
     {
         $str = '';
         $logfn = function ($value) use (&$str): void { $str .= $value; };
@@ -332,7 +332,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('[REDACTED body, size=', $str);
     }
 
-    public function testUnknownCommandIsNotRedacted()
+    public function testUnknownCommandIsNotRedacted(): void
     {
         $data = ['Password' => 'unmodeled-value'];
 
@@ -360,7 +360,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('body', $str);
     }
 
-    public function testRedactsCognitoSignUpPasswordInTrace()
+    public function testRedactsCognitoSignUpPasswordInTrace(): void
     {
         $secret = 'Pw-Leak-Marker-7f3a9c';
         $str = $this->traceCognitoSignUp($secret, [
@@ -373,7 +373,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('[PasswordType]', $str);
     }
 
-    public function testRedactsCognitoSignUpPasswordInRequestBody()
+    public function testRedactsCognitoSignUpPasswordInRequestBody(): void
     {
         $secret = 'Pw-Leak-Marker-7f3a9c';
         $str = $this->traceCognitoSignUp($secret, ['http' => false]);
@@ -405,7 +405,7 @@ class TraceMiddlewareTest extends TestCase
         return $str;
     }
 
-    public function testRedactsSensitiveHeadersInTraceAndWireOutput()
+    public function testRedactsSensitiveHeadersInTraceAndWireOutput(): void
     {
         $key = 'SseC-Leak-Marker-0123456789abcdef';
         $str = $this->traceClientCall(S3Client::class, 'putObject', [
@@ -425,7 +425,7 @@ class TraceMiddlewareTest extends TestCase
         );
     }
 
-    public function testRedactsSensitiveQueryParams()
+    public function testRedactsSensitiveQueryParams(): void
     {
         $secret = 'Query-Leak-Marker-5e1d';
         $str = $this->traceClientCall(
@@ -443,7 +443,7 @@ class TraceMiddlewareTest extends TestCase
         $this->assertStringContainsString('[REDACTED target]', $str);
     }
 
-    public function testRedactsPathWithSensitiveLabels()
+    public function testRedactsPathWithSensitiveLabels(): void
     {
         $endpoint = 'Path-Leak-Marker-9b2c';
         $str = $this->traceClientCall(
@@ -518,7 +518,7 @@ class TraceMiddlewareTest extends TestCase
         return $str;
     }
 
-    public function testEmitsForMiddlewareThatDoesNotReturnRequest()
+    public function testEmitsForMiddlewareThatDoesNotReturnRequest(): void
     {
 
         $str = '';
@@ -564,7 +564,7 @@ class TraceMiddlewareTest extends TestCase
         ];
     }
 
-    public function testCanScrubOnArbitraryPatterns()
+    public function testCanScrubOnArbitraryPatterns(): void
     {
         $scrubPatterns = [
             '/SuperSecret=[^&]+/i' => 'SuperSecret=[FOR_OFFICIAL_EYES_ONLY]'
@@ -602,7 +602,7 @@ class TraceMiddlewareTest extends TestCase
         }
     }
 
-    public function testDefersDebugResourceCloseForStreamedResponse()
+    public function testDefersDebugResourceCloseForStreamedResponse(): void
     {
         $list = new HandlerList();
         $list->setHandler(function ($cmd): PromiseInterface {

@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class ConfigurationTest extends TestCase
 {
     #[DataProvider('correctValueCases')]
-    public function testGetsCorrectValues($param, $expected)
+    public function testGetsCorrectValues($param, $expected): void
     {
         $config = new Configuration($param, 'us-east-1');
         $this->assertEquals($expected, $config->isuseDualstackEndpoint());
@@ -30,7 +30,7 @@ class ConfigurationTest extends TestCase
         ];
     }
 
-    public function testToArray()
+    public function testToArray(): void
     {
         $config = new Configuration(true, 'us-east-1');
         $expected = [
@@ -39,14 +39,14 @@ class ConfigurationTest extends TestCase
         $this->assertEquals($expected, $config->toArray());
     }
 
-    public function testThrowsOnInvalidEndpointsType()
+    public function testThrowsOnInvalidEndpointsType(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->expectExceptionMessage("'use_dual_stack_endpoint' config option must be a boolean value");
         new Configuration('not a boolean', 'us-east-1');
     }
 
-    public function testThrowsOnInvalidRegion()
+    public function testThrowsOnInvalidRegion(): void
     {
         $this->expectException(\Aws\Endpoint\UseDualstackEndpoint\Exception\ConfigurationException::class);
         $this->expectExceptionMessage("Dual-stack is not supported in ISO regions");

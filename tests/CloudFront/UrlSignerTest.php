@@ -21,7 +21,7 @@ class UrlSignerTest extends TestCase
         $this->kp  = 'test';
     }
 
-    public function testCreatesUrlSignersForHttp()
+    public function testCreatesUrlSignersForHttp(): void
     {
         /** @var $client \Aws\CloudFront\CloudFrontClient */
         $client = CloudFrontClient::factory([
@@ -52,7 +52,7 @@ class UrlSignerTest extends TestCase
         $this->assertStringNotContainsString('+', $signature);
     }
 
-    public function testCreatesUrlSignersWithSpecialCharacters()
+    public function testCreatesUrlSignersWithSpecialCharacters(): void
     {
         /** @var $client \Aws\CloudFront\CloudFrontClient */
         $client = CloudFrontClient::factory([
@@ -80,7 +80,7 @@ class UrlSignerTest extends TestCase
         );
     }
 
-    public function testCreatesUrlSignersWithCustomPolicy()
+    public function testCreatesUrlSignersWithCustomPolicy(): void
     {
         /** @var $client \Aws\CloudFront\CloudFrontClient */
         $client = CloudFrontClient::factory([
@@ -97,7 +97,7 @@ class UrlSignerTest extends TestCase
         $this->assertMatchesRegularExpression('/Policy=[0-9a-zA-Z-_~]+/', $policy);
     }
 
-    public function testCreatesUrlSignersForRtmp()
+    public function testCreatesUrlSignersForRtmp(): void
     {
         /** @var $client \Aws\CloudFront\CloudFrontClient */
         $client = CloudFrontClient::factory([
@@ -115,7 +115,7 @@ class UrlSignerTest extends TestCase
         $this->assertStringContainsString("Key-Pair-Id={$this->kp}", $url);
     }
 
-    public function testEnsuresUriSchemeIsValid()
+    public function testEnsuresUriSchemeIsValid(): void
     {
         $this->expectExceptionMessage("Invalid URI scheme");
         $this->expectException(\InvalidArgumentException::class);
@@ -123,7 +123,7 @@ class UrlSignerTest extends TestCase
         $s->getSignedUrl('foo://bar.com', strtotime('+10 minutes'));
     }
 
-    public function testEnsuresUriSchemeIsPresent()
+    public function testEnsuresUriSchemeIsPresent(): void
     {
         $this->expectExceptionMessage("Invalid URL: bar.com");
         $this->expectException(\InvalidArgumentException::class);
@@ -132,7 +132,7 @@ class UrlSignerTest extends TestCase
     }
 
     #[DataProvider('urlAndResourceProvider')]
-    public function testIsolatesResourceIUrls($url, $resource)
+    public function testIsolatesResourceIUrls($url, $resource): void
     {
         $s = new UrlSigner('a', $this->key);
         $m = new \ReflectionMethod(get_class($s), 'createResource');
