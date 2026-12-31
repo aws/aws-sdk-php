@@ -50,10 +50,8 @@ class EventParsingIterator implements Iterator
     /**
      * This method choose a decoding iterator implementation based on if the stream
      * is seekable or not.
-     *
-     * @return Iterator
      */
-    private function chooseDecodingIterator(StreamInterface $stream): DecodingEventStreamIterator|NonSeekableStreamDecodingEventStreamIterator
+    private function chooseDecodingIterator(StreamInterface $stream): Iterator
     {
         if ($stream->isSeekable()) {
             return new DecodingEventStreamIterator($stream);
@@ -229,7 +227,7 @@ class EventParsingIterator implements Iterator
         );
     }
 
-    private function parseException(array $event): void
+    private function parseException(array $event): never
     {
         if ($this->outputShape !== null) {
             $this->parseModeledException($event);
