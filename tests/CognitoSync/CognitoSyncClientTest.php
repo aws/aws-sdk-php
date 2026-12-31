@@ -14,7 +14,7 @@ class CognitoSyncClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testRequestSucceedsWithColon()
+    public function testRequestSucceedsWithColon(): void
     {
         $identityId = 'aaa:bbb';
         $identityPoolId = 'ccc:ddd';

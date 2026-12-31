@@ -15,7 +15,7 @@ class LexModelsV2ClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testNoContentTypeWithoutBody()
+    public function testNoContentTypeWithoutBody(): void
     {
         $client = new LexModelsV2Client([
             'region'  => 'us-west-2',

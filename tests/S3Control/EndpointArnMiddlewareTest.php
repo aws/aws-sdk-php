@@ -30,7 +30,7 @@ class EndpointArnMiddlewareTest extends TestCase
         $headers,
         $signingRegion,
         $signingService
-    ) {
+    ): void {
         $options['http_handler'] = function($req): PromiseInterface {
             return Promise\Create::promiseFor(new Response());
         };
@@ -418,7 +418,7 @@ class EndpointArnMiddlewareTest extends TestCase
         $cmdParams,
         $options,
         \Exception $expectedException
-    ) {
+    ): void {
         $options['http_handler'] = function($req): PromiseInterface {
             return Promise\Create::promiseFor(new Response());
         };

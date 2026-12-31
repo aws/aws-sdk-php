@@ -26,7 +26,7 @@ class WrappedHttpHandlerTest extends TestCase
 {
     use TestServiceTrait;
 
-    public function testParsesResponses()
+    public function testParsesResponses(): void
     {
         $called = false;
         $cmd = new Command('foo');
@@ -60,7 +60,7 @@ class WrappedHttpHandlerTest extends TestCase
         ], $result['@metadata']);
     }
 
-    public function testEnsuresErrorHasExceptionKey()
+    public function testEnsuresErrorHasExceptionKey(): void
     {
         $this->expectExceptionMessage("The HTTP handler was rejected without an \"exception\" key value pair.");
         $this->expectException(\RuntimeException::class);
@@ -72,7 +72,7 @@ class WrappedHttpHandlerTest extends TestCase
         $wrapped($cmd, $req)->wait();
     }
 
-    public function testCanRejectWithoutResponse()
+    public function testCanRejectWithoutResponse(): void
     {
         $e = new \Exception('a');
         $cmd = new Command('foo');
@@ -93,7 +93,7 @@ class WrappedHttpHandlerTest extends TestCase
         }
     }
 
-    public function testDoesNotParseErrorWhenRejectedWithSuccessResponse()
+    public function testDoesNotParseErrorWhenRejectedWithSuccessResponse(): void
     {
         $e = new \Exception('cURL error 18: transfer closed with outstanding read data remaining');
         $cmd = new Command('foo');
@@ -124,7 +124,7 @@ class WrappedHttpHandlerTest extends TestCase
         ?string $expectedCode,
         ?string $expectedId,
         array $expectedArray
-    )
+    ): void
     {
         $service = $this->generateTestService($serviceName);
         $errorParser = new $errorParserClass($service);
@@ -338,7 +338,7 @@ class WrappedHttpHandlerTest extends TestCase
         }
     }
 
-    public function testCanRejectWithException()
+    public function testCanRejectWithException(): void
     {
         $e = new \Exception('a');
         $cmd = new Command('foo');
@@ -356,7 +356,7 @@ class WrappedHttpHandlerTest extends TestCase
         }
     }
 
-    public function testDoesNotPassOnTransferStatsCallbackToHandlerByDefault()
+    public function testDoesNotPassOnTransferStatsCallbackToHandlerByDefault(): void
     {
         $handler = function ($request, array $options): Response {
             $this->assertArrayNotHasKey('http_stats_receiver', $options);
@@ -369,7 +369,7 @@ class WrappedHttpHandlerTest extends TestCase
             ->wait();
     }
 
-    public function testPassesOnTransferStatsCallbackToHandlerWhenRequested()
+    public function testPassesOnTransferStatsCallbackToHandlerWhenRequested(): void
     {
         $handler = function ($request, array $options): Response {
             $this->assertArrayHasKey('http_stats_receiver', $options);
@@ -390,15 +390,12 @@ class WrappedHttpHandlerTest extends TestCase
             ->wait();
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('errorIsParsedOnNonSeekableResponseBodyProvider')]
     public function testErrorIsParsedOnNonSeekableResponseBody(
         string $protocol,
         string $body,
         string $expected
-    )
+    ): void
     {
         $service = $this->generateTestService($protocol);
         $parser = Service::createParser($service);

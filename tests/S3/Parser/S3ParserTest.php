@@ -35,7 +35,7 @@ class S3ParserTest extends TestCase
 EOXML;
 
     #[DataProvider('s3200ErrorHandlingCasesProvider')]
-    public function testHandle200Errors(string $operation)
+    public function testHandle200Errors(string $operation): void
     {
         $this->expectException(AwsException::class);
         $this->expectExceptionMessage(
@@ -158,7 +158,7 @@ EOXML;
         }
     }
 
-    public function testS3ParserReturnsRetryableErrorOnNotParsableBody()
+    public function testS3ParserReturnsRetryableErrorOnNotParsableBody(): void
     {
         $parser = $this->getS3Parser();
         $command = new Command('ListBuckets', [], new HandlerList());
@@ -175,7 +175,7 @@ EOXML;
         }
     }
 
-    public function testAddsS3ResultMutator()
+    public function testAddsS3ResultMutator(): void
     {
         $testField = 'TestField';
         $testValue = 'TestValue';
@@ -220,7 +220,7 @@ EOXML;
         $this->assertEquals($testValue, $result[$testField]);
     }
 
-    public function testRemovesS3ResultMutator()
+    public function testRemovesS3ResultMutator(): void
     {
         $s3Parser = $this->getS3Parser();
         $s3MutatorName = 's3.test-mutator';

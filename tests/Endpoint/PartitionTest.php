@@ -13,7 +13,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class PartitionTest extends TestCase
 {
     #[DataProvider('partitionDefinitionProvider')]
-    public function testAcceptsValidDefinitions(array $definition)
+    public function testAcceptsValidDefinitions(array $definition): void
     {
         $this->assertInstanceOf(
             PartitionInterface::class,
@@ -22,7 +22,7 @@ class PartitionTest extends TestCase
     }
 
     #[DataProvider('invalidPartitionDefinitionProvider')]
-    public function testRejectsInvalidDefinitions(array $invalidDefinition)
+    public function testRejectsInvalidDefinitions(array $invalidDefinition): void
     {
         $this->expectExceptionMessageMatches("/missing required \w+ field/");
         $this->expectException(\InvalidArgumentException::class);
@@ -30,7 +30,7 @@ class PartitionTest extends TestCase
     }
 
     #[DataProvider('partitionDefinitionProvider')]
-    public function testReportsData(array $definition)
+    public function testReportsData(array $definition): void
     {
         $this->assertSame(
             $definition['partition'],
@@ -43,7 +43,7 @@ class PartitionTest extends TestCase
     }
 
     #[DataProvider('partitionDefinitionProvider')]
-    public function testFipsEndpoint(array $definition)
+    public function testFipsEndpoint(array $definition): void
     {
         $partition = new Partition($definition);
         $resolved = $partition(['region' => 'fips-aws-global', 'service' => 'service']);
@@ -90,7 +90,7 @@ class PartitionTest extends TestCase
     }
 
     #[DataProvider('partitionDefinitionProvider')]
-    public function testReportsRegionMatches(array $definition)
+    public function testReportsRegionMatches(array $definition): void
     {
         $partition = new Partition($definition);
 
@@ -99,7 +99,7 @@ class PartitionTest extends TestCase
     }
 
     #[DataProvider('partitionDefinitionProvider')]
-    public function testReportsRegionMatchesByPattern(array $definition)
+    public function testReportsRegionMatchesByPattern(array $definition): void
     {
         $definition['regionRegex'] = '^fo[\w]{1}';
         $partition = new Partition($definition);
@@ -115,7 +115,7 @@ class PartitionTest extends TestCase
         $service,
         array $regions,
         $allowNonRegionalEndpoints
-    ) {
+    ): void {
         $this->assertSame($regions, $partition->getAvailableEndpoints(
             $service,
             $allowNonRegionalEndpoints
@@ -166,7 +166,7 @@ class PartitionTest extends TestCase
         $region,
         $service,
         $signingRegion
-    ) {
+    ): void {
         $resolved = $partition([
             'scheme' => 'https',
             'service' => $service,
@@ -214,7 +214,7 @@ class PartitionTest extends TestCase
         $region,
         $service,
         $endpoint
-    ) {
+    ): void {
         $resolved = $partition([
             'scheme' => 'https',
             'service' => $service,
@@ -259,7 +259,7 @@ class PartitionTest extends TestCase
         ];
     }
 
-    public function testIgnoresIsRegionalizedFlagIfPartitionEndpointAbsent()
+    public function testIgnoresIsRegionalizedFlagIfPartitionEndpointAbsent(): void
     {
         $partition = new Partition([
             'partition' => 'foo',
@@ -292,7 +292,7 @@ class PartitionTest extends TestCase
         $region,
         $service,
         $signatureVersion
-    ) {
+    ): void {
         $resolved = $partition([
             'scheme' => 'https',
             'service' => $service,
@@ -365,7 +365,7 @@ class PartitionTest extends TestCase
         $region,
         $service,
         $signingName
-    ) {
+    ): void {
         $resolved = $partition([
             'scheme' => 'https',
             'service' => $service,
@@ -429,7 +429,7 @@ class PartitionTest extends TestCase
         $region,
         $configOption,
         $expectedEndpoint
-    ) {
+    ): void {
         $data = json_decode(
             file_get_contents(__DIR__ . '/fixtures/sts_regional_endpoints.json'),
             true
@@ -522,7 +522,7 @@ class PartitionTest extends TestCase
         $region,
         $configOption,
         $expectedEndpoint
-    ) {
+    ): void {
         $data = json_decode(
             file_get_contents(__DIR__ . '/fixtures/s3_us_east_1_regional_endpoint.json'),
             true
@@ -600,7 +600,7 @@ class PartitionTest extends TestCase
         array $definition,
         bool $useFipsConfig,
         bool $useDualstackConfig
-    )
+    ): void
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
@@ -746,7 +746,7 @@ class PartitionTest extends TestCase
         array $definition,
         bool $useFipsConfig,
         bool $useDualstackConfig
-    )
+    ): void
     {
         $fipsConfig = null;
         if ($useFipsConfig) {
@@ -892,7 +892,7 @@ class PartitionTest extends TestCase
         array $tags,
               $fipsConfig,
               $dualstackConfig
-    )
+    ): void
     {
         $definition = [
             'partition' => 'aws_test',

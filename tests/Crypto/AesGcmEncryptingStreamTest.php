@@ -17,7 +17,7 @@ class AesGcmEncryptingStreamTest extends TestCase
     public function testStreamOutputSameAsOpenSSL(
         StreamInterface $plainText,
         $keySize
-    ) {
+    ): void {
         $plainText->rewind();
         $key = 'foo';
         $iv = random_bytes(openssl_cipher_iv_length('aes-256-gcm'));
@@ -58,7 +58,7 @@ class AesGcmEncryptingStreamTest extends TestCase
         $keySize,
         $expectedCipher,
         $expectedTag
-    ) {
+    ): void {
         $stream = new AesGcmEncryptingStream(
             Psr7\Utils::streamFor(hex2bin($plaintext)),
             hex2bin($key),
@@ -139,7 +139,7 @@ class AesGcmEncryptingStreamTest extends TestCase
         ];
     }
 
-    public function testIsNotWritable()
+    public function testIsNotWritable(): void
     {
         $decryptingStream = new AesGcmEncryptingStream(
             Psr7\Utils::streamFor(''),

@@ -10,7 +10,7 @@ class GuzzleStreamHandlerTest extends TestCase
 {
     use IntegUtils;
 
-    public function testCanUseStreamForBasicRequests()
+    public function testCanUseStreamForBasicRequests(): void
     {
         $handler = new StreamHandler();
 
@@ -26,7 +26,7 @@ class GuzzleStreamHandlerTest extends TestCase
         $this->assertArrayHasKey('TableNames', $result);
     }
 
-    public function testCanUseStreamForComplexWorkflow()
+    public function testCanUseStreamForComplexWorkflow(): void
     {
         $handler = new StreamHandler();
         $bucket = 'aws-sdk-php-test-stream-handler';

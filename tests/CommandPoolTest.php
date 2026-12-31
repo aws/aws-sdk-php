@@ -13,7 +13,7 @@ class CommandPoolTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testEnsuresEachIsCommand()
+    public function testEnsuresEachIsCommand(): void
     {
         $this->expectExceptionMessage("Each value yielded by the iterator must be an Aws\CommandInterface");
         $this->expectException(\InvalidArgumentException::class);
@@ -23,7 +23,7 @@ class CommandPoolTest extends TestCase
         $pool->promise()->wait();
     }
 
-    public function testEnsuresBeforeIsCallable()
+    public function testEnsuresBeforeIsCallable(): void
     {
         $this->expectExceptionMessage("before must be callable");
         $this->expectException(\InvalidArgumentException::class);
@@ -31,7 +31,7 @@ class CommandPoolTest extends TestCase
         new CommandPool($client, [], ['before' => 'foo']);
     }
 
-    public function testInvokesBefore()
+    public function testInvokesBefore(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [new Result(), new Result()]);
@@ -48,7 +48,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($iter, $called);
     }
 
-    public function testInvokesFulfilled()
+    public function testInvokesFulfilled(): void
     {
         $results = [new Result(), new Result()];
         $client = $this->getTestClient('s3');
@@ -66,7 +66,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($results, $called);
     }
 
-    public function testInvokesFulfilledIgnoreKeys()
+    public function testInvokesFulfilledIgnoreKeys(): void
     {
         $results = [new Result(), new Result()];
         $client = $this->getTestClient('s3');
@@ -85,7 +85,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($results, $called);
     }
 
-    public function testInvokesFulfilledKeys()
+    public function testInvokesFulfilledKeys(): void
     {
         $results = ['A' => new Result(), 'B' => new Result()];
         $client = $this->getTestClient('s3');
@@ -104,7 +104,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($results, $called);
     }
 
-    public function testInvokesRejected()
+    public function testInvokesRejected(): void
     {
         $client = $this->getTestClient('s3');
         $results = [
@@ -132,7 +132,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($results[1], $fulfilled[0]);
     }
 
-    public function testCanBatchResults()
+    public function testCanBatchResults(): void
     {
         $client = $this->getTestClient('s3');
         $resultQueue = [new Result(), new Result()];
@@ -145,7 +145,7 @@ class CommandPoolTest extends TestCase
         $this->assertSame($resultQueue, $results);
     }
 
-    public function testCanComposeBatchCallbacks()
+    public function testCanComposeBatchCallbacks(): void
     {
         $client = $this->getTestClient('s3');
         $resultQueue = [new Result(), new Result()];

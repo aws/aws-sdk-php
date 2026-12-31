@@ -12,7 +12,7 @@ class PermanentRedirectMiddlewareTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testThrowsSpecificException()
+    public function testThrowsSpecificException(): void
     {
         $this->expectExceptionMessage("Encountered a permanent redirect while requesting");
         $this->expectException(\Aws\S3\Exception\PermanentRedirectException::class);
@@ -22,7 +22,7 @@ class PermanentRedirectMiddlewareTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testPassesThroughUntouched()
+    public function testPassesThroughUntouched(): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [['@metadata' => ['statusCode' => 200]]]);

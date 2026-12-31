@@ -640,7 +640,7 @@ class ValidatorTest extends TestCase
     }
 
     #[DataProvider('validationProvider')]
-    public function testValidatesInput($shape, $input, $result)
+    public function testValidatesInput($shape, $input, $result): void
     {
         $shape = Shape::create($shape, new ShapeMap([]));
         $validator = new Validator([
@@ -665,7 +665,7 @@ class ValidatorTest extends TestCase
         }
     }
 
-    public function testValidatesMinByDefault()
+    public function testValidatesMinByDefault(): void
     {
         $this->expectExceptionMessage("expected string length to be >= 1, but found string length of 0");
         $this->expectException(\InvalidArgumentException::class);
@@ -681,7 +681,7 @@ class ValidatorTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testDoesNotValidateMaxByDefault()
+    public function testDoesNotValidateMaxByDefault(): void
     {
         $shape = Shape::create(
             [
@@ -695,7 +695,7 @@ class ValidatorTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testDoesNotValidatePatternsByDefault()
+    public function testDoesNotValidatePatternsByDefault(): void
     {
         $validator = new Validator();
         $shape = Shape::create(
@@ -714,7 +714,7 @@ class ValidatorTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanDisableRequiredTrait()
+    public function testCanDisableRequiredTrait(): void
     {
         $validator = new Validator(['required' => false]);
         $shape = Shape::create(

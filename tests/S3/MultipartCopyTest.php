@@ -47,7 +47,7 @@ class MultipartCopyTest extends TestCase
     public function testS3MultipartCopyWorkflow(
         array $uploadOptions = [],
         $error = false
-    ) {
+    ): void {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
         $this->addMockResults($client, [
@@ -92,7 +92,7 @@ class MultipartCopyTest extends TestCase
         ];
     }
 
-    public function testCanLoadStateFromService()
+    public function testCanLoadStateFromService(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -115,7 +115,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testCanUseCaseInsensitiveConfigKeys()
+    public function testCanUseCaseInsensitiveConfigKeys(): void
     {
         $clientUpper = $this->getTestClient('s3');
         $clientLower = $this->getTestClient('s3');
@@ -156,7 +156,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('newKey',    $captured[0]['Key']);
     }
 
-    public function testS3MultipartCopyParams()
+    public function testS3MultipartCopyParams(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -196,7 +196,7 @@ class MultipartCopyTest extends TestCase
     public function testCopierAddsFlexibleChecksumsFromCopyPartResult(
         string $algorithm,
         string $checksumMember
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -250,7 +250,7 @@ class MultipartCopyTest extends TestCase
         ];
     }
 
-    public function testCopierRecordsNullChecksumWhenCopyPartResultOmitsIt()
+    public function testCopierRecordsNullChecksumWhenCopyPartResultOmitsIt(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -277,7 +277,7 @@ class MultipartCopyTest extends TestCase
         ], $completeParts);
     }
 
-    public function testCopyPrintsProgress()
+    public function testCopyPrintsProgress(): void
     {
         $progressBar = [
             "Transfer initiated...\n|                    | 0.0%\n",
@@ -315,7 +315,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testFailedCopyPrintsPartialProgress()
+    public function testFailedCopyPrintsPartialProgress(): void
     {
         $partialBar = [
             "Transfer initiated...\n|                    | 0.0%\n",
@@ -356,7 +356,7 @@ class MultipartCopyTest extends TestCase
         $uploader->upload();
     }
 
-    public function testDefaultMetadataDirectiveCopiesSourceMetadata()
+    public function testDefaultMetadataDirectiveCopiesSourceMetadata(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -402,7 +402,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('WebsiteRedirectLocation', $initiateParams);
     }
 
-    public function testMetadataDirectiveReplaceSuppressesSourceMetadata()
+    public function testMetadataDirectiveReplaceSuppressesSourceMetadata(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -441,7 +441,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('ContentDisposition', $initiateParams);
     }
 
-    public function testCallerSuppliedMetadataDoesNotTriggerReplace()
+    public function testCallerSuppliedMetadataDoesNotTriggerReplace(): void
     {
         // Caller-supplied params['Metadata'] does NOT auto-flip the directive.
         // Without an explicit metadata_directive, the resolver stays at COPY,
@@ -488,7 +488,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('MetadataDirective', $initiateParams);
     }
 
-    public function testNonCopyableFieldsAreNotForwarded()
+    public function testNonCopyableFieldsAreNotForwarded(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -532,7 +532,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('ContentLength', $initiateParams);
     }
 
-    public function testMetadataDirectiveCaseInsensitive()
+    public function testMetadataDirectiveCaseInsensitive(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -567,7 +567,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('text/html', $initiateParams['ContentType']);
     }
 
-    public function testEmptyMetadataFieldsAreNotCopied()
+    public function testEmptyMetadataFieldsAreNotCopied(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -606,7 +606,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('text/plain', $initiateParams['ContentType']);
     }
 
-    public function testCopyDirectiveDropsCallerParamsWhenSourceFieldIsEmpty()
+    public function testCopyDirectiveDropsCallerParamsWhenSourceFieldIsEmpty(): void
     {
         // Under metadata_directive=COPY, caller params for fields source is
         // empty on must not leak through.
@@ -660,7 +660,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('text/plain', $initiateParams['ContentType']);
     }
 
-    public function testInvalidMetadataDirectiveThrowsException()
+    public function testInvalidMetadataDirectiveThrowsException(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -679,7 +679,7 @@ class MultipartCopyTest extends TestCase
         $uploader->upload();
     }
 
-    public function testMetadataDirectiveReplaceLowercaseWorks()
+    public function testMetadataDirectiveReplaceLowercaseWorks(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -716,7 +716,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('Metadata', $initiateParams);
     }
 
-    public function testCopyDirectivesIssueTagAndAnnotationCalls()
+    public function testCopyDirectivesIssueTagAndAnnotationCalls(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -765,7 +765,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame(2, $counts['PutObjectAnnotation']);
     }
 
-    public function testTagsDirectiveCopyPropagatesSourceTagsToDestination()
+    public function testTagsDirectiveCopyPropagatesSourceTagsToDestination(): void
     {
         $client = $this->getTestClient('s3');
         $tagSet = [['Key' => 'Project', 'Value' => 'X'], ['Key' => 'Env', 'Value' => 'prod']];
@@ -806,7 +806,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('dst-version', $putTaggingParams['VersionId']);
     }
 
-    public function testTagsDirectiveCopySkipsPutTaggingWhenSourceHasNoTags()
+    public function testTagsDirectiveCopySkipsPutTaggingWhenSourceHasNoTags(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -841,7 +841,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame(0, $putTaggingCount);
     }
 
-    public function testAnnotationsDirectiveCopyPropagatesAnnotationsToDestination()
+    public function testAnnotationsDirectiveCopyPropagatesAnnotationsToDestination(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -884,7 +884,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame('dst-etag',     $putAnnot['ObjectIfMatch']);
     }
 
-    public function testDefaultDirectivesSkipTagsAndAnnotations()
+    public function testDefaultDirectivesSkipTagsAndAnnotations(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -916,7 +916,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('PutObjectAnnotation', $counts);
     }
 
-    public function testOmittingDirectivesPreservesLegacyDefault()
+    public function testOmittingDirectivesPreservesLegacyDefault(): void
     {
         // No directives supplied. Must behave like the legacy default
         // (no Phase 1 tag/annotation reads, no Phase 3 writes).
@@ -948,7 +948,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('ListObjectAnnotations', $counts);
     }
 
-    public function testReplaceUnspecifiedExcludeSkipsAuxReadsAndForcesReplace()
+    public function testReplaceUnspecifiedExcludeSkipsAuxReadsAndForcesReplace(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1007,7 +1007,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('ListObjectAnnotations', $counts);
     }
 
-    public function testHeadObjectDerivedVersionIdIsNotPinnedOnUploadPartCopy()
+    public function testHeadObjectDerivedVersionIdIsNotPinnedOnUploadPartCopy(): void
     {
         // When the user does NOT specify a sourceVersionId, the SDK must NOT
         // attach the HeadObject-derived versionId to UploadPartCopy requests.
@@ -1051,7 +1051,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testUserProvidedVersionIdIsPinnedOnUploadPartCopy()
+    public function testUserProvidedVersionIdIsPinnedOnUploadPartCopy(): void
     {
         // When the user explicitly provides a versionId via the source string,
         // it MUST be attached to UploadPartCopy requests.
@@ -1093,7 +1093,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testCopySourceIfMatchUsesPreSuppliedSourceMetadataETag()
+    public function testCopySourceIfMatchUsesPreSuppliedSourceMetadataETag(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1126,7 +1126,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testSourceTagAndAnnotationReadsUsePinnedVersionId()
+    public function testSourceTagAndAnnotationReadsUsePinnedVersionId(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1169,7 +1169,7 @@ class MultipartCopyTest extends TestCase
         $this->assertNull($captured['GetObjectAnnotation']['ObjectIfMatch'] ?? null);
     }
 
-    public function testCallerSuppliedTaggingDoesNotTriggerReplace()
+    public function testCallerSuppliedTaggingDoesNotTriggerReplace(): void
     {
         // Caller-supplied params['Tagging'] does NOT auto-flip tags_directive.
         // Callers who need their Tagging applied must opt in via
@@ -1212,7 +1212,7 @@ class MultipartCopyTest extends TestCase
         );
     }
 
-    public function testAnnotationPutTransientFailureIsRetried()
+    public function testAnnotationPutTransientFailureIsRetried(): void
     {
         $client = $this->getTestClient('s3');
         $putAttempts = 0;
@@ -1254,7 +1254,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame(2, $putAttempts);
     }
 
-    public function testAnnotationPutPartialFailureSurfacesPerKeyError()
+    public function testAnnotationPutPartialFailureSurfacesPerKeyError(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1310,7 +1310,7 @@ class MultipartCopyTest extends TestCase
 
     // ----- Error-table edge cases -----
 
-    public function testHeadObject403AbortsBeforeMultipartUploadInitiates()
+    public function testHeadObject403AbortsBeforeMultipartUploadInitiates(): void
     {
         // The constructor eagerly resolves source size via HeadObject. A 403
         // here surfaces as an S3Exception out of the constructor. The MPU
@@ -1344,7 +1344,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testListObjectAnnotations412AbortsBeforeMultipartUploadInitiates()
+    public function testListObjectAnnotations412AbortsBeforeMultipartUploadInitiates(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1384,7 +1384,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testUploadPartCopy412AbortsTheMultipartUpload()
+    public function testUploadPartCopy412AbortsTheMultipartUpload(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1437,7 +1437,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testGetObjectTagging403AbortsBeforeMultipartUploadInitiates()
+    public function testGetObjectTagging403AbortsBeforeMultipartUploadInitiates(): void
     {
         // Under tags_directive=COPY + annotations_directive=COPY, GetObjectTagging and ListObjectAnnotations
         // run concurrently in Phase 1 (Promise\Utils::all). The 403 on
@@ -1488,7 +1488,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testPutObjectAnnotation412IsNotRetried()
+    public function testPutObjectAnnotation412IsNotRetried(): void
     {
         $client = $this->getTestClient('s3');
         $putAttempts = 0;
@@ -1532,7 +1532,7 @@ class MultipartCopyTest extends TestCase
 
     // ----- Directive permutations (tags_directive / annotations_directive) -----
 
-    public function testTagsDirectiveCopyExplicitlyEnablesTagPhases()
+    public function testTagsDirectiveCopyExplicitlyEnablesTagPhases(): void
     {
         // With no tags_directive, tags are skipped. Explicit
         // tags_directive=COPY enables the tag phases.
@@ -1570,7 +1570,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('ListObjectAnnotations', $counts);
     }
 
-    public function testTagsDirectiveReplaceWritesCallerTagsToDestination()
+    public function testTagsDirectiveReplaceWritesCallerTagsToDestination(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1611,7 +1611,7 @@ class MultipartCopyTest extends TestCase
         );
     }
 
-    public function testAnnotationsDirectiveExcludeOverridesCopy()
+    public function testAnnotationsDirectiveExcludeOverridesCopy(): void
     {
         // annotations_directive=COPY would enable annotations.
         // Explicit annotations_directive=EXCLUDE turns them off.
@@ -1651,7 +1651,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('PutObjectAnnotation',   $counts);
     }
 
-    public function testAnnotationsDirectiveExcludeSkipsAnnotationCalls()
+    public function testAnnotationsDirectiveExcludeSkipsAnnotationCalls(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -1686,7 +1686,7 @@ class MultipartCopyTest extends TestCase
         $this->assertArrayNotHasKey('PutObjectAnnotation',   $counts);
     }
 
-    public function testInvalidTagsDirectiveThrows()
+    public function testInvalidTagsDirectiveThrows(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [new Result(['UploadId' => 'baz'])]);
@@ -1703,7 +1703,7 @@ class MultipartCopyTest extends TestCase
         $uploader->upload();
     }
 
-    public function testInvalidAnnotationsDirectiveThrows()
+    public function testInvalidAnnotationsDirectiveThrows(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [new Result(['UploadId' => 'baz'])]);
@@ -1720,7 +1720,7 @@ class MultipartCopyTest extends TestCase
         $uploader->upload();
     }
 
-    public function testCallerSuppliedTaggingIsStrippedFromCreateMultipartUpload()
+    public function testCallerSuppliedTaggingIsStrippedFromCreateMultipartUpload(): void
     {
         // Phase 2 strips Tagging from CreateMultipartUpload because tags are
         // written separately in Phase 3 to keep the initiate request headers
@@ -1779,7 +1779,7 @@ class MultipartCopyTest extends TestCase
         );
     }
 
-    public function testTagsDirectiveCopyDoesNotForwardTaggingToCreateMultipartUpload()
+    public function testTagsDirectiveCopyDoesNotForwardTaggingToCreateMultipartUpload(): void
     {
         // Under tags_directive=COPY, even
         // though the source-tag set is fetched and PUT in Phase 3, no Tagging
@@ -1823,7 +1823,7 @@ class MultipartCopyTest extends TestCase
         );
     }
 
-    public function testTagsDirectiveCopyWithCallerTaggingStillStripsItFromInitiate()
+    public function testTagsDirectiveCopyWithCallerTaggingStillStripsItFromInitiate(): void
     {
         // Belt-and-suspenders: an explicit tags_directive=COPY combined with
         // a caller-supplied params.Tagging (an unusual combination) must
@@ -1873,7 +1873,7 @@ class MultipartCopyTest extends TestCase
         );
     }
 
-    public function testTagsDirectiveUnspecifiedDropsCallerTaggingFromInitiate()
+    public function testTagsDirectiveUnspecifiedDropsCallerTaggingFromInitiate(): void
     {
        // When tags_directive resolves to UNSPECIFIED
         // (the default), there is no Phase 3 tag write AND any caller-supplied
@@ -1920,7 +1920,7 @@ class MultipartCopyTest extends TestCase
         $this->assertNotContains('PutObjectTagging', $observed);
     }
 
-    public function testResumePathReplaysPhase3WhenStateRetainsDirectives()
+    public function testResumePathReplaysPhase3WhenStateRetainsDirectives(): void
     {
         // A resumed MultipartCopy honors the original
         // launch's directives without the caller having to re-specify them
@@ -1983,7 +1983,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame(1, $counts['PutObjectAnnotation']);
     }
 
-    public function testResumeCallerCanOverrideStoredDirectives()
+    public function testResumeCallerCanOverrideStoredDirectives(): void
     {
         // The caller's resume-time directives win over what the state
         // remembers, so a resumed copy can opt out of Phase 3 even if the
@@ -2032,7 +2032,7 @@ class MultipartCopyTest extends TestCase
         $this->assertNotContains('ListObjectAnnotations', $observed);
     }
 
-    public function testNullAnnotationPayloadIsSkippedAndDoesNotFail()
+    public function testNullAnnotationPayloadIsSkippedAndDoesNotFail(): void
     {
         // PutObjectAnnotation requires a payload between 1
         // byte and 1 MiB. A null/empty source body has nothing meaningful
@@ -2081,7 +2081,7 @@ class MultipartCopyTest extends TestCase
         $this->assertSame(['good'], $putAnnotNames);
     }
 
-    public function testUnversionedSourceOmitsVersionIdEverywhere()
+    public function testUnversionedSourceOmitsVersionIdEverywhere(): void
     {
         // HeadObject on an unversioned bucket returns no VersionId. None of
         // the downstream commands should carry a VersionId or a
@@ -2128,7 +2128,7 @@ class MultipartCopyTest extends TestCase
         $this->assertNull($captured['GetObjectAnnotation'][0]['VersionId']   ?? null);
     }
 
-    public function testGetObjectAnnotation412MidLoopAbortsBeforeMpuInitiates()
+    public function testGetObjectAnnotation412MidLoopAbortsBeforeMpuInitiates(): void
     {
         // First GetObjectAnnotation succeeds. Second returns 412
         // (precondition failed: source mutated mid-loop).
@@ -2183,7 +2183,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testAnnotationPutRetriesSetHttpDelayOnTheCommand()
+    public function testAnnotationPutRetriesSetHttpDelayOnTheCommand(): void
     {
         // The retry between attempts should drive the wait through the SDK's
         // @http.delay mechanism (matches RetryMiddleware et al.) rather than
@@ -2258,7 +2258,7 @@ class MultipartCopyTest extends TestCase
         }
     }
 
-    public function testListObjectAnnotationsPaginatesViaContinuationToken()
+    public function testListObjectAnnotationsPaginatesViaContinuationToken(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [

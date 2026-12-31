@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ParserException::class)]
 class ParserExceptionTest extends TestCase
 {
-    public function testExtractsContext()
+    public function testExtractsContext(): void
     {
         $exception = new ParserException(
             '',

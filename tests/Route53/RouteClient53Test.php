@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Route53Client::class)]
 class RouteClient53Test extends TestCase
 {
-    public function testCleansIds()
+    public function testCleansIds(): void
     {
         $client = new Route53Client([
             'service' => 'route53',

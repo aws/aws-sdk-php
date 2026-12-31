@@ -20,7 +20,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(RetryMiddleware::class)]
 class RetryMiddlewareTest extends TestCase
 {
-    public function testAddRetryHeader()
+    public function testAddRetryHeader(): void
     {
         $observedHeaders = [];
         $nextHandler = function (CommandInterface $command, RequestInterface $request) use (&$observedHeaders): RejectedPromise {
@@ -48,7 +48,7 @@ class RetryMiddlewareTest extends TestCase
         );
     }
 
-    public function testDeciderRetriesWhenStatusCodeMatches()
+    public function testDeciderRetriesWhenStatusCodeMatches(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -59,7 +59,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(0, $command, $request, $result, null));
     }
 
-    public function testDeciderRetriesWhenConnectionError()
+    public function testDeciderRetriesWhenConnectionError(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -70,7 +70,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderIgnoresNonAwsExceptions()
+    public function testDeciderIgnoresNonAwsExceptions(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -79,7 +79,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderIgnoresPHPError()
+    public function testDeciderIgnoresPHPError(): void
     {
         if (interface_exists('Throwable', false)) {
             $decider = RetryMiddleware::createDefaultDecider();
@@ -108,7 +108,7 @@ class RetryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('awsErrorCodeProvider')]
-    public function testDeciderRetriesWhenAwsErrorCodeMatches($err)
+    public function testDeciderRetriesWhenAwsErrorCodeMatches($err): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -117,7 +117,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderRetriesWhenExceptionStatusCodeMatches()
+    public function testDeciderRetriesWhenExceptionStatusCodeMatches(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -134,7 +134,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderRetriesForCustomErrorCodes()
+    public function testDeciderRetriesForCustomErrorCodes(): void
     {
         $decider = RetryMiddleware::createDefaultDecider(
             3,
@@ -152,7 +152,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderRetriesForCustomStatusCodes()
+    public function testDeciderRetriesForCustomStatusCodes(): void
     {
         $decider = RetryMiddleware::createDefaultDecider(
             3,
@@ -166,7 +166,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testDeciderDoesNotRetryAfterMaxAttempts()
+    public function testDeciderDoesNotRetryAfterMaxAttempts(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -176,7 +176,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(3, $command, $request, null, $err));
     }
 
-    public function testDelaysExponentially()
+    public function testDelaysExponentially(): void
     {
         $this->assertLessThanOrEqual(100, RetryMiddleware::exponentialDelay(0));
         $this->assertLessThanOrEqual(200, RetryMiddleware::exponentialDelay(1));
@@ -185,7 +185,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertLessThanOrEqual(20000, RetryMiddleware::exponentialDelay(10));
     }
 
-    public function testDelaysWithSomeRandomness()
+    public function testDelaysWithSomeRandomness(): void
     {
         $maxDelay = 100 * pow(2, 5);
         $values = array_map(function () {
@@ -199,7 +199,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testRetriesWhenResultMatches()
+    public function testRetriesWhenResultMatches(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -232,7 +232,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame([$res2], $called[1]);
     }
 
-    public function testRetriesWhenExceptionMatches()
+    public function testRetriesWhenExceptionMatches(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -266,7 +266,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertInstanceOf(ResultInterface::class, $called[1][0]);
     }
 
-    public function testForwardRejectionWhenExceptionDoesNotMatch()
+    public function testForwardRejectionWhenExceptionDoesNotMatch(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -296,7 +296,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testForwardValueWhenResultDoesNotMatch()
+    public function testForwardValueWhenResultDoesNotMatch(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -318,7 +318,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertCount(1, $called);
     }
 
-    public function testRetriesCanBeDisabledOnACommand()
+    public function testRetriesCanBeDisabledOnACommand(): void
     {
         $decider = RetryMiddleware::createDefaultDecider($retries = 3);
         $command = new Command('foo', ['@retries' => 0]);
@@ -327,7 +327,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $request, null, $err));
     }
 
-    public function testResultReportsTheNumberOfRetries()
+    public function testResultReportsTheNumberOfRetries(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => ['statusCode' => '503']]),
@@ -347,7 +347,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(2, $result['@metadata']['transferStats']['retries_attempted']);
     }
 
-    public function testExceptionReportsTheNumberOfRetries()
+    public function testExceptionReportsTheNumberOfRetries(): void
     {
         $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
@@ -369,7 +369,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testResultReportsTotalRetryDelay()
+    public function testResultReportsTotalRetryDelay(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => ['statusCode' => '503']]),
@@ -389,7 +389,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(200, $result['@metadata']['transferStats']['total_retry_delay']);
     }
 
-    public function testExceptionReportsTotalRetryDelay()
+    public function testExceptionReportsTotalRetryDelay(): void
     {
         $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
@@ -411,7 +411,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testReportsHttpStatsForEachRequest()
+    public function testReportsHttpStatsForEachRequest(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => [
@@ -445,7 +445,7 @@ class RetryMiddlewareTest extends TestCase
         ], $httpStats);
     }
 
-    public function testReportsHttpStatsForEachException()
+    public function testReportsHttpStatsForEachException(): void
     {
         $command = new Command('TestCommand');
         $response = new Response(500);
@@ -533,7 +533,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testReportsHttpStatsForEachRequestEvenIfRetryStatsDisabled()
+    public function testReportsHttpStatsForEachRequestEvenIfRetryStatsDisabled(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => [

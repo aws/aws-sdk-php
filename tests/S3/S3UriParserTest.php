@@ -90,7 +90,7 @@ class S3UriParserTest extends TestCase
     }
 
     #[DataProvider('uriProvider')]
-    public function testParsesUrls($uri, $result, $isError = false)
+    public function testParsesUrls($uri, $result, $isError = false): void
     {
         ksort($result);
 

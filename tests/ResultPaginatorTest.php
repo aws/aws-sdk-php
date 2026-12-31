@@ -49,7 +49,7 @@ class ResultPaginatorTest extends TestCase
         array $results,
         $expectedRequestCount,
         array $expectedTableNames
-    ) {
+    ): void {
         $requestCount = 0;
         $client = $this->getCustomClientProvider($config);
         $this->addMockResults(
@@ -83,7 +83,7 @@ class ResultPaginatorTest extends TestCase
         array $results,
         $expectedRequestCount,
         array $expectedTableNames
-    ) {
+    ): void {
         $client = $this->getCustomClientProvider($config);
         $this->addMockResults($client, $results);
         $paginator = $client->getPaginator('ListTables', []);
@@ -98,7 +98,7 @@ class ResultPaginatorTest extends TestCase
         $this->assertEquals($expectedTableNames, $tables);
     }
 
-    public function testNonIterator()
+    public function testNonIterator(): void
     {
         // Get test data
         $data = self::getPaginatorIterationData();
@@ -190,7 +190,7 @@ class ResultPaginatorTest extends TestCase
         ];
     }
 
-    public function testCanSearchOverResultsUsingFlatMap()
+    public function testCanSearchOverResultsUsingFlatMap(): void
     {
         $requestCount = 0;
         $client = $this->getCustomClientProvider([
@@ -218,7 +218,7 @@ class ResultPaginatorTest extends TestCase
         $this->assertEquals(['b2', 'a1', 'c3', 'd4'], $tableNames);
     }
 
-    public function testGracefullyHandlesSingleValueResults()
+    public function testGracefullyHandlesSingleValueResults(): void
     {
         $client = $this->getCustomClientProvider([
             'input_token'  => 'NextToken',
@@ -240,7 +240,7 @@ class ResultPaginatorTest extends TestCase
         $this->assertEquals(['a1', 'c3'], $tableNames);
     }
 
-    public function testYieldsReturnedCallbackPromises()
+    public function testYieldsReturnedCallbackPromises(): void
     {
         $client = $this->getTestClient('s3');
         $results = [
@@ -288,7 +288,7 @@ class ResultPaginatorTest extends TestCase
         $this->assertSame('2.3', $cmds[3]['Key']);
     }
 
-    public function testMarkerUpdated()
+    public function testMarkerUpdated(): void
     {
         $client = $this->getTestClient('s3');
         $objects = [
@@ -347,7 +347,7 @@ class ResultPaginatorTest extends TestCase
         $this->assertSame('4', $cmds[3]['Key']);
     }
 
-    public function testDoesNotInsertMissingOutputTokensIntoNextRequest()
+    public function testDoesNotInsertMissingOutputTokensIntoNextRequest(): void
     {
         $client = $this->getTestClient('route53');
         $pagingChatter = [
@@ -416,7 +416,7 @@ class ResultPaginatorTest extends TestCase
         }
     }
 
-    public function testLastPageHasPreviousToken()
+    public function testLastPageHasPreviousToken(): void
     {
         $config = ['input_token' => 'nextToken', 'output_token' => 'nextForwardToken'];
         $provider = ApiProvider::defaultProvider();
@@ -512,7 +512,7 @@ class ResultPaginatorTest extends TestCase
         ];
     }
 
-    public function testAppendsMetricsCaptureMiddleware()
+    public function testAppendsMetricsCaptureMiddleware(): void
     {
         $client = new S3Client([
             'region' => 'us-east-2',

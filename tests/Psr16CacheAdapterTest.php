@@ -22,7 +22,7 @@ class Psr16CacheAdapterTest extends TestCase
     }
 
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesGetCallsToPsrCache($key, $value)
+    public function testProxiesGetCallsToPsrCache($key, $value): void
     {
         $this->wrapped->expects($this->once())
             ->method('get')
@@ -33,7 +33,7 @@ class Psr16CacheAdapterTest extends TestCase
     }
 
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesSetCallsToPsrCache($key, $value, $ttl)
+    public function testProxiesSetCallsToPsrCache($key, $value, $ttl): void
     {
         $this->wrapped->expects($this->once())
             ->method('set')
@@ -44,7 +44,7 @@ class Psr16CacheAdapterTest extends TestCase
     }
 
     #[DataProvider('cacheDataProvider')]
-    public function testProxiesRemoveCallsToPsrCache($key)
+    public function testProxiesRemoveCallsToPsrCache($key): void
     {
         $this->wrapped->expects($this->once())
             ->method('delete')

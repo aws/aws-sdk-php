@@ -15,27 +15,27 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(MockHandler::class)]
 class MockHandlerTest extends TestCase
 {
-    public function testValidatesEachResult()
+    public function testValidatesEachResult(): void
     {
         $this->expectExceptionMessage("Expected an Aws\ResultInterface or Exception");
         $this->expectException(\InvalidArgumentException::class);
         new MockHandler(['foo']);
     }
 
-    public function testCanCount()
+    public function testCanCount(): void
     {
         $h = new Mockhandler([new Result([]), new Result([])]);
         $h->append(new Result([]));
         $this->assertCount(3, $h);
     }
 
-    public function testCanCountEmpty()
+    public function testCanCountEmpty(): void
     {
         $h = new Mockhandler();
         $this->assertCount(0, $h);
     }
 
-    public function testReturnsMockResultsFromQueue()
+    public function testReturnsMockResultsFromQueue(): void
     {
         $h = new MockHandler();
         $r1 = new Result([]);
@@ -47,7 +47,7 @@ class MockHandlerTest extends TestCase
         $this->assertSame($r2, $h($cmd, $request)->wait());
     }
 
-    public function testThrowsWhenNoResultsInQueue()
+    public function testThrowsWhenNoResultsInQueue(): void
     {
         $this->expectExceptionMessage("Mock queue is empty");
         $this->expectException(\RuntimeException::class);
@@ -57,7 +57,7 @@ class MockHandlerTest extends TestCase
         $h($cmd, $request);
     }
 
-    public function testThrowsExceptionsFromQueue()
+    public function testThrowsExceptionsFromQueue(): void
     {
         $this->expectExceptionMessage("Error");
         $this->expectException(\Aws\Exception\AwsException::class);
@@ -71,7 +71,7 @@ class MockHandlerTest extends TestCase
         $result->wait();
     }
 
-    public function testCanThenOffOfEachResult()
+    public function testCanThenOffOfEachResult(): void
     {
         $thens = [];
         $h = new MockHandler(
@@ -94,7 +94,7 @@ class MockHandlerTest extends TestCase
         $this->assertEquals([$r1, $e], $thens);
     }
 
-    public function testCanGetLastRequestAndCommand()
+    public function testCanGetLastRequestAndCommand(): void
     {
         $h = new MockHandler([new Result([])]);
         $cmd = new Command('foo');
@@ -104,7 +104,7 @@ class MockHandlerTest extends TestCase
         $this->assertSame($cmd, $h->getLastCommand());
     }
 
-    public function testCanEnqueueCallables()
+    public function testCanEnqueueCallables(): void
     {
         $h = new MockHandler();
         $r1 = new Result([]);

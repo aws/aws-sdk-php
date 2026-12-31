@@ -58,7 +58,7 @@ class StsClientTest extends TestCase
         $this->tempFiles = [];
     }
 
-    public function testCanCreateCredentialsObjectFromStsResult()
+    public function testCanCreateCredentialsObjectFromStsResult(): void
     {
         $result = new Result([
             'Credentials' => [
@@ -82,7 +82,7 @@ class StsClientTest extends TestCase
         $this->assertFalse($credentials->isExpired());
     }
 
-    public function testThrowsExceptionWhenCreatingCredentialsFromInvalidInput()
+    public function testThrowsExceptionWhenCreatingCredentialsFromInvalidInput(): void
     {
         $this->expectExceptionMessage("Result contains no credentials");
         $this->expectException(\InvalidArgumentException::class);
@@ -90,7 +90,7 @@ class StsClientTest extends TestCase
         $client->createCredentials(new Result());
     }
 
-    public function testAddsStsRegionalEndpointsArgument()
+    public function testAddsStsRegionalEndpointsArgument(): void
     {
         $this->expectExceptionMessage("Configuration parameter must either be 'legacy' or 'regional'.");
         $this->expectException(\InvalidArgumentException::class);
@@ -101,7 +101,7 @@ class StsClientTest extends TestCase
         ]);
     }
 
-    public function testAddsStsRegionalEndpointsCacheArgument()
+    public function testAddsStsRegionalEndpointsCacheArgument(): void
     {
         // Create cache object
         $cache = new LruArrayCache();
@@ -127,7 +127,7 @@ class StsClientTest extends TestCase
         $this->assertSame($uri->getHost(), $client->getEndpoint()->getHost());
     }
 
-    public function testCanCreateCredentialsObjectFromStsResultWithAssumedRoleUser()
+    public function testCanCreateCredentialsObjectFromStsResultWithAssumedRoleUser(): void
     {
         $testAccountId = '123456789012';
         $result = new Result([
@@ -156,7 +156,7 @@ class StsClientTest extends TestCase
         $this->assertFalse($credentials->isExpired());
     }
 
-    public function testCanCreateCredentialsObjectFromStsResultWithFederatedUser()
+    public function testCanCreateCredentialsObjectFromStsResultWithFederatedUser(): void
     {
         $result = new Result([
             'FederatedUser' => [
@@ -185,7 +185,7 @@ class StsClientTest extends TestCase
     }
 
     #[DataProvider('stsAssumeRoleOperationsDataProvider')]
-    public function testStsAssumeRoleOperationsWithAccountId($response, $expected)
+    public function testStsAssumeRoleOperationsWithAccountId($response, $expected): void
     {
         $operation = 'assumeRole';
         $stsClient = $this->getTestStsClient($operation, $response);

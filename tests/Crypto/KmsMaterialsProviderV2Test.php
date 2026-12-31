@@ -14,7 +14,7 @@ class KmsMaterialsProviderV2Test extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testProviderBasics()
+    public function testProviderBasics(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
@@ -24,7 +24,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         $this->assertSame('kms+context', $provider->getWrapAlgorithmName());
     }
 
-    public function testGeneratesCek()
+    public function testGeneratesCek(): void
     {
         $keyId = '11111111-2222-3333-4444-555555555555';
 
@@ -82,7 +82,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testGenerateThrowsForNoKmsId()
+    public function testGenerateThrowsForNoKmsId(): void
     {
         $this->expectExceptionMessage("A KMS key id is required for encryption with KMS keywrap");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -102,7 +102,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testGenerateThrowsForNoEncryptionContext()
+    public function testGenerateThrowsForNoEncryptionContext(): void
     {
         $this->expectExceptionMessage("'@KmsEncryptionContext' is a required argument when using KmsMaterialsProviderV2");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -118,7 +118,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testGenerateThrowsForContextConflict()
+    public function testGenerateThrowsForContextConflict(): void
     {
         $this->expectExceptionMessage("Conflict in reserved @KmsEncryptionContext key aws:x-amz-cek-alg");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -138,7 +138,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testDecryptCek()
+    public function testDecryptCek(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);
@@ -175,7 +175,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testDecryptCekThrowsForNoKmsId()
+    public function testDecryptCekThrowsForNoKmsId(): void
     {
         $this->expectExceptionMessage("KMS CMK ID was not specified and the operation is not opted-in to attempting to use any valid CMK");
         $this->expectException(\Aws\Exception\CryptoException::class);
@@ -191,7 +191,7 @@ class KmsMaterialsProviderV2Test extends TestCase
         );
     }
 
-    public function testDecryptWithAnyCmk()
+    public function testDecryptWithAnyCmk(): void
     {
         /** @var KmsClient $client */
         $client = $this->getTestClient('Kms', []);

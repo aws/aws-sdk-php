@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(AnonymousSignature::class)]
 class AnonymousSignatureTest extends TestCase
 {
-    public function testDoesNotSignsRequests()
+    public function testDoesNotSignsRequests(): void
     {
         $creds = new Credentials('foo', 'bar', 'baz');
         $signature = new AnonymousSignature();

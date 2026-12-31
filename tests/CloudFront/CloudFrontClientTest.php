@@ -19,7 +19,7 @@ class CloudFrontClientTest extends TestCase
         $this->kp  = 'test';
     }
 
-    public function testEnsuresKeysArePassed()
+    public function testEnsuresKeysArePassed(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $c = new CloudFrontClient([
@@ -30,7 +30,7 @@ class CloudFrontClientTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCreatesSignedUrl()
+    public function testCreatesSignedUrl(): void
     {
         $c = new CloudFrontClient([
             'region'  => 'us-west-2',
@@ -46,7 +46,7 @@ class CloudFrontClientTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCreatesSignedCookie()
+    public function testCreatesSignedCookie(): void
     {
         $c = new CloudFrontClient([
             'region'  => 'us-west-2',

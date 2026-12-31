@@ -55,7 +55,7 @@ class MultiRegionClientTest extends TestCase
         return $api;
     }
 
-    public function testGetRegionReturnsDefaultRegion()
+    public function testGetRegionReturnsDefaultRegion(): void
     {
         $instance = new MultiRegionClient([
             'service' => 'route53',
@@ -66,7 +66,7 @@ class MultiRegionClientTest extends TestCase
         $this->assertSame('us-east-1', $instance->getRegion());
     }
 
-    public function testRegionCanBeOverriddenPerOperation()
+    public function testRegionCanBeOverriddenPerOperation(): void
     {
         $instance = new MultiRegionClient([
             'service' => 'sns',
@@ -84,7 +84,7 @@ class MultiRegionClientTest extends TestCase
         ]);
     }
 
-    public function testProxiesArbitraryCallsToRegionalizedClient()
+    public function testProxiesArbitraryCallsToRegionalizedClient(): void
     {
         $mockHandler = $this->createMock(HandlerList::class);
         $mockHandler->expects($this->atLeastOnce())
@@ -107,7 +107,7 @@ class MultiRegionClientTest extends TestCase
     }
 
     #[DataProvider('clientInterfaceMethodProvider')]
-    public function testProxiesCallsToRegionalizedClient($method, array $args)
+    public function testProxiesCallsToRegionalizedClient($method, array $args): void
     {
         $expectation = $this->mockRegionalClient->expects($this->once())
             ->method($method);
@@ -126,7 +126,7 @@ class MultiRegionClientTest extends TestCase
         ];
     }
 
-    public function testDefaultsToAwsPartition()
+    public function testDefaultsToAwsPartition(): void
     {
         $mrc = new MultiRegionClient([
             'service' => 'ec2',
@@ -135,7 +135,7 @@ class MultiRegionClientTest extends TestCase
         $this->assertSame('aws', $mrc->getConfig('partition')->getName());
     }
 
-    public function testRejectsUnrecognizedPartitions()
+    public function testRejectsUnrecognizedPartitions(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new MultiRegionClient([
@@ -144,7 +144,7 @@ class MultiRegionClientTest extends TestCase
         ]);
     }
 
-    public function testUseCustomHandler()
+    public function testUseCustomHandler(): void
     {
         $mockHandler = new MockHandler();
         $mockHandler->append(new Result(["foo" => "bar"]));

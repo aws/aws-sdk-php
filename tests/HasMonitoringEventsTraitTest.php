@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(HasMonitoringEventsTrait::class)]
 class HasMonitoringEventsTraitTest extends TestCase
 {
-    public function testAddsAndRetrievesMonitoringEvents()
+    public function testAddsAndRetrievesMonitoringEvents(): void
     {
         $events = [
             [

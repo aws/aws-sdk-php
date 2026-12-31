@@ -46,7 +46,7 @@ class AbstractUploaderTest extends TestCase
         return new TestUploader($client, $source ?: Psr7\Utils::streamFor(), $config);
     }
 
-    public function testThrowsExceptionOnBadInitiateRequest()
+    public function testThrowsExceptionOnBadInitiateRequest(): void
     {
         $this->expectException(\Aws\S3\Exception\S3MultipartUploadException::class);
         $uploader = $this->getUploaderWithState(UploadState::CREATED, [
@@ -55,7 +55,7 @@ class AbstractUploaderTest extends TestCase
         $uploader->upload();
     }
 
-    public function testThrowsExceptionIfStateIsCompleted()
+    public function testThrowsExceptionIfStateIsCompleted(): void
     {
         $this->expectException(\LogicException::class);
         $uploader = $this->getUploaderWithState(UploadState::COMPLETED);
@@ -63,7 +63,7 @@ class AbstractUploaderTest extends TestCase
         $uploader->upload();
     }
 
-    public function testSuccessfulCompleteReturnsResult()
+    public function testSuccessfulCompleteReturnsResult(): void
     {
         $uploader = $this->getUploaderWithState(UploadState::CREATED, [
             new Result(), // Initiate
@@ -76,7 +76,7 @@ class AbstractUploaderTest extends TestCase
         $this->assertTrue($uploader->getState()->isCompleted());
     }
 
-    public function testThrowsExceptionOnBadCompleteRequest()
+    public function testThrowsExceptionOnBadCompleteRequest(): void
     {
         $this->expectException(\Aws\S3\Exception\S3MultipartUploadException::class);
         $uploader = $this->getUploaderWithState(UploadState::CREATED, [
@@ -87,7 +87,7 @@ class AbstractUploaderTest extends TestCase
         $uploader->upload();
     }
 
-    public function testThrowsExceptionOnBadUploadRequest()
+    public function testThrowsExceptionOnBadUploadRequest(): void
     {
         $uploader = $this->getUploaderWithState(UploadState::CREATED, [
             new Result(), // Initiate
@@ -128,7 +128,7 @@ class AbstractUploaderTest extends TestCase
         }
     }
 
-    public function testAsyncUpload()
+    public function testAsyncUpload(): void
     {
         $called = 0;
         $fn = function () use (&$called): void {
@@ -156,13 +156,13 @@ class AbstractUploaderTest extends TestCase
         $this->assertSame(6, $called);
     }
 
-    public function testRequiresIdParams()
+    public function testRequiresIdParams(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->getTestUploader(Psr7\Utils::streamFor());
     }
 
-    public function testCanSetSourceFromFilenameIfExists()
+    public function testCanSetSourceFromFilenameIfExists(): void
     {
         $config = ['bucket' => 'foo', 'key' => 'bar'];
 
@@ -188,7 +188,7 @@ class AbstractUploaderTest extends TestCase
         $this->assertInstanceOf('InvalidArgumentException', $exception);
     }
 
-    public function testDoesNotCloseUserProvidedResourceHandle()
+    public function testDoesNotCloseUserProvidedResourceHandle(): void
     {
         $fp = fopen('php://memory', 'r+');
         fwrite($fp, 'data');
@@ -207,7 +207,7 @@ class AbstractUploaderTest extends TestCase
         fclose($fp);
     }
 
-    public function testClosesSdkOwnedResourceForFilenameSource()
+    public function testClosesSdkOwnedResourceForFilenameSource(): void
     {
         $uploader = $this->getTestUploader(
             __FILE__,
@@ -227,7 +227,7 @@ class AbstractUploaderTest extends TestCase
         $seekable,
         UploadState $state,
         array $expectedBodies
-    ) {
+    ): void {
         $source = Psr7\Utils::streamFor(fopen(__DIR__ . '/source.txt', 'r'));
         if (!$seekable) {
             $source = new Psr7\NoSeekStream($source);

@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Result::class)]
 class ResultTest extends TestCase
 {
-    public function testHasData()
+    public function testHasData(): void
     {
         $c = new Result(['a' => 'b', 'c' => 'd']);
         $this->assertSame('b', $c['a']);
@@ -20,7 +20,7 @@ class ResultTest extends TestCase
         $this->assertStringContainsString('Model Data', (string) $c);
     }
 
-    public function testCanIndirectlyModifyLikeAnArray()
+    public function testCanIndirectlyModifyLikeAnArray(): void
     {
         $result = new Result([
             'foo' => ['baz' => 'bar'],
@@ -37,7 +37,7 @@ class ResultTest extends TestCase
         $this->assertSame(0, $result['qux']);
     }
 
-    public function testCanGetByPath()
+    public function testCanGetByPath(): void
     {
         $r = new Result(['bar' => ['baz' => 'qux']]);
         $this->assertSame('qux', $r->getPath('bar/baz'));

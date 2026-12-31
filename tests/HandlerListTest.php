@@ -13,7 +13,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(HandlerList::class)]
 class HandlerListTest extends TestCase
 {
-    public function testEnsuresHandlerIsSet()
+    public function testEnsuresHandlerIsSet(): void
     {
         $this->expectException(\LogicException::class);
         $list = new HandlerList();
@@ -21,7 +21,7 @@ class HandlerListTest extends TestCase
         $list->resolve();
     }
 
-    public function testHandlerCanBeSetInCtor()
+    public function testHandlerCanBeSetInCtor(): void
     {
         $handler = function (): void {};
         $list = new HandlerList($handler);
@@ -29,7 +29,7 @@ class HandlerListTest extends TestCase
         $this->assertSame($handler, $list->resolve());
     }
 
-    public function testHandlerCanBeSetInSetter()
+    public function testHandlerCanBeSetInSetter(): void
     {
         $handler = function (): void {};
         $list = new HandlerList();
@@ -38,14 +38,14 @@ class HandlerListTest extends TestCase
         $this->assertSame($handler, $list->resolve());
     }
 
-    public function testCanPrependWithName()
+    public function testCanPrependWithName(): void
     {
         $list = new HandlerList();
         $list->prependInit(function (): void {}, 'foo');
         $this->assertCount(1, $list);
     }
 
-    public function testCanRemoveByInstance()
+    public function testCanRemoveByInstance(): void
     {
         $handler = function (): void {};
         $list = new HandlerList($handler);
@@ -59,13 +59,13 @@ class HandlerListTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testIgnoreWhenNameNotFound()
+    public function testIgnoreWhenNameNotFound(): void
     {
         $list = new HandlerList();
         $list->remove('foo');
     }
 
-    public function testCanRemoveByName()
+    public function testCanRemoveByName(): void
     {
         $handler = function (): void {};
         $list = new HandlerList($handler);
@@ -88,7 +88,7 @@ class HandlerListTest extends TestCase
         };
     }
 
-    public function testWrapsInStepOrderWithAppend()
+    public function testWrapsInStepOrderWithAppend(): void
     {
         $handler = function (CommandInterface $cmd, $request = null): string {
             return 'baz';
@@ -106,7 +106,7 @@ class HandlerListTest extends TestCase
         $this->assertEquals($steps, $h);
     }
 
-    public function testWrapsInStepOrderWithPrepend()
+    public function testWrapsInStepOrderWithPrepend(): void
     {
         $handler = function (CommandInterface $cmd, $request = null): string {
             return 'baz';
@@ -124,7 +124,7 @@ class HandlerListTest extends TestCase
         $this->assertEquals($steps, $h);
     }
 
-    public function testCanPrintStack()
+    public function testCanPrintStack(): void
     {
         $list = new HandlerList();
         $list->appendInit(function (): void {}, 'foo');
@@ -144,7 +144,7 @@ class HandlerListTest extends TestCase
     public static function foo() {}
     public function bar() {}
 
-    public function testCanAddBefore()
+    public function testCanAddBefore(): void
     {
         $list = new HandlerList();
         $list->appendInit(function (): void {});
@@ -155,7 +155,7 @@ class HandlerListTest extends TestCase
         $this->assertStringContainsString("2) Step: build, Name: test", $lines[2]);
     }
 
-    public function testCanAddAfter()
+    public function testCanAddAfter(): void
     {
         $list = new HandlerList();
         $list->appendBuild(function (): void {}, 'test');
@@ -168,14 +168,14 @@ class HandlerListTest extends TestCase
         $this->assertStringContainsString("3) Step: build, Name: after_test", $lines[3]);
     }
 
-    public function testMustExistByNameToPrependOrAppend()
+    public function testMustExistByNameToPrependOrAppend(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $list = new HandlerList();
         $list->before('foo', '', function (): void {});
     }
 
-    public function testCanInterposeMiddleware()
+    public function testCanInterposeMiddleware(): void
     {
         $list = new HandlerList(function (): void {});
         $list->appendInit(Middleware::tap(function (): void {}), 'a');

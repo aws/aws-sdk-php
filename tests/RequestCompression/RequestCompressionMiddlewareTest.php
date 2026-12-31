@@ -14,7 +14,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversClass(RequestCompressionMiddleware::class)]
 class RequestCompressionMiddlewareTest extends TestCase
 {
-    public function testCompressesRequestByDefault()
+    public function testCompressesRequestByDefault(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -36,7 +36,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         ]);
     }
 
-    public function testDoesNotCompressRequestWhenConfigured()
+    public function testDoesNotCompressRequestWhenConfigured(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient(
@@ -77,7 +77,7 @@ class RequestCompressionMiddlewareTest extends TestCase
     }
 
     #[DataProvider('specificSizeProvider')]
-    public function testCompressesRequestAtSpecificSize($minSize, $numMetricData, $expectedBodySize)
+    public function testCompressesRequestAtSpecificSize($minSize, $numMetricData, $expectedBodySize): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient(
@@ -112,7 +112,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         ]);
     }
 
-    public function testCompressesRequestWhenStreamingAndNoMinLength()
+    public function testCompressesRequestWhenStreamingAndNoMinLength(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -134,7 +134,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         ]);
     }
 
-    public function testCommandLevelDisableRequestCompressionOverrides()
+    public function testCommandLevelDisableRequestCompressionOverrides(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -162,7 +162,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         }
     }
 
-    public function testCommandLevelMinRequestSizeOverrides()
+    public function testCommandLevelMinRequestSizeOverrides(): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -199,7 +199,7 @@ class RequestCompressionMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidDisableCompressionType')]
-    public function testThrowsExceptionWhenDisableMinCompressionNotBool($invalidType)
+    public function testThrowsExceptionWhenDisableMinCompressionNotBool($invalidType): void
     {
         $this->expectException(\InvalidArgumentException::class);
 
@@ -217,7 +217,7 @@ class RequestCompressionMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidMinRequestSizeProvider')]
-    public function testThrowsExceptionWhenInvalidMinCompressionSizeOnClient($minRequestSize)
+    public function testThrowsExceptionWhenInvalidMinCompressionSizeOnClient($minRequestSize): void
     {
         if (is_int($minRequestSize)) {
             $this->expectException(\InvalidArgumentException::class);
@@ -237,7 +237,7 @@ class RequestCompressionMiddlewareTest extends TestCase
     }
 
     #[DataProvider('invalidMinRequestSizeProvider')]
-    public function testThrowsExceptionWhenInvalidMinCompressionSize($minRequestSize)
+    public function testThrowsExceptionWhenInvalidMinCompressionSize($minRequestSize): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage(

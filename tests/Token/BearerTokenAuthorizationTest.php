@@ -36,7 +36,7 @@ class BearerTokenAuthorizationTest extends TestCase
     }
 
     #[DataProvider('bearerTestProvider')]
-    public function testBearerSuccessCases($headers, $tokenString, $expectedHeaders)
+    public function testBearerSuccessCases($headers, $tokenString, $expectedHeaders): void
     {
         $authorizer = new BearerTokenAuthorization();
         $request = new Request('GET', 'http://foo.com');
@@ -50,7 +50,7 @@ class BearerTokenAuthorizationTest extends TestCase
         }
     }
 
-    public function testBearerNullToken()
+    public function testBearerNullToken(): void
     {
         $authorizer = new BearerTokenAuthorization();
         $request = new Request('GET', 'http://foo.com');

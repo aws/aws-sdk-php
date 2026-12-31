@@ -24,7 +24,7 @@ class EndpointV2MiddlewareTest extends TestCase
         $commandName,
         $commandArgs,
         $expectedUri
-    )
+    ): void
     {
         $nextHandler = function ($command, $endpoint) use ($expectedUri): void {
             $this->assertInstanceOf(RulesetEndpoint::class, $endpoint);
@@ -90,7 +90,7 @@ class EndpointV2MiddlewareTest extends TestCase
         ];
     }
 
-    public function testInvalidAuthSchemeThrows()
+    public function testInvalidAuthSchemeThrows(): void
     {
         $middleware = new EndpointV2Middleware(
             function ($command, $endpoint): void {},
@@ -110,7 +110,7 @@ class EndpointV2MiddlewareTest extends TestCase
     }
 
     #[DataProvider('v4aAuthProvider')]
-    public function testV4aAuthSchemeSelection($authSchemes, $expected)
+    public function testV4aAuthSchemeSelection($authSchemes, $expected): void
     {
         if ($expected === 'v4a' && (!extension_loaded('awscrt'))) {
             $this->markTestSkipped();
@@ -145,7 +145,7 @@ class EndpointV2MiddlewareTest extends TestCase
         ];
     }
 
-    public function testThrowsForIncompatibleV4a()
+    public function testThrowsForIncompatibleV4a(): void
     {
         if (extension_loaded('awscrt')) {
             $this->markTestSkipped();
@@ -174,7 +174,7 @@ class EndpointV2MiddlewareTest extends TestCase
         bool $validEndpointProvider,
         bool $validApi,
         $args
-    )
+    ): void
     {
         $endpointProvider = 'invalid';
         if ($validEndpointProvider) {
@@ -220,7 +220,7 @@ class EndpointV2MiddlewareTest extends TestCase
         ];
     }
 
-    public function testBadParametersOnInvocation()
+    public function testBadParametersOnInvocation(): void
     {
         $this->expectException(\TypeError::class);
 

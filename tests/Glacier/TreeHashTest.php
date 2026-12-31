@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(TreeHash::class)]
 class TreeHashTest extends TestCase
 {
-    public function testHashingIsHappeningCorrectly()
+    public function testHashingIsHappeningCorrectly(): void
     {
         $chunks = [
             str_repeat('x', 1024 * 1024),
@@ -33,7 +33,7 @@ class TreeHashTest extends TestCase
         $this->assertSame($expectedTreeHash, $hash->complete());
     }
 
-    public function testCannotUpdateAfterHashCalculation()
+    public function testCannotUpdateAfterHashCalculation(): void
     {
         $this->expectException(\LogicException::class);
         $hash = new TreeHash('sha256');
@@ -43,7 +43,7 @@ class TreeHashTest extends TestCase
         $hash->update('bar');
     }
 
-    public function testCannotAddChecksumsAfterHashCalculation()
+    public function testCannotAddChecksumsAfterHashCalculation(): void
     {
         $this->expectException(\LogicException::class);
         $hash = new TreeHash('sha256');
@@ -53,7 +53,7 @@ class TreeHashTest extends TestCase
         $hash->addChecksum('bar');
     }
 
-    public function testCanResetHash()
+    public function testCanResetHash(): void
     {
         $hash = new TreeHash('sha256');
         $hash->update('foo');
@@ -63,14 +63,14 @@ class TreeHashTest extends TestCase
         $this->assertSame(hash('sha256', 'foo', true), $hash->complete());
     }
 
-    public function testCanCalculateEmptyHash()
+    public function testCanCalculateEmptyHash(): void
     {
         $hash = new TreeHash('sha256');
 
         $this->assertSame(TreeHash::EMPTY_HASH, bin2hex($hash->complete()));
     }
 
-    public function testCanCalculateHashForSingleZero()
+    public function testCanCalculateHashForSingleZero(): void
     {
         $data = "0";
 

@@ -10,14 +10,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Operation::class)]
 class OperationTest extends TestCase
 {
-    public function testCreatesDefaultMethodAndUri()
+    public function testCreatesDefaultMethodAndUri(): void
     {
         $o = new Operation([], new ShapeMap([]));
         $this->assertSame('POST', $o->getHttp()['method']);
         $this->assertSame('/', $o->getHttp()['requestUri']);
     }
 
-    public function testReturnsEmptyShapes()
+    public function testReturnsEmptyShapes(): void
     {
         $o = new Operation([], new ShapeMap([]));
         $this->assertInstanceOf(Shape::class, $o->getInput());
@@ -25,7 +25,7 @@ class OperationTest extends TestCase
         $this->assertIsArray($o->getErrors());
     }
 
-    public function testReturnsInputShape()
+    public function testReturnsInputShape(): void
     {
         $o = new Operation([
             'input' => ['shape' => 'i']
@@ -38,7 +38,7 @@ class OperationTest extends TestCase
         $this->assertSame($i, $o->getInput());
     }
 
-    public function testReturnsOutputShape()
+    public function testReturnsOutputShape(): void
     {
         $o = new Operation([
             'output' => ['shape' => 'os']
@@ -51,7 +51,7 @@ class OperationTest extends TestCase
         $this->assertSame($os, $o->getOutput());
     }
 
-    public function testReturnsErrorsShapeArray()
+    public function testReturnsErrorsShapeArray(): void
     {
         $o = new Operation([
             'errors' =>[['shape' => 'a'], ['shape' => 'b']]
@@ -67,7 +67,7 @@ class OperationTest extends TestCase
         $this->assertSame('list', $e[1]->getType());
     }
 
-    public function testErrorsDoesNotCreateReferences()
+    public function testErrorsDoesNotCreateReferences(): void
     {
         $o = new Operation([
             'errors' =>[['shape' => 'a'], ['shape' => 'b']]
@@ -82,7 +82,7 @@ class OperationTest extends TestCase
         $this->assertSame('structure', $errors[0]->getType());
     }
 
-    public function testGetStaticContextParams()
+    public function testGetStaticContextParams(): void
     {
         $params = ['Foo' => ['value' => 'bar']];
         $o = new Operation([
@@ -97,7 +97,7 @@ class OperationTest extends TestCase
         );
     }
 
-    public function testGetContextParams()
+    public function testGetContextParams(): void
     {
         $expected = [
           'Foo' => [
@@ -131,7 +131,7 @@ class OperationTest extends TestCase
         );
     }
 
-    public function testGetOperationContextParams()
+    public function testGetOperationContextParams(): void
     {
         $definition = [
             "input" => ["shape" => "ListOfObjectsOperationRequest"],
@@ -171,7 +171,7 @@ class OperationTest extends TestCase
         $this->assertSame($definition['operationContextParams'], $operationContextParams);
     }
 
-    public function testContextParamsFollowInputReplacement()
+    public function testContextParamsFollowInputReplacement(): void
     {
         $o = new Operation(
             ['input' => ['shape' => 'FooRequest']],
@@ -202,7 +202,7 @@ class OperationTest extends TestCase
         );
     }
 
-    public function testContextParamsFollowInputShapeMutation()
+    public function testContextParamsFollowInputShapeMutation(): void
     {
         $o = new Operation(
             ['input' => ['shape' => 'FooRequest']],
@@ -229,7 +229,7 @@ class OperationTest extends TestCase
         );
     }
 
-    public function testContextParamsFollowMemberContextParamMutation()
+    public function testContextParamsFollowMemberContextParamMutation(): void
     {
         $o = new Operation(
             ['input' => ['shape' => 'FooRequest']],
@@ -258,7 +258,7 @@ class OperationTest extends TestCase
         $this->assertSame([], $o->getContextParams());
     }
 
-    public function testStaticContextParamsFollowDefinitionChange()
+    public function testStaticContextParamsFollowDefinitionChange(): void
     {
         $o = new Operation(
             ['staticContextParams' => ['Foo' => ['value' => 'a']]],
@@ -272,7 +272,7 @@ class OperationTest extends TestCase
         $this->assertSame([], $o->getStaticContextParams());
     }
 
-    public function testOperationContextParamsFollowDefinitionChange()
+    public function testOperationContextParamsFollowDefinitionChange(): void
     {
         $o = new Operation([], new ShapeMap([]));
         $this->assertSame([], $o->getOperationContextParams());

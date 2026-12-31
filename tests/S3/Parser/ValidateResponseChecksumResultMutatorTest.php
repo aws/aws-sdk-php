@@ -38,7 +38,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         array $config,
         string $operation,
         ?string $checksumMode
-    ) {
+    ): void {
         if (!empty($responseAlgorithms)
             && $responseAlgorithms[0] === 'CRC32C'
             && !extension_loaded('awscrt')
@@ -197,7 +197,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         ];
     }
 
-    public function testValidatesChecksumFailsOnBadValue()
+    public function testValidatesChecksumFailsOnBadValue(): void
     {
         $this->expectException(S3Exception::class);
         $this->expectExceptionMessage(
@@ -220,7 +220,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $mutator($result, $command, $response);
     }
 
-    public function testValidatesChecksumSucceeds()
+    public function testValidatesChecksumSucceeds(): void
     {
         $mutator = $this->getValidateResponseChecksumMutator();
         $expectedValue = "E6TOUbfBBDPqSyozecOzDgB3K9CZKCI6d7PbKBAYvo0=";
@@ -243,7 +243,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertEquals($expectedAlgorithm, $result['ChecksumValidated']);
     }
 
-    public function testValidatesChecksumSkipsValidation()
+    public function testValidatesChecksumSkipsValidation(): void
     {
         $mutator = $this->getValidateResponseChecksumMutator();
         $result = new Result();
@@ -260,7 +260,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertEmpty($result['ChecksumValidated']);
     }
 
-    public function testSkipsGetObjectReturnsFullMultipart()
+    public function testSkipsGetObjectReturnsFullMultipart(): void
     {
         $expectedValue = "E6TOUbfBBDPqSyozecOzDgB3K9CZKCI6d7PbK-1034";
         $mutator = $this->getValidateResponseChecksumMutator();
@@ -283,7 +283,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         self::assertTrue(true);
     }
 
-    public function testValidatesSha256()
+    public function testValidatesSha256(): void
     {
         $expectedValue = "E6TOUbfBBDPqSyozecOzDgB3K9CZKCI6d7PbKBAYvo0=";
         $mutator = $this->getValidateResponseChecksumMutator();
@@ -305,7 +305,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         self::assertSame("SHA256", $result['ChecksumValidated']);
     }
 
-    public function testDefersValidationForNonSeekableResponseBody()
+    public function testDefersValidationForNonSeekableResponseBody(): void
     {
         $body = new NoSeekStream(Utils::streamFor('response body'));
         $response = new Response(
@@ -335,7 +335,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertSame('', $result['Body']->read(1));
     }
 
-    public function testThrowsOnInvalidNonSeekableResponseChecksum()
+    public function testThrowsOnInvalidNonSeekableResponseChecksum(): void
     {
         $body = new NoSeekStream(Utils::streamFor('response body'));
         $response = new Response(
@@ -364,7 +364,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
     }
 
     #[DataProvider('decodedResponseHeadersProvider')]
-    public function testSkipsValidationForDecodedResponseBody(string $header)
+    public function testSkipsValidationForDecodedResponseBody(string $header): void
     {
         $response = new Response(
             200,
@@ -396,7 +396,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         ];
     }
 
-    public function testValidatesIdentityEncodedResponseBody()
+    public function testValidatesIdentityEncodedResponseBody(): void
     {
         $response = new Response(
             200,
@@ -420,7 +420,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertSame('CRC32', $result['ChecksumValidated']);
     }
 
-    public function testValidatesEncodedResponseBodyWhenDecodingIsDisabled()
+    public function testValidatesEncodedResponseBodyWhenDecodingIsDisabled(): void
     {
         $response = new Response(
             200,
@@ -447,7 +447,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertSame('CRC32', $result['ChecksumValidated']);
     }
 
-    public function testValidatesRawBodyThenInflatesGzipResponse()
+    public function testValidatesRawBodyThenInflatesGzipResponse(): void
     {
         $compressed = gzencode('response body');
         $checksum = base64_encode(hash('crc32b', $compressed, true));
@@ -481,7 +481,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         $this->assertSame('response body', (string) $result['Body']);
     }
 
-    public function testThrowsWhenRawGzipResponseChecksumDoesNotMatch()
+    public function testThrowsWhenRawGzipResponseChecksumDoesNotMatch(): void
     {
         $client = new S3Client([
             'region' => 'us-east-1',
@@ -505,7 +505,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
     }
 
     #[DataProvider('compositeChecksumProvider')]
-    public function testSkipsCompositeChecksumsAtRangeBounds(string $suffix)
+    public function testSkipsCompositeChecksumsAtRangeBounds(string $suffix): void
     {
         $response = new Response(
             200,
@@ -531,7 +531,7 @@ class ValidateResponseChecksumResultMutatorTest extends TestCase
         return [['-1'], ['-10000']];
     }
 
-    public function testValidatesChecksumWithPartCountAboveRange()
+    public function testValidatesChecksumWithPartCountAboveRange(): void
     {
         $this->expectException(S3Exception::class);
         $response = new Response(

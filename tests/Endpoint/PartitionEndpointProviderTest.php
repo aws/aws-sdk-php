@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class PartitionEndpointProviderTest extends TestCase
 {
     #[DataProvider('endpointProvider')]
-    public function testResolvesEndpoints(array $input, array $output)
+    public function testResolvesEndpoints(array $input, array $output): void
     {
         // Use the default endpoints file
         $p = EndpointProvider::defaultProvider();
@@ -152,7 +152,7 @@ class PartitionEndpointProviderTest extends TestCase
     }
 
     #[DataProvider('partitionRegionProvider')]
-    public function testResolvesPartitionsByRegion(string $region, string $service, string $partition)
+    public function testResolvesPartitionsByRegion(string $region, string $service, string $partition): void
     {
         // Use the default endpoints file
         $p = PartitionEndpointProvider::defaultProvider();
@@ -171,7 +171,7 @@ class PartitionEndpointProviderTest extends TestCase
         ];
     }
 
-    public function testResolvesPartitionsByName()
+    public function testResolvesPartitionsByName(): void
     {
         // Use the default endpoints file
         $p = PartitionEndpointProvider::defaultProvider();
@@ -185,7 +185,7 @@ class PartitionEndpointProviderTest extends TestCase
         $this->assertNull($unknownPartition);
     }
 
-    public function testPassesOptionsToProvider()
+    public function testPassesOptionsToProvider(): void
     {
         $data = json_decode(
             file_get_contents(__DIR__ . '/fixtures/sts_regional_endpoints.json'),
@@ -213,7 +213,7 @@ class PartitionEndpointProviderTest extends TestCase
         string $region,
         string $service,
         string|array $endpoint
-    ) {
+    ): void {
         $data = $provider([
             'service' => $service,
             'region' => $region,
@@ -231,7 +231,7 @@ class PartitionEndpointProviderTest extends TestCase
         }
     }
 
-    public function testCanMergePrefixData()
+    public function testCanMergePrefixData(): void
     {
         $prefixData = [
             "prefix-groups" => [

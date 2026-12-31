@@ -70,7 +70,7 @@ EOT;
         putenv('HOME=' . self::$originalEnv['home']);
     }
 
-    public function testCreatesFromEnvironmentVariables()
+    public function testCreatesFromEnvironmentVariables(): void
     {
         $this->clearEnv();
         $expected = new Configuration('regional');
@@ -80,7 +80,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testRejectsOnNoEnvironmentVars()
+    public function testRejectsOnNoEnvironmentVars(): void
     {
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_ENDPOINTS_TYPE);
@@ -98,7 +98,7 @@ EOT;
         $promise->wait();
     }
 
-    public function testCreatesDefaultFromFallback()
+    public function testCreatesDefaultFromFallback(): void
     {
         $this->clearEnv();
         $expected  = new Configuration('legacy');
@@ -107,7 +107,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testCreatesFromIniFileWithDefaultProfile()
+    public function testCreatesFromIniFileWithDefaultProfile(): void
     {
         $dir = $this->clearEnv();
         $expected  = new Configuration('legacy');
@@ -119,7 +119,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromIniFileWithDifferentDefaultFilename()
+    public function testCreatesFromIniFileWithDifferentDefaultFilename(): void
     {
         $dir = $this->clearEnv();
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=' . $dir . "/alt_config");
@@ -134,7 +134,7 @@ EOT;
         unlink($dir . '/alt_config');
     }
 
-    public function testCreatesFromIniFileWithSpecifiedProfile()
+    public function testCreatesFromIniFileWithSpecifiedProfile(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration('regional');
@@ -147,7 +147,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromNonLowercaseValue()
+    public function testCreatesFromNonLowercaseValue(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration('regional');
@@ -160,7 +160,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testEnsuresIniFileExists()
+    public function testEnsuresIniFileExists(): void
     {
         $this->expectException(\Aws\S3\RegionalEndpoint\Exception\ConfigurationException::class);
         $this->clearEnv();
@@ -168,7 +168,7 @@ EOT;
         call_user_func(ConfigurationProvider::ini())->wait();
     }
 
-    public function testEnsuresProfileIsNotEmpty()
+    public function testEnsuresProfileIsNotEmpty(): void
     {
         $this->expectException(\Aws\S3\RegionalEndpoint\Exception\ConfigurationException::class);
         $dir = $this->clearEnv();
@@ -184,7 +184,7 @@ EOT;
         }
     }
 
-    public function testEnsuresFileIsNotEmpty()
+    public function testEnsuresFileIsNotEmpty(): void
     {
         $this->expectExceptionMessage("'foo' not found in");
         $this->expectException(\Aws\S3\RegionalEndpoint\Exception\ConfigurationException::class);
@@ -200,7 +200,7 @@ EOT;
         }
     }
 
-    public function testEnsuresIniFileIsValid()
+    public function testEnsuresIniFileIsValid(): void
     {
         $this->expectExceptionMessage("Invalid config file:");
         $this->expectException(\Aws\S3\RegionalEndpoint\Exception\ConfigurationException::class);
@@ -216,7 +216,7 @@ EOT;
         }
     }
 
-    public function testUsesClassDefaultOptions()
+    public function testUsesClassDefaultOptions(): void
     {
         $this->clearEnv();
         $expected = new Configuration(
@@ -228,7 +228,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testSelectsEnvironmentOverIniConfiguration()
+    public function testSelectsEnvironmentOverIniConfiguration(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration('legacy');
@@ -244,7 +244,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromCache()
+    public function testCreatesFromCache(): void
     {
         $expected = new Configuration('regional');
         $cacheBuilder = $this->getMockBuilder(CacheInterface::class);
@@ -294,7 +294,7 @@ EOT;
     }
 
     #[DataProvider('getSuccessfulUnwrapData')]
-    public function testSuccessfulUnwraps($toUnwrap, ConfigurationInterface $expected)
+    public function testSuccessfulUnwraps($toUnwrap, ConfigurationInterface $expected): void
     {
         $this->assertSame(
             $expected->toArray(),
@@ -302,7 +302,7 @@ EOT;
         );
     }
 
-    public function testInvalidConfigurationUnwrap()
+    public function testInvalidConfigurationUnwrap(): void
     {
         $this->expectExceptionMessage("Not a valid S3 regional endpoint configuration argument.");
         $this->expectException(\InvalidArgumentException::class);

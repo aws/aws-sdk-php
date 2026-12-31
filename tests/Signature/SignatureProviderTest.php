@@ -37,14 +37,14 @@ class SignatureProviderTest extends TestCase
     }
 
     #[DataProvider('versionProvider')]
-    public function testCreatesSignatureFromVersionString($v, $type, $service)
+    public function testCreatesSignatureFromVersionString($v, $type, $service): void
     {
         $fn = SignatureProvider::version();
         $result = $fn($v, $service, 'baz');
         $this->assertInstanceOf($type, $result);
     }
 
-    public function testCanMemoizeSignatures()
+    public function testCanMemoizeSignatures(): void
     {
         $fn = SignatureProvider::version();
         $fn = SignatureProvider::memoize($fn);
@@ -53,7 +53,7 @@ class SignatureProviderTest extends TestCase
         $this->assertNotSame($a, $fn('v4', 'ec2', 'us-east-1'));
     }
 
-    public function testResolvesSignaturesSuccessfully()
+    public function testResolvesSignaturesSuccessfully(): void
     {
         $this->assertInstanceOf(
             SignatureInterface::class,
@@ -66,7 +66,7 @@ class SignatureProviderTest extends TestCase
         );
     }
 
-    public function testResolvesSignaturesWithException()
+    public function testResolvesSignaturesWithException(): void
     {
         $this->expectException(\Aws\Exception\UnresolvedSignatureException::class);
         $fn = SignatureProvider::defaultProvider();

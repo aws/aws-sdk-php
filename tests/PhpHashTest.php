@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(PhpHash::class)]
 class PhpHashTest extends TestCase
 {
-    public function testHashesData()
+    public function testHashesData(): void
     {
         $hash = new PhpHash('md5');
         $hash->update('foo');
@@ -17,7 +17,7 @@ class PhpHashTest extends TestCase
         $this->assertSame(md5('foobar', true), $result);
     }
 
-    public function testHashesDataAndBase64Encodes()
+    public function testHashesDataAndBase64Encodes(): void
     {
         $hash = new PhpHash('md5', ['base64' => true]);
         $hash->update('foo');
@@ -26,7 +26,7 @@ class PhpHashTest extends TestCase
         $this->assertSame(base64_encode(md5('foobar', true)), $result);
     }
 
-    public function testCreatesNewHash()
+    public function testCreatesNewHash(): void
     {
         $hash = new PhpHash('md5', ['base64' => true]);
         $hash->update('foo');
@@ -38,7 +38,7 @@ class PhpHashTest extends TestCase
         $this->assertSame($result, $hash->complete());
     }
 
-    public function testCanResetHash()
+    public function testCanResetHash(): void
     {
         $hash = new PhpHash('md5');
         $hash->update('foo');

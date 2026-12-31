@@ -56,7 +56,7 @@ class BddEvaluatorTest extends TestCase
     }
 
     #[DataProvider('branchProvider')]
-    public function testTraversesBranchesCorrectly($root, $params, $expectedUrl)
+    public function testTraversesBranchesCorrectly($root, $params, $expectedUrl): void
     {
         $evaluator = $this->buildEvaluator(
             root: $root,
@@ -75,7 +75,7 @@ class BddEvaluatorTest extends TestCase
         $this->assertSame($expectedUrl, $endpoint->getUrl());
     }
 
-    public function testRootPointingStraightAtResultReturnsEndpoint()
+    public function testRootPointingStraightAtResultReturnsEndpoint(): void
     {
         $evaluator = $this->buildEvaluator(
             root: 100_000_001,
@@ -91,7 +91,7 @@ class BddEvaluatorTest extends TestCase
         );
     }
 
-    public function testReachingTrueTerminalThrowsNoMatch()
+    public function testReachingTrueTerminalThrowsNoMatch(): void
     {
         $evaluator = $this->buildEvaluator(
             root: 2,
@@ -106,7 +106,7 @@ class BddEvaluatorTest extends TestCase
         $evaluator->evaluate(['Region' => 'us-east-1']);
     }
 
-    public function testReachingFalseTerminalThrowsNoMatch()
+    public function testReachingFalseTerminalThrowsNoMatch(): void
     {
         $evaluator = $this->buildEvaluator(
             root: 2,
@@ -121,7 +121,7 @@ class BddEvaluatorTest extends TestCase
         $evaluator->evaluate([]);
     }
 
-    public function testErrorResultThrowsResolvedMessage()
+    public function testErrorResultThrowsResolvedMessage(): void
     {
         $evaluator = $this->buildEvaluator(
             root: 2,
@@ -139,7 +139,7 @@ class BddEvaluatorTest extends TestCase
         $evaluator->evaluate(['Region' => 'eu-west-9']);
     }
 
-    public function testAssignedVariableCarriesAcrossConditions()
+    public function testAssignedVariableCarriesAcrossConditions(): void
     {
         // Two nodes: first condition parses an ARN and assigns it, second
         // condition reads a field out of the assigned value. The BDD reaches
@@ -178,7 +178,7 @@ class BddEvaluatorTest extends TestCase
         $this->assertSame('https://matched.example', $endpoint->getUrl());
     }
 
-    public function testUnknownResultIndexThrows()
+    public function testUnknownResultIndexThrows(): void
     {
         $evaluator = $this->buildEvaluator(
             root: 100_000_099,

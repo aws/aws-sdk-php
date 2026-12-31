@@ -29,7 +29,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         array $operationAuth,
         string $expected,
         $unsignedPayload = null
-    )
+    ): void
     {
         if (extension_loaded('awscrt')) {
             $this->markTestSkipped();
@@ -97,7 +97,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         array $operationAuth,
         string $expected,
         $unsignedPayload = null
-    )
+    ): void
     {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped();
@@ -159,7 +159,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         array $operationAuth,
         $identity,
         string $expected
-    ){
+    ): void{
         // Normalize token provider
         $tokenProvider = $identity === null
             ? null
@@ -217,7 +217,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         ];
     }
 
-    public function testCommandOverrideResolver()
+    public function testCommandOverrideResolver(): void
     {
         $nextHandler = function (CommandInterface $command): void {
             $this->assertEquals('v4', $command['@context']['signature_version']);
@@ -238,7 +238,7 @@ class AuthSelectionMiddlewareTest extends TestCase
         $middleware($command);
     }
 
-    public function testMiddlewareAppliedAtInitialization()
+    public function testMiddlewareAppliedAtInitialization(): void
     {
         $service = $this->generateTestService([], []);
         $client = $this->generateTestClient($service);

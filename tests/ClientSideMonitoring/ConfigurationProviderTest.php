@@ -99,7 +99,7 @@ EOT;
             self::$originalEnv['config_file']);
     }
 
-    public function testCreatesFromEnvironmentVariables()
+    public function testCreatesFromEnvironmentVariables(): void
     {
         $this->clearEnv();
         $expected = new Configuration(true, '123.4.5.6', 555, 'EnvApp');
@@ -111,7 +111,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testCreatesFromEnvironmentVariablesEmptyString()
+    public function testCreatesFromEnvironmentVariablesEmptyString(): void
     {
         $this->clearEnv();
         $expected = new Configuration(true, '123.4.5.6', 555, '');
@@ -123,7 +123,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testRejectsOnNoEnvironmentVars()
+    public function testRejectsOnNoEnvironmentVars(): void
     {
         $this->clearEnv();
         putenv(ConfigurationProvider::ENV_ENABLED);
@@ -144,7 +144,7 @@ EOT;
         $promise->wait();
     }
 
-    public function testCreatesDefaultFromFallback()
+    public function testCreatesDefaultFromFallback(): void
     {
         $this->clearEnv();
         $expected  = new Configuration(false, '127.0.0.1', 31000, '');
@@ -153,7 +153,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testUsesIniWithUseAwsConfigFileTrue()
+    public function testUsesIniWithUseAwsConfigFileTrue(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(true, '123.4.5.6', 555, 'DefaultIniApp');
@@ -168,7 +168,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testIgnoresIniWithUseAwsConfigFileFalse()
+    public function testIgnoresIniWithUseAwsConfigFileFalse(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(
@@ -187,7 +187,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromIniFileWithDefaultProfile()
+    public function testCreatesFromIniFileWithDefaultProfile(): void
     {
         $dir = $this->clearEnv();
         $expected  = new Configuration(true, '123.4.5.6', 555, 'DefaultIniApp');
@@ -199,7 +199,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesFromIniFileWithDifferentDefaultFilename()
+    public function testCreatesFromIniFileWithDifferentDefaultFilename(): void
     {
         $dir = $this->clearEnv();
         putenv(ConfigurationProvider::ENV_CONFIG_FILE . '=' . $dir . "/alt_config");
@@ -214,7 +214,7 @@ EOT;
         unlink($dir . '/alt_config');
     }
 
-    public function testCreatesFromIniFileWithSpecifiedProfile()
+    public function testCreatesFromIniFileWithSpecifiedProfile(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(false, '192.168.0.1', 777, 'CustomIniApp');
@@ -227,7 +227,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testCreatesWithDefaultsFromIniFileWithSpecifiedProfile()
+    public function testCreatesWithDefaultsFromIniFileWithSpecifiedProfile(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(
@@ -245,7 +245,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testEnsuresIniFileExists()
+    public function testEnsuresIniFileExists(): void
     {
         $this->expectException(\Aws\ClientSideMonitoring\Exception\ConfigurationException::class);
         $this->clearEnv();
@@ -253,7 +253,7 @@ EOT;
         call_user_func(ConfigurationProvider::ini())->wait();
     }
 
-    public function testEnsuresProfileIsNotEmpty()
+    public function testEnsuresProfileIsNotEmpty(): void
     {
         $this->expectException(\Aws\ClientSideMonitoring\Exception\ConfigurationException::class);
         $dir = $this->clearEnv();
@@ -269,7 +269,7 @@ EOT;
         }
     }
 
-    public function testEnsuresFileIsNotEmpty()
+    public function testEnsuresFileIsNotEmpty(): void
     {
         $this->expectExceptionMessage("'foo' not found in");
         $this->expectException(\Aws\ClientSideMonitoring\Exception\ConfigurationException::class);
@@ -285,7 +285,7 @@ EOT;
         }
     }
 
-    public function testEnsuresIniFileIsValid()
+    public function testEnsuresIniFileIsValid(): void
     {
         $this->expectExceptionMessage("Invalid config file:");
         $this->expectException(\Aws\ClientSideMonitoring\Exception\ConfigurationException::class);
@@ -301,7 +301,7 @@ EOT;
         }
     }
 
-    public function testUsesClassDefaultOptions()
+    public function testUsesClassDefaultOptions(): void
     {
         $this->clearEnv();
         $expected = new Configuration(
@@ -316,7 +316,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testGetsHomeDirectoryForWindowsUsers()
+    public function testGetsHomeDirectoryForWindowsUsers(): void
     {
         putenv('HOME=');
         putenv('HOMEDRIVE=C:');
@@ -326,7 +326,7 @@ EOT;
         $this->assertSame('C:\\Michael\\Home', $meth->invoke(null));
     }
 
-    public function testMemoizes()
+    public function testMemoizes(): void
     {
         $called = 0;
         $expected = new Configuration(true, '123.4.5.6', 555, 'FooApp');
@@ -341,7 +341,7 @@ EOT;
         $this->assertSame(1, $called);
     }
 
-    public function testChainsConfiguration()
+    public function testChainsConfiguration(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(false, '192.168.0.1', 777, 'CustomIniApp');
@@ -356,7 +356,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testSelectsEnvironmentOverIniConfiguration()
+    public function testSelectsEnvironmentOverIniConfiguration(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(true, '10.0.0.1', 888, 'EnvApp');
@@ -374,7 +374,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testSelectsEnvironmentVariablesWithDisabled()
+    public function testSelectsEnvironmentVariablesWithDisabled(): void
     {
         $dir = $this->clearEnv();
         $expected = new Configuration(false, '10.0.0.1', 888, 'EnvApp');
@@ -392,7 +392,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testsPersistsToCache()
+    public function testsPersistsToCache(): void
     {
         $cache = new LruArrayCache();
         $expected = new Configuration(true, '123.4.5.6', 555, 'FooApp');
@@ -420,7 +420,7 @@ EOT;
         $this->assertSame($expected->toArray(), $result->toArray());
     }
 
-    public function testCreatesFromCache()
+    public function testCreatesFromCache(): void
     {
         $expected = new Configuration(true, '123.4.5.6', 555, 'FooApp');
         $cacheBuilder = $this->getMockBuilder(CacheInterface::class);
@@ -469,7 +469,7 @@ EOT;
     }
 
     #[DataProvider('getSuccessfulUnwrapData')]
-    public function testSuccessfulUnwraps($toUnwrap, ConfigurationInterface $expected)
+    public function testSuccessfulUnwraps($toUnwrap, ConfigurationInterface $expected): void
     {
         $this->assertSame(
             $expected->toArray(),
@@ -477,14 +477,14 @@ EOT;
         );
     }
 
-    public function testInvalidConfigurationUnwrap()
+    public function testInvalidConfigurationUnwrap(): void
     {
         $this->expectExceptionMessage("Not a valid CSM configuration argument.");
         $this->expectException(\InvalidArgumentException::class);
         ConfigurationProvider::unwrap([]);
     }
 
-    public function testFallbackOnInvalidIniPort()
+    public function testFallbackOnInvalidIniPort(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $this->portIniFile);

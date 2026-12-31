@@ -13,7 +13,7 @@ class MachineLearningClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testUpdatesPredictEndpoint()
+    public function testUpdatesPredictEndpoint(): void
     {
         // Setup state of command/request
         $predictEndpoint = new Uri('https://realtime.machinelearning.us-east-1.amazonaws.com/foo');

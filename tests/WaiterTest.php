@@ -32,7 +32,7 @@ class WaiterTest extends TestCase
     use UsesServiceTrait;
     use MetricsBuilderTestTrait;
 
-    public function testErrorOnBadConfig()
+    public function testErrorOnBadConfig(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $provider = ApiProvider::defaultProvider();
@@ -51,7 +51,7 @@ class WaiterTest extends TestCase
         );
     }
 
-    public function testErrorOnBadBeforeCallback()
+    public function testErrorOnBadBeforeCallback(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $client = $this->getTestClient('DynamoDb');
@@ -65,7 +65,7 @@ class WaiterTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testContinueWaitingOnHandlerError()
+    public function testContinueWaitingOnHandlerError(): void
     {
         $retries = 10;
         $client = new DynamoDbClient([
@@ -96,7 +96,7 @@ class WaiterTest extends TestCase
     }
 
     #[DoesnotPerformAssertions]
-    public function testCanCancel()
+    public function testCanCancel(): void
     {
         $client = $this->getTestClient('DynamoDb');
         $this->addMockResults($client, [new Result([])]);
@@ -107,7 +107,7 @@ class WaiterTest extends TestCase
         sleep(1);
     }
 
-    public function testCanWait()
+    public function testCanWait(): void
     {
         $iteration = $waitTime = 0;
         $statusQueue = ['CREATING', 'CREATING', 'CREATING', 'ACTIVE'];
@@ -148,7 +148,7 @@ class WaiterTest extends TestCase
     }
 
     #[DataProvider('waiterWorkflowDataProvider')]
-    public function testWaiterWorkflow($results, $expectedException)
+    public function testWaiterWorkflow($results, $expectedException): void
     {
         // Normalize results
         foreach ($results as &$result) {
@@ -279,7 +279,7 @@ class WaiterTest extends TestCase
     }
 
     #[DataProvider('matcherDataProvider')]
-    public function testMatchers($matcher, $result, $acceptor, $expected)
+    public function testMatchers($matcher, $result, $acceptor, $expected): void
     {
 
         $waiter = new \ReflectionClass(Waiter::class);
@@ -552,7 +552,7 @@ EOXML;
             })->wait();
     }
 
-    public function testAppendsMetricsCaptureMiddleware()
+    public function testAppendsMetricsCaptureMiddleware(): void
     {
         $client = new S3Client([
             'region' => 'us-east-2',

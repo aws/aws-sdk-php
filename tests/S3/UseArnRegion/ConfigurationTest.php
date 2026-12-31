@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class ConfigurationTest extends TestCase
 {
     #[DataProvider('correctValueCases')]
-    public function testGetsCorrectValues($param, $expected)
+    public function testGetsCorrectValues($param, $expected): void
     {
         $config = new Configuration($param);
         $this->assertEquals($expected, $config->isUseArnRegion());
@@ -30,7 +30,7 @@ class ConfigurationTest extends TestCase
         ];
     }
 
-    public function testToArray()
+    public function testToArray(): void
     {
         $config = new Configuration(true);
         $expected = [
@@ -39,7 +39,7 @@ class ConfigurationTest extends TestCase
         $this->assertEquals($expected, $config->toArray());
     }
 
-    public function testThrowsOnInvalidEndpointsType()
+    public function testThrowsOnInvalidEndpointsType(): void
     {
         $this->expectExceptionMessage("'use_arn_region' config option must be a boolean value.");
         $this->expectException(\Aws\S3\UseArnRegion\Exception\ConfigurationException::class);

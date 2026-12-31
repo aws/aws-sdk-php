@@ -27,7 +27,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
     use UsesServiceTrait;
 
     #[DataProvider('insufficientArguments')]
-    public function testEnsureSourceProfileProvidedForAssumeRole($config)
+    public function testEnsureSourceProfileProvidedForAssumeRole($config): void
     {
         $this->expectExceptionMessage("Missing required 'AssumeRoleCredentialProvider' configuration option:");
         $this->expectException(\InvalidArgumentException::class);
@@ -56,7 +56,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
         ];
     }
 
-    public function testCanLoadAssumeRoleCredentials()
+    public function testCanLoadAssumeRoleCredentials(): void
     {
         $result = [
             'Credentials' => [
@@ -94,7 +94,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
         $this->assertSame($expectedAccountId, $creds->getAccountId());
     }
 
-    public function testThrowsExceptionWhenRetrievingAssumeRoleCredentialFails()
+    public function testThrowsExceptionWhenRetrievingAssumeRoleCredentialFails(): void
     {
         $this->expectExceptionMessage("Error in retrieving assume role credentials: ");
         $this->expectException(\Aws\Exception\CredentialsException::class);
@@ -119,7 +119,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
         $provider()->wait();
     }
 
-    public function testRegionDisabledExceptionIsNonRecoverable()
+    public function testRegionDisabledExceptionIsNonRecoverable(): void
     {
         $stsException = new StsException(
             'STS is disabled in this region',
@@ -152,7 +152,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
     }
 
     #[DataProvider('stsErrorCodeProvider')]
-    public function testClassifiesStsErrorCodes(string $code, bool $nonRecoverable)
+    public function testClassifiesStsErrorCodes(string $code, bool $nonRecoverable): void
     {
         $sts = new StsClient([
             'region' => 'us-west-2',
@@ -199,7 +199,7 @@ class AssumeRoleCredentialProviderTest extends TestCase
         ];
     }
 
-    public function testWrapsNonRuntimeExceptionWhenRetrievingAssumeRoleCredentialFails()
+    public function testWrapsNonRuntimeExceptionWhenRetrievingAssumeRoleCredentialFails(): void
     {
         $exception = new \Exception('Request cancelled');
         $sts = new StsClient([

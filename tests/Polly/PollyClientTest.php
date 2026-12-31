@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(PollyClient::class)]
 class PollyClientTest extends TestCase
 {
-    public function testCanGeneratePreSignedUrlForSynthesizeSpeech()
+    public function testCanGeneratePreSignedUrlForSynthesizeSpeech(): void
     {
         $polly = new PollyClient([
             'region' => 'us-west-2',

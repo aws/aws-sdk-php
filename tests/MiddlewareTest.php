@@ -34,7 +34,7 @@ class MiddlewareTest extends TestCase
         Promise\Utils::queue()->run();
     }
 
-    public function testCanTapIntoHandlerList()
+    public function testCanTapIntoHandlerList(): void
     {
         $list = new HandlerList();
         $list->setHandler(new MockHandler([new Result()]));
@@ -49,7 +49,7 @@ class MiddlewareTest extends TestCase
         $this->assertInstanceOf(RequestInterface::class, $called[1]);
     }
 
-    public function testWrapsWithRetryMiddleware()
+    public function testWrapsWithRetryMiddleware(): void
     {
         $list = new HandlerList();
         $list->setHandler(new MockHandler([new Result()]));
@@ -62,7 +62,7 @@ class MiddlewareTest extends TestCase
         $this->assertTrue($called);
     }
 
-    public function testAddsRetrySubscriber()
+    public function testAddsRetrySubscriber(): void
     {
         $list = new HandlerList();
         $mock = new MockHandler([
@@ -77,7 +77,7 @@ class MiddlewareTest extends TestCase
         $this->assertCount(0, $mock);
     }
 
-    public function testAddInvocationId()
+    public function testAddInvocationId(): void
     {
         $list = new HandlerList();
         $mock = function ($command, $request): PromiseInterface {
@@ -92,7 +92,7 @@ class MiddlewareTest extends TestCase
         $handler(new Command('foo'), new Request('GET', 'http://exmaple.com'));
     }
 
-    public function testAddsSigner()
+    public function testAddsSigner(): void
     {
         $list = new HandlerList();
         $mock = function ($command, $request) use (&$req): PromiseInterface {
@@ -111,7 +111,7 @@ class MiddlewareTest extends TestCase
         $this->assertTrue($req->hasHeader('Authorization'));
     }
 
-    public function testSignerRejectsDpopWithoutValidKey()
+    public function testSignerRejectsDpopWithoutValidKey(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -134,7 +134,7 @@ class MiddlewareTest extends TestCase
         Promise\Utils::queue()->run();
     }
 
-    public function testBuildsRequests()
+    public function testBuildsRequests(): void
     {
         $r = new Request('GET', 'http://www.foo.com');
         $serializer = function (CommandInterface $command) use ($r, &$called): Request {
@@ -149,7 +149,7 @@ class MiddlewareTest extends TestCase
         $this->assertTrue($called);
     }
 
-    public function testValidatesCommands()
+    public function testValidatesCommands(): void
     {
         $this->expectExceptionMessage("[a] is missing and is a required parameter");
         $this->expectException(\InvalidArgumentException::class);
@@ -191,7 +191,7 @@ class MiddlewareTest extends TestCase
         $handler(new Command('foo'));
     }
 
-    public function testHandlesModifiedServiceModel()
+    public function testHandlesModifiedServiceModel(): void
     {
         $list = new HandlerList();
         $list->setHandler(new MockHandler([new Result()]));
@@ -250,7 +250,7 @@ class MiddlewareTest extends TestCase
         );
     }
 
-    public function testExtractsSourceFileIntoBody()
+    public function testExtractsSourceFileIntoBody(): void
     {
         $list = new HandlerList();
         $list->setHandler(function ($command, $request) use (&$called): void {
@@ -272,7 +272,7 @@ class MiddlewareTest extends TestCase
         $this->assertTrue($called);
     }
 
-    public function testAppliesHistory()
+    public function testAppliesHistory(): void
     {
         $h = new Aws\History();
         $mock = new MockHandler([new Result()]);
@@ -286,7 +286,7 @@ class MiddlewareTest extends TestCase
         $this->assertCount(1, $h);
     }
 
-    public function testCanSetContentTypeOfCommandsWithPayloads()
+    public function testCanSetContentTypeOfCommandsWithPayloads(): void
     {
         $h = new Aws\History();
         $list = new HandlerList();
@@ -304,7 +304,7 @@ class MiddlewareTest extends TestCase
         );
     }
 
-    public function testCanMapCommands()
+    public function testCanMapCommands(): void
     {
         $list = new HandlerList();
         $mock = new MockHandler([new Result()]);
@@ -319,7 +319,7 @@ class MiddlewareTest extends TestCase
         $this->assertSame('test', $mock->getLastCommand()->offsetGet('Hi'));
     }
 
-    public function testCanMapRequests()
+    public function testCanMapRequests(): void
     {
         $list = new HandlerList();
         $mock = new MockHandler([new Result()]);
@@ -333,7 +333,7 @@ class MiddlewareTest extends TestCase
         $this->assertEquals(['Bar'], $mock->getLastRequest()->getHeader('X-Foo'));
     }
 
-    public function testCanMapResults()
+    public function testCanMapResults(): void
     {
         $list = new HandlerList();
         $mock = new MockHandler([new Result()]);
@@ -348,7 +348,7 @@ class MiddlewareTest extends TestCase
         $this->assertSame('hi', $result['Test']);
     }
 
-    public function testCanTimeSuccessfulHandlers()
+    public function testCanTimeSuccessfulHandlers(): void
     {
         $list = new HandlerList();
         $list->setHandler(function (): PromiseInterface {
@@ -368,7 +368,7 @@ class MiddlewareTest extends TestCase
         );
     }
 
-    public function testCanTimeUnsuccessfulHandlers()
+    public function testCanTimeUnsuccessfulHandlers(): void
     {
         $command = new Command('Foo');
         $list = new HandlerList();
@@ -402,7 +402,7 @@ class MiddlewareTest extends TestCase
         ?string $traceId,
         bool $traceHeaderExpected,
         string $traceHeaderExpectedValue,
-    )
+    ): void
     {
         $mockHandler = function (CommandInterface $command, RequestInterface $request)
             use ($traceHeaderExpected, $traceHeaderExpectedValue): PromiseInterface {
@@ -502,7 +502,7 @@ class MiddlewareTest extends TestCase
         }
     }
 
-    public function testRecursionDetectionNotOverrideTraceHeaderIfExists()
+    public function testRecursionDetectionNotOverrideTraceHeaderIfExists(): void
     {
         $mockHandler = function (CommandInterface $command, RequestInterface $request): PromiseInterface {
             static $traceHeaderName = 'X-Amzn-Trace-Id';
@@ -539,10 +539,8 @@ class MiddlewareTest extends TestCase
     /**
      * Tests the lazy open stream created when the body of a put object
      * operation is populated from a `SourceFile parameter`.
-     *
-     * @return void
      */
-    public function testStreamIsClosedAtSourceFileMiddleware() {
+    public function testStreamIsClosedAtSourceFileMiddleware(): void {
         $tempDir = sys_get_temp_dir() . "/test-source-file-middleware";
         if (!is_dir($tempDir)) {
             mkdir($tempDir, 0777, true);

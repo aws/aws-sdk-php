@@ -84,7 +84,7 @@ class EventBridgeClientTest extends TestCase
         $endpointId,
         $expectedEndpoint,
         $additionalHeaders
-    )
+    ): void
     {
         //these tests require the CRT
         $isCrtAvailable = extension_loaded('awscrt');
@@ -147,7 +147,7 @@ class EventBridgeClientTest extends TestCase
         $additionalConfig,
         $endpointId,
         $expectedException
-    )
+    ): void
     {
         $clientConfig = [
             'region' => $clientRegion,

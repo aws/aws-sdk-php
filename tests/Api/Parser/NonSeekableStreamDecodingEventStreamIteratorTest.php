@@ -18,7 +18,7 @@ class NonSeekableStreamDecodingEventStreamIteratorTest extends TestCase
     const EVENT_STREAMS_DIR = __DIR__ . '/event-streams/';
     const CASES_FILE = self::EVENT_STREAMS_DIR . 'cases.json';
 
-    public function testFailOnNonSeekableStream()
+    public function testFailOnNonSeekableStream(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('The stream provided must be not seekable.');
@@ -27,7 +27,7 @@ class NonSeekableStreamDecodingEventStreamIteratorTest extends TestCase
         new NonSeekableStreamDecodingEventStreamIterator($stream);
     }
 
-    public function testParseEventFromNonSeekableStream()
+    public function testParseEventFromNonSeekableStream(): void
     {
         $encodedEvent = <<<EOF
 AAAAhQAAAExjTu0wDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABnBlcnNvbg06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsibmFtZSI6ImZvbyIsImxhc3ROYW1lIjo
@@ -57,10 +57,8 @@ EOF;
     /**
      * This test will provide a single event, which means a next event can't be parsed.
      * Therefore, valid should return false once that single event gets parsed.
-     *
-     * @return void
      */
-    public function testValidReturnsTrueOnEOF()
+    public function testValidReturnsTrueOnEOF(): void
     {
         $encodedEvent = <<<EOF
 AAAAhQAAAExjTu0wDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABnBlcnNvbg06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsibmFtZSI6ImZvbyIsImxhc3ROYW1lIjo
@@ -77,7 +75,7 @@ EOF;
         $this->assertFalse($iterator->valid());
     }
 
-    public function testValidReturnsTrueWhenFinalEventReachesEOF()
+    public function testValidReturnsTrueWhenFinalEventReachesEOF(): void
     {
         $encodedEvent = <<<EOF
 AAAAhQAAAExjTu0wDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABnBlcnNvbg06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsibmFtZSI6ImZvbyIsImxhc3ROYW1lIjo

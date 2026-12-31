@@ -41,7 +41,7 @@ class SessionHandlerNativeTest extends TestCase
     }
 
     #[DataProvider('sessionProvider')]
-    public function testNativeSession($scenario, $connection, $strict)
+    public function testNativeSession($scenario, $connection, $strict): void
     {
         $out = $this->runScenario($scenario, $connection, $strict);
         $validates = $strict === '1' && $connection !== 'custom';
@@ -100,7 +100,7 @@ class SessionHandlerNativeTest extends TestCase
         }
     }
 
-    public function testStandardConnectionValidatesBeforeReading()
+    public function testStandardConnectionValidatesBeforeReading(): void
     {
         $out = $this->runScenario('new_and_resume', 'standard', '1');
         $gets = array_values(array_filter($out['commands'], function ($command): bool {

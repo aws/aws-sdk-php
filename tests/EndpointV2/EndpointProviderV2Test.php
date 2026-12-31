@@ -73,7 +73,7 @@ class EndpointProviderV2Test extends TestCase
         $isSuccessCase,
         $inputParams,
         $expected
-    )
+    ): void
     {
         $provider = new EndpointProviderV2(
             $ruleset,
@@ -133,7 +133,7 @@ class EndpointProviderV2Test extends TestCase
         $isSuccessCase,
         $inputParams,
         $expected
-    )
+    ): void
     {
         $provider = new EndpointProviderV2(
             EndpointDefinitionProvider::getEndpointRuleset($service, 'latest'),
@@ -223,7 +223,7 @@ class EndpointProviderV2Test extends TestCase
      * middleware has acted upon the request.
      */
     #[DataProvider('rulesetProtocolEndpointAndErrorCaseProvider')]
-    public function testRulesetProtocolEndpointAndErrorCases($service, $clientArgs, $operationInput, $expected, $errorCase)
+    public function testRulesetProtocolEndpointAndErrorCases($service, $clientArgs, $operationInput, $expected, $errorCase): void
     {
         if ($errorCase) {
             $this->expectException(UnresolvedEndpointException::class);
@@ -327,7 +327,7 @@ class EndpointProviderV2Test extends TestCase
         }
     }
 
-    public function testNoEndpointFoundException()
+    public function testNoEndpointFoundException(): void
     {
         $rulesetPath = __DIR__ . '/valid-rules/deprecated-param.json';
         $ruleset = json_decode(file_get_contents($rulesetPath), true);
@@ -340,7 +340,7 @@ class EndpointProviderV2Test extends TestCase
         $provider->resolveEndpoint(['Bucket' => 'someBucket']);
     }
 
-    public function testCachesEndpointObject()
+    public function testCachesEndpointObject(): void
     {
         $rulesetPath = __DIR__ . '/valid-rules/aws-region.json';
         $rulesetDefinition = json_decode(file_get_contents($rulesetPath), true);
@@ -378,7 +378,7 @@ class EndpointProviderV2Test extends TestCase
         $params,
         $expected,
         $operationInputs
-    )
+    ): void
     {
         if (isset($expected['error'])) {
             $this->expectException(UnresolvedEndpointException::class);
@@ -441,7 +441,7 @@ class EndpointProviderV2Test extends TestCase
         }
     }
 
-    public function testDispatchesToTreeRulesetByDefault()
+    public function testDispatchesToTreeRulesetByDefault(): void
     {
         $provider = new EndpointProviderV2(
             json_decode(
@@ -458,7 +458,7 @@ class EndpointProviderV2Test extends TestCase
         $this->assertNull($provider->getBddRuleset());
     }
 
-    public function testAcceptsPrebuiltBddRuleset()
+    public function testAcceptsPrebuiltBddRuleset(): void
     {
         $partitions = EndpointDefinitionProvider::getPartitions();
         $bdd = new \Aws\EndpointV2\Bdd\BddRuleset(
@@ -491,7 +491,7 @@ class EndpointProviderV2Test extends TestCase
         );
     }
 
-    public function testAcceptsPrebuiltRuleset()
+    public function testAcceptsPrebuiltRuleset(): void
     {
         $partitions = EndpointDefinitionProvider::getPartitions();
         $tree = new Ruleset(
@@ -505,7 +505,7 @@ class EndpointProviderV2Test extends TestCase
         $this->assertNull($provider->getBddRuleset());
     }
 
-    public function testRejectsInvalidConstructorInput()
+    public function testRejectsInvalidConstructorInput(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $this->expectExceptionMessage('EndpointProviderV2 expects an array, Ruleset, or BddRuleset');

@@ -94,7 +94,7 @@ EOT;
     }
 
     #[DataProvider('getEnvValues')]
-    public function testRetrievesAndConvertsEnvironmentVariables($envValue, $type, $expected)
+    public function testRetrievesAndConvertsEnvironmentVariables($envValue, $type, $expected): void
     {
         $this->clearEnv();
         putenv(
@@ -107,7 +107,7 @@ EOT;
         $this->assertSame($expected, $result);
     }
 
-    public function testNoEnvReturnsNull()
+    public function testNoEnvReturnsNull(): void
     {
         $this->clearEnv();
         putenv(ConfigurationResolver::$envPrefix . strtoupper(self::$configurationKey));
@@ -115,7 +115,7 @@ EOT;
         $this->assertNull($result);
     }
 
-    public function testResolvesDefaultFromFallback()
+    public function testResolvesDefaultFromFallback(): void
     {
         $this->clearEnv();
         $result = ConfigurationResolver::resolve(
@@ -157,7 +157,7 @@ EOT;
     }
 
     #[DataProvider('iniFileProvider')]
-    public function testResolvesFromIniFileWithDefaultProfile($iniFile, $type, $expected)
+    public function testResolvesFromIniFileWithDefaultProfile($iniFile, $type, $expected): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $iniFile);
@@ -168,7 +168,7 @@ EOT;
     }
 
     #[DataProvider('iniFileProvider')]
-    public function testCreatesFromIniFileWithDifferentDefaultFilename($iniFile, $type, $expected)
+    public function testCreatesFromIniFileWithDifferentDefaultFilename($iniFile, $type, $expected): void
     {
         $dir = $this->clearEnv();
         putenv(ConfigurationResolver::ENV_CONFIG_FILE . '=' . $dir . "/alt_config");
@@ -213,7 +213,7 @@ EOT;
     }
 
     #[DataProvider('iniFileWithAltProfileProvider')]
-    public function testCreatesFromIniFileWithSpecifiedProfile($iniFile, $type, $expected)
+    public function testCreatesFromIniFileWithSpecifiedProfile($iniFile, $type, $expected): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $iniFile);
@@ -261,7 +261,7 @@ EOT;
      * INI_SCANNER_TYPED coercion (bool/int stay typed, string stays string).
      */
     #[DataProvider('iniFileWithPrefixedProfileProvider')]
-    public function testResolvesFromIniFileWithPrefixedProfile($iniFile, $type, $expected)
+    public function testResolvesFromIniFileWithPrefixedProfile($iniFile, $type, $expected): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $iniFile);
@@ -277,7 +277,7 @@ EOT;
      * exist, the prefixed section wins; the bare form is only a lenient
      * fallback for hand-written files.
      */
-    public function testPrefixedProfileTakesPrecedenceOverBareSection()
+    public function testPrefixedProfileTakesPrecedenceOverBareSection(): void
     {
         $dir = $this->clearEnv();
         $ini = <<<EOT
@@ -294,7 +294,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testEnsuresIniFileExists()
+    public function testEnsuresIniFileExists(): void
     {
         $this->clearEnv();
         putenv('HOME=/does/not/exist');
@@ -302,7 +302,7 @@ EOT;
         $this->assertNull($result);
     }
 
-    public function testReturnsNullIfProfileDoesNotExist()
+    public function testReturnsNullIfProfileDoesNotExist(): void
     {
         $dir = $this->clearEnv();
         $ini = "[foo]";
@@ -312,7 +312,7 @@ EOT;
         $this->assertNull($result);
     }
 
-    public function testReturnsNullIfIniFileIsEmpty()
+    public function testReturnsNullIfIniFileIsEmpty(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', '');
@@ -321,7 +321,7 @@ EOT;
         $this->assertNull($result);
     }
 
-    public function testEnsuresIniFileIsValid()
+    public function testEnsuresIniFileIsValid(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', "wef \n=\nwef");
@@ -330,7 +330,7 @@ EOT;
         $this->assertNull($result);
     }
 
-    public function testReadsIniFileOnEveryCallOutsideCacheScope()
+    public function testReadsIniFileOnEveryCallOutsideCacheScope(): void
     {
         $dir = $this->clearEnv();
         putenv('HOME=' . dirname($dir));
@@ -349,7 +349,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testReusesParsedIniFileWithinCacheScope()
+    public function testReusesParsedIniFileWithinCacheScope(): void
     {
         $dir = $this->clearEnv();
         putenv('HOME=' . dirname($dir));
@@ -369,7 +369,7 @@ EOT;
         );
     }
 
-    public function testCacheScopeKeepsFilesSeparate()
+    public function testCacheScopeKeepsFilesSeparate(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/string_config', $this->stringIniFile);
@@ -397,7 +397,7 @@ EOT;
         unlink($dir . '/int_config');
     }
 
-    public function testNestedCacheScopesKeepCacheUntilOutermostReturns()
+    public function testNestedCacheScopesKeepCacheUntilOutermostReturns(): void
     {
         $dir = $this->clearEnv();
         putenv('HOME=' . dirname($dir));
@@ -418,7 +418,7 @@ EOT;
         );
     }
 
-    public function testDiscardsCacheWhenCallableThrows()
+    public function testDiscardsCacheWhenCallableThrows(): void
     {
         $dir = $this->clearEnv();
         putenv('HOME=' . dirname($dir));
@@ -446,7 +446,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testGetsHomeDirectoryForWindowsUsers()
+    public function testGetsHomeDirectoryForWindowsUsers(): void
     {
         putenv('HOME=');
         putenv('HOMEDRIVE=C:');
@@ -456,7 +456,7 @@ EOT;
         $this->assertSame('C:\\Sean\\Home', $meth->invoke(null));
     }
 
-    public function testSelectsEnvironmentOverIniConfiguration()
+    public function testSelectsEnvironmentOverIniConfiguration(): void
     {
         $dir = $this->clearEnv();
         putenv(
@@ -476,7 +476,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testUsesIniWithUseAwsConfigFileTrue()
+    public function testUsesIniWithUseAwsConfigFileTrue(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $this->boolIniFile);
@@ -491,7 +491,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testIgnoresIniWithUseAwsConfigFileFalse()
+    public function testIgnoresIniWithUseAwsConfigFileFalse(): void
     {
         $dir = $this->clearEnv();
         file_put_contents($dir . '/config', $this->boolIniFile);
@@ -506,7 +506,7 @@ EOT;
         unlink($dir . '/config');
     }
 
-    public function testResolvesServiceEnv()
+    public function testResolvesServiceEnv(): void
     {
         $dir = $this->clearEnv();
         putenv(
@@ -536,7 +536,7 @@ EOT;
         );
     }
 
-    public function testResolvesServiceIni()
+    public function testResolvesServiceIni(): void
     {
         $dir = $this->clearEnv();
         putenv(
@@ -573,7 +573,7 @@ EOT;
      * The old resolver read $data[$profile] without the prefix, so this path
      * was never exercised for a named profile.
      */
-    public function testResolvesServiceIniForPrefixedProfile()
+    public function testResolvesServiceIniForPrefixedProfile(): void
     {
         $dir = $this->clearEnv();
         $ini = <<<EOT
@@ -604,7 +604,7 @@ EOT;
     }
 
     #[DataProvider('duplicateIniFileProvider')]
-    public function testResolvesServiceIniWithDuplicateSections($ini)
+    public function testResolvesServiceIniWithDuplicateSections($ini): void
     {
         $dir = $this->clearEnv();
         putenv(

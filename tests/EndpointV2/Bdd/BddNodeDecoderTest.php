@@ -10,18 +10,18 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(BddNodeDecoder::class)]
 class BddNodeDecoderTest extends TestCase
 {
-    public function testDecodesEmptyNodeList()
+    public function testDecodesEmptyNodeList(): void
     {
         $this->assertSame([], BddNodeDecoder::decode('', 0));
     }
 
-    public function testDecodesSingleTerminalNode()
+    public function testDecodesSingleTerminalNode(): void
     {
         $encoded = BddFixtures::encodeNodes([[-1, 1, -1]]);
         $this->assertSame([-1, 1, -1], BddNodeDecoder::decode($encoded, 1));
     }
 
-    public function testPreservesSignedIntegerBoundaries()
+    public function testPreservesSignedIntegerBoundaries(): void
     {
         $encoded = BddFixtures::encodeNodes([
             [-1, 1, -1],
@@ -41,14 +41,14 @@ class BddNodeDecoderTest extends TestCase
         );
     }
 
-    public function testRejectsInvalidBase64()
+    public function testRejectsInvalidBase64(): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage('Endpoint BDD nodes are not valid base64.');
         BddNodeDecoder::decode('***not-base64***', 1);
     }
 
-    public function testRejectsTruncatedPayload()
+    public function testRejectsTruncatedPayload(): void
     {
         // Encode one node but claim two.
         $encoded = BddFixtures::encodeNodes([[-1, 1, -1]]);

@@ -12,7 +12,7 @@ use Psr\Http\Message\StreamInterface;
 
 final class AbstractParserTest extends TestCase
 {
-    public function testGetBodyContentsWithSeekableStream()
+    public function testGetBodyContentsWithSeekableStream(): void
     {
         $body = Utils::streamFor('test content');
         $body->read(4);
@@ -23,7 +23,7 @@ final class AbstractParserTest extends TestCase
         $this->assertSame('test content', $contents);
     }
 
-    public function testGetBodyContentsWithNonSeekableStream()
+    public function testGetBodyContentsWithNonSeekableStream(): void
     {
         $body = $this->createNonSeekableStream('test content');
         $response = new Response(200, [], $body);
@@ -33,7 +33,7 @@ final class AbstractParserTest extends TestCase
         $this->assertSame('test content', $contents);
     }
 
-    public function testGetResponseWithCachingStreamForNonSeekable()
+    public function testGetResponseWithCachingStreamForNonSeekable(): void
     {
         $body = $this->createNonSeekableStream('test content');
         $response = new Response(200, [], $body);
@@ -43,7 +43,7 @@ final class AbstractParserTest extends TestCase
         $this->assertInstanceOf(CachingStream::class, $result->getBody());
     }
 
-    public function testDoesNotWrapBodyInCachingStreamForSeekable()
+    public function testDoesNotWrapBodyInCachingStreamForSeekable(): void
     {
         $body = Utils::streamFor('test content');
         $response = new Response(200, [], $body);

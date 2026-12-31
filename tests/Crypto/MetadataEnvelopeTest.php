@@ -12,7 +12,7 @@ class MetadataEnvelopeTest extends TestCase
     use UsesMetadataEnvelopeTrait;
 
     #[DataProvider('getIndividualMetadataFields')]
-    public function testSetsValidFields($field, $value)
+    public function testSetsValidFields($field, $value): void
     {
         $envelope = new MetadataEnvelope();
         $envelope[$field] = $value;
@@ -21,7 +21,7 @@ class MetadataEnvelopeTest extends TestCase
     }
 
     #[DataProvider('getMetadataFields')]
-    public function testSetsAllFields($allValidFields)
+    public function testSetsAllFields($allValidFields): void
     {
         $envelope = new MetadataEnvelope();
         foreach ($allValidFields as $field => $value) {
@@ -35,7 +35,7 @@ class MetadataEnvelopeTest extends TestCase
     }
 
     #[DataProvider('getIndividualInvalidMetadataFields')]
-    public function testThrowsOnInvalidMetadataField($field, $value)
+    public function testThrowsOnInvalidMetadataField($field, $value): void
     {
         //= ../specification/s3-encryption/data-format/content-metadata.md#determining-s3ec-object-status
         //= type=test

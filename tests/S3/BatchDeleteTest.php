@@ -15,21 +15,21 @@ class BatchDeleteTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testValidatesBatchSizeIsGreatherThanZero()
+    public function testValidatesBatchSizeIsGreatherThanZero(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $client = $this->getTestClient('s3');
         BatchDelete::fromIterator($client, 'foo', new \ArrayIterator(), ['batch_size' => 0]);
     }
 
-    public function testValidatesBeforeIsCallable()
+    public function testValidatesBeforeIsCallable(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $client = $this->getTestClient('s3');
         BatchDelete::fromIterator($client, 'foo', new \ArrayIterator(), ['before' => 0]);
     }
 
-    public function testReturnsSamePromiseInstance()
+    public function testReturnsSamePromiseInstance(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [[]]);
@@ -37,7 +37,7 @@ class BatchDeleteTest extends TestCase
         $this->assertSame($batch->promise(), $batch->promise());
     }
 
-    public function testBatchesInBatchSize()
+    public function testBatchesInBatchSize(): void
     {
         $cmds = [];
         $client = $this->getTestClient('s3');
@@ -67,7 +67,7 @@ class BatchDeleteTest extends TestCase
         $this->assertCount(20, $cmds[2]['Delete']['Objects']);
     }
 
-    public function testThrowsWhenErrorsInIterator()
+    public function testThrowsWhenErrorsInIterator(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -91,7 +91,7 @@ class BatchDeleteTest extends TestCase
         }
     }
 
-    public function testThrowsWhenErrorsInEach()
+    public function testThrowsWhenErrorsInEach(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -120,7 +120,7 @@ class BatchDeleteTest extends TestCase
         }
     }
 
-    public function testCanCreateFromListObjects()
+    public function testCanCreateFromListObjects(): void
     {
         $client = $this->getTestClient('s3');
         $mock = new MockHandler([
@@ -143,7 +143,7 @@ class BatchDeleteTest extends TestCase
         $this->assertSame('foo', $last['Bucket']);
     }
 
-    public function testDeletesYieldedCommandsWhenEachCallbackReturns()
+    public function testDeletesYieldedCommandsWhenEachCallbackReturns(): void
     {
         $client = $this->getTestClient('s3');
         $this->addMockResults($client, [
@@ -186,7 +186,7 @@ class BatchDeleteTest extends TestCase
         $this->assertEquals(range(0, 9), $keys);
     }
 
-    public function testWithNoMatchingObjects()
+    public function testWithNoMatchingObjects(): void
     {
         $client = $this->getTestClient('s3');
         $mock = new MockHandler([

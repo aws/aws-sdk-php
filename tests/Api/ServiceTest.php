@@ -21,14 +21,14 @@ class ServiceTest extends TestCase
     use UsesServiceTrait;
     use TestServiceTrait;
 
-    public function testSetsDefaultValues()
+    public function testSetsDefaultValues(): void
     {
         $s = new Service([], function (): array { return []; });
         $this->assertSame([], $s['operations']);
         $this->assertSame([], $s['shapes']);
     }
 
-    public function testImplementsArrayAccess()
+    public function testImplementsArrayAccess(): void
     {
         $s = new Service(['metadata' => ['foo' => 'bar']], function (): array { return []; });
         $this->assertSame('bar', $s['metadata']['foo']);
@@ -38,7 +38,7 @@ class ServiceTest extends TestCase
         $this->assertSame([], $s['shapes']);
     }
 
-    public function testReturnsApiData()
+    public function testReturnsApiData(): void
     {
         $s = new Service(
             [
@@ -65,7 +65,7 @@ class ServiceTest extends TestCase
         $this->assertSame('foo-2016-12-09', $s->getUid());
     }
 
-    public function testReturnsMetadata()
+    public function testReturnsMetadata(): void
     {
         $s = new Service([], function (): array { return []; });
         $this->assertIsArray($s->getMetadata());
@@ -78,7 +78,7 @@ class ServiceTest extends TestCase
         $this->assertNull($s->getMetadata('baz'));
     }
 
-    public function testReturnsErrorShapes()
+    public function testReturnsErrorShapes(): void
     {
         $service = $this->generateTestService('rest-json');
         $errorShapes = $service->getErrorShapes();
@@ -88,7 +88,7 @@ class ServiceTest extends TestCase
         $this->assertSame('TestException', $errorShape->getName());
     }
 
-    public function testReturnsIfOperationExists()
+    public function testReturnsIfOperationExists(): void
     {
         $s = new Service(
             ['operations' => ['foo' => ['input' => []]]],
@@ -99,14 +99,14 @@ class ServiceTest extends TestCase
         $this->assertArrayHasKey('foo', $s->getOperations());
     }
 
-    public function testEnsuresOperationExists()
+    public function testEnsuresOperationExists(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $s = new Service([], function (): array { return []; });
         $s->getOperation('foo');
     }
 
-    public function testCanRetrievePaginationConfig()
+    public function testCanRetrievePaginationConfig(): void
     {
         $expected = [
             'input_token'  => 'a',
@@ -125,7 +125,7 @@ class ServiceTest extends TestCase
         $this->assertSame($expected, $actual);
     }
 
-    public function testLoadWaiterConfigs()
+    public function testLoadWaiterConfigs(): void
     {
         $api = new Service([], function (): array {
             return ['waiters' => ['Foo' => ['bar' => 'baz']]];
@@ -155,12 +155,12 @@ class ServiceTest extends TestCase
     }
 
     #[DataProvider('errorParserProvider')]
-    public function testCreatesRelevantErrorParsers($p, $cl)
+    public function testCreatesRelevantErrorParsers($p, $cl): void
     {
         $this->assertInstanceOf($cl, Service::createErrorParser($p));
     }
 
-    public function testThrowsOnUnexpectedProtocol()
+    public function testThrowsOnUnexpectedProtocol(): void
     {
         $this->expectException(\UnexpectedValueException::class);
         Service::createErrorParser('undefined_protocol');
@@ -178,7 +178,7 @@ class ServiceTest extends TestCase
     }
 
     #[DataProvider('serializerDataProvider')]
-    public function testCreatesSerializer($type, $cl)
+    public function testCreatesSerializer($type, $cl): void
     {
         $data = ['metadata' => ['protocol' => $type]];
         if ($type === 'json') {
@@ -204,7 +204,7 @@ class ServiceTest extends TestCase
     }
 
     #[DataProvider('parserDataProvider')]
-    public function testCreatesParsers($type, $cl)
+    public function testCreatesParsers($type, $cl): void
     {
         $service = new Service(
             ['metadata' => ['protocol' => $type]],
@@ -221,7 +221,7 @@ class ServiceTest extends TestCase
         }
     }
 
-    public function testGetClientContextParams()
+    public function testGetClientContextParams(): void
     {
         $params = [
             'Foo' => [
@@ -250,7 +250,7 @@ class ServiceTest extends TestCase
         $this->assertEquals($params, $clientContextParams);
     }
 
-    public function testModifyModel()
+    public function testModifyModel(): void
     {
         $s = new Service(
             [
@@ -301,7 +301,7 @@ class ServiceTest extends TestCase
     }
 
     #[DataProvider('selectsProtocolProvider')]
-    public function testSelectsProtocol($protocols, $expected)
+    public function testSelectsProtocol($protocols, $expected): void
     {
         $s = new Service(
             [

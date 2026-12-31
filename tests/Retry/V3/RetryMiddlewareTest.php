@@ -40,7 +40,7 @@ class RetryMiddlewareTest extends TestCase
         array $queue,
         array $options,
         $expected
-    ) {
+    ): void {
         // Clone to avoid cross-dataset mutation of $cmd['@http']['delay'].
         $command = clone $command;
         $request = new Request('GET', 'http://www.example.com');
@@ -603,7 +603,7 @@ class RetryMiddlewareTest extends TestCase
         ];
     }
 
-    public function testRetriesForAdapativeMode()
+    public function testRetriesForAdapativeMode(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -729,7 +729,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertCount($attempt, $expectedTimes);
     }
 
-    public function testAddRetryHeader()
+    public function testAddRetryHeader(): void
     {
         $observedHeaders = [];
         $nextHandler = function (CommandInterface $command, RequestInterface $request) use (&$observedHeaders): RejectedPromise {
@@ -764,7 +764,7 @@ class RetryMiddlewareTest extends TestCase
         );
     }
 
-    public function testDeciderRetriesWhenStatusCodeMatches()
+    public function testDeciderRetriesWhenStatusCodeMatches(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -774,7 +774,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(0, $command, $result));
     }
 
-    public function testDeciderRetriesWhenConnectionError()
+    public function testDeciderRetriesWhenConnectionError(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -784,7 +784,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $err));
     }
 
-    public function testDeciderIgnoresNonAwsExceptions()
+    public function testDeciderIgnoresNonAwsExceptions(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -792,7 +792,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $err));
     }
 
-    public function testDeciderIgnoresPHPError()
+    public function testDeciderIgnoresPHPError(): void
     {
         if (interface_exists('Throwable', false)) {
             $decider = RetryMiddleware::createDefaultDecider();
@@ -820,14 +820,14 @@ class RetryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('awsErrorCodeProvider')]
-    public function testDeciderRetriesWhenAwsErrorCodeMatches($err)
+    public function testDeciderRetriesWhenAwsErrorCodeMatches($err): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
         $this->assertTrue($decider(0, $command, $err));
     }
 
-    public function testDeciderRetriesWhenExceptionStatusCodeMatches()
+    public function testDeciderRetriesWhenExceptionStatusCodeMatches(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -843,7 +843,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $err));
     }
 
-    public function testDeciderRetriesForRetryableTrait()
+    public function testDeciderRetriesForRetryableTrait(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $provider = ApiProvider::filesystem(__DIR__ . '/../../fixtures/aws_exception_test');
@@ -870,7 +870,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(0, $command, $err));
     }
 
-    public function testDeciderRetriesForCustomErrorCodes()
+    public function testDeciderRetriesForCustomErrorCodes(): void
     {
         $decider = RetryMiddleware::createDefaultDecider([
             'transient_error_codes' => ['CustomRetryableException'],
@@ -891,7 +891,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $err));
     }
 
-    public function testDeciderRetriesForCustomStatusCodes()
+    public function testDeciderRetriesForCustomStatusCodes(): void
     {
         $decider = RetryMiddleware::createDefaultDecider(
             ['status_codes' => [400]]
@@ -903,7 +903,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertFalse($decider(0, $command, $err));
     }
 
-    public function testDeciderRetriesUnmodeled429()
+    public function testDeciderRetriesUnmodeled429(): void
     {
         $decider = RetryMiddleware::createDefaultDecider();
         $command = new Command('foo');
@@ -928,7 +928,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(0, $command, $err));
     }
 
-    public function testDeciderDoesNotRetryAfterMaxAttempts()
+    public function testDeciderDoesNotRetryAfterMaxAttempts(): void
     {
         // createDefaultDecider now only checks retryability, not max attempts.
         // Max attempts are checked in __invoke. This test verifies the decider
@@ -941,7 +941,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertTrue($decider(3, $command, $err));
     }
 
-    public function testUsesCustomDelayer()
+    public function testUsesCustomDelayer(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -981,7 +981,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testDelaysExponentiallyWithJitter()
+    public function testDelaysExponentiallyWithJitter(): void
     {
         $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function (): void {});
         // With 50ms base: max at attempt 1 = 50*2^0 = 50ms, attempt 2 = 50*2^1 = 100ms
@@ -991,7 +991,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertLessThanOrEqual(20000, $retryMiddleware->exponentialDelayWithJitter(10));
     }
 
-    public function testDelaysWithSomeRandomness()
+    public function testDelaysWithSomeRandomness(): void
     {
         $retryMiddleware = new RetryMiddleware(new Configuration('standard', 3), function (): void {});
         // With 50ms base: max at attempt 4 = 0.05 * 2^3 * 1000 = 400ms
@@ -1007,7 +1007,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testRetriesWhenResultMatches()
+    public function testRetriesWhenResultMatches(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1039,7 +1039,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame([$res2], $called[1]);
     }
 
-    public function testRetriesWhenExceptionMatches()
+    public function testRetriesWhenExceptionMatches(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1072,7 +1072,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertInstanceOf(ResultInterface::class, $called[1][0]);
     }
 
-    public function testForwardRejectionWhenExceptionDoesNotMatch()
+    public function testForwardRejectionWhenExceptionDoesNotMatch(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1101,7 +1101,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testForwardValueWhenResultDoesNotMatch()
+    public function testForwardValueWhenResultDoesNotMatch(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1122,7 +1122,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertCount(1, $called);
     }
 
-    public function testRetriesCanBeDisabledOnACommand()
+    public function testRetriesCanBeDisabledOnACommand(): void
     {
         $command = new Command('foo', ['@retries' => 0]);
         $request = new Request('GET', 'http://www.example.com');
@@ -1147,7 +1147,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testResultReportsTheNumberOfRetries()
+    public function testResultReportsTheNumberOfRetries(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => ['statusCode' => '503']]),
@@ -1169,7 +1169,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(2, $result['@metadata']['transferStats']['retries_attempted']);
     }
 
-    public function testExceptionReportsTheNumberOfRetries()
+    public function testExceptionReportsTheNumberOfRetries(): void
     {
         $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
@@ -1191,7 +1191,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testResultReportsTotalRetryDelay()
+    public function testResultReportsTotalRetryDelay(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => ['statusCode' => '503']]),
@@ -1213,7 +1213,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertLessThanOrEqual(350, $result['@metadata']['transferStats']['total_retry_delay']);
     }
 
-    public function testExceptionReportsTotalRetryDelay()
+    public function testExceptionReportsTotalRetryDelay(): void
     {
         $nextHandler = function (CommandInterface $command): RejectedPromise {
             return new RejectedPromise(
@@ -1236,7 +1236,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testReportsHttpStatsForEachRequest()
+    public function testReportsHttpStatsForEachRequest(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => [
@@ -1270,7 +1270,7 @@ class RetryMiddlewareTest extends TestCase
         ], $httpStats);
     }
 
-    public function testReportsHttpStatsForEachException()
+    public function testReportsHttpStatsForEachException(): void
     {
         $command = new Command('TestCommand');
         $response = new Response(500);
@@ -1359,7 +1359,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testReportsHttpStatsForEachRequestEvenIfRetryStatsDisabled()
+    public function testReportsHttpStatsForEachRequestEvenIfRetryStatsDisabled(): void
     {
         $handler = new MockHandler([
             new Result(['@metadata' => [
@@ -1393,7 +1393,7 @@ class RetryMiddlewareTest extends TestCase
         ], $httpStats);
     }
 
-    public function testDecisionOrderMaxAttemptsBeforeQuota()
+    public function testDecisionOrderMaxAttemptsBeforeQuota(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1421,7 +1421,7 @@ class RetryMiddlewareTest extends TestCase
         }
     }
 
-    public function testThrottlingBaseDelayNotAffectedByBaseDelayOption()
+    public function testThrottlingBaseDelayNotAffectedByBaseDelayOption(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1467,7 +1467,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(200, $result['@metadata']['statusCode']);
     }
 
-    public function testQuotaReleasedOnSuccessAfterRetry()
+    public function testQuotaReleasedOnSuccessAfterRetry(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1489,7 +1489,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(500, $quotaManager->getAvailableCapacity());
     }
 
-    public function testFirstAttemptSuccessIncrementsQuota()
+    public function testFirstAttemptSuccessIncrementsQuota(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1513,7 +1513,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(496, $quotaManager->getAvailableCapacity());
     }
 
-    public function testCustomDeciderAsAdditionalCheck()
+    public function testCustomDeciderAsAdditionalCheck(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1550,7 +1550,7 @@ class RetryMiddlewareTest extends TestCase
     }
 
     #[DataProvider('longPollingOperationsProvider')]
-    public function testLongPollingOperationsList($service, $commandName)
+    public function testLongPollingOperationsList($service, $commandName): void
     {
         $command = new Command($commandName);
         $request = new Request('GET', 'http://www.example.com');
@@ -1589,7 +1589,7 @@ class RetryMiddlewareTest extends TestCase
         ];
     }
 
-    public function testWrapSharesQuotaManagerState()
+    public function testWrapSharesQuotaManagerState(): void
     {
         $factory = RetryMiddleware::wrap(
             new Configuration('standard', 3),
@@ -1609,7 +1609,7 @@ class RetryMiddlewareTest extends TestCase
         );
     }
 
-    public function testWrapSharesAdaptiveRateLimiterState()
+    public function testWrapSharesAdaptiveRateLimiterState(): void
     {
         $factory = RetryMiddleware::wrap(
             new Configuration('adaptive', 3),
@@ -1629,7 +1629,7 @@ class RetryMiddlewareTest extends TestCase
         );
     }
 
-    public function testRetryAfterHeaderClamping()
+    public function testRetryAfterHeaderClamping(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1665,7 +1665,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(1500, $delays[0]);
     }
 
-    public function testRetryAfterHeaderMaxClamp()
+    public function testRetryAfterHeaderMaxClamp(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');
@@ -1701,7 +1701,7 @@ class RetryMiddlewareTest extends TestCase
         $this->assertSame(5050, $delays[0]);
     }
 
-    public function testRetryAfterHeaderMinClamp()
+    public function testRetryAfterHeaderMinClamp(): void
     {
         $command = new Command('foo');
         $request = new Request('GET', 'http://www.example.com');

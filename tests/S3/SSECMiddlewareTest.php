@@ -16,7 +16,7 @@ class SSECMiddlewareTest extends TestCase
     use UsesServiceTrait;
 
     #[DataProvider('getListenerTestCases')]
-    public function testSseCpkListener($operation, array $params, array $expectedResults)
+    public function testSseCpkListener($operation, array $params, array $expectedResults): void
     {
         $s3 = $this->getTestClient('s3');
         $this->addMockResults($s3, [[]]);
@@ -75,7 +75,7 @@ class SSECMiddlewareTest extends TestCase
         ];
     }
 
-    public function testCannotUseWithoutHttps()
+    public function testCannotUseWithoutHttps(): void
     {
         $this->expectException(\RuntimeException::class);
         $client = $this->getTestClient('s3', ['scheme' => 'http']);
@@ -86,7 +86,7 @@ class SSECMiddlewareTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanUseWithoutHttpsForNonSse()
+    public function testCanUseWithoutHttpsForNonSse(): void
     {
         $client = $this->getTestClient('s3', ['scheme' => 'http']);
         $this->addMockResults($client, [new Result()]);

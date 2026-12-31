@@ -14,7 +14,7 @@ class LogFileReaderTest extends TestCase
     use UsesServiceTrait;
 
     #[DataProvider('dataForLogReadingTest')]
-    public function testCorrectlyReadsLogFiles(string $responseBody, int $recordCount)
+    public function testCorrectlyReadsLogFiles(string $responseBody, int $recordCount): void
     {
         $s3Client = $this->getTestClient('s3', [
             'version' => 'latest',

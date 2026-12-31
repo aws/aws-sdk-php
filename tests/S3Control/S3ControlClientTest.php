@@ -16,7 +16,7 @@ class S3ControlClientTest extends TestCase
 {
     use S3ControlTestingTrait;
 
-    public function testAppliesS3ControlEndpointMiddleware()
+    public function testAppliesS3ControlEndpointMiddleware(): void
     {
         // test applies the hostprefix trait for account id
         $handler = function (RequestInterface $req): PromiseInterface {
@@ -53,7 +53,7 @@ class S3ControlClientTest extends TestCase
     public function testSerializesEncryptionMemberLocationName(
         array $encryption,
         string $expected
-    ) {
+    ): void {
         $body = null;
         $handler = function (RequestInterface $req) use (&$body) {
             $body = (string) $req->getBody();
@@ -88,7 +88,7 @@ class S3ControlClientTest extends TestCase
         $this->assertStringNotContainsString('<SSES3', $body);
     }
 
-    public function testParsesEncryptionMemberLocationName()
+    public function testParsesEncryptionMemberLocationName(): void
     {
         $body = '<?xml version="1.0" encoding="UTF-8"?>'
             . '<StorageLensConfiguration xmlns="http://awss3control.amazonaws.com/doc/2018-08-20/">'
@@ -117,7 +117,7 @@ class S3ControlClientTest extends TestCase
         );
     }
 
-    public function testDoesNotUseEndpointArnMiddlewareByDefault()
+    public function testDoesNotUseEndpointArnMiddlewareByDefault(): void
     {
         $client = $this->getTestClient([]);
         $list = $client->getHandlerList();
@@ -126,7 +126,7 @@ class S3ControlClientTest extends TestCase
         );
     }
 
-    public function testLegacyEndpointProviderUsesEndpointArnMiddleware()
+    public function testLegacyEndpointProviderUsesEndpointArnMiddleware(): void
     {
         $client = $this->getTestClient(
             ['endpoint_provider' => PartitionEndpointProvider::defaultProvider()]

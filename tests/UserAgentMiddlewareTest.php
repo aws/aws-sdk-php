@@ -113,10 +113,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests the user agent header is appended into the request headers.
-     *
-     * @return void
      */
-    public function testAppendsUserAgentHeader()
+    public function testAppendsUserAgentHeader(): void
     {
         $handler = UserAgentMiddleware::wrap([]);
         $middleware = $handler(function (
@@ -134,11 +132,9 @@ class UserAgentMiddlewareTest extends TestCase
     /**
      * Tests the user agent header value contains the expected
      * component.
-     *
-     * @return void
      */
     #[DataProvider('userAgentCasesDataProvider')]
-    public function testUserAgentContainsValue(array $args, string $expected)
+    public function testUserAgentContainsValue(array $args, string $expected): void
     {
         $handler = UserAgentMiddleware::wrap($args);
         $middleware = $handler(function (
@@ -250,10 +246,8 @@ class UserAgentMiddlewareTest extends TestCase
     /**
      * Tests the user agent header values starts with the SDK/version string.
      * Example: aws-sdk-php/3.x.x
-     *
-     * @return void
      */
-    public function testUserAgentValueStartsWithSdkVersionString()
+    public function testUserAgentValueStartsWithSdkVersionString(): void
     {
         $handler = UserAgentMiddleware::wrap([]);
         $middleware = $handler(function (
@@ -273,10 +267,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the waiter metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureWaiterMetric()
+    public function testUserAgentCaptureWaiterMetric(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -294,10 +286,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the paginator metric.
-     *
-     * @return void
      */
-    public function testUserAgentCapturePaginatorMetric()
+    public function testUserAgentCapturePaginatorMetric(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -315,14 +305,12 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures retry config metric.
-     *
-     * @return void
      */
     #[DataProvider('retryConfigMetricProvider')]
     public function testUserAgentCaptureRetryConfigMetric(
         $retryMode,
         $expectedMetric
-    )
+    ): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -367,10 +355,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the s3 transfer metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3TransferMetric()
+    public function testUserAgentCaptureS3TransferMetric(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -390,10 +376,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the s3 encryption client v1 metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3CryptoV1Metric()
+    public function testUserAgentCaptureS3CryptoV1Metric(): void
     {
         set_error_handler(function ($errno, $errstr): void {}, E_USER_WARNING);
         try {
@@ -466,10 +450,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the s3 crypto v2 metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3CryptoV2Metric()
+    public function testUserAgentCaptureS3CryptoV2Metric(): void
     {
         set_error_handler(function ($errno, $errstr): void {}, E_USER_WARNING);
         try {
@@ -544,10 +526,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the s3 express signature metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3ExpressBucketMetric()
+    public function testUserAgentCaptureS3ExpressBucketMetric(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -578,10 +558,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the s3 v4a signature metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureSignatureV4AMetric()
+    public function testUserAgentCaptureSignatureV4AMetric(): void
     {
         if (!extension_loaded('awscrt')) {
             $this->markTestSkipped('awscrt extension is not loaded!');
@@ -605,10 +583,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the gzip request compression format.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureGzipRequestCompressionMetric()
+    public function testUserAgentCaptureGzipRequestCompressionMetric(): void
     {
         $cloudWatchClient = new CloudWatchClient([
             'region' => 'us-east-2',
@@ -635,10 +611,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures a resolved account id metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureResolvedAccountIdMetric()
+    public function testUserAgentCaptureResolvedAccountIdMetric(): void
     {
         $dynamoDbClient = $this->getTestDynamoDBClient(
             [
@@ -669,10 +643,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the accountIdEndpointMode metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureResolvedAccountIdEndpointMode() {
+    public function testUserAgentCaptureResolvedAccountIdEndpointMode(): void {
         $accountIdModesMetrics = [
             'preferred' => MetricsBuilder::ACCOUNT_ID_MODE_PREFERRED,
             'required' => MetricsBuilder::ACCOUNT_ID_MODE_REQUIRED,
@@ -710,10 +682,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures a resolved account id metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureAccountIdEndpointMetric()
+    public function testUserAgentCaptureAccountIdEndpointMetric(): void
     {
         $dynamoDbClient = $this->getTestDynamoDBClient(
             [
@@ -802,15 +772,13 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Tests user agent captures the flexible checksum metric.
-     *
-     * @return void
      */
     #[DataProvider('flexibleChecksumTestProvider')]
     public function testUserAgentCaptureFlexibleChecksumMetric(
         string $algorithm,
         string $checksumMetric,
         bool $supported = true
-    )
+    ): void
     {
         if (!$supported) {
             $this->markTestSkipped(
@@ -878,10 +846,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Test user agent captures metric from client instantiation credentials.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsCodeMetric()
+    public function testUserAgentCaptureCredentialsCodeMetric(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -906,10 +872,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Test user agent captures metric from Cognito Identity credentials.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsCognitoMetric()
+    public function testUserAgentCaptureCredentialsCognitoMetric(): void
     {
         $cognito = new \Aws\CognitoIdentity\CognitoIdentityProvider('poolId', [
             'region' => 'us-east-1',
@@ -946,10 +910,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Test user agent captures metric from environment credentials.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsEnvMetric()
+    public function testUserAgentCaptureCredentialsEnvMetric(): void
     {
         putenv('AWS_ACCESS_KEY_ID=foo');
         putenv('AWS_SECRET_ACCESS_KEY=foo');
@@ -974,11 +936,9 @@ class UserAgentMiddlewareTest extends TestCase
      * Test user agent captures metric from web id token defined by env
      * variables.
      *
-     * @return void
-     *
      * @throws \Exception
      */
-    public function testUserAgentCaptureCredentialsEnvStsWebIdTokenMetric()
+    public function testUserAgentCaptureCredentialsEnvStsWebIdTokenMetric(): void
     {
         $tokenPath = $this->awsDir . '/my-token.jwt';
         file_put_contents($tokenPath, 'token');
@@ -1032,10 +992,8 @@ class UserAgentMiddlewareTest extends TestCase
 
     /**
      * Test user agent captures metric from sts assume role credentials.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsStsAssumeRoleMetric()
+    public function testUserAgentCaptureCredentialsStsAssumeRoleMetric(): void
     {
         $stsClient = new StsClient([
             'region' => 'us-east-2',
@@ -1077,10 +1035,8 @@ class UserAgentMiddlewareTest extends TestCase
     /**
      * Test user agent captures metric from sts assume role with web identity
      * but not sourced from either env vars or profile.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsStsAssumeRoleWebIdMetric()
+    public function testUserAgentCaptureCredentialsStsAssumeRoleWebIdMetric(): void
     {
         $tokenPath = $this->awsDir . '/my-token.jwt';
         file_put_contents($tokenPath, 'token');
@@ -1125,11 +1081,9 @@ class UserAgentMiddlewareTest extends TestCase
      *
      * @runTestsInSeparateProcesses
      *
-     * @return void
-     *
      * @throws \Exception
      */
-    public function testUserAgentCaptureCredentialsProfileStsWebIdTokenMetric()
+    public function testUserAgentCaptureCredentialsProfileStsWebIdTokenMetric(): void
     {
         $tokenPath = $this->awsDir . '/my-token.jwt';
         $configPath = $this->awsDir . '/my-config';
@@ -1190,10 +1144,8 @@ EOF;
     /**
      * Test user agent captures metric for credentials resolved from
      * a profile.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsProfileMetric()
+    public function testUserAgentCaptureCredentialsProfileMetric(): void
     {
         $profile = 'metric-test-profile';
         $configPath = $this->awsDir . '/credentials';
@@ -1226,10 +1178,8 @@ EOF;
 
     /**
      * Test user agent captures metric for credentials resolved from IMDS.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsIMDSMetric()
+    public function testUserAgentCaptureCredentialsIMDSMetric(): void
     {
         $imdsCredentials = CredentialProvider::instanceProfile([
             'client' => $this->imdsTestHandler()
@@ -1296,10 +1246,8 @@ EOF;
 
     /**
      * Test user agent captures metric for credentials resolved from ECS.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsHTTPMetric()
+    public function testUserAgentCaptureCredentialsHTTPMetric(): void
     {
         $ecsCredentials = CredentialProvider::ecsCredentials([
             'client' => $this->ecsTestHandler()
@@ -1344,10 +1292,8 @@ EOF;
 
     /**
      * Test user agent captures metric for credentials sourced from a process.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsProcessMetric()
+    public function testUserAgentCaptureCredentialsProcessMetric(): void
     {
         $profile = 'metric-test-profile';
         $configPath = $this->awsDir . '/my-config';
@@ -1385,10 +1331,8 @@ EOF;
 
     /**
      * Test user agent captures metric for credentials sourced from sso.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsSSOMetric()
+    public function testUserAgentCaptureCredentialsSSOMetric(): void
     {
         $expiration = time() + 1000;
         $ini = <<<EOF
@@ -1468,10 +1412,8 @@ EOF;
 
     /**
      * Test user agent captures metric for credentials sourced from sso legacy.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureCredentialsSSOLegacyMetric()
+    public function testUserAgentCaptureCredentialsSSOLegacyMetric(): void
     {
         $expiration = time() + 1000;
         $ini = <<<EOF
@@ -1546,10 +1488,8 @@ EOF;
 
     /**
      * Tests user agent captures the flexible checksum calculation metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureFlexibleChecksumCalculationMetric()
+    public function testUserAgentCaptureFlexibleChecksumCalculationMetric(): void
     {
         $checksumCalculationMetrics = [
             'when_supported' => MetricsBuilder::FLEXIBLE_CHECKSUMS_REQ_WHEN_SUPPORTED,
@@ -1584,10 +1524,8 @@ EOF;
 
     /**
      * Tests user agent captures the flexible checksum validation metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureFlexibleChecksumValidationMetric()
+    public function testUserAgentCaptureFlexibleChecksumValidationMetric(): void
     {
         $checksumCalculationMetrics = [
             'when_supported' => MetricsBuilder::FLEXIBLE_CHECKSUMS_RES_WHEN_SUPPORTED,
@@ -1622,10 +1560,8 @@ EOF;
 
     /**
      * Tests user agent captures the s3 transfer metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3TransferMetricInS3TransferManagerV2()
+    public function testUserAgentCaptureS3TransferMetricInS3TransferManagerV2(): void
     {
         $s3Client = new S3Client([
             'region' => 'us-east-2',
@@ -1654,10 +1590,8 @@ EOF;
 
     /**
      * Tests user agent captures the upload directory metric.
-     *
-     * @return void
      */
-    public function testUserAgentCaptureS3UploadDirectoryTransfer()
+    public function testUserAgentCaptureS3UploadDirectoryTransfer(): void
     {
         $directory = $this->tempDir . "/upload-directory-test";
         if (!is_dir($directory)) {
@@ -1703,9 +1637,8 @@ EOF;
 
     /**
      * Test user agent captures the download directory metric
-     * @return void
      */
-    public function testUserAgentCaptureS3DownloadDirectoryTransfer()
+    public function testUserAgentCaptureS3DownloadDirectoryTransfer(): void
     {
         $destinationDirectory = $this->tempDir . "/download-directory-test";
         if (!is_dir($destinationDirectory)) {

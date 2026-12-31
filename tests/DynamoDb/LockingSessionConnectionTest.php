@@ -13,7 +13,7 @@ class LockingSessionConnectionTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testReadRetrievesItemData()
+    public function testReadRetrievesItemData(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [
@@ -33,7 +33,7 @@ class LockingSessionConnectionTest extends TestCase
         );
     }
 
-    public function testBailsOnUnexpectedException()
+    public function testBailsOnUnexpectedException(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         $this->addMockResults($client, [

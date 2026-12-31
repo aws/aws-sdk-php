@@ -21,7 +21,7 @@ class BddRulesetTest extends TestCase
         $this->partitions = EndpointDefinitionProvider::getPartitions();
     }
 
-    public function testExposesParsedFields()
+    public function testExposesParsedFields(): void
     {
         $ruleset = $this->buildRuleset([
             'parameters' => ['Region' => ['type' => 'string']],
@@ -48,7 +48,7 @@ class BddRulesetTest extends TestCase
         );
     }
 
-    public function testBuildsParametersAsRulesetParameterObjects()
+    public function testBuildsParametersAsRulesetParameterObjects(): void
     {
         $ruleset = $this->buildRuleset([
             'parameters' => [
@@ -71,7 +71,7 @@ class BddRulesetTest extends TestCase
         $this->assertSame('Boolean', $params['UseFIPS']->getType());
     }
 
-    public function testParametersDefaultToEmptyWhenOmitted()
+    public function testParametersDefaultToEmptyWhenOmitted(): void
     {
         $ruleset = $this->buildRuleset([
             'conditions' => [],
@@ -84,7 +84,7 @@ class BddRulesetTest extends TestCase
         $this->assertSame([], $ruleset->getParameters());
     }
 
-    public function testApplyParameterDefaultsFillsMissingValues()
+    public function testApplyParameterDefaultsFillsMissingValues(): void
     {
         $ruleset = $this->buildRuleset([
             'parameters' => [
@@ -105,7 +105,7 @@ class BddRulesetTest extends TestCase
         $this->assertSame('us-east-1', $params['Region']);
     }
 
-    public function testApplyParameterDefaultsLeavesProvidedValuesAlone()
+    public function testApplyParameterDefaultsLeavesProvidedValuesAlone(): void
     {
         $ruleset = $this->buildRuleset([
             'parameters' => [
@@ -124,7 +124,7 @@ class BddRulesetTest extends TestCase
         $this->assertTrue($params['UseFIPS']);
     }
 
-    public function testApplyParameterDefaultsValidatesProvidedType()
+    public function testApplyParameterDefaultsValidatesProvidedType(): void
     {
         $ruleset = $this->buildRuleset([
             'parameters' => [
@@ -157,7 +157,7 @@ class BddRulesetTest extends TestCase
     }
 
     #[DataProvider('missingRequiredKeyProvider')]
-    public function testThrowsWhenRequiredKeyIsMissing($missingKey)
+    public function testThrowsWhenRequiredKeyIsMissing($missingKey): void
     {
         $definition = [
             'parameters' => [],
@@ -175,7 +175,7 @@ class BddRulesetTest extends TestCase
         new BddRuleset($definition, $this->partitions);
     }
 
-    public function testDecodesNodesAccordingToNodeCount()
+    public function testDecodesNodesAccordingToNodeCount(): void
     {
         $encoded = BddFixtures::encodeNodes([
             [-1, 1, -1],
@@ -195,7 +195,7 @@ class BddRulesetTest extends TestCase
         $this->assertSame(5, $ruleset->getNodes()[4]);
     }
 
-    public function testStandardLibraryIsWiredWithPartitions()
+    public function testStandardLibraryIsWiredWithPartitions(): void
     {
         $ruleset = $this->buildRuleset([
             'conditions' => [],

@@ -23,7 +23,7 @@ class AesEncryptingStreamTest extends TestCase
     public function testStreamOutputSameAsOpenSSL(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $plainText->rewind();
         $key = 'foo';
         $cipherText = new AesEncryptingStream($plainText, $key, $iv);
@@ -44,7 +44,7 @@ class AesEncryptingStreamTest extends TestCase
     public function testGetOpenSslName(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $plainText->rewind();
         $key = 'foo';
         $cipherText = new AesEncryptingStream($plainText, $key, $iv);
@@ -59,7 +59,7 @@ class AesEncryptingStreamTest extends TestCase
     public function testGetCurrentIv(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $plainText->rewind();
         $key = 'foo';
         $cipherText = new AesEncryptingStream($plainText, $key, $iv);
@@ -74,7 +74,7 @@ class AesEncryptingStreamTest extends TestCase
     public function testSupportsRewinding(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $plainText->rewind();
         $cipherText = new AesEncryptingStream($plainText, 'foo', $iv);
         $firstBytes = $cipherText->read(256 * 2 + 3);
@@ -86,14 +86,14 @@ class AesEncryptingStreamTest extends TestCase
     public function testAccuratelyReportsSizeOfCipherText(
         StreamInterface $plainText,
         CipherMethod $iv
-    ) {
+    ): void {
         $plainText->rewind();
         $cipherText = new AesEncryptingStream($plainText, 'foo', $iv);
         $this->assertSame($cipherText->getSize(), strlen((string) $cipherText));
     }
 
     #[DataProvider('cipherMethodProvider')]
-    public function testMemoryUsageRemainsConstant(CipherMethod $cipherMethod)
+    public function testMemoryUsageRemainsConstant(CipherMethod $cipherMethod): void
     {
         $memory = memory_get_usage();
 
@@ -111,7 +111,7 @@ class AesEncryptingStreamTest extends TestCase
         $this->assertLessThanOrEqual($memory + 2 * self::MB, memory_get_usage());
     }
 
-    public function testIsNotWritable()
+    public function testIsNotWritable(): void
     {
         $stream = new AesEncryptingStream(
             new RandomByteStream(124 * self::MB),
@@ -125,7 +125,7 @@ class AesEncryptingStreamTest extends TestCase
     #[DataProvider('cipherMethodProvider')]
     public function testReturnsPaddedOrEmptyStringWhenSourceStreamEmpty(
         CipherMethod $cipherMethod
-    ) {
+    ): void {
         $stream = new AesEncryptingStream(
             Psr7\Utils::streamFor(''),
             'foo',
@@ -139,7 +139,7 @@ class AesEncryptingStreamTest extends TestCase
     }
 
     #[DataProvider('cipherMethodProvider')]
-    public function testDoesNotSupportSeekingFromEnd(CipherMethod $cipherMethod)
+    public function testDoesNotSupportSeekingFromEnd(CipherMethod $cipherMethod): void
     {
         $this->expectException(\LogicException::class);
         $stream = new AesEncryptingStream(Psr7\Utils::streamFor('foo'), 'foo', $cipherMethod);
@@ -151,7 +151,7 @@ class AesEncryptingStreamTest extends TestCase
     public function testSupportsSeekingFromCurrentPosition(
         ?CipherMethod $cipherMethod,
         bool $skipTest
-    ) {
+    ): void {
         if ($skipTest) {
             $this->markTestSkipped();
         }

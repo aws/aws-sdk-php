@@ -16,7 +16,7 @@ class QuerySerializerTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testSerializesEmptyLists()
+    public function testSerializesEmptyLists(): void
     {
         $service = new Service(
             [
@@ -51,7 +51,7 @@ class QuerySerializerTest extends TestCase
         $this->assertSame('Action=foo&Version=1&baz=', (string) $request->getBody());
     }
 
-    public function testDoesNotOverrideScheme()
+    public function testDoesNotOverrideScheme(): void
     {
         $service = new Service(
             [
@@ -85,7 +85,7 @@ class QuerySerializerTest extends TestCase
         $this->assertSame('http://foo.com/', (string) $request->getUri());
     }
 
-    public function testPreservesSubSecondTimestampPrecision()
+    public function testPreservesSubSecondTimestampPrecision(): void
     {
         $service = new Service(
             [

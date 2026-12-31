@@ -14,7 +14,7 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 #[CoversClass(CloudWatchLogsClient::class)]
 class CloudWatchLogsClientTest extends TestCase
 {
-    public function testSetStreamingFlagMiddleware()
+    public function testSetStreamingFlagMiddleware(): void
     {
         $client = new CloudWatchLogsClient([
             'region' => 'us-east-2',
@@ -48,7 +48,7 @@ class CloudWatchLogsClientTest extends TestCase
      * one log entry, and in our validation we are not expecting the one with `sessionResults`
      * being empty to be considered.
      */
-    public function testStartLiveTailCheckingForResults()
+    public function testStartLiveTailCheckingForResults(): void
     {
         $responseBody = <<<EOF
 AAAAaAAAAFZOaBckDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEGluaXRpYWwtcmVzcG9uc2UNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb25bXVB+KHcAAADfAAAAUuviBzkNOm1lc3NhZ2UtdHlwZQcABWV2ZW50CzpldmVudC10eXBlBwAMc2Vzc2lvblN0YXJ0DTpjb250ZW50LXR5cGUHABBhcHBsaWNhdGlvbi9qc29ueyJyZXF1ZXN0SWQiOiJmb28iLCJzZXNzaW9uSWQiOiJmb28iLCJsb2dHcm91cElkZW50aWZpZXJzIjpbInRlc3RMb2dHcm91cElkZW50aWZpZXIiXSwibG9nU3RyZWFtTmFtZXMiOlsidGVzdExvZ1N0cmVhbU5hbWUiXX14FSp9AAAAmQAAAFNLVppGDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXNlc3Npb25VcGRhdGUNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InNlc3Npb25NZXRhZGF0YSI6eyJzYW1wbGVkIjoiIn0sInNlc3Npb25SZXN1bHRzIjpbXX16yBQLAAABGAAAAFMMjNDBDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcADXNlc3Npb25VcGRhdGUNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb257InNlc3Npb25NZXRhZGF0YSI6eyJzYW1wbGVkIjoiIn0sInNlc3Npb25SZXN1bHRzIjpbeyJsb2dTdHJlYW1OYW1lIjoiRm9vIiwibG9nR3JvdXBJZGVudGlmaWVyIjoiRm9vIiwibWVzc2FnZSI6IlRlc3QgbG9nIGVudHJ5IiwidGltZXN0YW1wIjoxNzE0NDc4ODU4LCJpbmdlc3Rpb25UaW1lIjoxNzE0NDc4ODU4fV19iY5vJg==

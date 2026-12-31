@@ -15,14 +15,14 @@ class JsonCompilerTest extends TestCase
         $this->models = realpath(__DIR__ . '/../src/data');
     }
 
-    public function testDecodesJsonToArray()
+    public function testDecodesJsonToArray(): void
     {
         $c = new JsonCompiler();
         $data = $c->load($this->models . '/endpoints.json');
         $this->assertIsArray($data);
     }
 
-    public function testEnsuresFileExists()
+    public function testEnsuresFileExists(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         $c = new JsonCompiler();

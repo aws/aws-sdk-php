@@ -10,7 +10,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(HashingStream::class)]
 class HashingStreamTest extends TestCase
 {
-    public function testCanCreateRollingMd5()
+    public function testCanCreateRollingMd5(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
@@ -18,7 +18,7 @@ class HashingStreamTest extends TestCase
         $this->assertSame(md5('foobar'), bin2hex($hash->complete()));
     }
 
-    public function testCallbackTriggeredWhenComplete()
+    public function testCallbackTriggeredWhenComplete(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
@@ -30,7 +30,7 @@ class HashingStreamTest extends TestCase
         $this->assertTrue($called);
     }
 
-    public function testCallbackIsOnlyTriggeredOnceAfterEndOfStream()
+    public function testCallbackIsOnlyTriggeredOnceAfterEndOfStream(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
@@ -53,7 +53,7 @@ class HashingStreamTest extends TestCase
         $this->assertSame(md5('foobar'), bin2hex($calculatedHash));
     }
 
-    public function testSeekingToBeginningResetsCompletionState()
+    public function testSeekingToBeginningResetsCompletionState(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
@@ -73,7 +73,7 @@ class HashingStreamTest extends TestCase
         $this->assertSame(2, $callCount);
     }
 
-    public function testCompletionExceptionIsRethrown()
+    public function testCompletionExceptionIsRethrown(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');
@@ -98,7 +98,7 @@ class HashingStreamTest extends TestCase
         }
     }
 
-    public function testCanOnlySeekToTheBeginning()
+    public function testCanOnlySeekToTheBeginning(): void
     {
         $source = Psr7\Utils::streamFor('foobar');
         $hash = new PhpHash('md5');

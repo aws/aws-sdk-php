@@ -19,7 +19,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 class CredentialsUtilsTest extends TestCase
 {
     #[DataProvider('loopBackAddressCasesProvider')]
-    public function testLoopBackAddressCases(string $host, bool $expectedResult)
+    public function testLoopBackAddressCases(string $host, bool $expectedResult): void
     {
         $isLoopBack = CredentialsUtils::isLoopBackAddress($host);
         $this->assertSame($expectedResult, $isLoopBack);

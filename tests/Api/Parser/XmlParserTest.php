@@ -94,7 +94,7 @@ class XmlParserTest extends TestCase
     }
 
     #[DataProvider('timeStampModelProvider')]
-    public function testTimeStamps($timestamp, $commandName, $expectedValue)
+    public function testTimeStamps($timestamp, $commandName, $expectedValue): void
     {
         $service = $this->generateTestService('rest-xml');
         $client = $this->generateTestClient(
@@ -115,7 +115,7 @@ class XmlParserTest extends TestCase
         $commandName,
         $expectedException,
         $expectedMessage
-    )
+    ): void
     {
         $service = $this->generateTestService('rest-xml');
         // Handle NAN explicitly for PHP 8.5 compatibility when calling generateXml

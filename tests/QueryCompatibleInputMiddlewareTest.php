@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 class QueryCompatibleInputMiddlewareTest extends TestCase
 {
     #[DataProvider('getInputsDataProvider')]
-    public function testEmitsWarning($inputParam, $inputValue, $expected, $type)
+    public function testEmitsWarning($inputParam, $inputValue, $expected, $type): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -40,7 +40,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
     }
 
     #[DataProvider('getInputsDataProvider')]
-    public function testAppliesMiddlewareAndCastsValues($inputParam, $inputValue, $expected)
+    public function testAppliesMiddlewareAndCastsValues($inputParam, $inputValue, $expected): void
     {
         $service = $this->generateTestService();
         $client = $this->generateTestClient($service);
@@ -72,7 +72,7 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
         ];
     }
 
-    public function testCastsNestedValues()
+    public function testCastsNestedValues(): void
     {
         $input = [
             'MapParam' => [
@@ -123,14 +123,14 @@ class QueryCompatibleInputMiddlewareTest extends TestCase
         @$client->execute($command);
     }
 
-    public function testMiddlewareAppliedForQueryCompatClients()
+    public function testMiddlewareAppliedForQueryCompatClients(): void
     {
         $client = $this->generateTestClient($this->generateTestService());
         $list = $client->getHandlerList();
         $this->assertStringContainsString('query-compatible-input', $list->__toString());
     }
 
-    public function testMiddlewareNotAppliedForNonQueryCompatClients()
+    public function testMiddlewareNotAppliedForNonQueryCompatClients(): void
     {
         $client = $this->generateTestClient($this->generateTestService(false));
         $list = $client->getHandlerList();

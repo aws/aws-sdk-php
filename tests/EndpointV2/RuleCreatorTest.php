@@ -46,7 +46,7 @@ class RuleCreatorTest extends TestCase
     }
 
     #[DataProvider('ruleCreationProvider')]
-    public function testRuleCreation($spec, $expected) {
+    public function testRuleCreation($spec, $expected): void {
         $result = Rule\RuleCreator::create($spec['type'], $spec);
         $this->assertInstanceOf($expected, $result);
     }
@@ -61,7 +61,7 @@ class RuleCreatorTest extends TestCase
     }
 
     #[DataProvider('invalidRuleTypeProvider')]
-    public function testThrowsExceptionForInvalidRuleType($input)
+    public function testThrowsExceptionForInvalidRuleType($input): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage(

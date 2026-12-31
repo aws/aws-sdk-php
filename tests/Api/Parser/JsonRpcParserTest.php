@@ -21,7 +21,7 @@ use PHPUnit\Framework\TestCase;
 class JsonRpcParserTest extends TestCase
 {
     #[DoesNotPerformAssertions]
-    public function testCanHandleNullResponses()
+    public function testCanHandleNullResponses(): void
     {
         $operation = $this->getMockBuilder(Operation::class)
             ->disableOriginalConstructor()
@@ -62,7 +62,7 @@ class JsonRpcParserTest extends TestCase
         );
     }
 
-    public function testCanHandleEmptyResponses()
+    public function testCanHandleEmptyResponses(): void
     {
         $operation = $this->getMockBuilder(Operation::class)
             ->disableOriginalConstructor()
@@ -96,7 +96,7 @@ class JsonRpcParserTest extends TestCase
         );
     }
 
-    public function testCanHandleNonStreamingResponses()
+    public function testCanHandleNonStreamingResponses(): void
     {
         $service = $this->getMockBuilder(Service::class)
             ->disableOriginalConstructor()
@@ -154,7 +154,7 @@ class JsonRpcParserTest extends TestCase
         );
     }
 
-    public function testCanHandleStreamingResponses()
+    public function testCanHandleStreamingResponses(): void
     {
         $service = $this->getMockBuilder(Service::class)
             ->disableOriginalConstructor()

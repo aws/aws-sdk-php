@@ -21,7 +21,7 @@ class RulesetParameterTest extends TestCase
     }
 
     #[DataProvider('wrongParameterTypeProvider')]
-    public function testWrongParameterTypeThrowsException(bool|int|null $inputParameter)
+    public function testWrongParameterTypeThrowsException(bool|int|null $inputParameter): void
     {
         $this->expectException(UnresolvedEndpointException::class);
         $this->expectExceptionMessage(
@@ -35,7 +35,7 @@ class RulesetParameterTest extends TestCase
         $parameter->validateInputParam($inputParameter);
     }
 
-    public function testDeprecatedParameterLogsError()
+    public function testDeprecatedParameterLogsError(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -60,7 +60,7 @@ class RulesetParameterTest extends TestCase
         }
     }
 
-    public function testUnknownTypeThrowsException()
+    public function testUnknownTypeThrowsException(): void
     {
         $parameterSpec = [
             'type' => 'tuple'
@@ -74,7 +74,7 @@ class RulesetParameterTest extends TestCase
         new RulesetParameter('invalidType', $parameterSpec);
     }
 
-    public function testGetDefault()
+    public function testGetDefault(): void
     {
         $spec = [
             "type" => "stringArray",
@@ -86,7 +86,7 @@ class RulesetParameterTest extends TestCase
 
     #[DataProvider('validTypesProvider')]
     #[DoesNotPerformAssertions]
-    public function testRulesetCreationWithValidTypes(array $spec)
+    public function testRulesetCreationWithValidTypes(array $spec): void
     {
         new RulesetParameter('FooParam', $spec);
     }

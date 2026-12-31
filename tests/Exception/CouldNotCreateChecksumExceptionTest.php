@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(CouldNotCreateChecksumException::class)]
 class CouldNotCreateChecksumExceptionTest extends TestCase
 {
-    public function testUsesCorrectWords()
+    public function testUsesCorrectWords(): void
     {
         $e = new CouldNotCreateChecksumException('md5');
         $this->assertStringStartsWith('An md5', $e->getMessage());

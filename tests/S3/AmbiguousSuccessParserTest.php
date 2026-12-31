@@ -34,7 +34,7 @@ class AmbiguousSuccessParserTest extends TestCase
     }
 
     #[DataProvider('opsWithAmbiguousSuccessesProvider')]
-    public function testConvertsAmbiguousSuccessesToExceptions($operation)
+    public function testConvertsAmbiguousSuccessesToExceptions($operation): void
     {
         $this->expectExceptionMessage("Sorry!");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
@@ -53,7 +53,7 @@ class AmbiguousSuccessParserTest extends TestCase
 
     #[DataProvider('opsWithoutAmbiguousSuccessesProvider')]
     #[DoesNotPerformAssertions]
-    public function testIgnoresAmbiguousSuccessesOnUnaffectedOperations(string $operation)
+    public function testIgnoresAmbiguousSuccessesOnUnaffectedOperations(string $operation): void
     {
         $command = $this->createMock(CommandInterface::class);
         $command
@@ -69,7 +69,7 @@ class AmbiguousSuccessParserTest extends TestCase
     }
 
     #[DataProvider('opsWithAmbiguousSuccessesProvider')]
-    public function testThrowsConnectionErrorForEmptyBody($operation)
+    public function testThrowsConnectionErrorForEmptyBody($operation): void
     {
         $this->expectExceptionMessage("An error connecting to the service occurred while performing the");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);

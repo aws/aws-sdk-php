@@ -21,7 +21,7 @@ class DynamoDbClientTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testRegisterSessionHandlerReturnsHandler()
+    public function testRegisterSessionHandlerReturnsHandler(): void
     {
         $client = $this->getTestSdk()->createDynamoDb();
         @$sh = $client->registerSessionHandler(['locking' => true]);
@@ -85,7 +85,7 @@ class DynamoDbClientTest extends TestCase
     }
 
     #[DataProvider('dataProviderRetrySettings')]
-    public function testRetriesOnDynamoSpecificRetryableException($settings)
+    public function testRetriesOnDynamoSpecificRetryableException($settings): void
     {
         $params = [
             'TableName' => 'foo',
@@ -156,7 +156,7 @@ class DynamoDbClientTest extends TestCase
         ];
     }
 
-    public function testValidatesAndRetriesCrc32InLegacyMode()
+    public function testValidatesAndRetriesCrc32InLegacyMode(): void
     {
         $queue = [
             new Response(200, ['x-amz-crc32' => '123'], '"foo"'),
@@ -187,7 +187,7 @@ class DynamoDbClientTest extends TestCase
         $this->assertEmpty($queue);
     }
 
-    public function testValidatesAndRetriesCrc32()
+    public function testValidatesAndRetriesCrc32(): void
     {
         $queue = [
             new Response(200, ['x-amz-crc32' => '123'], '"foo"'),
@@ -219,7 +219,7 @@ class DynamoDbClientTest extends TestCase
     }
 
     #[DataProvider('dataProviderRetrySettings')]
-    public function testAppliesRetryStatsConfig($settings)
+    public function testAppliesRetryStatsConfig($settings): void
     {
         $client = new DynamoDbClient([
             'stats' => ['retries' => true],

@@ -43,7 +43,7 @@ class PostObjectV4Test extends TestCase
      *
      * @link http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-post-example.html
      */
-    public function testSignsPostPolicy()
+    public function testSignsPostPolicy(): void
     {
         $_SERVER['aws_time'] = '20151229T0000Z';
         $options = [
@@ -101,7 +101,7 @@ class PostObjectV4Test extends TestCase
         $this->assertArrayNotHasKey('X-Amz-Signature-Token', $a);
     }
 
-    public function testSignsPostPolicyWithFalseSecurityToken()
+    public function testSignsPostPolicyWithFalseSecurityToken(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -123,7 +123,7 @@ class PostObjectV4Test extends TestCase
         $this->assertArrayNotHasKey('X-Amz-Security-Token', $a);
     }
 
-    public function testSignsPostPolicyWithNullSecurityToken()
+    public function testSignsPostPolicyWithNullSecurityToken(): void
     {
         $client = new S3Client([
             'version' => 'latest',
@@ -150,7 +150,7 @@ class PostObjectV4Test extends TestCase
      *
      * @link http://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-post-example.html
      */
-    public function testSignsPostPolicyWithSecurityToken()
+    public function testSignsPostPolicyWithSecurityToken(): void
     {
         $_SERVER['aws_time'] = '20151229T0000Z';
         $options = [
@@ -223,7 +223,7 @@ class PostObjectV4Test extends TestCase
         );
     }
 
-    public function testDefaultExpirationHasWholeSeconds()
+    public function testDefaultExpirationHasWholeSeconds(): void
     {
         $before = time();
         $policy = $this->decodePolicy(
@@ -241,7 +241,7 @@ class PostObjectV4Test extends TestCase
     }
 
     #[DataProvider('expirationProvider')]
-    public function testWritesExpirationInWholeSeconds($expiration, $expected)
+    public function testWritesExpirationInWholeSeconds($expiration, $expected): void
     {
         $policy = $this->decodePolicy(
             new PostObjectV4($this->client, 'foo', [], [], $expiration)
@@ -272,7 +272,7 @@ class PostObjectV4Test extends TestCase
         ];
     }
 
-    public function testWritesRelativeExpirationInWholeSeconds()
+    public function testWritesRelativeExpirationInWholeSeconds(): void
     {
         $before = time();
         $policy = $this->decodePolicy(
@@ -289,7 +289,7 @@ class PostObjectV4Test extends TestCase
         $this->assertLessThanOrEqual($after + 20, $expires);
     }
 
-    public function testRejectsUnsupportedExpirationType()
+    public function testRejectsUnsupportedExpirationType(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         new PostObjectV4($this->client, 'foo', [], [], []);
@@ -303,7 +303,7 @@ class PostObjectV4Test extends TestCase
         );
     }
 
-    public function testClientAndBucketGetters()
+    public function testClientAndBucketGetters(): void
     {
         $postObject = new PostObjectV4($this->client, 'foo', []);
         $this->assertSame($this->client, $postObject->getClient());
@@ -314,7 +314,7 @@ class PostObjectV4Test extends TestCase
         $this->assertSame('d', $postObject->getFormAttributes()['c']);
     }
 
-    public function testCanHandleDomainsWithDots()
+    public function testCanHandleDomainsWithDots(): void
     {
         $postObject = new PostObjectV4($this->client, 'foo.bar', []);
         $formAttrs = $postObject->getFormAttributes();
@@ -325,7 +325,7 @@ class PostObjectV4Test extends TestCase
     }
 
     #[DataProvider('virtualStyleProvider')]
-    public function testCanHandleVirtualStyleEndpoint($endpoint, $bucket, $expected)
+    public function testCanHandleVirtualStyleEndpoint($endpoint, $bucket, $expected): void
     {
         $s3 = new S3Client([
             'version' => 'latest',
@@ -354,7 +354,7 @@ class PostObjectV4Test extends TestCase
     }
 
     #[DataProvider('pathStyleProvider')]
-    public function testCanHandleForcedPathStyleEndpoint($endpoint, $bucket, $expected)
+    public function testCanHandleForcedPathStyleEndpoint($endpoint, $bucket, $expected): void
     {
         $s3 = new S3Client([
             'version' => 'latest',

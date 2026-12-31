@@ -12,7 +12,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(S3MultipartUploadException::class)]
 class S3MultipartUploadExceptionTest extends TestCase
 {
-    public function testCanProviderFailedTransferFilePathInfo()
+    public function testCanProviderFailedTransferFilePathInfo(): void
     {
         $state = new UploadState([]);
         $failed = [

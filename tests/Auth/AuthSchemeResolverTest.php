@@ -16,7 +16,7 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(AuthSchemeResolver::class)]
 class AuthSchemeResolverTest extends TestCase
 {
-    public function testUsesDefaultSchemeMapWhenNoneProvided()
+    public function testUsesDefaultSchemeMapWhenNoneProvided(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -27,7 +27,7 @@ class AuthSchemeResolverTest extends TestCase
         $this->assertSame('v4', $resolver->selectAuthScheme(['aws.auth#sigv4']));
     }
 
-    public function testAcceptsCustomSchemeMap()
+    public function testAcceptsCustomSchemeMap(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -44,7 +44,7 @@ class AuthSchemeResolverTest extends TestCase
         $authScheme,
         $expectedSignatureVersion,
         $args = []
-    ){
+    ): void{
         if ($expectedSignatureVersion === 'v4a'
             && !extension_loaded('awscrt')
         ) {
@@ -92,7 +92,7 @@ class AuthSchemeResolverTest extends TestCase
         ];
     }
 
-    public function testSelectAuthSchemeThrowsExceptionWhenNoCompatibleScheme()
+    public function testSelectAuthSchemeThrowsExceptionWhenNoCompatibleScheme(): void
     {
         $this->expectException(UnresolvedAuthSchemeException::class);
         $credentialProvider = function (): PromiseInterface {
@@ -104,7 +104,7 @@ class AuthSchemeResolverTest extends TestCase
         $resolver->selectAuthScheme(['non.existent#scheme']);
     }
 
-    public function testSelectAuthSchemePrioritizesFirstCompatibleScheme()
+    public function testSelectAuthSchemePrioritizesFirstCompatibleScheme(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -115,7 +115,7 @@ class AuthSchemeResolverTest extends TestCase
         $this->assertSame('v4', $resolver->selectAuthScheme(['aws.auth#sigv4', 'aws.auth#sigv4a']));
     }
 
-    public function testSelectAuthSchemeSkipsIncompatible()
+    public function testSelectAuthSchemeSkipsIncompatible(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -129,7 +129,7 @@ class AuthSchemeResolverTest extends TestCase
         );
     }
 
-    public function testIsCompatibleAuthSchemeReturnsTrueForValidScheme()
+    public function testIsCompatibleAuthSchemeReturnsTrueForValidScheme(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -142,7 +142,7 @@ class AuthSchemeResolverTest extends TestCase
         $this->assertTrue($method->invokeArgs($resolver, ['v4']));
     }
 
-    public function testIsCompatibleAuthSchemeReturnsFalseForInvalidScheme()
+    public function testIsCompatibleAuthSchemeReturnsFalseForInvalidScheme(): void
     {
         $credentialProvider = function (): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -155,7 +155,7 @@ class AuthSchemeResolverTest extends TestCase
         $this->assertFalse($method->invokeArgs($resolver, ['invalidScheme']));
     }
 
-    public function testMissingRequiredIdentityThrows()
+    public function testMissingRequiredIdentityThrows(): void
     {
         $this->expectException(UnresolvedAuthSchemeException::class);
         $this->expectExceptionMessage(
@@ -173,7 +173,7 @@ class AuthSchemeResolverTest extends TestCase
         $resolver->selectAuthScheme(['aws.auth#sigv4', 'smithy.api#noAuth', 'smithy.api#httpBearerAuth']);
     }
 
-    public function testUnmetV4aRequirementsThrows()
+    public function testUnmetV4aRequirementsThrows(): void
     {
         $this->expectException(UnresolvedAuthSchemeException::class);
         $this->expectExceptionMessage(
@@ -198,7 +198,7 @@ class AuthSchemeResolverTest extends TestCase
         string $tokenIdentityClass,
         array $authSchemes,
         string $expected
-    )
+    ): void
     {
         $credentialProvider = function () use ($credentialIdentityClass): PromiseInterface {
             return Promise\Create::promiseFor(
@@ -256,7 +256,7 @@ class AuthSchemeResolverTest extends TestCase
         ];
     }
 
-    public function testChecksCredentialsOncePerSelection()
+    public function testChecksCredentialsOncePerSelection(): void
     {
         $calls = 0;
         $resolver = new AuthSchemeResolver(function () use (&$calls): PromiseInterface {
@@ -279,7 +279,7 @@ class AuthSchemeResolverTest extends TestCase
         $this->assertSame(2, $calls);
     }
 
-    public function testChainsCredentialsErrorWhenNoSchemeResolves()
+    public function testChainsCredentialsErrorWhenNoSchemeResolves(): void
     {
         $error = new CredentialsException('no creds');
         $resolver = new AuthSchemeResolver(function () use ($error): PromiseInterface {

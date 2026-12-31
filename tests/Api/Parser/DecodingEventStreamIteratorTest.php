@@ -45,7 +45,7 @@ class DecodingEventStreamIteratorTest extends TestCase
         Stream $encodedData,
         Stream $decodedData,
         $isNegative
-    ) {
+    ): void {
         try {
             $events = new DecodingEventStreamIterator($encodedData);
             $firstEvent = null;

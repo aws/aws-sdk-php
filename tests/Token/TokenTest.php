@@ -11,7 +11,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(Token::class)]
 class TokenTest extends TestCase
 {
-    public function testHasGetters()
+    public function testHasGetters(): void
     {
         $exp = time() + 500;
         $token = new Token('foo', $exp);
@@ -24,7 +24,7 @@ class TokenTest extends TestCase
         ], $token->toArray());
     }
 
-    public function testDeterminesIfExpired()
+    public function testDeterminesIfExpired(): void
     {
         $this->assertFalse((new Token('foo'))->isExpired());
         $this->assertFalse(
@@ -35,7 +35,7 @@ class TokenTest extends TestCase
         );
     }
 
-    public function testSerialization()
+    public function testSerialization(): void
     {
         $token = new Token('token-value');
         $actual = unserialize(serialize($token))->toArray();
@@ -55,7 +55,7 @@ class TokenTest extends TestCase
         ], $actual);
     }
 
-    public function testIsInstanceOfIdentity()
+    public function testIsInstanceOfIdentity(): void
     {
         $token = new Token('token-value');
         $this->assertInstanceOf(BearerTokenIdentity::class, $token);

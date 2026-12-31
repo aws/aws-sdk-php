@@ -43,7 +43,7 @@ class DocDbClientTest extends TestCase
         $sourceRegion,
         $expectedUrl,
         $expectedSignature
-    ) {
+    ): void {
         $docDb = new DocDBClient([
             'region'  => 'us-west-2',
             'version' => 'latest',

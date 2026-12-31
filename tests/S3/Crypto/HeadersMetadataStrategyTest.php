@@ -13,7 +13,7 @@ class HeadersMetadataStrategyTest extends TestCase
     use UsesMetadataEnvelopeTrait;
 
     #[DataProvider('getMetadataFields')]
-    public function testSave($fields)
+    public function testSave($fields): void
     {
         $strategy = new HeadersMetadataStrategy();
         $args = ['Metadata' => []];
@@ -28,7 +28,7 @@ class HeadersMetadataStrategyTest extends TestCase
     }
 
     #[DataProvider('getMetadataResult')]
-    public function testLoad($args, $metadata)
+    public function testLoad($args, $metadata): void
     {
         $strategy = new HeadersMetadataStrategy();
         $envelope = $strategy->load($args);

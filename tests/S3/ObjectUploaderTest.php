@@ -26,7 +26,7 @@ class ObjectUploaderTest extends TestCase
         StreamInterface $body,
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, $mockedResults);
@@ -41,7 +41,7 @@ class ObjectUploaderTest extends TestCase
         StreamInterface $body,
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'use_path_style_endpoint' => true
@@ -58,7 +58,7 @@ class ObjectUploaderTest extends TestCase
         StreamInterface $body,
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'region' => 'us-west-2'
@@ -92,7 +92,7 @@ class ObjectUploaderTest extends TestCase
         StreamInterface $body,
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, $mockedResults);
@@ -108,7 +108,7 @@ class ObjectUploaderTest extends TestCase
         StreamInterface $body,
         array $mockedResults,
         array $options
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('S3', [
             'use_path_style_endpoint' => true
@@ -231,7 +231,7 @@ class ObjectUploaderTest extends TestCase
         ]);
     }
 
-    public function testS3ObjectUploaderPutObjectParams()
+    public function testS3ObjectUploaderPutObjectParams(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -275,7 +275,7 @@ class ObjectUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testS3ObjectUploaderMultipartParams()
+    public function testS3ObjectUploaderMultipartParams(): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -316,11 +316,8 @@ class ObjectUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    /**
-     * @return void
-     */
     #[DataProvider('flexibleChecksumsProvider')]
-    public function testAddsFlexibleChecksums($checksumAlgorithm, $value)
+    public function testAddsFlexibleChecksums($checksumAlgorithm, $value): void
     {
         if ($checksumAlgorithm === 'crc32c'
             && !extension_loaded('awscrt')
@@ -358,7 +355,7 @@ class ObjectUploaderTest extends TestCase
         ];
     }
 
-    public function testAddContentMd5EmitsDeprecationNotice()
+    public function testAddContentMd5EmitsDeprecationNotice(): void
     {
         set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
@@ -389,7 +386,7 @@ class ObjectUploaderTest extends TestCase
      * The cyclic reference fix (PR #3290) caused Stream::__destruct() to fire
      * promptly, which closed user-provided resource handles.
      */
-    public function testUploadDoesNotCloseUserProvidedResourceHandle()
+    public function testUploadDoesNotCloseUserProvidedResourceHandle(): void
     {
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, [new Result()]);
@@ -413,7 +410,7 @@ class ObjectUploaderTest extends TestCase
      * Tests that a user-provided PHP resource handle is NOT closed by
      * ObjectUploader after the upload completes (multipart path).
      */
-    public function testMultipartUploadDoesNotCloseUserProvidedResourceHandle()
+    public function testMultipartUploadDoesNotCloseUserProvidedResourceHandle(): void
     {
         $client = $this->getTestClient('S3');
         $this->addMockResults($client, [

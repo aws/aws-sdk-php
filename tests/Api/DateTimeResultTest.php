@@ -9,14 +9,14 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(DateTimeResult::class)]
 class DateTimeResultTest extends TestCase
 {
-    public function testCreatesFromEpoch()
+    public function testCreatesFromEpoch(): void
     {
         $t = time();
         $d = DateTimeResult::fromEpoch($t);
         $this->assertSame((string) $t, $d->format('U'));
     }
 
-    public function testCreatesFromEpochFloat()
+    public function testCreatesFromEpochFloat(): void
     {
         $t = 16344171.123432;
         $d = DateTimeResult::fromEpoch($t);
@@ -24,7 +24,7 @@ class DateTimeResultTest extends TestCase
         $this->assertSame(\PHP_VERSION_ID < 56000 ? '16344171.000000' : '16344171.123432', $d->format('U.u'));
     }
 
-    public function testCreatesFromEpochFloatInForeignDecimalSeparatorFormat()
+    public function testCreatesFromEpochFloatInForeignDecimalSeparatorFormat(): void
     {
         $oldLocale = setlocale(LC_ALL, 0);
         setlocale(LC_ALL, 'es_ES.UTF-8');
@@ -36,14 +36,14 @@ class DateTimeResultTest extends TestCase
         setlocale(LC_ALL, $oldLocale);
     }
 
-    public function testCastToIso8601String()
+    public function testCastToIso8601String(): void
     {
         $t = time();
         $d = DateTimeResult::fromEpoch($t);
         $this->assertSame(gmdate('c', $t), (string) $d);
     }
 
-    public function testJsonSerialzesAsIso8601()
+    public function testJsonSerialzesAsIso8601(): void
     {
         $t = time();
         $d = DateTimeResult::fromEpoch($t);
@@ -51,7 +51,7 @@ class DateTimeResultTest extends TestCase
     }
 
     #[DataProvider('nanosecondPrecisionProvider')]
-    public function testIso8601NanosecondPrecision(string $timestamp, string $expected)
+    public function testIso8601NanosecondPrecision(string $timestamp, string $expected): void
     {
         $parsed = DateTimeResult::fromISO8601($timestamp);
         $this->assertSame($expected, (string) $parsed);

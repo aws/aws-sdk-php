@@ -16,7 +16,7 @@ class LogRecordIteratorTest extends TestCase
 {
     use UsesServiceTrait;
 
-    public function testFactoryCanCreateForTrail()
+    public function testFactoryCanCreateForTrail(): void
     {
         $s3 = new S3Client([
             'region'      => 'us-east-1',
@@ -43,7 +43,7 @@ class LogRecordIteratorTest extends TestCase
         $this->assertInstanceOf(LogRecordIterator::class, $records);
     }
 
-    public function testFactoryCanCreateForBucket()
+    public function testFactoryCanCreateForBucket(): void
     {
         $s3 = new S3Client([
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
@@ -54,7 +54,7 @@ class LogRecordIteratorTest extends TestCase
         $this->assertInstanceOf(LogRecordIterator::class, $records);
     }
 
-    public function testFactoryCanCreateForFile()
+    public function testFactoryCanCreateForFile(): void
     {
         $s3 = new S3Client([
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],
@@ -65,7 +65,7 @@ class LogRecordIteratorTest extends TestCase
         $this->assertInstanceOf(LogRecordIterator::class, $records);
     }
 
-    public function testIteratorBehavesCorrectlyBeforeRewind()
+    public function testIteratorBehavesCorrectlyBeforeRewind(): void
     {
         $logFileIterator = new \ArrayIterator;
         $records = new LogRecordIterator($this->createStub(LogFileReader::class), $logFileIterator);
@@ -74,7 +74,7 @@ class LogRecordIteratorTest extends TestCase
         $this->assertInstanceOf('ArrayIterator', $records->getInnerIterator());
     }
 
-    public function testCanIterateThroughRecords()
+    public function testCanIterateThroughRecords(): void
     {
         $logFileReader = new LogFileReader($this->getMockS3Client());
         $logFileIterator = new \ArrayIterator([

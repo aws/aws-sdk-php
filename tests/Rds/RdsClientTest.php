@@ -27,7 +27,7 @@ class RdsClientTest extends TestCase
         $_SERVER['formatAwsTime'] = null;
     }
 
-    public function testAddsCopySnapshotMiddleware()
+    public function testAddsCopySnapshotMiddleware(): void
     {
         $rds = new RdsClient([
             'region'  => 'us-east-1',
@@ -79,7 +79,7 @@ class RdsClientTest extends TestCase
         $sourceRegion,
         $expectedUrl,
         $expectedSignature
-    ) {
+    ): void {
         $rds = new RdsClient([
             'region'  => 'us-west-2',
             'version' => 'latest',

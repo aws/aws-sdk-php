@@ -65,7 +65,7 @@ class TokenProviderTest extends TestCase
         return ($homeDrive && $homePath) ? $homeDrive . $homePath : null;
     }
 
-    public function testSsoResolvesWithDefaultProvider()
+    public function testSsoResolvesWithDefaultProvider(): void
     {
         $dir = $this->clearEnv();
         $ini = <<<EOT
@@ -108,7 +108,7 @@ EOT;
         }
     }
 
-    public function testCreatesFromCache()
+    public function testCreatesFromCache(): void
     {
         $cache = new LruArrayCache;
         $key = __CLASS__ . 'tokenCache';
@@ -163,7 +163,7 @@ EOT;
     }
 
     #[DataProvider('tokenProviderSuccessCases')]
-    public function testTokenProviderCachedSuccess($cachedToken, $expectedToken)
+    public function testTokenProviderCachedSuccess($cachedToken, $expectedToken): void
     {
         $_SERVER['aws_time'] = 1640466950;
         $cache = new LruArrayCache;
@@ -268,7 +268,7 @@ EOT;
         $cachedToken,
         $refreshResponse,
         $expectedTokenWriteback,
-        $expectedToken)
+        $expectedToken): void
     {
         $_SERVER['aws_time'] = \strtotime('2021-12-25T13:30:00Z');
         $_SERVER['aws_str_to_time'] = \strtotime('2021-12-25T13:25:00Z');
@@ -395,7 +395,7 @@ EOT;
     }
 
     #[DataProvider('tokenProviderFailureCases')]
-    public function testTokenProviderFailureCases($cachedToken, $expectedException)
+    public function testTokenProviderFailureCases($cachedToken, $expectedException): void
     {
         $cache = new LruArrayCache;
         $key = __CLASS__ . 'tokenCache';
@@ -424,7 +424,7 @@ EOT;
         $this->assertEquals($token->getExpiration(), $found->getExpiration());
     }
 
-    public function testCacheWritesAndReadsCorrectFormat()
+    public function testCacheWritesAndReadsCorrectFormat(): void
     {
         $cache = new LruArrayCache;
         $key = 'test_write_read';

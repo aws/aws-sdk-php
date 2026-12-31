@@ -45,14 +45,14 @@ class StreamWrapperTest extends TestCase
         restore_error_handler(); // In case it was not restored
     }
 
-    public function testRegistersStreamWrapperOnlyOnce()
+    public function testRegistersStreamWrapperOnlyOnce(): void
     {
         StreamWrapper::register($this->client);
         $this->assertContains('s3', stream_get_wrappers());
         StreamWrapper::register($this->client);
     }
 
-    public function testCannotOpenBuckets()
+    public function testCannotOpenBuckets(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Cannot open a bucket");
@@ -67,7 +67,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testSupportsOnlyReadWriteXA()
+    public function testSupportsOnlyReadWriteXA(): void
     {
         $this->expectExceptionMessage("Mode not supported");
         $this->expectException(\RuntimeException::class);
@@ -82,7 +82,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testValidatesXMode()
+    public function testValidatesXMode(): void
     {
         $this->expectExceptionMessage("s3://bucket/key already exists on Amazon S3");
         $this->expectException(\RuntimeException::class);
@@ -98,7 +98,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testValidatesArn()
+    public function testValidatesArn(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -117,7 +117,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testSuccessfulXMode()
+    public function testSuccessfulXMode(): void
     {
         $this->addMockResults(
             $this->client,
@@ -132,7 +132,7 @@ class StreamWrapperTest extends TestCase
         fclose($r);
     }
 
-    public function testOpensNonSeekableReadStream()
+    public function testOpensNonSeekableReadStream(): void
     {
         $stream = fopen('php://temp', 'r+');
         fwrite($stream, 'foo');
@@ -155,7 +155,7 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
-    public function testOpensSeekableReadStream()
+    public function testOpensSeekableReadStream(): void
     {
         $stream = fopen('php://temp', 'r+');
         fwrite($stream, 'testing 123');
@@ -181,7 +181,7 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
-    public function testOpensNonSeekableReadStreamWithAccessPointArn()
+    public function testOpensNonSeekableReadStreamWithAccessPointArn(): void
     {
         $stream = fopen('php://temp', 'r+');
         fwrite($stream, 'foo');
@@ -220,7 +220,7 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
-    public function testOpensSeekableReadStreamWithAccessPointArn()
+    public function testOpensSeekableReadStreamWithAccessPointArn(): void
     {
         $stream = fopen('php://temp', 'r+');
         fwrite($stream, 'testing 123');
@@ -267,7 +267,7 @@ class StreamWrapperTest extends TestCase
         $this->assertTrue(fclose($s));
     }
 
-    public function testAttemptsToGuessTheContentType()
+    public function testAttemptsToGuessTheContentType(): void
     {
         $h = [];
         $this->client->getHandlerList()->setHandler(function ($c, $r) use (&$h): PromiseInterface {
@@ -279,7 +279,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('application/xml', $h[0][1]->getHeaderLine('Content-Type'));
     }
 
-    public function testCanOpenWriteOnlyStreams()
+    public function testCanOpenWriteOnlyStreams(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -297,7 +297,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('test', (string) $cmd['Body']);
     }
 
-    public function testCanWriteEmptyFileToStream()
+    public function testCanWriteEmptyFileToStream(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -316,7 +316,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('', (string) $cmd['Body']);
     }
 
-    public function testTriggersErrorInsteadOfExceptionWhenWriteFlushFails()
+    public function testTriggersErrorInsteadOfExceptionWhenWriteFlushFails(): void
     {
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
@@ -336,7 +336,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCanOpenAppendStreamsWithOriginalFile()
+    public function testCanOpenAppendStreamsWithOriginalFile(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -367,7 +367,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DataProvider('missingObjectErrorProvider')]
-    public function testCanOpenAppendStreamsWithMissingFile(array $context)
+    public function testCanOpenAppendStreamsWithMissingFile(array $context): void
     {
         $this->addMockResults($this->client, [
             function ($cmd, $r) use ($context): S3Exception {
@@ -387,7 +387,7 @@ class StreamWrapperTest extends TestCase
         array $expectedFlushes,
         array $expectedUploads,
         array $context = []
-    ) {
+    ): void {
         $uploads = [];
         $this->client->getHandlerList()->appendSign(Middleware::tap(
             function ($cmd, $request) use (&$uploads): void {
@@ -514,7 +514,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DataProvider('failedReadContextProvider')]
-    public function testAppendDoesNotReplaceObjectWhenReadFails(array $context)
+    public function testAppendDoesNotReplaceObjectWhenReadFails(array $context): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -547,7 +547,7 @@ class StreamWrapperTest extends TestCase
         ];
     }
 
-    public function testCanUnlinkFiles()
+    public function testCanUnlinkFiles(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -562,7 +562,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('bucket.s3.amazonaws.com', $entries[0]['request']->getUri()->getHost());
     }
 
-    public function testThrowsErrorsWhenUnlinkFails()
+    public function testThrowsErrorsWhenUnlinkFails(): void
     {
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
@@ -580,12 +580,12 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCreatingBucketWithNoBucketReturnsFalse()
+    public function testCreatingBucketWithNoBucketReturnsFalse(): void
     {
         $this->assertFalse(mkdir('s3://'));
     }
 
-    public function testCreatingAlreadyExistingBucketRaisesError()
+    public function testCreatingAlreadyExistingBucketRaisesError(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Bucket already exists: s3://already-existing-bucket");
@@ -601,7 +601,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCreatingAlreadyExistingBucketForKeyRaisesError()
+    public function testCreatingAlreadyExistingBucketForKeyRaisesError(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Subfolder already exists: s3://already-existing-bucket/key");
@@ -617,7 +617,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCreatingBucketsDoesNotSetAcl()
+    public function testCreatingBucketsDoesNotSetAcl(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -650,7 +650,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('', (string) $entries[5]['request']->getHeaderLine('x-amz-acl'));
     }
 
-    public function testCreatesNestedSubfolder()
+    public function testCreatesNestedSubfolder(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -668,7 +668,7 @@ class StreamWrapperTest extends TestCase
         $this->assertStringContainsString('public-read', $entries[1]['request']->getHeaderLine('x-amz-acl'));
     }
 
-    public function testCannotDeleteS3()
+    public function testCannotDeleteS3(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("specify a bucket");
@@ -682,7 +682,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testRmDirWithExceptionTriggersError()
+    public function testRmDirWithExceptionTriggersError(): void
     {
         $this->expectExceptionMessage("403 Forbidden");
         $this->expectException(\RuntimeException::class);
@@ -700,7 +700,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCanDeleteBucketWithRmDir()
+    public function testCanDeleteBucketWithRmDir(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -722,7 +722,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DataProvider('rmdirProvider')]
-    public function testCanDeleteObjectWithRmDir($path)
+    public function testCanDeleteObjectWithRmDir($path): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -734,7 +734,7 @@ class StreamWrapperTest extends TestCase
         $this->assertStringContainsString('prefix=object%2F', $entries[0]['request']->getUri()->getQuery());
     }
 
-    public function testCanDeleteNestedFolderWithRmDir()
+    public function testCanDeleteNestedFolderWithRmDir(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -757,7 +757,7 @@ class StreamWrapperTest extends TestCase
         $this->assertStringContainsString('foo', $entries[1]['request']->getUri()->getHost());
     }
 
-    public function testRenameEnsuresProtocolsMatch()
+    public function testRenameEnsuresProtocolsMatch(): void
     {
         $this->expectExceptionMessage("rename(): Cannot rename a file across wrapper types");
         $this->expectException(\RuntimeException::class);
@@ -773,7 +773,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testRenameEnsuresKeyIsSet()
+    public function testRenameEnsuresKeyIsSet(): void
     {
         $this->expectExceptionMessage("The Amazon S3 stream wrapper only supports copying objects");
         $this->expectException(\RuntimeException::class);
@@ -860,7 +860,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('/1', $entries[2]['request']->getUri()->getPath());
     }
 
-    public function testRenameWithExceptionThrowsError()
+    public function testRenameWithExceptionThrowsError(): void
     {
         $this->expectExceptionMessage("Forbidden");
         $this->expectException(\RuntimeException::class);
@@ -878,7 +878,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testCanRenameObjects()
+    public function testCanRenameObjects(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -909,7 +909,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('bucket.s3.amazonaws.com', $entries[2]['request']->getUri()->getHost());
     }
 
-    public function testCanRenameObjectsWithCustomSettings()
+    public function testCanRenameObjectsWithCustomSettings(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -938,7 +938,7 @@ class StreamWrapperTest extends TestCase
         );
     }
 
-    public function testStatS3andBuckets()
+    public function testStatS3andBuckets(): void
     {
         clearstatcache('s3://');
         $stat = stat('s3://');
@@ -951,7 +951,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame(0040777, $stat['mode']);
     }
 
-    public function testStatDataIsClearedOnWrite()
+    public function testStatDataIsClearedOnWrite(): void
     {
         $this->cache->set('s3://foo/bar', ['size' => 123, 7 => 123]);
         $this->assertSame(123, filesize('s3://foo/bar'));
@@ -963,13 +963,13 @@ class StreamWrapperTest extends TestCase
         $this->assertSame(124, filesize('s3://foo/bar'));
     }
 
-    public function testCanPullStatDataFromCache()
+    public function testCanPullStatDataFromCache(): void
     {
         $this->cache->set('s3://foo/bar', ['size' => 123, 7 => 123]);
         $this->assertSame(123, filesize('s3://foo/bar'));
     }
 
-    public function testFailingStatTriggersError()
+    public function testFailingStatTriggersError(): void
     {
         $this->expectExceptionMessage("Forbidden");
         $this->expectException(\RuntimeException::class);
@@ -990,7 +990,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testBucketNotFoundTriggersError()
+    public function testBucketNotFoundTriggersError(): void
     {
         $this->expectExceptionMessage("File or directory not found: s3://bucket");
         $this->expectException(\RuntimeException::class);
@@ -1009,7 +1009,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testStatsRegularObjects()
+    public function testStatsRegularObjects(): void
     {
         $ts = strtotime('Tuesday, April 9 2013');
         $this->addMockResults($this->client, [
@@ -1026,13 +1026,13 @@ class StreamWrapperTest extends TestCase
         $this->assertSame($ts, $stat['ctime']);
     }
 
-    public function testStatsRegularObjectWithKeyContainingColonSlashSlash()
+    public function testStatsRegularObjectWithKeyContainingColonSlashSlash(): void
     {
         $this->cache->set('s3://foo/https://thisObjectNameContainsColonSlashSlash', ['size' => 123, 7 => 123]);
         $this->assertSame(123, filesize('s3://foo/https://thisObjectNameContainsColonSlashSlash'));
     }
 
-    public function testCanOpenStreamsWithKeyContainingColonSlashSlash()
+    public function testCanOpenStreamsWithKeyContainingColonSlashSlash(): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -1049,7 +1049,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('test', (string) $cmd['Body']);
     }
 
-    public function testCanStatPrefix()
+    public function testCanStatPrefix(): void
     {
         $this->addMockResults($this->client, [
             function ($cmd, $r): S3Exception { return new S3Exception('404', $cmd); },
@@ -1066,7 +1066,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame(0040777, $stat['mode']);
     }
 
-    public function testCannotStatPrefixWithNoResults()
+    public function testCannotStatPrefixWithNoResults(): void
     {
         $this->expectExceptionMessage("File or directory not found: s3://bucket/prefix");
         $this->expectException(\RuntimeException::class);
@@ -1120,7 +1120,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DataProvider('fileTypeProvider')]
-    public function testDeterminesIfFileOrDir($uri, $queue, $result)
+    public function testDeterminesIfFileOrDir($uri, $queue, $result): void
     {
         $history = new History();
         $this->client->getHandlerList()->appendSign(Middleware::history($history));
@@ -1145,7 +1145,7 @@ class StreamWrapperTest extends TestCase
         $this->assertCount(count($queue), $history);
     }
 
-    public function testStreamCastIsNotPossible()
+    public function testStreamCastIsNotPossible(): void
     {
         $this->expectExceptionMessage('No stream arrays were passed');
         $this->expectException(\ValueError::class);
@@ -1159,7 +1159,7 @@ class StreamWrapperTest extends TestCase
         stream_select($read, $write, $except, 0);
     }
 
-    public function testEnsuresClientIsSet()
+    public function testEnsuresClientIsSet(): void
     {
         $this->expectExceptionMessage("No client in stream context");
         $this->expectException(\RuntimeException::class);
@@ -1176,7 +1176,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testDoesNotErrorOnIsLink()
+    public function testDoesNotErrorOnIsLink(): void
     {
         $this->addMockResults($this->client, [
             function ($cmd, $r): S3Exception { return new S3Exception('404', $cmd); },
@@ -1184,7 +1184,7 @@ class StreamWrapperTest extends TestCase
         $this->assertFalse(is_link('s3://bucket/key'));
     }
 
-    public function testDoesNotErrorOnFileExists()
+    public function testDoesNotErrorOnFileExists(): void
     {
         $this->addMockResults($this->client, [
             function ($cmd, $r): S3Exception { return new S3Exception('404', $cmd); },
@@ -1192,7 +1192,7 @@ class StreamWrapperTest extends TestCase
         $this->assertFileDoesNotExist('s3://bucket/key');
     }
 
-    public function testProvidesDirectoriesForS3()
+    public function testProvidesDirectoriesForS3(): void
     {
         $results = [
             [
@@ -1275,7 +1275,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DoesNotPerformAssertions]
-    public function testCanSetDelimiterStreamContext()
+    public function testCanSetDelimiterStreamContext(): void
     {
         $this->addMockResults($this->client, [
             [
@@ -1302,7 +1302,7 @@ class StreamWrapperTest extends TestCase
         closedir($r);
     }
 
-    public function testCachesReaddirs()
+    public function testCachesReaddirs(): void
     {
         $results = [
             [
@@ -1331,7 +1331,7 @@ class StreamWrapperTest extends TestCase
         closedir($r);
     }
 
-    public function testReturnsStreamSizeFromHeaders()
+    public function testReturnsStreamSizeFromHeaders(): void
     {
         $stream = Psr7\Utils::streamFor('12345');
         $stream = Psr7\FnStream::decorate($stream, [
@@ -1346,7 +1346,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame(5, fstat($resource)['size']);
     }
 
-    public function testCanUseCustomProtocol()
+    public function testCanUseCustomProtocol(): void
     {
         StreamWrapper::register($this->client, 'foo');
         $stream = fopen('php://temp', 'r+');
@@ -1363,7 +1363,7 @@ class StreamWrapperTest extends TestCase
         $this->assertSame('bar', fread($s, 4));
     }
 
-    public function testStatDataIsClearedOnWriteUsingCustomProtocol()
+    public function testStatDataIsClearedOnWriteUsingCustomProtocol(): void
     {
         StreamWrapper::register($this->client, 'foo', $this->cache);
         $stream = fopen('php://temp', 'r+');
@@ -1404,7 +1404,7 @@ class StreamWrapperTest extends TestCase
     }
 
     #[DataProvider('contentProvider')]
-    public function testTriggersErrorOnNoFlushOrClose(string $content)
+    public function testTriggersErrorOnNoFlushOrClose(string $content): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage("Unable to determine stream size. Did you forget to close or flush the stream?");
@@ -1428,7 +1428,7 @@ class StreamWrapperTest extends TestCase
         fwrite($stream, $content);
     }
 
-    public function testStreamSetOptionReturnsFalse()
+    public function testStreamSetOptionReturnsFalse(): void
     {
         $reflection = new \ReflectionClass(StreamWrapper::class);
         $instance = $reflection->newInstanceWithoutConstructor();
@@ -1436,7 +1436,7 @@ class StreamWrapperTest extends TestCase
         $this->assertFalse($result);
     }
 
-    public function testStreamMetadataReturnsFalse()
+    public function testStreamMetadataReturnsFalse(): void
     {
         $reflection = new \ReflectionClass(StreamWrapper::class);
         $instance = $reflection->newInstanceWithoutConstructor();
@@ -1452,7 +1452,7 @@ class StreamWrapperTest extends TestCase
         $this->assertFalse($instance->stream_metadata($handle, STREAM_META_TOUCH, 1));
     }
 
-    public function testStreamLockReturnsFalse()
+    public function testStreamLockReturnsFalse(): void
     {
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
@@ -1478,7 +1478,7 @@ class StreamWrapperTest extends TestCase
         }
     }
 
-    public function testStreamTruncateReturnsFalse()
+    public function testStreamTruncateReturnsFalse(): void
     {
         $stream = $this->createStub(Psr7\Stream::class);
 

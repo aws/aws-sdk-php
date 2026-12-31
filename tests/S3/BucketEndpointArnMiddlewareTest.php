@@ -31,7 +31,7 @@ class BucketEndpointArnMiddlewareTest extends TestCase
         $key,
         $signingRegion,
         $signingService
-    ) {
+    ): void {
         $s3 = $this->getTestClient('s3', $options);
         $this->addMockResults($s3, [[]]);
         $command = $s3->getCommand(
@@ -322,7 +322,7 @@ class BucketEndpointArnMiddlewareTest extends TestCase
     }
 
     #[DataProvider('incorrectUsageProvider')]
-    public function testThrowsForIncorrectArnUsage($command, $config, \Exception $expected)
+    public function testThrowsForIncorrectArnUsage($command, $config, \Exception $expected): void
     {
         try {
             $s3 = $this->getTestClient('s3', $config);
@@ -539,7 +539,7 @@ class BucketEndpointArnMiddlewareTest extends TestCase
         ];
     }
 
-    public function testCorrectlyHandlesCopyObject()
+    public function testCorrectlyHandlesCopyObject(): void
     {
         $s3 = new S3Client([
             'version' => 'latest',

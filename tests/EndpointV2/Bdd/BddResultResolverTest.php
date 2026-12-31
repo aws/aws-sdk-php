@@ -20,7 +20,7 @@ class BddResultResolverTest extends TestCase
         $this->partitions = EndpointDefinitionProvider::getPartitions();
     }
 
-    public function testResolvesEndpointResultWithPlainUrl()
+    public function testResolvesEndpointResultWithPlainUrl(): void
     {
         $resolver = $this->resolverFor([
             $this->endpointResult('https://example.com'),
@@ -34,7 +34,7 @@ class BddResultResolverTest extends TestCase
         $this->assertNull($endpoint->getHeaders());
     }
 
-    public function testResolvesTemplatedUrlUsingInputParameters()
+    public function testResolvesTemplatedUrlUsingInputParameters(): void
     {
         $resolver = $this->resolverFor([
             $this->endpointResult('https://{Region}.example.com'),
@@ -45,7 +45,7 @@ class BddResultResolverTest extends TestCase
         $this->assertSame('https://us-west-2.example.com', $endpoint->getUrl());
     }
 
-    public function testResolvesPropertiesIncludingNestedTemplates()
+    public function testResolvesPropertiesIncludingNestedTemplates(): void
     {
         $resolver = $this->resolverFor([
             [
@@ -76,7 +76,7 @@ class BddResultResolverTest extends TestCase
         );
     }
 
-    public function testResolvesHeaders()
+    public function testResolvesHeaders(): void
     {
         $resolver = $this->resolverFor([
             [
@@ -102,7 +102,7 @@ class BddResultResolverTest extends TestCase
         );
     }
 
-    public function testErrorResultThrowsWithResolvedMessage()
+    public function testErrorResultThrowsWithResolvedMessage(): void
     {
         $resolver = $this->resolverFor([
             [
@@ -116,7 +116,7 @@ class BddResultResolverTest extends TestCase
         $resolver->resolve(1, ['Region' => 'eu-south-42']);
     }
 
-    public function testResultWithoutEndpointOrErrorThrows()
+    public function testResultWithoutEndpointOrErrorThrows(): void
     {
         $resolver = $this->resolverFor([
             ['type' => 'endpoint'],
@@ -127,7 +127,7 @@ class BddResultResolverTest extends TestCase
         $resolver->resolve(1, []);
     }
 
-    public function testResolveIndexZeroIsTreatedAsNoMatch()
+    public function testResolveIndexZeroIsTreatedAsNoMatch(): void
     {
         $resolver = $this->resolverFor([
             $this->endpointResult('https://example.com'),
@@ -138,7 +138,7 @@ class BddResultResolverTest extends TestCase
         $resolver->resolve(0, ['Region' => 'us-east-1']);
     }
 
-    public function testResolveNoMatchThrowsCanonicalMessage()
+    public function testResolveNoMatchThrowsCanonicalMessage(): void
     {
         $resolver = $this->resolverFor([]);
 
@@ -149,7 +149,7 @@ class BddResultResolverTest extends TestCase
         $resolver->resolveNoMatch(['Region' => 'us-east-1']);
     }
 
-    public function testUnknownResultIndexThrows()
+    public function testUnknownResultIndexThrows(): void
     {
         $resolver = $this->resolverFor([
             $this->endpointResult('https://example.com'),
@@ -160,7 +160,7 @@ class BddResultResolverTest extends TestCase
         $resolver->resolve(5, []);
     }
 
-    public function testDefinedResultIndexMapsToOffsetMinusOne()
+    public function testDefinedResultIndexMapsToOffsetMinusOne(): void
     {
         // results[0] represents defined result index 1 (NoMatchRule is implicit).
         // This confirms resolve(2, ...) reads results[1], not results[2].

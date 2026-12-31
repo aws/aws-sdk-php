@@ -33,7 +33,7 @@ class MultipartUploaderTest extends TestCase
         array $uploadOptions = [],
         ?StreamInterface $source = null,
         $error = false
-    ) {
+    ): void {
         $client = $this->getTestClient('s3', $clientOptions);
         $url = 'http://foo.s3.amazonaws.com/bar';
         $this->addMockResults($client, [
@@ -94,7 +94,7 @@ class MultipartUploaderTest extends TestCase
         ];
     }
 
-    public function testCanLoadStateFromService()
+    public function testCanLoadStateFromService(): void
     {
         $client = $this->getTestClient('s3');
         $url = 'http://foo.s3.amazonaws.com/bar';
@@ -117,7 +117,7 @@ class MultipartUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testCanUseCaseInsensitiveConfigKeys()
+    public function testCanUseCaseInsensitiveConfigKeys(): void
     {
         $client = $this->getTestClient('s3');
         $putObjectMup = new MultipartUploader($client, Psr7\Utils::streamFor('x'), [
@@ -153,7 +153,7 @@ class MultipartUploaderTest extends TestCase
     }
 
     #[DataProvider('multipartSuccessStreams')]
-    public function testS3MultipartUploadParams($stream, $size)
+    public function testS3MultipartUploadParams($stream, $size): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -228,7 +228,7 @@ class MultipartUploaderTest extends TestCase
         $stream,
         $params,
         $expectedContentType
-    ) {
+    ): void {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
         $uploadOptions = [
@@ -259,7 +259,7 @@ class MultipartUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testAppliesAmbiguousSuccessParsing()
+    public function testAppliesAmbiguousSuccessParsing(): void
     {
         $this->expectExceptionMessage("An exception occurred while uploading parts to a multipart upload");
         $this->expectException(\Aws\S3\Exception\S3MultipartUploadException::class);
@@ -299,7 +299,7 @@ class MultipartUploaderTest extends TestCase
     }
 
     #[DataProvider('multipartSuccessStreams')]
-    public function testUploaderAddsFlexibleChecksums($stream, $size)
+    public function testUploaderAddsFlexibleChecksums($stream, $size): void
     {
         /** @var \Aws\S3\S3Client $client */
         $client = $this->getTestClient('s3');
@@ -342,7 +342,7 @@ class MultipartUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testAddContentMd5EmitsDeprecationNotice()
+    public function testAddContentMd5EmitsDeprecationNotice(): void
     {
         set_error_handler(function ($err, $message): void {
             throw new \RuntimeException($message);
@@ -370,7 +370,7 @@ class MultipartUploaderTest extends TestCase
         }
     }
 
-    public function testUploadPrintsProgress()
+    public function testUploadPrintsProgress(): void
     {
         $progressBar = [
             "Transfer initiated...\n|                    | 0.0%\n",
@@ -413,7 +413,7 @@ class MultipartUploaderTest extends TestCase
         $this->assertSame($url, $result['ObjectURL']);
     }
 
-    public function testFailedUploadPrintsPartialProgress()
+    public function testFailedUploadPrintsPartialProgress(): void
     {
         $partialBar = [
             "Transfer initiated...\n|                    | 0.0%\n",

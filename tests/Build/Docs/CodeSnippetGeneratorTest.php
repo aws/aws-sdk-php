@@ -18,7 +18,7 @@ class CodeSnippetGeneratorTest extends TestCase
         array $input,
         string $expected,
         $isInput = true
-    ) {
+    ): void {
         if (PHP_OS_FAMILY === 'Windows') {
             $this->markTestSkipped();
         }
@@ -27,7 +27,7 @@ class CodeSnippetGeneratorTest extends TestCase
         $this->assertSame($expected, $builder($operation, $input, [], $isInput));
     }
 
-    public function testCommentsKeyedByListIndex()
+    public function testCommentsKeyedByListIndex(): void
     {
         if (PHP_OS_FAMILY === 'Windows') {
             $this->markTestSkipped();

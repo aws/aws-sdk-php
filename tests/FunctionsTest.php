@@ -30,7 +30,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 #[CoversFunction('Aws\detach_on_close_stream')]
 class FunctionsTest extends TestCase
 {
-    public function testCreatesRecursiveDirIterator()
+    public function testCreatesRecursiveDirIterator(): void
     {
         $iter = Aws\recursive_dir_iterator(__DIR__);
         $this->assertInstanceOf('Iterator', $iter);
@@ -38,7 +38,7 @@ class FunctionsTest extends TestCase
         $this->assertContains(realpath(__FILE__), $files);
     }
 
-    public function testCreatesNonRecursiveDirIterator()
+    public function testCreatesNonRecursiveDirIterator(): void
     {
         $iter = Aws\dir_iterator(__DIR__);
         $this->assertInstanceOf('Iterator', $iter);
@@ -46,7 +46,7 @@ class FunctionsTest extends TestCase
         $this->assertContains('FunctionsTest.php', $files);
     }
 
-    public function testComposesOrFunctions()
+    public function testComposesOrFunctions(): void
     {
         $a = function ($a, $b): null { return null;};
         $b = function ($a, $b): string { return $a . $b; };
@@ -55,7 +55,7 @@ class FunctionsTest extends TestCase
         $this->assertSame('+-', $comp('+', '-'));
     }
 
-    public function testReturnsNullWhenNonResolve()
+    public function testReturnsNullWhenNonResolve(): void
     {
         $called = [];
         $a = function () use (&$called): void { $called[] = 'a'; };
@@ -66,19 +66,19 @@ class FunctionsTest extends TestCase
         $this->assertEquals(['a', 'b', 'c'], $called);
     }
 
-    public function testCreatesConstantlyFunctions()
+    public function testCreatesConstantlyFunctions(): void
     {
         $fn = Aws\constantly('foo');
         $this->assertSame('foo', $fn());
     }
 
-    public function testUsesJsonCompiler()
+    public function testUsesJsonCompiler(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         Aws\load_compiled_json('/path/to/not/here.json');
     }
 
-    public function testUsesPhpCompilationOfJsonIfPossible()
+    public function testUsesPhpCompilationOfJsonIfPossible(): void
     {
         $soughtData = ['foo' => 'bar'];
         $jsonPath = sys_get_temp_dir() . '/some-file-name-' . time() . '.json';
@@ -98,7 +98,7 @@ class FunctionsTest extends TestCase
         $this->assertSame($soughtData, Aws\load_compiled_json($jsonPath));
     }
 
-    public function testOnlyLoadsCompiledJsonOnce()
+    public function testOnlyLoadsCompiledJsonOnce(): void
     {
         $soughtData = ['foo' => 'bar'];
         $jsonPath = sys_get_temp_dir() . '/some-file-name-' . uniqid('', true) . '.json';
@@ -123,7 +123,7 @@ class FunctionsTest extends TestCase
         $this->assertSame($soughtData, Aws\load_compiled_json($jsonPath));
     }
 
-    public function testFilter()
+    public function testFilter(): void
     {
         $data = [0, 1, 2, 3, 4];
         $func = function ($v): int { return $v % 2; };
@@ -131,14 +131,14 @@ class FunctionsTest extends TestCase
         $this->assertEquals([1, 3], iterator_to_array($result));
     }
 
-    public function testMap()
+    public function testMap(): void
     {
         $data = [0, 1, 2, 3, 4];
         $result = \Aws\map($data, function ($v): int|float { return $v + 1; });
         $this->assertEquals([1, 2, 3, 4, 5], iterator_to_array($result));
     }
 
-    public function testFlatMap()
+    public function testFlatMap(): void
     {
         $data = ['Hello', 'World'];
         $xf = function ($value): array { return str_split($value); };
@@ -149,26 +149,26 @@ class FunctionsTest extends TestCase
         );
     }
 
-    public function testPartition()
+    public function testPartition(): void
     {
         $data = [1, 2, 3, 4, 5];
         $result = \Aws\partition($data, 2);
         $this->assertEquals([[1, 2], [3, 4], [5]], iterator_to_array($result));
     }
 
-    public function testDescribeObject()
+    public function testDescribeObject(): void
     {
         $obj = new \stdClass();
         $this->assertSame('object(stdClass)', Aws\describe_type($obj));
     }
 
-    public function testDescribeArray()
+    public function testDescribeArray(): void
     {
         $arr = [0, 1, 2];
         $this->assertSame('array(3)', Aws\describe_type($arr));
     }
 
-    public function testDescribeDoubleToFloat()
+    public function testDescribeDoubleToFloat(): void
     {
         if (PHP_VERSION_ID >= 80500) {
             $this->markTestSkipped(
@@ -180,13 +180,13 @@ class FunctionsTest extends TestCase
         $this->assertSame('float(1.3)', Aws\describe_type($double));
     }
 
-    public function testDescribeType()
+    public function testDescribeType(): void
     {
         $this->assertSame('int(1)', Aws\describe_type(1));
         $this->assertSame('string(4) "test"', Aws\describe_type("test"));
     }
 
-    public function testGuzzleHttpHandler()
+    public function testGuzzleHttpHandler(): void
     {
         if (!class_exists('GuzzleHttp\Handler\StreamHandler')) {
             $this->markTestSkipped();
@@ -197,7 +197,7 @@ class FunctionsTest extends TestCase
         );
     }
 
-    public function testGuzzleHttpHandlerWithTransportSharing()
+    public function testGuzzleHttpHandlerWithTransportSharing(): void
     {
         if (!class_exists('GuzzleHttp\Handler\StreamHandler')) {
             $this->markTestSkipped();
@@ -212,7 +212,7 @@ class FunctionsTest extends TestCase
         );
     }
 
-    public function testSerializesHttpRequests()
+    public function testSerializesHttpRequests(): void
     {
         $mock = new MockHandler([new Result([])]);
         $conf = [
@@ -242,12 +242,12 @@ class FunctionsTest extends TestCase
         $this->assertSame('123', (string) $request->getBody());
     }
 
-    public function testLoadsManifest()
+    public function testLoadsManifest(): void
     {
         $this->assertNotNull(Aws\manifest());
     }
 
-    public function testServiceManifest()
+    public function testServiceManifest(): void
     {
         $manifest = Aws\manifest('s3');
         $data = [
@@ -262,7 +262,7 @@ class FunctionsTest extends TestCase
         $this->assertEquals($data, $manifest);
     }
 
-    public function testAliasManifest()
+    public function testAliasManifest(): void
     {
         $manifest = Aws\manifest('iotdataplane');
         $data = [
@@ -277,14 +277,14 @@ class FunctionsTest extends TestCase
         $this->assertEquals($data, $manifest);
     }
 
-    public function testInvalidManifest()
+    public function testInvalidManifest(): void
     {
         $this->expectException(\InvalidArgumentException::class);
         Aws\manifest('notarealservicename');
     }
 
     #[DataProvider('getHostnameTestCases')]
-    public function testValidatesHostnames($hostname, $expected)
+    public function testValidatesHostnames($hostname, $expected): void
     {
         $this->assertEquals($expected, Aws\is_valid_hostname($hostname));
     }
@@ -335,7 +335,7 @@ class FunctionsTest extends TestCase
      * @param bool $expected
      */
     #[DataProvider('getHostlabelTestCases')]
-    public function testValidatesHostlabels($label, $expected)
+    public function testValidatesHostlabels($label, $expected): void
     {
         $this->assertEquals($expected, Aws\is_valid_hostlabel($label));
     }
@@ -367,7 +367,7 @@ class FunctionsTest extends TestCase
     }
 
     #[DataProvider('getIniFileTestCases')]
-    public function testParsesIniFile($ini, $expected)
+    public function testParsesIniFile($ini, $expected): void
     {
         $tmpFile = sys_get_temp_dir() . '/test.ini';
         file_put_contents($tmpFile, $ini);
@@ -594,7 +594,7 @@ EOT
     }
 
     #[DataProvider('getIniFileServiceTestCases')]
-    public function testParsesIniSectionsWithSubsections($ini, $expected)
+    public function testParsesIniSectionsWithSubsections($ini, $expected): void
     {
         $tmpFile = sys_get_temp_dir() . '/test.ini';
         file_put_contents($tmpFile, $ini);
@@ -691,7 +691,7 @@ EOT
     }
 
     #[DataProvider('isAssociativeProvider')]
-    public function testIsAssociative($array, $expected)
+    public function testIsAssociative($array, $expected): void
     {
         $result = Aws\is_associative($array);
         $this->assertEquals($expected, $result);
@@ -711,7 +711,7 @@ EOT
         ];
     }
 
-    public function testDetachOnCloseStreamLeavesResourceOpenAfterClose()
+    public function testDetachOnCloseStreamLeavesResourceOpenAfterClose(): void
     {
         $fp = fopen('php://memory', 'r+');
         $stream = \GuzzleHttp\Psr7\Utils::streamFor($fp);
@@ -723,7 +723,7 @@ EOT
         fclose($fp);
     }
 
-    public function testDetachOnCloseStreamLeavesResourceOpenAfterDestruct()
+    public function testDetachOnCloseStreamLeavesResourceOpenAfterDestruct(): void
     {
         $fp = fopen('php://memory', 'r+');
         $stream = \GuzzleHttp\Psr7\Utils::streamFor($fp);
@@ -736,7 +736,7 @@ EOT
         fclose($fp);
     }
 
-    public function testDetachOnCloseStreamPassesThroughReads()
+    public function testDetachOnCloseStreamPassesThroughReads(): void
     {
         $fp = fopen('php://memory', 'r+');
         fwrite($fp, 'hello');

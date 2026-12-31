@@ -16,7 +16,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(CognitoIdentityProvider::class)]
 class CognitoIdentityProviderTest extends TestCase
 {
-    public function testCreatesFromCognitoIdentity()
+    public function testCreatesFromCognitoIdentity(): void
     {
         $options = [
             'region' => 'not-a-region',
@@ -44,7 +44,7 @@ class CognitoIdentityProviderTest extends TestCase
         $this->assertSame(CredentialSources::COGNITO_IDENTITY, $credentials->getSource());
     }
 
-    public function testMissingExpirationNamesTheField()
+    public function testMissingExpirationNamesTheField(): void
     {
         $options = [
             'region' => 'not-a-region',
@@ -68,7 +68,7 @@ class CognitoIdentityProviderTest extends TestCase
         $provider()->wait();
     }
 
-    public function testMemoizedCognitoCredentialsKeepCachedCredentialsWhenRefreshFails()
+    public function testMemoizedCognitoCredentialsKeepCachedCredentialsWhenRefreshFails(): void
     {
         $now = time();
         $options = [
@@ -107,7 +107,7 @@ class CognitoIdentityProviderTest extends TestCase
         }
     }
 
-    public function testAccessTokensCanBeRefreshed()
+    public function testAccessTokensCanBeRefreshed(): void
     {
         $provider = new CognitoIdentityProvider(
             'poolId',

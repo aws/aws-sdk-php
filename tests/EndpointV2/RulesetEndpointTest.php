@@ -11,32 +11,32 @@ class RulesetEndpointTest extends TestCase
     private static $properties = ['prop1' => 'value1', 'prop2' => 'value2'];
     private static $headers = ['header1' => 'value1', 'header2' => 'value2'];
 
-    public function testCanBeCreated()
+    public function testCanBeCreated(): void
     {
         $endpoint = new RulesetEndpoint(self::$url, self::$properties, self::$headers);
         $this->assertInstanceOf(RulesetEndpoint::class, $endpoint);
     }
 
-    public function testGetUrl()
+    public function testGetUrl(): void
     {
         $endpoint = new RulesetEndpoint(self::$url);
         $this->assertEquals(self::$url, $endpoint->getUrl());
     }
 
-    public function testGetProperty()
+    public function testGetProperty(): void
     {
         $endpoint = new RulesetEndpoint(self::$url, self::$properties);
         $this->assertEquals('value1', $endpoint->getProperty('prop1'));
         $this->assertNull($endpoint->getProperty('notAProp'));
     }
 
-    public function testGetProperties()
+    public function testGetProperties(): void
     {
         $endpoint = new RulesetEndpoint(self::$url, self::$properties);
         $this->assertEquals(self::$properties, $endpoint->getProperties());
     }
 
-    public function testGetHeaders()
+    public function testGetHeaders(): void
     {
         $endpoint = new RulesetEndpoint(self::$url, null, self::$headers);
         $this->assertEquals(self::$headers, $endpoint->getHeaders());

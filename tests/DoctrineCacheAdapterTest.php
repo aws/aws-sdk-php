@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 #[CoversClass(DoctrineCacheAdapter::class)]
 class DoctrineCacheAdapterTest extends TestCase
 {
-    public function testProxiesCallsToDoctrine()
+    public function testProxiesCallsToDoctrine(): void
     {
         $wrappedCache = $this->createMock(Cache::class);
 
@@ -33,7 +33,7 @@ class DoctrineCacheAdapterTest extends TestCase
         $cache->remove('foo');
     }
 
-    public function testAdaptsCacheToAwsAndDoctrine()
+    public function testAdaptsCacheToAwsAndDoctrine(): void
     {
         $cache = new DoctrineCacheAdapter($this->createStub(Cache::class));
 

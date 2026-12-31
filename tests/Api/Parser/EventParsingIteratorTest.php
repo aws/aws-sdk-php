@@ -100,7 +100,7 @@ class EventParsingIteratorTest extends TestCase
      * events.
      */
     #[DataProvider('iteratorDataProvider')]
-    public function testParsedEventsMatchExpectedOutput($iterator, $expectedOutput)
+    public function testParsedEventsMatchExpectedOutput($iterator, $expectedOutput): void
     {
         $parsedMessage = [];
         foreach ($iterator as $event) {
@@ -119,7 +119,7 @@ class EventParsingIteratorTest extends TestCase
      * shape member types.
      */
     #[DataProvider('iteratorDataProvider')]
-    public function testParsedEventsMatchExpectedType($iterator)
+    public function testParsedEventsMatchExpectedType($iterator): void
     {
         $reflectedIteratorClass = new \ReflectionClass(get_class($iterator));
         $shapeProperty = $reflectedIteratorClass->getProperty('shape');
@@ -188,7 +188,7 @@ class EventParsingIteratorTest extends TestCase
      * This test checks for if an exception is thrown when an error is returned as an event.
      * In such case the header ':message-type' should be set to 'error'
      */
-    public function testThrowsOnErrorEvent()
+    public function testThrowsOnErrorEvent(): void
     {
         $stream = Psr7\Utils::streamFor(
             base64_decode(file_get_contents(
@@ -220,7 +220,7 @@ class EventParsingIteratorTest extends TestCase
      * This test checks for if an exception is thrown when the header ':message-type'
      * is not set or has an unknown type.
      */
-    public function testThrowsOnUnknownMessageType()
+    public function testThrowsOnUnknownMessageType(): void
     {
         $this->expectExceptionMessage("Failed to parse unknown message type.");
         $this->expectException(\Aws\Api\Parser\Exception\ParserException::class);
@@ -245,7 +245,7 @@ class EventParsingIteratorTest extends TestCase
      * This test checks for if an exception is thrown when the header ':event-type'
      * is not set or has an unknown type.
      */
-    public function testThrowsOnUnknownEventType()
+    public function testThrowsOnUnknownEventType(): void
     {
         $this->expectExceptionMessage("Failed to parse without event type.");
         $this->expectException(\Aws\Api\Parser\Exception\ParserException::class);
@@ -302,7 +302,7 @@ class EventParsingIteratorTest extends TestCase
         };
     }
 
-    public function testCanHandleNonSeekableStream()
+    public function testCanHandleNonSeekableStream(): void
     {
         $encodedEvents = <<<EOF
 AAAAhQAAAExjTu0wDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcABnBlcnNvbg06Y29udGVudC10eXBlBwAQYXBwbGljYXRpb24vanNvbnsibmFtZSI6ImZvbyIsImxhc3ROYW1lIjo
@@ -350,7 +350,7 @@ EOF;
         $this->assertEquals($expected, $eventParsingIterator->current());
     }
 
-    public function testHandleInitialResponse()
+    public function testHandleInitialResponse(): void
     {
         $event = <<<EOF
 AAAAaAAAAFZOaBckDTptZXNzYWdlLXR5cGUHAAVldmVudAs6ZXZlbnQtdHlwZQcAEGluaXRpYWwtcmVzcG9uc2UNOmNvbnRlbnQtdHlwZQcAEGFwcGxpY2F0aW9uL2pzb25bXVB+KHc=
@@ -366,7 +366,7 @@ EOF;
     public function testHandleEventWithExceptions(
         array $eventStreams,
         string $expectedExceptionMessage,
-    ) {
+    ): void {
         $this->expectException(EventStreamDataException::class);
         $this->expectExceptionMessage($expectedExceptionMessage);
 

@@ -12,7 +12,7 @@ use Psr\Http\Message\ResponseInterface;
 #[CoversClass(RetryableMalformedResponseParser::class)]
 class RetryableMalformedResponseParserTest extends TestCase
 {
-    public function testConvertsParserExceptionsToRetryableExceptions()
+    public function testConvertsParserExceptionsToRetryableExceptions(): void
     {
         $this->expectExceptionMessage("Sorry!");
         $this->expectException(\Aws\S3\Exception\S3Exception::class);
