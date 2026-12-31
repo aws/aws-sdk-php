@@ -139,7 +139,7 @@ class ServiceTest extends TestCase
         if (method_exists($this, 'expectException')) {
             $this->expectException(\UnexpectedValueException::class);
         } else {
-            $this->setExpectedException(\UnexpectedValueException::class);
+            $this->expectException(\UnexpectedValueException::class);
         }
         $api->getWaiterConfig('Fizz');
     }
