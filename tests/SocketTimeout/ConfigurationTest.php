@@ -66,7 +66,7 @@ class ConfigurationTest extends TestCase
         );
     }
 
-    public function nonTrueGateValues(): array
+    public static function nonTrueGateValues(): array
     {
         return [['false'], ['1'], ['TRUE'], ['True'], ['on'], ['yes'], ['0'], [' true']];
     }
