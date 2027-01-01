@@ -187,7 +187,7 @@ class ObjectCopierTest extends TestCase
         return [$smallHeadObject, $putObject];
     }
 
-    private static function getMultipartMockResults($key = 'key'): array
+    private static function getMultipartMockResults(string $key = 'key'): array
     {
         $smallHeadObject = new Result(['ContentLength' => 1024 * 1024 * 6]);
         $partCount = ceil($smallHeadObject['ContentLength'] / MultipartUploader::PART_MIN_SIZE);

@@ -252,10 +252,8 @@ class RequestCompressionMiddlewareTest extends TestCase
 
     /**
      * Creates a service for the test
-     *
-     * @return AwsClient
      */
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -276,7 +274,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         $cloudwatchCompressionModel = require(__DIR__ . '/fixtures/api-2.json.php');
         return new Service(
@@ -285,7 +283,7 @@ class RequestCompressionMiddlewareTest extends TestCase
         );
     }
 
-    private static function generateXml()
+    private static function generateXml(): string
     {
         return <<<XML
 <?xml version="1.0" encoding="UTF-8"?>
@@ -298,7 +296,7 @@ class RequestCompressionMiddlewareTest extends TestCase
 XML;
     }
 
-    private static function getMockMetricData($numElements)
+    private static function getMockMetricData($numElements): array
     {
         //40 brings the request body size above the default minimum
         // compression threshold of 10240. 10919 to be exact.

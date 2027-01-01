@@ -60,7 +60,7 @@ class ArnParser
         return new Arn($data);
     }
 
-    private static function explodeResourceComponent($resource)
+    private static function explodeResourceComponent($resource): array|false
     {
         return preg_split("/[\/:]/", $resource);
     }

@@ -181,7 +181,7 @@ class S3EncryptionMultipartUploaderV3 extends MultipartUploader
         }
     }
 
-    private static function getDefaultStrategy()
+    private static function getDefaultStrategy(): HeadersMetadataStrategy
     {
         return new HeadersMetadataStrategy();
     }

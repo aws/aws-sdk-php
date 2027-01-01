@@ -292,8 +292,8 @@ class EcsCredentialProviderTest extends TestCase
     }
 
     private static function getCredentialArray(
-        $key, $secret, $token = null, $time = null, $success = true
-    ){
+        $key, $secret, $token = null, $time = null, bool $success = true
+    ): array{
         return [
             'Code'            => $success ? 'Success' : 'Failed',
             'AccessKeyId'     => $key,
@@ -344,7 +344,7 @@ class EcsCredentialProviderTest extends TestCase
         return $provider();
     }
 
-    private function getProxyCheckGuzzleClient()
+    private function getProxyCheckGuzzleClient(): GuzzleHandler
     {
         $t = (time() + 1000);
         $credentials = self::getCredentialArray('foo', 'baz', null, "@{$t}");
@@ -367,7 +367,7 @@ class EcsCredentialProviderTest extends TestCase
         );
     }
 
-    private function getClientWithHeaderMiddleware($expectedValue)
+    private function getClientWithHeaderMiddleware($expectedValue): GuzzleHandler
     {
         $stack = HandlerStack::create();
         $middleware = function (callable $handler) use ($expectedValue): \Closure {

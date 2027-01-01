@@ -42,7 +42,7 @@ class S3EncryptionMultipartUploaderTest extends TestCase
         return $client;
     }
 
-    private function setupProvidedExpectedException($exception)
+    private function setupProvidedExpectedException($exception): void
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException($exception[0]);

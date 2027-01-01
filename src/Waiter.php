@@ -140,7 +140,7 @@ class Waiter implements PromisorInterface
      *
      * @return mixed integer
      */
-    private function getArgsForAttempt($attempt)
+    private function getArgsForAttempt(int $attempt)
     {
         $args = $this->args;
 
@@ -197,10 +197,8 @@ class Waiter implements PromisorInterface
     /**
      * @param Result $result   Result or exception.
      * @param array  $acceptor Acceptor configuration being checked.
-     *
-     * @return bool
      */
-    private function matchesPathAll($result, array $acceptor)
+    private function matchesPathAll($result, array $acceptor): bool
     {
         if (!($result instanceof ResultInterface)) {
             return false;

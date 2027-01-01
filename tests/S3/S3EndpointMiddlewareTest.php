@@ -396,22 +396,22 @@ class S3EndpointMiddlewareTest extends TestCase
         }, self::$excludedOperations);
     }
 
-    private function getRequest(CommandInterface $command)
+    private function getRequest(CommandInterface $command): Request
     {
         return new Request('GET', "https://{$command['Bucket']}.s3.amazonaws.com/?key=query");
     }
 
-    private function getPathStyleRequest(CommandInterface $command)
+    private function getPathStyleRequest(CommandInterface $command): Request
     {
         return new Request('GET', "https://s3.amazonaws.com/{$command['Bucket']}?key=query");
     }
 
-    private function getIpAddressPathStyleRequest(CommandInterface $command)
+    private function getIpAddressPathStyleRequest(CommandInterface $command): Request
     {
         return new Request('GET', "https://127.250.250.250/{$command['Bucket']}?key=query");
     }
 
-    private function noAcceleratePatternAssertingHandler(CommandInterface $command, $pattern)
+    private function noAcceleratePatternAssertingHandler(CommandInterface $command, string $pattern)
     {
         return function (
             CommandInterface $toHandle,
@@ -422,7 +422,7 @@ class S3EndpointMiddlewareTest extends TestCase
         };
     }
 
-    private function acceleratePatternAssertingHandler(CommandInterface $command, $pattern)
+    private function acceleratePatternAssertingHandler(CommandInterface $command, string $pattern)
     {
         return function (
             CommandInterface $toHandle,

@@ -87,7 +87,7 @@ class InstanceProfileProviderTest extends TestCase
         $token = null,
         $time = null,
         $success = true
-    ) {
+    ): array {
         return [
             'Code' => $success ? 'Success' : 'Failed',
             'AccessKeyId' => $key,
@@ -224,14 +224,13 @@ class InstanceProfileProviderTest extends TestCase
      * Test client for insecure data flow with no token requirement
      *
      * @param array $responses
-     * @param string $profile
      * @param array $creds
      * @param bool $throwConnectException
      * @return \Closure
      */
     private static function getInsecureTestClient(
         $responses = [],
-        $profile = 'MockProfile',
+        string $profile = 'MockProfile',
         $creds = ['foo_key', 'baz_secret', 'qux_token', null],
         $throwConnectException = false
     ) {
@@ -1450,10 +1449,8 @@ class InstanceProfileProviderTest extends TestCase
      *   -- If a valid token is provided then, test credentials are returned.
      *
      * @param array $config the configuration to be passed to the provider.
-     *
-     * @return bool
      */
-    private function fetchMockedCredentialsAndAlwaysExpectAToken($config=[]) {
+    private function fetchMockedCredentialsAndAlwaysExpectAToken($config=[]): bool {
         $TOKEN_HEADER_KEY = 'x-aws-ec2-metadata-token';
         $firstTokenTry = true;
         $mockToken = 'MockToken';

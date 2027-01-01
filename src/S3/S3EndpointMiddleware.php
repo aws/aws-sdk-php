@@ -243,7 +243,7 @@ class S3EndpointMiddleware
         return $request;
     }
 
-    private function getDualStackHost()
+    private function getDualStackHost(): string
     {
         $dnsSuffix = $this->endpointProvider
             ->getPartition($this->region, 's3')
@@ -254,7 +254,7 @@ class S3EndpointMiddleware
     private function applyAccelerateEndpoint(
         CommandInterface $command,
         RequestInterface $request,
-        $pattern
+        string $pattern
     ) {
         $request = $request->withUri(
             $request->getUri()
@@ -267,7 +267,7 @@ class S3EndpointMiddleware
         return $request;
     }
 
-    private function getAccelerateHost(CommandInterface $command, $pattern)
+    private function getAccelerateHost(CommandInterface $command, $pattern): string
     {
         $dnsSuffix = $this->endpointProvider
             ->getPartition($this->region, 's3')

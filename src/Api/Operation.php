@@ -164,7 +164,7 @@ class Operation extends AbstractModel
         $this->contextParams = null;
     }
 
-    private function setContextParams()
+    private function setContextParams(): array
     {
         $members = $this->getInput()->getMembers();
         $contextParams = [];

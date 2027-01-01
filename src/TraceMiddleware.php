@@ -135,7 +135,7 @@ class TraceMiddleware
         };
     }
 
-    private function stepInput($entry)
+    private function stepInput(array $entry): void
     {
         static $keys = ['command', 'request'];
         $this->compareStep($this->prevInput, $entry, '-> Entering', $keys);
@@ -143,7 +143,7 @@ class TraceMiddleware
         $this->prevInput = $entry;
     }
 
-    private function stepOutput($start, $entry)
+    private function stepOutput($start, array $entry): void
     {
         static $keys = ['result', 'error'];
         $this->compareStep($this->prevOutput, $entry, '<- Leaving', $keys);
@@ -152,7 +152,7 @@ class TraceMiddleware
         $this->prevOutput = $entry;
     }
 
-    private function compareStep(array $a, array $b, $title, array $keys)
+    private function compareStep(array $a, array $b, string $title, array $keys): void
     {
         $changes = [];
         foreach ($keys as $key) {
@@ -168,7 +168,7 @@ class TraceMiddleware
         $this->write($str . "\n");
     }
 
-    private function commandArray(CommandInterface $cmd)
+    private function commandArray(CommandInterface $cmd): array
     {
         return [
             'instance' => spl_object_id($cmd),
@@ -180,7 +180,7 @@ class TraceMiddleware
         ];
     }
 
-    private function requestArray($request = null, ?string $opName = null)
+    private function requestArray($request = null, ?string $opName = null): array
     {
         return !$request instanceof RequestInterface
             ? []
@@ -207,7 +207,8 @@ class TraceMiddleware
     private function responseArray(
         ?ResponseInterface $response = null,
         ?string $opName = null
-    ) {
+    ): array
+    {
         return !$response ? [] : [
             'instance'   => spl_object_id($response),
             'statusCode' => $response->getStatusCode(),
@@ -280,7 +281,7 @@ class TraceMiddleware
         return $result;
     }
 
-    private function compareArray($a, $b, $path, array &$diff)
+    private function compareArray($a, $b, $path, array &$diff): void
     {
         if ($a === $b) {
             return;
@@ -322,21 +323,21 @@ class TraceMiddleware
         return ob_get_clean();
     }
 
-    private function streamStr(StreamInterface $body)
+    private function streamStr(StreamInterface $body): string
     {
         return $body->getSize() < $this->config['stream_size']
             ? (string) $body
             : 'stream(size=' . $body->getSize() . ')';
     }
 
-    private function createHttpDebug(CommandInterface $command)
+    private function createHttpDebug(CommandInterface $command): void
     {
         if ($this->config['http'] && !isset($command['@http']['debug'])) {
             $command['@http']['debug'] = fopen('php://temp', 'w+');
         }
     }
 
-    private function flushHttpDebug(CommandInterface $command, $deferClose = false)
+    private function flushHttpDebug(CommandInterface $command, $deferClose = false): void
     {
         if ($res = $command['@http']['debug'] ?? null) {
             if (is_resource($res)) {
@@ -354,7 +355,7 @@ class TraceMiddleware
         }
     }
 
-    private function write($value)
+    private function write($value): void
     {
         if ($this->config['scrub_auth']) {
             foreach ($this->config['auth_strings'] as $pattern => $replacement) {

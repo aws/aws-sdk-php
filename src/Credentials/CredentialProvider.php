@@ -747,7 +747,7 @@ class CredentialProvider
         return $now + mt_rand(self::MIN_ERROR_CACHE, self::MAX_ERROR_CACHE);
     }
 
-    private static function warnRefreshFailed($error, $backoff)
+    private static function warnRefreshFailed($error, $backoff): void
     {
         // Messages that end in a period would otherwise end up with two.
         $error = rtrim((string) $error, '.');
@@ -774,7 +774,7 @@ class CredentialProvider
     private static function cacheCredentials(
         callable $provider,
         CacheInterface $cache,
-        $cacheKey
+        string $cacheKey
     ) {
         return function () use ($provider, $cache, $cacheKey) {
             static $initialized = false;
@@ -1534,7 +1534,7 @@ class CredentialProvider
         };
     }
 
-    private static function reject($msg)
+    private static function reject(string $msg)
     {
         return new Promise\RejectedPromise(new CredentialsException($msg));
     }
@@ -1545,11 +1545,9 @@ class CredentialProvider
      * invalid cached SSO token). The caching layer raises these immediately
      * without applying the refresh backoff.
      *
-     * @param string $msg
-     *
      * @return Promise\RejectedPromise
      */
-    private static function rejectNonRecoverable($msg)
+    private static function rejectNonRecoverable(string $msg)
     {
         return new Promise\RejectedPromise(
             new NonRecoverableCredentialsException($msg)
@@ -1595,7 +1593,7 @@ class CredentialProvider
     /**
      * @return Promise\PromiseInterface
      */
-    private static function getSsoCredentials($profiles, $ssoProfileName, $filename, $config)
+    private static function getSsoCredentials($profiles, string $ssoProfileName, $filename, $config)
     {
         if (empty($config['ssoOidcClient'])) {
             $ssoProfile = $profiles[$ssoProfileName];
@@ -1675,7 +1673,7 @@ class CredentialProvider
     /**
      * @return Promise\PromiseInterface
      */
-    private static function getSsoCredentialsLegacy($profiles, $ssoProfileName, $filename, $config)
+    private static function getSsoCredentialsLegacy($profiles, string $ssoProfileName, $filename, $config)
     {
         $ssoProfile = $profiles[$ssoProfileName];
         if (empty($ssoProfile['sso_start_url'])

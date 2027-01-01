@@ -54,7 +54,7 @@ class S3EncryptionClientV2Test extends TestCase
         return $client;
     }
 
-    private function setupProvidedExpectedException($exception)
+    private function setupProvidedExpectedException($exception): void
     {
         if (method_exists($this, 'expectException')) {
             $this->expectException($exception[0]);
@@ -351,7 +351,7 @@ class S3EncryptionClientV2Test extends TestCase
         ]);
     }
 
-    private function getSuccessfulPutObjectResponse()
+    private function getSuccessfulPutObjectResponse(): string
     {
         return <<<EOXML
 <?xml version="1.0" encoding="UTF-8"?>

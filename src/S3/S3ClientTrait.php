@@ -354,10 +354,9 @@ trait S3ClientTrait
      *
      * @param CommandInterface $command Command used to poll for the resource
      *
-     * @return bool
      * @throws S3Exception|\Exception if there is an unhandled exception
      */
-    private function checkExistenceWithCommand(CommandInterface $command)
+    private function checkExistenceWithCommand(CommandInterface $command): bool
     {
         try {
             $this->execute($command);

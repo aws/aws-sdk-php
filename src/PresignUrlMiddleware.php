@@ -80,7 +80,8 @@ class PresignUrlMiddleware
     private function createPresignedUrl(
         AwsClientInterface $client,
         CommandInterface $cmd
-    ) {
+    ): string
+    {
         $cmdName = $cmd->getName();
         $newCmd = $client->getCommand($cmdName, $cmd->toArray());
         // Avoid infinite recursion by flagging the new command.

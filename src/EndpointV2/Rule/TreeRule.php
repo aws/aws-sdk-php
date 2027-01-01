@@ -48,7 +48,7 @@ class TreeRule extends AbstractRule
         return false;
     }
 
-    private function createRules(array $rules)
+    private function createRules(array $rules): array
     {
         $rulesList = [];
 

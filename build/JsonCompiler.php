@@ -35,7 +35,7 @@ class JsonCompiler
         }
     }
 
-    private function getTranspiledPhp()
+    private function getTranspiledPhp(): string
     {
         // Use var_export as a starting point.
         $code = var_export($this->getDecodedData(), true);

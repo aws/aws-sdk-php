@@ -132,10 +132,8 @@ class EventParsingIteratorTest extends TestCase
     /**
      * This method is a helper of testParsedEventsMatchExpectedOutput for testing for whether
      * the deserialized event members match the equivalent shape member types.
-     *
-     * @return void
      */
-    private function parsedEventMatchesExpectedType($shape, $event)
+    private function parsedEventMatchesExpectedType($shape, $event): void
     {
         foreach ($event as $key => $value) {
             $this->assertTrue($shape->hasMember($key), "Shape has not member with name $key");

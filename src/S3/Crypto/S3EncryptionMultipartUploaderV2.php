@@ -141,7 +141,7 @@ class S3EncryptionMultipartUploaderV2 extends MultipartUploader
         parent::__construct($client, $source, $config);
     }
 
-    private static function getDefaultStrategy()
+    private static function getDefaultStrategy(): HeadersMetadataStrategy
     {
         return new HeadersMetadataStrategy();
     }

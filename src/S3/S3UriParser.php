@@ -78,7 +78,7 @@ class S3UriParser
         return $result;
     }
 
-    private function parseS3UrlComponents($uri)
+    private function parseS3UrlComponents($uri): array
     {
         preg_match("/^([a-zA-Z0-9]*):\/\/([a-zA-Z0-9:-]*)\/(.*)/", $uri, $components);
         if (empty($components)) {

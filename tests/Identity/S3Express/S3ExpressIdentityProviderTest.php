@@ -19,7 +19,7 @@ class S3ExpressIdentityProviderTest extends TestCase
 
     const S3_TIMESTAMP_FORMAT = 'Y-m-d\TG:i:s\Z';
 
-    private function getCredentialResultFromTimestamp($timestamp): Result
+    private function getCredentialResultFromTimestamp(int $timestamp): Result
     {
         $expiration = date(self::S3_TIMESTAMP_FORMAT, $timestamp);
         return new Result([
@@ -91,7 +91,7 @@ class S3ExpressIdentityProviderTest extends TestCase
         self::assertSame($after, $identity->getExpiration());
     }
 
-    private function getSessionResult($sessionToken): Result
+    private function getSessionResult(string $sessionToken): Result
     {
         return new Result([
             'Credentials' => [

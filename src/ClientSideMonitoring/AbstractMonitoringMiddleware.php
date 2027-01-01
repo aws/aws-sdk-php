@@ -126,7 +126,8 @@ abstract class AbstractMonitoringMiddleware
     private function getNewEvent(
         CommandInterface $cmd,
         RequestInterface $request
-    ) {
+    ): array
+    {
         $event = [
             'Api' => $cmd->getName(),
             'ClientId' => $this->getClientId(),
@@ -238,10 +239,9 @@ abstract class AbstractMonitoringMiddleware
      * re-connecting if necessary. If $forceNewConnection is set to true, a new
      * socket will be created.
      *
-     * @param bool $forceNewConnection
      * @return Resource
      */
-    private function prepareSocket($forceNewConnection = false)
+    private function prepareSocket(bool $forceNewConnection = false)
     {
         if (!$this->isSocketCreated()
             || $forceNewConnection

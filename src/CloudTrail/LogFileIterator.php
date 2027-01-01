@@ -209,7 +209,7 @@ class LogFileIterator extends \IteratorIterator
     /**
      * Uses the provided date values to determine the date portion of the prefix
      */
-    private function determineDateForPrefix($startDate, $endDate)
+    private function determineDateForPrefix($startDate, $endDate): string
     {
         // The default date value should look like "*/*/*" after joining
         $dateParts = array_fill_keys(['Y', 'm', 'd'], self::PREFIX_WILDCARD);
@@ -236,14 +236,13 @@ class LogFileIterator extends \IteratorIterator
      *
      * @param \Iterator $objectsIterator
      * @param string    $logKeyPrefix
-     * @param string    $candidatePrefix
      *
      * @return \Iterator
      */
     private function applyRegexFilter(
         $objectsIterator,
         $logKeyPrefix,
-        $candidatePrefix
+        string $candidatePrefix
     ) {
         // If the prefix and candidate prefix are not the same, then there were
         // WILDCARDs.

@@ -23,7 +23,7 @@ class ResultPaginatorTest extends TestCase
     use UsesServiceTrait;
     use MetricsBuilderTestTrait;
 
-    private function getCustomClientProvider(array $config)
+    private function getCustomClientProvider(array $config): DynamoDbClient
     {
         // Create the client and paginator
         $provider = ApiProvider::defaultProvider();

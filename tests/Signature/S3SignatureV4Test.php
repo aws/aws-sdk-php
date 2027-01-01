@@ -22,7 +22,7 @@ class S3SignatureV4Test extends TestCase
         unset($_SERVER['aws_time']);
     }
 
-    private function getFixtures()
+    private function getFixtures(): array
     {
         $request = new Request('GET', 'http://foo.com');
         $credentials = new Credentials('foo', 'bar');

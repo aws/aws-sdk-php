@@ -12,7 +12,7 @@ class ApiProviderTest extends TestCase
     /**
      * @return ApiProvider;
      */
-    private function getTestApiProvider($useManifest = true)
+    private function getTestApiProvider(bool $useManifest = true)
     {
         $dir = __DIR__ . '/api_provider_fixtures';
         $manifest = json_decode(file_get_contents($dir . '/manifest.json'), true);

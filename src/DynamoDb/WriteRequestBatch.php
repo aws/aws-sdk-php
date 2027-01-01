@@ -190,7 +190,7 @@ class WriteRequestBatch
      *
      * @return CommandInterface[]
      */
-    private function prepareCommands()
+    private function prepareCommands(): array
     {
         // Chunk the queue into batches
         $batches = array_chunk($this->queue, $this->config['batch_size']);
@@ -218,7 +218,7 @@ class WriteRequestBatch
      *
      * @param array $unprocessed Unprocessed items from a result.
      */
-    private function retryUnprocessed(array $unprocessed)
+    private function retryUnprocessed(array $unprocessed): void
     {
         foreach ($unprocessed as $table => $requests) {
             foreach ($requests as $request) {
@@ -233,7 +233,7 @@ class WriteRequestBatch
     /**
      * If autoflush is enabled and the threshold is met, flush the batch
      */
-    private function autoFlush()
+    private function autoFlush(): void
     {
         if ($this->config['autoflush']
             && count($this->queue) >= $this->config['threshold']

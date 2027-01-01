@@ -86,7 +86,7 @@ class IdempotencyTokenMiddleware
      * https://en.wikipedia.org/wiki/Universally_unique_identifier#Version_4_.28random.29
      * https://tools.ietf.org/html/rfc4122#page-14
      */
-    private static function getUuidV4($bytes)
+    private static function getUuidV4($bytes): string
     {
         // set version to 0100
         $bytes[6] = chr(ord($bytes[6]) & 0x0f | 0x40);

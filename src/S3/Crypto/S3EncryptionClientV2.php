@@ -124,7 +124,7 @@ class S3EncryptionClientV2 extends AbstractCryptoClientV2
         );
     }
 
-    private static function getDefaultStrategy()
+    private static function getDefaultStrategy(): HeadersMetadataStrategy
     {
         return new HeadersMetadataStrategy();
     }

@@ -190,7 +190,7 @@ class Transfer implements PromisorInterface
         $this->promise()->wait();
     }
 
-    private function prepareTarget($targetPath)
+    private function prepareTarget($targetPath): array
     {
         $target = [
             'path'   => $this->normalizePath($targetPath),
@@ -208,10 +208,8 @@ class Transfer implements PromisorInterface
      * Creates an array that contains Bucket and Key by parsing the filename.
      *
      * @param string $path Path to parse.
-     *
-     * @return array
      */
-    private function getS3Args($path)
+    private function getS3Args($path): array
     {
         $parts = explode('/', str_replace('s3://', '', $path), 2);
         $args = ['Bucket' => $parts[0]];
@@ -226,10 +224,8 @@ class Transfer implements PromisorInterface
      * Parses the scheme from a filename.
      *
      * @param string $path Path to parse.
-     *
-     * @return string
      */
-    private function determineScheme($path)
+    private function determineScheme($path): string
     {
         return !strpos($path, '://') ? 'file' : explode('://', $path)[0];
     }
@@ -238,15 +234,13 @@ class Transfer implements PromisorInterface
      * Normalize a path so that it has UNIX-style directory separators and no trailing /
      *
      * @param string $path
-     *
-     * @return string
      */
-    private function normalizePath($path)
+    private function normalizePath($path): string
     {
         return rtrim(str_replace('\\', '/', $path), '/');
     }
 
-    private function resolvesOutsideTargetDirectory($sink, $objectKey)
+    private function resolvesOutsideTargetDirectory(string $sink, $objectKey): bool
     {
         // Split on both '/' and '\'. PHP on Windows treats '\' as a directory
         // separator in fopen/mkdir/dirname, so a key containing a raw
@@ -274,7 +268,7 @@ class Transfer implements PromisorInterface
         return false;
     }
 
-    private function createDownloadPromise()
+    private function createDownloadPromise(): PromiseInterface
     {
         $parts = $this->getS3Args($this->sourceMetadata['path']);
         $prefix = "s3://{$parts['Bucket']}/"
@@ -382,7 +376,7 @@ class Transfer implements PromisorInterface
         return $this->client->executeAsync($command);
     }
 
-    private function uploadMultipart($filename)
+    private function uploadMultipart($filename): PromiseInterface
     {
         $args = $this->s3Args;
         $args['Key'] = $this->createS3Key($filename);
@@ -415,7 +409,7 @@ class Transfer implements PromisorInterface
         return $relative_file_path;
     }
 
-    private function addDebugToBefore($debug)
+    private function addDebugToBefore($debug): void
     {
         $before = $this->before;
         $sourcePath = $this->sourceMetadata['path'];

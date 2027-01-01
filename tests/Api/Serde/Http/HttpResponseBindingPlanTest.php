@@ -915,7 +915,7 @@ class HttpResponseBindingPlanTest extends TestCase
             : new RestXmlParser($service);
     }
 
-    private function eventIteratorStream(EventParsingIterator $iterator)
+    private function eventIteratorStream(EventParsingIterator $iterator): mixed
     {
         $decodingIterator = (new ReflectionProperty(
             EventParsingIterator::class,

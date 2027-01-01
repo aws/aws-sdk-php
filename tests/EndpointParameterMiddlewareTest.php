@@ -152,7 +152,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         ];
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -169,7 +169,7 @@ class EndpointParameterMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         return new Service(
             [

@@ -18,10 +18,8 @@ trait UsesServiceTrait
 
     /**
      * Creates an instance of the AWS SDK for a test
-     *
-     * @return Sdk
      */
-    private function getTestSdk(array $args = [])
+    private function getTestSdk(array $args = []): Sdk
     {
         return new Sdk($args + [
             'region'      => 'us-east-1',
@@ -61,15 +59,13 @@ trait UsesServiceTrait
      * @param Result[]|array[]   $results
      * @param callable $onFulfilled Callback to invoke when the return value is fulfilled.
      * @param callable $onRejected  Callback to invoke when the return value is rejected.
-     *
-     * @return AwsClientInterface
      */
     private function addMockResults(
         AwsClientInterface $client,
         array $results,
         ?callable $onFulfilled = null,
         ?callable $onRejected = null
-    ) {
+    ): AwsClientInterface {
         foreach ($results as &$res) {
             if (is_array($res)) {
                 $res = new Result($res);
@@ -142,7 +138,7 @@ trait UsesServiceTrait
         $client,
         $operation,
         $params
-    ) {
+    ): void {
         $this->addMockResults($client, [new Result()]);
         $output = $client->{$operation}($params);
         if (substr($operation, -5) === 'Async') {

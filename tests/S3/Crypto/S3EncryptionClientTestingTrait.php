@@ -6,7 +6,7 @@ use Aws\Crypto\MetadataEnvelope;
 
 trait S3EncryptionClientTestingTrait
 {
-    private function getInvalidCipherMetadataFields($provider)
+    private function getInvalidCipherMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -25,7 +25,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getInvalidKeywrapMetadataFields($provider)
+    private function getInvalidKeywrapMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -44,7 +44,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getLegacyKeywrapMetadataFields($provider)
+    private function getLegacyKeywrapMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -63,7 +63,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getMismatchV2GcmMetadataFields($provider)
+    private function getMismatchV2GcmMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -82,7 +82,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getValidV1CbcMetadataFields($provider)
+    private function getValidV1CbcMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -101,7 +101,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getValidV2GcmMetadataFields($provider)
+    private function getValidV2GcmMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -120,7 +120,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getValidV1GcmMetadataFields($provider)
+    private function getValidV1GcmMetadataFields($provider): array
     {
         $fields = [];
         $fields[MetadataEnvelope::KEY_WRAP_ALGORITHM_HEADER]
@@ -139,7 +139,7 @@ trait S3EncryptionClientTestingTrait
         return $fields;
     }
 
-    private function getValidV3MetadataFields($provider)
+    private function getValidV3MetadataFields($provider): array
     {
         $fields = [];
         // V3-specific fields based on encryptCommitingStream method

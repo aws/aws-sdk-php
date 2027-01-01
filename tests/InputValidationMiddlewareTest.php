@@ -111,7 +111,7 @@ class InputValidationMiddlewareTest extends TestCase
         self::assertSame("success", $result);
     }
 
-    private function generateTestClient(Service $service, $args = [])
+    private function generateTestClient(Service $service, $args = []): AwsClient
     {
         return new AwsClient(
             array_merge(
@@ -128,7 +128,7 @@ class InputValidationMiddlewareTest extends TestCase
         );
     }
 
-    private function generateTestService()
+    private function generateTestService(): Service
     {
         return new Service(
             [

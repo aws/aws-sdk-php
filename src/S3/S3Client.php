@@ -3132,7 +3132,7 @@ class S3Client extends AwsClient implements S3ClientInterface
      *
      * @return void
      */
-    private function addBuiltIns($args)
+    private function addBuiltIns(array $args)
     {
         if (isset($args['region'])
             && $args['region'] !== 'us-east-1'

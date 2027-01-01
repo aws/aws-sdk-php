@@ -87,10 +87,7 @@ class LogRecordIteratorTest extends TestCase
         $this->assertCount(5, $records);
     }
 
-    /**
-     * @return S3Client
-     */
-    private function getMockS3Client()
+    private function getMockS3Client(): S3Client
     {
         $client = new S3Client([
             'credentials' => ['key' => 'foo', 'secret' => 'bar'],

@@ -94,7 +94,7 @@ class SignatureV4Test extends TestCase
         $this->assertCount(1, $this->getPropertyValue($sig, 'cache'));
     }
 
-    private function getFixtures()
+    private function getFixtures(): array
     {
         $request = new Request('GET', 'http://foo.com');
         $credentials = new Credentials('foo', 'bar');

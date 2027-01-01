@@ -23,7 +23,7 @@ class CodeSnippetGenerator
         $this->service = $service;
     }
 
-    private function logIssue($shapeName, $message, $level=E_WARNING)
+    private function logIssue($shapeName, string $message, $level=E_WARNING): void
     {
         if (!isset($this->issues[$shapeName])) {
             $this->issues[$shapeName] = [];
@@ -64,7 +64,7 @@ class CodeSnippetGenerator
         return is_array($value) || $value instanceof \Traversable;
     }
 
-    private function visit(Shape $shape, $value, $indent, $path, $comments)
+    private function visit(Shape $shape, $value, string $indent, $path, $comments)
     {
         switch ($shape['type']) {
             case 'structure':
@@ -87,7 +87,7 @@ class CodeSnippetGenerator
         }
     }
 
-    private function structure(StructureShape $shape, $value, $indent, $path, $comments)
+    private function structure(StructureShape $shape, $value, $indent, $path, $comments): string
     {
         if (!self::isTraversableShapeValue($value)) {
             $this->logIssue($shape->getName(), 'Invalid Conversion to Structure');
@@ -110,7 +110,7 @@ class CodeSnippetGenerator
         return implode("\n", $lines);
     }
 
-    private function arr(ListShape $shape, $value, $indent, $path, $comments)
+    private function arr(ListShape $shape, $value, $indent, $path, $comments): string
     {
         if (!self::isTraversableShapeValue($value)) {
             $this->logIssue($shape->getName(), 'Invalid Conversion to Array');
@@ -129,7 +129,7 @@ class CodeSnippetGenerator
         return implode("\n", $lines);
     }
 
-    private function map(MapShape $shape, $value, $indent, $path, $comments)
+    private function map(MapShape $shape, $value, $indent, $path, $comments): string
     {
         if (!self::isTraversableShapeValue($value)) {
             $this->logIssue($shape->getName(), 'Invalid Conversion to Map');

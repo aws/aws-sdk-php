@@ -143,7 +143,7 @@ class PostObjectV4
         $this->formInputs[$field] = $value;
     }
 
-    private function generateUri()
+    private function generateUri(): string
     {
         $uri = new Uri($this->client->getEndpoint());
 

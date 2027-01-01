@@ -150,13 +150,13 @@ class DocsBuilder
         $this->updateMetadataInFiles($this->outputDir);
     }
 
-    private function updateHomepage(array $services)
+    private function updateHomepage(array $services): void
     {
         $this->updateServiceTable($services);
         $this->updateQuickLinks($services);
     }
 
-    private function updateServiceTable(array $services)
+    private function updateServiceTable(array $services): void
     {
         fwrite(STDOUT, "Building homepage service table\n");
         // Build up the list of services for the homepage.
@@ -179,7 +179,7 @@ class DocsBuilder
         $this->replaceInner('index', $servicesTable, ':services:');
     }
 
-    private function updateQuickLinks(array $services)
+    private function updateQuickLinks(array $services): void
     {
         fwrite(STDOUT, "Updating homepage quick links\n");
 
@@ -229,7 +229,7 @@ EOT;
         $this->replaceInner('index', $quickLinks, ':quickLinks:');
     }
 
-    private function updateIssues()
+    private function updateIssues(): bool
     {
         $text = '';
         foreach ($this->issues as $level => $levelIssues) {
@@ -253,7 +253,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/build-issues.log", $text);
     }
 
-    private function renderService(Service $service, $examples)
+    private function renderService(Service $service, $examples): void
     {
         $html = new HtmlDocument;
         $html->open('div', 'page-header');
@@ -332,7 +332,7 @@ EOT;
             "<section><article class=\"phpdocumentor-element\">{$html->render()}</article></section>");
     }
 
-    private function createHtmlForToc(Service $service, array $operations)
+    private function createHtmlForToc(Service $service, array $operations): HtmlDocument
     {
         $html = new HtmlDocument();
         $html->open('dl', 'phpdocumentor-table-of-contents');
@@ -355,7 +355,7 @@ EOT;
         return $html;
     }
 
-    private function writeThemeFile($name, $contents)
+    private function writeThemeFile($name, string $contents): bool
     {
         $name = str_replace('.html', '', $name);
         $name .= '.html';
@@ -366,7 +366,7 @@ EOT;
         return (bool) file_put_contents("{$this->outputDir}/{$name}", $html);
     }
 
-    private function replaceInner($name, $replace, $search = '{{ contents }}')
+    private function replaceInner($name, $replace, string $search = '{{ contents }}'): void
     {
         $name = str_replace('.html', '', $name);
         fwrite(STDOUT, "Updating file: {$name}.\n");
@@ -494,7 +494,7 @@ EOT;
         return $services;
     }
 
-    private function updateClients(array $services)
+    private function updateClients(array $services): void
     {
         fwrite(STDOUT, "Updating client pages with service links\n");
 
@@ -565,7 +565,7 @@ EOT;
         }
     }
 
-    private function updateExceptions(array $services)
+    private function updateExceptions(array $services): void
     {
         fwrite(STDOUT, "Updating exception pages with modeled exception data...\n");
 
@@ -604,7 +604,7 @@ EOT;
         }
     }
 
-    private function updateAliases(array $services, array $compatibleVersions)
+    private function updateAliases(array $services, array $compatibleVersions): void
     {
         fwrite(STDOUT, "Updating redirects for forward-compatible service versions\n");
 
@@ -629,7 +629,7 @@ EOHTML;
         }
     }
 
-    private function updateSearch(array $services)
+    private function updateSearch(array $services): void
     {
         fwrite(STDOUT, "Updating search index\n");
 
@@ -657,7 +657,7 @@ EOHTML;
         throw new \InvalidArgumentException('Expecting string or array, got ' . gettype($mixed));
     }
 
-    private function getServiceAutocompleteIndex(array $services)
+    private function getServiceAutocompleteIndex(array $services): array
     {
         $autoComplete = [];
 
@@ -682,7 +682,7 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getClassAutocompleteIndex(Broker $broker)
+    private function getClassAutocompleteIndex(Broker $broker): array
     {
         $methodsToSkip = $this->getMethodsToSkip();
 
@@ -727,7 +727,10 @@ EOHTML;
         return $autoComplete;
     }
 
-    private function getMethodsToSkip()
+    /**
+     * @return mixed[]
+     */
+    private function getMethodsToSkip(): array
     {
         $interfacesToSkip = [
             '\\ArrayAccess',
@@ -752,7 +755,7 @@ EOHTML;
         return $methodsToSkip;
     }
 
-    private function getFunctionAutocompleteIndex(Broker $broker)
+    private function getFunctionAutocompleteIndex(Broker $broker): array
     {
         $functions = array_filter(
             array_values($broker->getFunctions()),
@@ -789,7 +792,7 @@ EOHTML;
         return array_shift($comment);
     }
 
-    private function createHtmlForWaiters(HtmlDocument $html, Api $service)
+    private function createHtmlForWaiters(HtmlDocument $html, Api $service): void
     {
         $waiters = $service->getWaiters();
 
@@ -833,7 +836,7 @@ EOT;
         $html->close();
     }
 
-    private function createHtmlForPaginators(HtmlDocument $html, Api $service)
+    private function createHtmlForPaginators(HtmlDocument $html, Api $service): void
     {
         $paginators = $service->getPaginators();
 
@@ -862,7 +865,7 @@ EOT;
         $html->close();
     }
 
-    private function createHtmlForOperation(Service $service, $name, Operation $operation, $examples)
+    private function createHtmlForOperation(Service $service, $name, Operation $operation, $examples): HtmlDocument
     {
         $html = new HtmlDocument;
         $html->open('article', 'phpdocumentor-element -method -public');
@@ -1020,7 +1023,7 @@ EOT;
         return $html;
     }
 
-    private function logIssues($serviceName, $serviceVersion, $issuesToLog)
+    private function logIssues($serviceName, $serviceVersion, $issuesToLog): void
     {
         if (!isset($this->issues[$serviceName][$serviceVersion])) {
             $this->issues[$serviceName][$serviceVersion] = [];
@@ -1041,8 +1044,8 @@ EOT;
     private function renderShape(
         DocModel $docs,
         StructureShape $shape,
-        $showTitle = true
-    ) {
+        bool $showTitle = true
+    ): HtmlDocument {
         $html = new HtmlDocument();
 
         $html->open('div', 'shape-container');
@@ -1080,7 +1083,7 @@ EOT;
         return $html;
     }
 
-    private function describeParam(AbstractModel $member, $required = false)
+    private function describeParam(AbstractModel $member, $required = false): HtmlDocument
     {
         $html = new HtmlDocument();
         if ($member instanceof StructureShape) {
@@ -1161,7 +1164,7 @@ EOT;
             . ' whose members are all valid documents';
     }
 
-    private function getPrimitivePhpType($member)
+    private function getPrimitivePhpType(AbstractModel $member)
     {
         switch ($member['type']) {
             case 'long': return 'long (int|float)';
@@ -1192,7 +1195,7 @@ EOT;
         return '<a href="#' . $this->memberSlug($name) . '" aria-label="' . $name . '">' . $name . '</a>';
     }
 
-    private function updateSitemap()
+    private function updateSitemap(): void
     {
         fwrite(STDOUT, "Updating sitemap\n");
 

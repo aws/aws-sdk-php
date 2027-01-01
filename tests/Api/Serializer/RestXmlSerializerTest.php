@@ -18,7 +18,7 @@ class RestXmlSerializerTest extends TestCase
 {
     use UsesServiceTrait;
 
-    private function getRequest($commandName, $input)
+    private function getRequest(string $commandName, array $input)
     {
         $client = $this->getTestClient('s3', ['region' => 'us-east-1']);
         $command = $client->getCommand($commandName, $input);

@@ -330,7 +330,7 @@ class StreamWrapper
     /**
      * Parse the protocol out of the given path.
      */
-    private function initProtocol($path)
+    private function initProtocol($path): void
     {
         $parts = explode('://', $path, 2);
         $this->protocol = $parts[0] ?: 's3';
@@ -571,7 +571,7 @@ class StreamWrapper
             : $result;
     }
 
-    private function formatKey($key)
+    private function formatKey($key): string
     {
         $protocol = explode('://', $this->openedPath)[0];
         return "{$protocol}://{$this->openedBucket}/{$key}";
@@ -665,7 +665,7 @@ class StreamWrapper
      * Validates the provided stream arguments for fopen and returns an array
      * of errors.
      */
-    private function validate($path, $mode)
+    private function validate($path, $mode): array
     {
         $errors = [];
 
@@ -702,7 +702,7 @@ class StreamWrapper
      *
      * @return array
      */
-    private function getOptions($removeContextData = false)
+    private function getOptions(bool $removeContextData = false)
     {
         // Context is not set when doing things like stat
         if ($this->context === null) {
@@ -730,7 +730,7 @@ class StreamWrapper
      *
      * @return mixed|null
      */
-    private function getOption($name)
+    private function getOption(string $name)
     {
         $options = $this->getOptions();
 
@@ -752,7 +752,7 @@ class StreamWrapper
         return $client;
     }
 
-    private function getBucketKey($path)
+    private function getBucketKey($path): array
     {
         // Remove the protocol
         $parts = explode('://', $path, 2);
@@ -779,7 +779,7 @@ class StreamWrapper
         return $this->getBucketKey($path) + $params;
     }
 
-    private function openReadStream()
+    private function openReadStream(): bool
     {
         $client = $this->getClient();
         $command = $client->getCommand('GetObject', $this->getOptions(true));
@@ -796,7 +796,7 @@ class StreamWrapper
         return true;
     }
 
-    private function openWriteStream()
+    private function openWriteStream(): bool
     {
         $this->body = new Stream(fopen('php://temp', 'r+'));
         return true;
@@ -978,10 +978,8 @@ class StreamWrapper
      * Determine the most appropriate ACL based on a file mode.
      *
      * @param int $mode File mode
-     *
-     * @return string
      */
-    private function determineAcl($mode)
+    private function determineAcl($mode): string
     {
         switch (substr(decoct($mode), 0, 1)) {
             case '7': return 'public-read';
@@ -992,10 +990,8 @@ class StreamWrapper
 
     /**
      * Gets a URL stat template with default values
-     *
-     * @return array
      */
-    private function getStatTemplate()
+    private function getStatTemplate(): array
     {
         return [
             0  => 0,  'dev'     => 0,
@@ -1048,7 +1044,7 @@ class StreamWrapper
      *
      * @param string $key S3 path (s3://bucket/key).
      */
-    private function clearCacheKey($key)
+    private function clearCacheKey($key): void
     {
         clearstatcache(true, $key);
         $this->getCacheStorage()->remove($key);

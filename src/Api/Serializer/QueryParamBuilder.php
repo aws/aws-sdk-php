@@ -261,7 +261,8 @@ class QueryParamBuilder
         array $value,
         $prefix,
         array &$query
-    ) {
+    ): void
+    {
         $keyName = '%s.%d' . $plan->mapKeySuffix;
         $valueName = '%s.%s' . $plan->mapValueSuffix;
         $keyPlan = self::isComposite($plan->mapKeyType)
@@ -302,9 +303,10 @@ class QueryParamBuilder
         ?QueryEncodePlan $childPlan,
         ?string $timestampFormat,
         $value,
-        $name,
+        string $name,
         array &$query
-    ) {
+    ): void
+    {
         switch ($type) {
             case QueryShapeType::STRUCTURE:
                 $this->formatStructure($childPlan, $value, $name, $query);

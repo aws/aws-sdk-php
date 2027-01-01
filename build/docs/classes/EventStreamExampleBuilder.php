@@ -78,7 +78,7 @@ class EventStreamExampleBuilder
         }
     }
 
-    private function tab()
+    private function tab(): string
     {
         return str_repeat("\t", $this->tabLevel);
     }

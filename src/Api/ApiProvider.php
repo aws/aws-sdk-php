@@ -219,7 +219,7 @@ class ApiProvider
     /**
      * Build the versions list for the specified service by globbing the dir.
      */
-    private function buildVersionsList($service)
+    private function buildVersionsList($service): void
     {
         $dir = "{$this->modelsDir}/{$service}/";
 

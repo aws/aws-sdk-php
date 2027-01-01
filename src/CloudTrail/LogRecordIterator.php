@@ -164,7 +164,7 @@ class LogRecordIterator implements \OuterIterator
      * @return bool Returns `true` if records were loaded and `false` if no
      *     records were found
      */
-    private function loadRecordsFromCurrentLogFile()
+    private function loadRecordsFromCurrentLogFile(): bool
     {
         $this->recordIndex = 0;
         $this->records = [];

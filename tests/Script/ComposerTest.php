@@ -171,7 +171,7 @@ class ComposerTest extends TestCase
 
     private function getMockEvent(
         array $servicesToKeep,
-        $vendorDir = '',
+        string $vendorDir = '',
         $message = null,
         $writeCalls = 0
     ) {

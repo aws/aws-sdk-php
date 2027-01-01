@@ -395,10 +395,8 @@ class AwsClient implements AwsClientInterface
     /**
      * Parse the class name and setup the custom exception class of the client
      * and return the "service" name of the client and "exception_class".
-     *
-     * @return array
      */
-    private function parseClass()
+    private function parseClass(): array
     {
         $klass = get_class($this);
 
@@ -414,7 +412,7 @@ class AwsClient implements AwsClientInterface
         ];
     }
 
-    private function addEndpointParameterMiddleware($args)
+    private function addEndpointParameterMiddleware(array $args): void
     {
         if (empty($args['disable_host_prefix_injection'])) {
             $list = $this->getHandlerList();
@@ -427,7 +425,7 @@ class AwsClient implements AwsClientInterface
         }
     }
 
-    private function addEndpointDiscoveryMiddleware($config, $args)
+    private function addEndpointDiscoveryMiddleware($config, array $args): void
     {
         $list = $this->getHandlerList();
 
@@ -443,7 +441,7 @@ class AwsClient implements AwsClientInterface
         }
     }
 
-    private function addSignatureMiddleware(array $args)
+    private function addSignatureMiddleware(array $args): void
     {
         $api = $this->getApi();
         $provider = $this->signatureProvider;
@@ -525,7 +523,7 @@ class AwsClient implements AwsClientInterface
         );
     }
 
-    private function addRequestCompressionMiddleware($config)
+    private function addRequestCompressionMiddleware($config): void
     {
         if (empty($config['disable_request_compression'])) {
             $list = $this->getHandlerList();
@@ -536,7 +534,7 @@ class AwsClient implements AwsClientInterface
         }
     }
 
-    private function addQueryCompatibleInputMiddleware(Service $api)
+    private function addQueryCompatibleInputMiddleware(Service $api): void
     {
             $list = $this->getHandlerList();
             $list->appendValidate(
@@ -559,13 +557,13 @@ class AwsClient implements AwsClientInterface
         );
     }
 
-    private function addInvocationId()
+    private function addInvocationId(): void
     {
         // Add invocation id to each request
         $this->handlerList->prependSign(Middleware::invocationId(), 'invocation-id');
     }
 
-    private function loadAliases($file = null)
+    private function loadAliases($file = null): void
     {
         if (!isset($this->aliases)) {
             $file ??= __DIR__ . '/data/aliases.json';
@@ -584,7 +582,7 @@ class AwsClient implements AwsClientInterface
         }
     }
 
-    private function addStreamRequestPayload()
+    private function addStreamRequestPayload(): void
     {
         $streamRequestPayloadMiddleware = StreamRequestPayloadMiddleware::wrap(
             $this->api
@@ -596,7 +594,7 @@ class AwsClient implements AwsClientInterface
         );
     }
 
-    private function addRecursionDetection()
+    private function addRecursionDetection(): void
     {
         // Add recursion detection header to requests
         // originating in supported Lambda runtimes
@@ -606,7 +604,7 @@ class AwsClient implements AwsClientInterface
         );
     }
 
-    private function addAuthSelectionMiddleware(array $args)
+    private function addAuthSelectionMiddleware(array $args): void
     {
         $list = $this->getHandlerList();
 
@@ -620,7 +618,7 @@ class AwsClient implements AwsClientInterface
         );
     }
 
-    private function addEndpointV2Middleware()
+    private function addEndpointV2Middleware(): void
     {
         $list = $this->getHandlerList();
         $endpointArgs = $this->getEndpointProviderArgs();
@@ -642,10 +640,8 @@ class AwsClient implements AwsClientInterface
      * signature middleware `addSignatureMiddleware`,
      * so that metrics around signatures are properly
      * captured.
-     *
-     * @return void
      */
-    private function addUserAgentMiddleware($args)
+    private function addUserAgentMiddleware($args): void
     {
         $this->getHandlerList()->appendSign(
             UserAgentMiddleware::wrap($args),
@@ -748,10 +744,8 @@ class AwsClient implements AwsClientInterface
      * Retrieves client context param definition from service model,
      * creates mapping of client context param names with client-provided
      * values.
-     *
-     * @return array
      */
-    private function setClientContextParams($args)
+    private function setClientContextParams(array $args): array
     {
         $api = $this->getApi();
         $resolvedParams = [];
@@ -768,7 +762,7 @@ class AwsClient implements AwsClientInterface
     /**
      * Retrieves and sets default values used for endpoint resolution.
      */
-    private function setClientBuiltIns($args, $resolvedConfig)
+    private function setClientBuiltIns(array $args, $resolvedConfig): void
     {
         $builtIns = [];
         $config = $resolvedConfig['config'];
@@ -811,10 +805,8 @@ class AwsClient implements AwsClientInterface
      * Combines built-in and client context parameter values in
      * order of specificity.  Client context parameter values supersede
      * built-in values.
-     *
-     * @return array
      */
-    private function normalizeEndpointProviderArgs()
+    private function normalizeEndpointProviderArgs(): array
     {
         $normalizedBuiltIns = [];
 

@@ -912,7 +912,7 @@ EOT
         ];
     }
 
-    private function createHttpsEndpointClient(array $service = [], array $config = [])
+    private function createHttpsEndpointClient(array $service = [], array $config = []): AwsClient
     {
         $apiProvider = function () use ($service): array {
             $service['metadata']['protocol'] = 'query';
@@ -932,7 +932,7 @@ EOT
         ]);
     }
 
-    private function createClient(array $service = [], array $config = [])
+    private function createClient(array $service = [], array $config = []): AwsClient
     {
         $apiProvider = function ($type) use ($service): array {
             if ($type == 'paginator') {
@@ -1192,7 +1192,7 @@ EOT
      *
      * @return array the curl option array, or [] if none was set
      */
-    private function captureSocketTimeoutCurl($client, callable $invoke): array
+    private function captureSocketTimeoutCurl(DynamoDbClient|S3Client|AwsClient $client, callable $invoke): array
     {
         $captured = [];
         $list = $client->getHandlerList();

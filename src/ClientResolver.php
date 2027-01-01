@@ -491,7 +491,7 @@ class ClientResolver
      *                            available instead of the documentation.
      * @return string
      */
-    private function getArgMessage($name, $args = [], $useRequired = false)
+    private function getArgMessage($name, $args = [], bool $useRequired = false)
     {
         $arg = $this->argDefinitions[$name];
         $msg = '';
@@ -524,7 +524,7 @@ class ClientResolver
      * @param mixed  $provided The provided value.
      * @throws \InvalidArgumentException
      */
-    private function invalidType($name, $provided)
+    private function invalidType($name, $provided): void
     {
         $expected = implode('|', $this->argDefinitions[$name]['valid']);
         $msg = "Invalid configuration value "
@@ -540,7 +540,7 @@ class ClientResolver
      * @param array $args Passed in arguments.
      * @throws \InvalidArgumentException
      */
-    private function throwRequired(array $args)
+    private function throwRequired(array $args): void
     {
         $missing = [];
         foreach ($this->argDefinitions as $k => $a) {
@@ -1372,10 +1372,8 @@ EOT;
 
     /**
      * Extracts client options for the endpoint provider to its own array
-     *
-     * @return array
      */
-    private static function getEndpointProviderOptions(array $args)
+    private static function getEndpointProviderOptions(array $args): array
     {
         $options = [];
         $optionKeys = [

@@ -187,7 +187,7 @@ class EcsCredentialProvider
      *
      * @return array|array[]|string[]
      */
-    private function getHeadersForAuthToken()
+    private function getHeadersForAuthToken(): array
     {
         $authToken = self::getEcsAuthToken();
         $headers = [];
@@ -275,10 +275,8 @@ class EcsCredentialProvider
     /**
      * Determines whether or not a given request URI is a valid
      * container credential request URI.
-     *
-     * @return bool
      */
-    private function isCompatibleUri($uri)
+    private function isCompatibleUri($uri): bool
     {
         $parsed = parse_url($uri);
 

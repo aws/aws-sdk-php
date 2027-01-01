@@ -91,7 +91,7 @@ class EventBridgeEndpointMiddleware
     /**
      * @param CommandInterface $cmd
      */
-    private function validateEndpointId($endpointID)
+    private function validateEndpointId($endpointID): void
     {
         if (empty($endpointID)) {
             throw new \InvalidArgumentException("EventId must be a non-empty string");

@@ -167,10 +167,8 @@ class MultipartUploader extends AbstractUploader
      *
      * @param Stream $stream Stream to decorate.
      * @param array  $data   Part data to augment with the hash result.
-     *
-     * @return Stream
      */
-    private function decorateWithHashes(Stream $stream, array &$data)
+    private function decorateWithHashes(Stream $stream, array &$data): HashingStream
     {
         // Decorate source with a hashing stream
         $hash = new PhpHash('sha256');

@@ -111,7 +111,7 @@ class HtmlDocument
         return $this;
     }
 
-    private function getTab()
+    private function getTab(): string
     {
         return str_repeat("\t", count($this->stack));
     }

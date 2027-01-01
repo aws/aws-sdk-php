@@ -76,10 +76,8 @@ class Ruleset
     /**
      * Ensures all corresponding client-provided parameters match
      * the Ruleset parameter's specified type.
-     *
-     * @return void
      */
-    private function validateInputParameters(array &$inputParameters)
+    private function validateInputParameters(array &$inputParameters): void
     {
         foreach($this->parameters as $paramName => $param) {
             $inputParam = $inputParameters[$paramName] ?? null;
@@ -92,7 +90,7 @@ class Ruleset
         }
     }
 
-    private function createParameters(array $parameters)
+    private function createParameters(array $parameters): array
     {
         $parameterList = [];
 
@@ -103,7 +101,7 @@ class Ruleset
         return $parameterList;
     }
 
-    private function createRules(array $rules)
+    private function createRules(array $rules): array
     {
         $rulesList = [];
 
