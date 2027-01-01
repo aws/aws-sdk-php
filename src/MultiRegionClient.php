@@ -248,9 +248,9 @@ class MultiRegionClient implements AwsClientInterface
      */
     private function parseClass()
     {
-        $klass = get_class($this);
+        $klass = static::class;
 
-        if ($klass === __CLASS__) {
+        if ($klass === self::class) {
             return '';
         }
 

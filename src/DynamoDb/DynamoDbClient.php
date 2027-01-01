@@ -1504,9 +1504,9 @@ class DynamoDbClient extends AwsClient
     public static function getArguments()
     {
         $args = parent::getArguments();
-        $args['retries']['default'] = [__CLASS__, '_defaultRetries'];
-        $args['retries']['fn'] = [__CLASS__, '_applyRetryConfig'];
-        $args['api_provider']['fn'] = [__CLASS__, '_applyApiProvider'];
+        $args['retries']['default'] = [self::class, '_defaultRetries'];
+        $args['retries']['fn'] = [self::class, '_applyRetryConfig'];
+        $args['api_provider']['fn'] = [self::class, '_applyApiProvider'];
 
         return $args;
     }

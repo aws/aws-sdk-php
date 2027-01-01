@@ -211,7 +211,7 @@ class ApiCallAttemptMonitoringMiddleware extends AbstractMonitoringMiddleware
 
     private static function getExceptionCode(\Exception $e) {
         if (!($e instanceof AwsException)) {
-            return get_class($e);
+            return $e::class;
         }
         return null;
     }

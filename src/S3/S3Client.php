@@ -2438,8 +2438,8 @@ class S3Client extends AwsClient implements S3ClientInterface
     public static function getArguments()
     {
         $args = parent::getArguments();
-        $args['retries']['fn'] = [__CLASS__, '_applyRetryConfig'];
-        $args['api_provider']['fn'] = [__CLASS__, '_applyApiProvider'];
+        $args['retries']['fn'] = [self::class, '_applyRetryConfig'];
+        $args['api_provider']['fn'] = [self::class, '_applyApiProvider'];
 
         return
             [
@@ -2450,8 +2450,8 @@ class S3Client extends AwsClient implements S3ClientInterface
                         . ' `when_supported` results in checksum calculation when an operation has modeled checksum support.'
                         . ' `when_required` results in checksum calculation when an operation has modeled checksum support and'
                         . ' request checksums are modeled as required.',
-                    'fn' => [__CLASS__, '_apply_request_checksum_calculation'],
-                    'default' => [__CLASS__, '_default_request_checksum_calculation'],
+                    'fn' => [self::class, '_apply_request_checksum_calculation'],
+                    'default' => [self::class, '_default_request_checksum_calculation'],
                 ],
                 'response_checksum_validation' => [
                     'type' => 'config',
@@ -2460,8 +2460,8 @@ class S3Client extends AwsClient implements S3ClientInterface
                         . ' `when_supported` results in checksum validation when an operation has modeled checksum support.'
                         . ' `when_required` results in checksum validation when an operation has modeled checksum support and'
                         . ' `CheckSumMode` is set to `enabled`.',
-                    'fn' => [__CLASS__, '_apply_response_checksum_validation'],
-                    'default' => [__CLASS__, '_default_response_checksum_validation'],
+                    'fn' => [self::class, '_apply_response_checksum_validation'],
+                    'default' => [self::class, '_default_response_checksum_validation'],
                 ]
             ]
             + $args + [
@@ -2483,7 +2483,7 @@ class S3Client extends AwsClient implements S3ClientInterface
                     ],
                     'doc'     => 'Set to true to allow passed in ARNs to override'
                         . ' client region. Accepts...',
-                    'fn' => [__CLASS__, '_apply_use_arn_region'],
+                    'fn' => [self::class, '_apply_use_arn_region'],
                     'default' => UseArnRegionConfigurationProvider::defaultProvider(...),
                 ],
                 'use_accelerate_endpoint' => [
@@ -2520,7 +2520,7 @@ class S3Client extends AwsClient implements S3ClientInterface
                     'valid' => ['bool'],
                     'doc' => 'Set to true to disable the usage of'
                         . ' s3 express session authentication. This is enabled by default.',
-                    'default' => [__CLASS__, '_default_disable_express_session_auth'],
+                    'default' => [self::class, '_default_disable_express_session_auth'],
                 ],
                 's3_express_identity_provider' => [
                     'type'    => 'config',
@@ -2531,7 +2531,7 @@ class S3Client extends AwsClient implements S3ClientInterface
                     'doc'     => 'Specifies the provider used to generate identities to sign s3 express requests.  '
                         . 'Set to `false` to disable s3 express auth, or a callable provider used to create s3 express '
                         . 'identities or return null.',
-                    'default' => [__CLASS__, '_default_s3_express_identity_provider'],
+                    'default' => [self::class, '_default_s3_express_identity_provider'],
             ],
         ];
     }

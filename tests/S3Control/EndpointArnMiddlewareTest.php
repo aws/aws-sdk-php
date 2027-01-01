@@ -432,7 +432,7 @@ class EndpointArnMiddlewareTest extends TestCase
             $this->fail('This test case should have failed with: '
                 . $expectedException->getMessage());
         } catch (\Exception $e) {
-            $this->assertInstanceOf(get_class($expectedException), $e);
+            $this->assertInstanceOf($expectedException::class, $e);
             $this->assertSame($expectedException->getMessage(), $e->getMessage());
         }
     }

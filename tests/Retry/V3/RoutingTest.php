@@ -354,7 +354,7 @@ class RoutingTest extends TestCase
                 $middleware = $middlewareFn($noop);
                 $entries[] = [
                     'name' => $name,
-                    'middleware_class' => is_object($middleware) ? get_class($middleware) : null,
+                    'middleware_class' => is_object($middleware) ? $middleware::class : null,
                     'mode' => $middleware instanceof RetryV3Middleware
                         ? (new \ReflectionClass($middleware))->getProperty('mode')->getValue($middleware)
                         : 'legacy',

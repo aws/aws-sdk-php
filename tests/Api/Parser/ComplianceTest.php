@@ -174,7 +174,7 @@ class ComplianceTest extends TestCase
 
     private function fixTimestamps(mixed &$data, Shape $shape, string $protocol): void
     {
-        switch (get_class($shape)) {
+        switch ($shape::class) {
             case StructureShape::class:
                 if ($data && !$shape['document']) {
                     foreach ($data as $key => &$value) {

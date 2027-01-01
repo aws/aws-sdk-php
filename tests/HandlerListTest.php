@@ -129,7 +129,7 @@ class HandlerListTest extends TestCase
         $list = new HandlerList();
         $list->appendInit(function (): void {}, 'foo');
         $list->appendInit([$this, 'bar'], 'bar');
-        $list->appendValidate(__CLASS__ . '::foo');
+        $list->appendValidate(self::class . '::foo');
         $list->appendSign([Middleware::class, 'tap'], 'baz');
         $list->setHandler(function (): void {});
         $lines = explode("\n", (string) $list);

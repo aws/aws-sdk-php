@@ -135,7 +135,7 @@ class UrlSignerTest extends TestCase
     public function testIsolatesResourceIUrls($url, $resource)
     {
         $s = new UrlSigner('a', $this->key);
-        $m = new \ReflectionMethod(get_class($s), 'createResource');
+        $m = new \ReflectionMethod($s::class, 'createResource');
         $scheme = parse_url($url)['scheme'];
         $result = $m->invoke($s, $scheme, $url);
 

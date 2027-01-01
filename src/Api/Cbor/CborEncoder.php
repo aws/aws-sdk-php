@@ -156,7 +156,7 @@ final class CborEncoder
                 return "\xF6";
 
             case 'object':
-                throw new CborException("Cannot encode object of type: " . get_class($value));
+                throw new CborException("Cannot encode object of type: " . $value::class);
 
             default:
                 throw new CborException("Cannot encode value of type: " . gettype($value));

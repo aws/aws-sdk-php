@@ -723,7 +723,7 @@ EOF;
             $provider()->wait();
             $this->fail('Provider should have thrown an exception.');
         } catch (\Exception $e) {
-            $this->assertInstanceOf(get_class($expected), $e);
+            $this->assertInstanceOf($expected::class, $e);
             $this->assertSame($expected->getMessage(), $e->getMessage());
         }
     }
@@ -836,7 +836,7 @@ EOF;
             $provider()->wait();
             $this->fail('Provider should have thrown an exception.');
         } catch (\Exception $e) {
-            $this->assertInstanceOf(get_class($expected), $e);
+            $this->assertInstanceOf($expected::class, $e);
             $this->assertSame($expected->getMessage(), $e->getMessage());
         }
 
@@ -899,7 +899,7 @@ EOF;
                 $credentials->getExpiration()
             );
         } catch (\Exception $e) {
-            $this->assertInstanceOf(get_class($expected), $e);
+            $this->assertInstanceOf($expected::class, $e);
             $this->assertSame($expected->getMessage(), $e->getMessage());
         }
 

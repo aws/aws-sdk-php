@@ -253,7 +253,7 @@ class TraceMiddleware
 
         $result = [
             'instance'   => spl_object_id($e),
-            'class'      => get_class($e),
+            'class'      => $e::class,
             'message'    => $e->getMessage(),
             'file'       => $e->getFile(),
             'line'       => $e->getLine(),
