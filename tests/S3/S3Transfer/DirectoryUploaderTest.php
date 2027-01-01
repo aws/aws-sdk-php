@@ -265,7 +265,7 @@ final class DirectoryUploaderTest extends TestCase
 
         $result = $uploader->promise()->wait();
         $this->assertInstanceOf(UploadDirectoryResult::class, $result);
-        $this->assertNotNull($result->getReason());
+        $this->assertInstanceOf(\Throwable::class, $result->getReason());
         $this->assertSame(1, $result->getObjectsFailed());
     }
 
@@ -415,7 +415,7 @@ final class DirectoryUploaderTest extends TestCase
 
         $result = $uploader->promise()->wait();
         $this->assertInstanceOf(UploadDirectoryResult::class, $result);
-        $this->assertNotNull($result->getReason());
+        $this->assertInstanceOf(\Throwable::class, $result->getReason());
         $this->assertInstanceOf(S3TransferException::class, $result->getReason());
         $this->assertStringContainsString(
             'must not contain the provided delimiter',
@@ -445,7 +445,7 @@ final class DirectoryUploaderTest extends TestCase
 
         $this->assertEquals(1, $result1->getObjectsUploaded());
         $this->assertEquals(1, $result2->getObjectsUploaded());
-        $this->assertEquals(2, $uploadCount);
+        $this->assertSame(2, $uploadCount);
     }
 
     public function testRecursiveWithMaxDepth(): void
@@ -526,7 +526,7 @@ final class DirectoryUploaderTest extends TestCase
         $result = $uploader->promise()->wait();
         $this->assertEquals(2, $result->getObjectsUploaded());
         $this->assertEquals(1, $result->getObjectsFailed());
-        $this->assertEquals(1, $failurePolicyCalls);
+        $this->assertSame(1, $failurePolicyCalls);
     }
 
     public function testIncrementalTotalsInAggregator(): void

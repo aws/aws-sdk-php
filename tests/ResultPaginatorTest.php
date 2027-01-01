@@ -456,7 +456,7 @@ class ResultPaginatorTest extends TestCase
         foreach ($paginator as $result) {}
         // Make sure the paginator yields the expected results
         $this->assertInstanceOf(Result::class, $result);
-        $this->assertEquals(3, $requestCount);
+        $this->assertSame(3, $requestCount);
     }
 
     #[DataProvider('getRepeatedForwardTokenCases')]

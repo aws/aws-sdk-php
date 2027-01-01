@@ -171,7 +171,7 @@ EOXML;
                 'Error parsing response for ListBuckets: ',
                 'AWS parsing error: Error parsing XML: String could not be parsed as XML'
             ];
-            $this->assertEquals(join('', $errorMessage), $e->getMessage());
+            $this->assertSame(join('', $errorMessage), $e->getMessage());
         }
     }
 

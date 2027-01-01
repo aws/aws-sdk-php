@@ -249,7 +249,7 @@ final class FileDownloadHandlerTest extends TestCase
             $temporaryFilePath
         );
 
-        $this->assertEquals($destination, $handler->getDestination());
+        $this->assertSame($destination, $handler->getDestination());
     }
 
     public static function legitimatePathsProvider(): array

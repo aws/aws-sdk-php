@@ -11,13 +11,12 @@ use Aws\EndpointV2\Ruleset\RulesetEndpoint;
 use Aws\Exception\AwsException;
 use DateTime;
 use DateTimeImmutable;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Psr\Http\Message\RequestInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
-/**
- * @covers \Aws\Api\Serializer\RpcV2CborSerializer
- */
+#[CoversClass(RpcV2CborSerializer::class)]
 class RpcV2CborSerializerTest extends TestCase
 {
     private CborEncoder $encoder;

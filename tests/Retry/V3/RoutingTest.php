@@ -340,7 +340,6 @@ class RoutingTest extends TestCase
     {
         $list = $client->getHandlerList();
         $stepsProp = (new \ReflectionClass($list))->getProperty('steps');
-        $stepsProp->setAccessible(true);
         $steps = $stepsProp->getValue($list);
 
         $entries = [];

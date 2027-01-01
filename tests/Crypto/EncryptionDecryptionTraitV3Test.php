@@ -755,6 +755,6 @@ class EncryptionDecryptionTraitV3Test extends TestCase
         //= type=test
         //# The generated IV or Message ID MUST be set or returned from the encryption process such that it can be included in the content metadata.
 
-        $this->assertEquals($ivLength, strlen(base64_decode($envelope[MetadataEnvelope::IV_HEADER])));
+        $this->assertSame($ivLength, strlen(base64_decode($envelope[MetadataEnvelope::IV_HEADER])));
     }
 }

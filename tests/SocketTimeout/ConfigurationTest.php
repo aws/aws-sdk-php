@@ -6,11 +6,11 @@ use Aws\MockHandler;
 use Aws\Result;
 use Aws\SocketTimeout\Configuration;
 use Aws\Test\UsesServiceTrait;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
-/**
- * @covers \Aws\SocketTimeout\Configuration
- */
+#[CoversClass(Configuration::class)]
 class ConfigurationTest extends TestCase
 {
     use UsesServiceTrait;
@@ -36,7 +36,6 @@ class ConfigurationTest extends TestCase
         $ref = new \ReflectionClass(Configuration::class);
         foreach (['tiers' => null, 'tiersLoaded' => false] as $name => $reset) {
             $prop = $ref->getProperty($name);
-            $prop->setAccessible(true);
             $prop->setValue(null, $reset);
         }
     }
@@ -56,9 +55,7 @@ class ConfigurationTest extends TestCase
         $this->assertNull(Configuration::resolve('S3'));
     }
 
-    /**
-     * @dataProvider nonTrueGateValues
-     */
+    #[DataProvider('nonTrueGateValues')]
     public function testGateOffForAnyValueOtherThanExactlyTrue(string $value): void
     {
         putenv(self::GATE . '=' . $value);
@@ -68,7 +65,7 @@ class ConfigurationTest extends TestCase
         );
     }
 
-    public function nonTrueGateValues(): array
+    public static function nonTrueGateValues(): array
     {
         return [['false'], ['1'], ['TRUE'], ['True'], ['on'], ['yes'], ['0'], [' true']];
     }
@@ -182,10 +179,8 @@ class ConfigurationTest extends TestCase
         // exempt services like S3).
         $ref = new \ReflectionClass(Configuration::class);
         $loaded = $ref->getProperty('tiersLoaded');
-        $loaded->setAccessible(true);
         $loaded->setValue(null, true);
         $tiers = $ref->getProperty('tiers');
-        $tiers->setAccessible(true);
         $tiers->setValue(null, null);
 
         $this->assertNull(Configuration::resolve('DynamoDB'), 'would-be default tier');

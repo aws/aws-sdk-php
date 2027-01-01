@@ -7,6 +7,7 @@ use Aws\Api\Serializer\RestJsonSerializer;
 use Aws\Api\Serializer\RestXmlSerializer;
 use Aws\Api\Service;
 use Aws\Command;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -382,9 +383,8 @@ class HttpRequestBindingPlanTest extends TestCase
      * A malformed member definition raises RuntimeException or TypeError
      * rather than InvalidArgumentException, so compilation has to tolerate
      * any failure. 
-     *
-     * @dataProvider malformedListMembers
      */
+    #[DataProvider('malformedListMembers')]
     public function testMalformedListMemberDefersToRequestTime(array|string|int|bool $definition): void
     {
         $api = $this->unresolvableItemService($definition);

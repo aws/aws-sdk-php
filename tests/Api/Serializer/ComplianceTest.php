@@ -229,7 +229,7 @@ class ComplianceTest extends TestCase
     ): void
     {
         if (!$this->isValidXml($expected) || !$this->isValidXml($actual)) {
-            $this->assertEquals($expected, $actual, $message ?: 'Content is not XML, using string comparison');
+            $this->assertSame($expected, $actual, $message ?: 'Content is not XML, using string comparison');
             return;
         }
 

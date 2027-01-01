@@ -376,8 +376,8 @@ class S3EndpointMiddlewareTest extends TestCase
     {
         $nextHandler = function ($command, Request $request): void {
             $uri = $request->getUri();
-            $this->assertEquals($expectedHost = 'my-endpoint', $uri->getHost());
-            $this->assertEquals($expectedScheme = 'http', $uri->getScheme());
+            $this->assertSame($expectedHost = 'my-endpoint', $uri->getHost());
+            $this->assertSame($expectedScheme = 'http', $uri->getScheme());
         };
         $command = new Command('CreateBucket', ['Bucket' => 'abc']);
         $middleware = new S3EndpointMiddleware($nextHandler, 'us-west-2', [
@@ -537,7 +537,7 @@ class S3EndpointMiddlewareTest extends TestCase
                 CommandInterface $cmd,
                 RequestInterface $req
             ) use ($key, $expectedUri): PromiseInterface {
-                $this->assertEquals($expectedUri . '/' . $key, trim($req->getUri(), '/'));
+                $this->assertSame($expectedUri . '/' . $key, trim($req->getUri(), '/'));
                 return Promise\Create::promiseFor(new Result());
             },
         ]);

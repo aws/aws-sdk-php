@@ -440,7 +440,7 @@ EOT;
 
         // First call should invoke provider and write to cache
         $result1 = $cachedProvider()->wait();
-        $this->assertEquals(1, $providerCallCount);
+        $this->assertSame(1, $providerCallCount);
         $this->assertEquals('test-token', $result1->getToken());
 
         // Verify cache structure
@@ -451,7 +451,7 @@ EOT;
 
         // Second call should use cache without invoking provider
         $result2 = $cachedProvider()->wait();
-        $this->assertEquals(1, $providerCallCount, 'Provider should not be called again');
+        $this->assertSame(1, $providerCallCount, 'Provider should not be called again');
         $this->assertEquals('test-token', $result2->getToken());
     }
 }

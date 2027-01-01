@@ -166,12 +166,12 @@ final class ResumableUploadTest extends TestCase
         $json = $upload->toJson();
         $restored = ResumableUpload::fromJson($json);
 
-        $this->assertEquals($upload->getUploadId(), $restored->getUploadId());
+        $this->assertSame($upload->getUploadId(), $restored->getUploadId());
         $this->assertEquals($upload->getPartsCompleted(), $restored->getPartsCompleted());
-        $this->assertEquals($upload->getSource(), $restored->getSource());
-        $this->assertEquals($upload->getObjectSize(), $restored->getObjectSize());
-        $this->assertEquals($upload->getPartSize(), $restored->getPartSize());
-        $this->assertEquals($upload->isFullObjectChecksum(), $restored->isFullObjectChecksum());
+        $this->assertSame($upload->getSource(), $restored->getSource());
+        $this->assertSame($upload->getObjectSize(), $restored->getObjectSize());
+        $this->assertSame($upload->getPartSize(), $restored->getPartSize());
+        $this->assertSame($upload->isFullObjectChecksum(), $restored->isFullObjectChecksum());
         $this->assertEquals($upload->getRequestArgs(), $restored->getRequestArgs());
         $this->assertEquals($upload->getConfig(), $restored->getConfig());
         $this->assertEquals($upload->getCurrentSnapshot(), $restored->getCurrentSnapshot());
@@ -208,7 +208,7 @@ final class ResumableUploadTest extends TestCase
         $this->assertFileExists($path);
 
         $restored = ResumableUpload::fromFile($path);
-        $this->assertEquals('persist-trip', $restored->getUploadId());
+        $this->assertSame('persist-trip', $restored->getUploadId());
         $this->assertEquals($upload->getConfig(), $restored->getConfig());
     }
 
@@ -267,7 +267,7 @@ final class ResumableUploadTest extends TestCase
         file_put_contents($path, $upload->toJson());
 
         $restored = ResumableUpload::fromFile($path);
-        $this->assertEquals($upload->getUploadId(), $restored->getUploadId());
+        $this->assertSame($upload->getUploadId(), $restored->getUploadId());
     }
 
     public function testDeleteResumeFile(): void

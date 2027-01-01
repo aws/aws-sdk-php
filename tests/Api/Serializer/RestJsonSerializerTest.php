@@ -999,7 +999,7 @@ class RestJsonSerializerTest extends TestCase
 
         $client->putObject(['Path' => '/evil.example/x', 'Body' => 'data']);
 
-        $this->assertNotNull($captured);
+        $this->assertInstanceOf(RequestInterface::class, $captured);
         $this->assertSame(
             'abcd1234.data.mediastore.us-east-1.amazonaws.com',
             $captured->getUri()->getHost()

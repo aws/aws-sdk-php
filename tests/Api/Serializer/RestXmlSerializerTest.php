@@ -648,7 +648,7 @@ class RestXmlSerializerTest extends TestCase
 
         $client->getHandlerList()->appendSign(
             Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
-                $this->assertEquals(
+                $this->assertSame(
                     $expected,
                     (string) $req->getUri(),
                     "E2E S3 - {$description}"
@@ -683,7 +683,7 @@ class RestXmlSerializerTest extends TestCase
 
         $client->getHandlerList()->appendSign(
             Middleware::tap(function ($cmd, $req) use ($expected, $description): void {
-                $this->assertEquals(
+                $this->assertSame(
                     $expected,
                     (string) $req->getUri(),
                     "E2E S3 Legacy - {$description}"

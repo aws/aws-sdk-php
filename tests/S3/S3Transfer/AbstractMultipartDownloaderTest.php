@@ -35,7 +35,7 @@ final class AbstractMultipartDownloaderTest extends TestCase
         ];
         foreach ($multipartDownloadTypes as $multipartDownloadType => $class) {
             $resolvedClass = AbstractMultipartDownloader::chooseDownloaderClass($multipartDownloadType);
-            $this->assertEquals($class, $resolvedClass);
+            $this->assertSame($class, $resolvedClass);
         }
     }
 

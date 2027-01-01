@@ -122,7 +122,6 @@ class CognitoIdentityProviderTest extends TestCase
         
         $reflection = new \ReflectionClass($provider);
         $property = $reflection->getProperty('logins');
-        $property->setAccessible(true);
         $logins = $property->getValue($provider);
         
         $this->assertSame(

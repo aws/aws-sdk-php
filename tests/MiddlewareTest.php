@@ -409,7 +409,7 @@ class MiddlewareTest extends TestCase
             static $traceHeaderName = 'X-Amzn-Trace-Id';
             if ($traceHeaderExpected) {
                 $this->assertTrue($request->hasHeader($traceHeaderName));
-                $this->assertEquals(
+                $this->assertSame(
                     $traceHeaderExpectedValue,
                     $request->getHeaderLine($traceHeaderName)
                 );
@@ -507,7 +507,7 @@ class MiddlewareTest extends TestCase
         $mockHandler = function (CommandInterface $command, RequestInterface $request): PromiseInterface {
             static $traceHeaderName = 'X-Amzn-Trace-Id';
             $this->assertTrue($request->hasHeader($traceHeaderName));
-            $this->assertEquals(
+            $this->assertSame(
                 'already_exists',
                 $request->getHeaderLine($traceHeaderName)
             );
@@ -566,7 +566,7 @@ class MiddlewareTest extends TestCase
             foreach ($streams as $stream) {
                 $metadata = stream_get_meta_data($stream);
                 if (isset($metadata['uri'])) {
-                    $this->assertNotEquals($sourceFile, $metadata['uri']);
+                    $this->assertNotSame($sourceFile, $metadata['uri']);
                 }
             }
         } finally {

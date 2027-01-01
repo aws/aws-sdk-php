@@ -23,7 +23,7 @@ class MetricsBuilderTest extends TestCase
             $expectedMetrics[] = chr($char);
         }
 
-        $this->assertEquals(
+        $this->assertSame(
             implode(',', $expectedMetrics),
             $metricsBuilder->build()
         );
@@ -53,7 +53,7 @@ class MetricsBuilderTest extends TestCase
             $metricsBuilder->append("A");
             $metricsBuilder->append("B");
 
-            $this->assertEquals($firstMetric, $metricsBuilder->build());
+            $this->assertSame($firstMetric, $metricsBuilder->build());
         } finally {
             restore_error_handler();
         }
@@ -84,7 +84,7 @@ class MetricsBuilderTest extends TestCase
             ) use ($metric): void {
                 $metricsBuilder = MetricsBuilder::fromCommand($command);
 
-                $this->assertEquals(
+                $this->assertSame(
                     $metric,
                     $metricsBuilder->build()
                 );
@@ -181,7 +181,7 @@ class MetricsBuilderTest extends TestCase
         $this->assertTrue(
             $handlerList->hasMiddleware('metrics-capture-test')
         );
-        $this->assertEquals(
+        $this->assertSame(
             1,
             substr_count(
                 $handlerList->__toString(),

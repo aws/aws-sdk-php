@@ -98,7 +98,7 @@ class RetryMiddlewareTest extends TestCase
 
         // Verify the expected outcome (success or specific exception).
         if (!empty($lastExpected['error'])) {
-            $this->assertNotNull($caught, 'Expected an exception but none was thrown');
+            $this->assertInstanceOf(\Exception::class, $caught, 'Expected an exception but none was thrown');
             $this->assertInstanceOf(get_class($lastExpected['error']), $caught);
             $this->assertEquals(
                 $lastExpected['error']->getMessage(),
@@ -1740,7 +1740,6 @@ class RetryMiddlewareTest extends TestCase
     {
         $reflection = new \ReflectionClass($object);
         $prop = $reflection->getProperty($property);
-        $prop->setAccessible(true);
 
         return $prop->getValue($object);
     }

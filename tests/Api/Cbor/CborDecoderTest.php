@@ -3,12 +3,11 @@ namespace Aws\Test\Api\Cbor;
 
 use Aws\Api\Cbor\CborDecoder;
 use Aws\Api\Cbor\Exception\CborException;
+use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
-/**
- * @covers \Aws\Api\Cbor\CborDecoder
- */
+#[CoversClass(CborDecoder::class)]
 class CborDecoderTest extends TestCase 
 {
     private CborDecoder $decoder;

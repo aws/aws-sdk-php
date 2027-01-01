@@ -169,11 +169,11 @@ final class ResumableDownloadTest extends TestCase
         $restored = ResumableDownload::fromJson($json);
 
         $this->assertEquals($download->getPartsCompleted(), $restored->getPartsCompleted());
-        $this->assertEquals($download->getTotalNumberOfParts(), $restored->getTotalNumberOfParts());
-        $this->assertEquals($download->getETag(), $restored->getETag());
-        $this->assertEquals($download->getObjectSizeInBytes(), $restored->getObjectSizeInBytes());
-        $this->assertEquals($download->getFixedPartSize(), $restored->getFixedPartSize());
-        $this->assertEquals($download->getDestination(), $restored->getDestination());
+        $this->assertSame($download->getTotalNumberOfParts(), $restored->getTotalNumberOfParts());
+        $this->assertSame($download->getETag(), $restored->getETag());
+        $this->assertSame($download->getObjectSizeInBytes(), $restored->getObjectSizeInBytes());
+        $this->assertSame($download->getFixedPartSize(), $restored->getFixedPartSize());
+        $this->assertSame($download->getDestination(), $restored->getDestination());
         $this->assertEquals($download->getTemporaryFile(), $restored->getTemporaryFile());
         $this->assertEquals($download->getInitialRequestResult(), $restored->getInitialRequestResult());
         $this->assertEquals($download->getRequestArgs(), $restored->getRequestArgs());
@@ -241,8 +241,8 @@ final class ResumableDownloadTest extends TestCase
         $this->assertFileExists($path);
 
         $restored = ResumableDownload::fromFile($path);
-        $this->assertEquals('"persist-etag"', $restored->getETag());
-        $this->assertEquals($download->getDestination(), $restored->getDestination());
+        $this->assertSame('"persist-etag"', $restored->getETag());
+        $this->assertSame($download->getDestination(), $restored->getDestination());
     }
 
     public function testToFileCreatesDirectory(): void
@@ -310,7 +310,7 @@ final class ResumableDownloadTest extends TestCase
         file_put_contents($path, $download->toJson());
 
         $restored = ResumableDownload::fromFile($path);
-        $this->assertEquals($download->getETag(), $restored->getETag());
+        $this->assertSame($download->getETag(), $restored->getETag());
     }
 
     public function testFromFileRejectsDestinationOutsideResumeDirectory(): void
@@ -475,7 +475,7 @@ final class ResumableDownloadTest extends TestCase
 
         $result = ResumableDownload::fromJson($json);
 
-        $this->assertEquals($destination, $result->getDestination());
+        $this->assertSame($destination, $result->getDestination());
     }
 
     public static function legitimateDestinationPathsProvider(): array
