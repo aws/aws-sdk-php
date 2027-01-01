@@ -165,8 +165,8 @@ class ConfigurationProvider extends AbstractConfigurationProvider
     public static function fallback($region)
     {
         return function () use ($region): PromiseInterface {
-            $isFipsPseudoRegion = strpos($region, 'fips-') !== false
-                || strpos($region, '-fips') !== false;
+            $isFipsPseudoRegion = str_contains($region, 'fips-')
+                || str_contains($region, '-fips');
             if ($isFipsPseudoRegion){
                 $configuration = new Configuration(true);
             } else {

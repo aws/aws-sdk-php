@@ -240,7 +240,7 @@ class SqsClient extends AwsClient
         ]);
 
         // Cope with SQS' .fifo / :fifo arn inconsistency
-        if (substr($queueArn, -5) === ':fifo') {
+        if (str_ends_with($queueArn, ':fifo')) {
             $queueArn = substr_replace($queueArn, '.fifo', -5);
         }
         return $queueArn;
@@ -272,7 +272,7 @@ class SqsClient extends AwsClient
         foreach ($message['MessageAttributes'] as $name => $details) {
             $attributeValues .= self::getEncodedStringPiece($name);
             $attributeValues .= self::getEncodedStringPiece($details['DataType']);
-            if (substr($details['DataType'], 0, 6) === 'Binary') {
+            if (str_starts_with($details['DataType'], 'Binary')) {
                 $attributeValues .= pack('c', 0x02);
                 $attributeValues .= self::getEncodedBinaryPiece(
                     $details['BinaryValue']

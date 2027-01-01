@@ -149,13 +149,13 @@ class PostObjectV4
 
         if ($this->client->getConfig('use_path_style_endpoint') === true
             || ($uri->getScheme() === 'https'
-            && strpos($this->bucket, '.') !== false)
+            && str_contains($this->bucket, '.'))
         ) {
             // Use path-style URLs
             $uri = $uri->withPath("/{$this->bucket}");
         } else {
             // Use virtual-style URLs if haven't been set up already
-            if (strpos($uri->getHost(), $this->bucket . '.') !== 0) {
+            if (!str_starts_with($uri->getHost(), $this->bucket . '.')) {
                 $uri = $uri->withHost($this->bucket . '.' . $uri->getHost());
             }
         }

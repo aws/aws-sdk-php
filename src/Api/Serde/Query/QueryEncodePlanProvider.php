@@ -123,8 +123,8 @@ class QueryEncodePlanProvider
                 $valueName = $this->queryName($values, 'value');
                 $plan->mapKeySuffix = '.' . $keyName;
                 $plan->mapValueSuffix = '.' . $valueName;
-                $plan->mapSprintf = strpos($plan->mapKeySuffix, '%') !== false
-                    || strpos($plan->mapValueSuffix, '%') !== false;
+                $plan->mapSprintf = str_contains($plan->mapKeySuffix, '%')
+                    || str_contains($plan->mapValueSuffix, '%');
                 $plan->mapKeyType = QueryShapeType::fromShape($keys);
                 $plan->mapKeyShape = $keys;
                 $plan->mapKeyTimestampFormat = self::timestampFormat($plan->mapKeyType, $keys);

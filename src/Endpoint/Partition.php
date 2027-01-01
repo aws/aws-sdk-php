@@ -258,7 +258,7 @@ final class Partition implements ArrayAccess, PartitionInterface
      */
     private function isFipsEndpointUsed($region)
     {
-        return strpos($region, "fips") !== false;
+        return str_contains($region, "fips");
     }
 
     /**

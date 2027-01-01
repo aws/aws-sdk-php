@@ -1,0 +1,7 @@
+[
+    {
+        "type": "enhancement",
+        "category": "",
+        "description": "Uses `str_contains()`, `str_starts_with()` and `str_ends_with()` instead of `strpos()` and `substr()` comparisons."
+    }
+]

@@ -319,7 +319,7 @@ class Validator
         if (is_array($value)) {
             $nonNullCount = 0;
             foreach ($value as $key => $val) {
-                if (!is_null($val) && !(strpos($key, "@") === 0)) {
+                if (!is_null($val) && !str_starts_with($key, "@")) {
                     $nonNullCount++;
                 }
             }

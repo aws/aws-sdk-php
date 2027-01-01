@@ -191,7 +191,7 @@ class Burgomaster
                 $shouldCopyFile = true;
             } else {
                 foreach ($extensions as $extension) {
-                    if (substr($file->getFilename(), -strlen($extension)) == $extension) {
+                    if (str_ends_with($file->getFilename(), $extension)) {
                         $shouldCopyFile = true;
                     }
                 }
@@ -258,8 +258,8 @@ class Burgomaster
                 $className = substr($className, 0, -4);
 
                 // Remove "src\" or "lib\"
-                if (strpos($className, 'src\\') === 0
-                    || strpos($className, 'lib\\') === 0
+                if (str_starts_with($className, 'src\\')
+                    || str_starts_with($className, 'lib\\')
                 ) {
                     $className = substr($className, 4);
                 }

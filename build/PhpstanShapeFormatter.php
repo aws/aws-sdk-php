@@ -282,7 +282,7 @@ final class PhpstanShapeFormatter
         $compact = 'array{' . implode(', ', $segments) . '}';
 
         if (
-            strpos($compact, "\n") === false
+            !str_contains($compact, "\n")
             && strlen($compact) <= 110
         ) {
             return $compact;
@@ -303,7 +303,7 @@ final class PhpstanShapeFormatter
      */
     private function reindentNested(string $segment, string $indent): string
     {
-        if (strpos($segment, "\n") === false) {
+        if (!str_contains($segment, "\n")) {
             return $segment;
         }
         return str_replace("\n", "\n" . $indent, $segment);

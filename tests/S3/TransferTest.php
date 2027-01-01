@@ -552,7 +552,7 @@ class TransferTest extends TestCase
                     $sourceFile = str_replace('\\', '/', $args['SourceFile']);
 
                     // Calculate expected key - relative path from base directory
-                    if (strpos($sourceFile, $baseDir . '/') === 0) {
+                    if (str_starts_with($sourceFile, $baseDir . '/')) {
                         $expectedKey = substr($sourceFile, strlen($baseDir) + 1);
                     } else {
                         $expectedKey = basename($sourceFile);

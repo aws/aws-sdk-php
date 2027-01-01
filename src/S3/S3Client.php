@@ -3256,10 +3256,10 @@ class S3Client extends AwsClient implements S3ClientInterface
     {
         $response = $error->getResponse();
         if (!empty($response) && $response->getStatusCode() >= 400) {
-            return strpos(
+            return str_contains(
                 (string) $response->getBody(),
                 'Your socket connection to the server'
-            ) !== false;
+            );
         }
 
         // All commands except CompleteMultipartUpload are idempotent and may
@@ -3395,7 +3395,7 @@ class S3Client extends AwsClient implements S3ClientInterface
         // Ensure `Expires` type remains timestamp
         foreach ($api['shapes'] as $key => &$value) {
             $suffix = 'Output';
-            if (substr($key, -strlen($suffix)) === $suffix) {
+            if (str_ends_with($key, $suffix)) {
                 if (isset($value['members']['Expires'])) {
                     $value['members']['Expires']['deprecated'] = true;
                     $value['members']['ExpiresString'] = [

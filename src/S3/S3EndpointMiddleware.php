@@ -128,7 +128,7 @@ class S3EndpointMiddleware
         return S3Client::isBucketDnsCompatible($command['Bucket'])
             && (
                 $request->getUri()->getScheme() === 'http'
-                || strpos($command['Bucket'], '.') === false
+                || !str_contains($command['Bucket'], '.')
             )
             && filter_var($request->getUri()->getHost(), FILTER_VALIDATE_IP) === false;
     }
@@ -279,7 +279,7 @@ class S3EndpointMiddleware
     {
         $pattern = '/^\\/' . preg_quote($command['Bucket'], '/') . '/';
         $path = preg_replace($pattern, '', $path) ?: '/';
-        if (substr($path, 0 , 1) !== '/') {
+        if (!str_starts_with($path, '/')) {
             $path = '/' . $path;
         }
         return $path;

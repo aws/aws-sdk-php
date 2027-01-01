@@ -145,7 +145,7 @@ trait UsesServiceTrait
     ) {
         $this->addMockResults($client, [new Result()]);
         $output = $client->{$operation}($params);
-        if (substr($operation, -5) === 'Async') {
+        if (str_ends_with($operation, 'Async')) {
             $this->assertFalse($this->mockQueueEmpty());
             $this->assertInstanceOf('GuzzleHttp\\Promise\\PromiseInterface', $output);
             $output = $output->wait();

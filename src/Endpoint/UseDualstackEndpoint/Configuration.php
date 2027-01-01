@@ -16,7 +16,7 @@ class Configuration implements ConfigurationInterface
                 . " must be a boolean value.");
         }
         if ($this->useDualstackEndpoint == true
-            && (strpos($region, "iso-") !== false || strpos($region, "-iso") !== false)
+            && (str_contains($region, "iso-") || str_contains($region, "-iso"))
         ) {
             throw new ConfigurationException("Dual-stack is not supported in ISO regions");        }
     }

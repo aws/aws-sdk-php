@@ -81,7 +81,7 @@ class RulesetStandardLibrary
         foreach ($parts as $part) {
             $sliceIdx = strpos($part, '[');
             if ($sliceIdx !== false) {
-                if (substr($part, -1) !== ']') {
+                if (!str_ends_with($part, ']')) {
                     return null;
                 }
                 $slice = (int) substr($part, $sliceIdx + 1, strlen($part) - 1);
@@ -214,7 +214,7 @@ class RulesetStandardLibrary
     public function isValidHostLabel($hostLabel, $allowSubDomains)
     {
         if (!isset($hostLabel)
-            || (!$allowSubDomains && strpos($hostLabel, '.') != false)
+            || (!$allowSubDomains && str_contains($hostLabel, '.'))
         ) {
             return false;
         }
@@ -239,7 +239,7 @@ class RulesetStandardLibrary
     public function parseArn($arnString)
     {
         if (!is_string($arnString)
-            || strncmp($arnString, 'arn', 3) !== 0
+            || !str_starts_with($arnString, 'arn')
         ) {
             return null;
         }
@@ -554,7 +554,7 @@ class RulesetStandardLibrary
 
     private function isValidIp($hostName)
     {
-        $isWrapped = strpos($hostName, '[') === 0
+        $isWrapped = str_starts_with($hostName, '[')
             && strrpos($hostName, ']') === strlen($hostName) - 1;
 
         return preg_match(

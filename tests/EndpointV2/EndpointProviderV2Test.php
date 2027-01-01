@@ -230,7 +230,7 @@ class EndpointProviderV2Test extends TestCase
             $this->expectExceptionMessage($expected['error']);
         } else {
             //accounts for legacy global endpoint behavior
-            if (strpos($expected['endpoint']['url'], 's3.us-east-1.amazonaws.com') !== false
+            if (str_contains($expected['endpoint']['url'], 's3.us-east-1.amazonaws.com')
                 && $clientArgs['s3_us_east_1_regional_endpoint'] !== true
             ) {
                 $this->markTestSkipped();

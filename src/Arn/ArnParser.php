@@ -22,7 +22,7 @@ class ArnParser
      */
     public static function isArn($string)
     {
-        return $string !== null && strpos($string, 'arn:') === 0;
+        return $string !== null && str_starts_with($string, 'arn:');
     }
 
     /**

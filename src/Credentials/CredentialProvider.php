@@ -1259,7 +1259,7 @@ class CredentialProvider
     {
         if (isset($data[$profile])
             || !$useProfileFallback
-            || strpos($profile, 'profile ') !== 0
+            || !str_starts_with($profile, 'profile ')
         ) {
             return $profile;
         }

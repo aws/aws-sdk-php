@@ -348,7 +348,7 @@ class StreamWrapper
         return $this->boolCall(function () use ($parts, $path) {
             try {
                 $result = $this->getClient()->headObject($parts);
-                if (substr($parts['Key'], -1, 1) == '/' &&
+                if (str_ends_with($parts['Key'], '/') &&
                     $result['ContentLength'] == 0
                 ) {
                     // Return as if it is a bucket to account for console
@@ -490,7 +490,7 @@ class StreamWrapper
                     $contentsAndPrefixes,
                     function ($key) use ($filterFn): bool {
                         return (!$filterFn || call_user_func($filterFn, $key))
-                            && (!isset($key['Key']) || substr($key['Key'], -1, 1) !== '/');
+                            && (!isset($key['Key']) || !str_ends_with($key['Key'], '/'));
                     }
                 );
             }

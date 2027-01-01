@@ -32,8 +32,7 @@ class S3SignatureV4 extends SignatureV4
             );
         }
         $useCrt =
-            strpos($request->getUri()->getHost(), "accesspoint.s3-global")
-            !== false;
+            str_contains($request->getUri()->getHost(), "accesspoint.s3-global");
         if (!$useCrt) {
             if (strpos($request->getUri()->getHost(), "s3-object-lambda")) {
                 return parent::signRequest($request, $credentials, "s3-object-lambda");
@@ -113,7 +112,7 @@ class S3SignatureV4 extends SignatureV4
     protected function createCanonicalizedPath($path)
     {
         // Only remove one slash in case of keys that have a preceding slash
-        if (substr($path, 0, 1) === '/') {
+        if (str_starts_with($path, '/')) {
             $path = substr($path, 1);
         }
         return '/' . $path;

@@ -342,7 +342,7 @@ EOT;
 
             if ($description = $service->docs->getOperationDocs($opName)) {
                 $shortened = strip_tags($description);
-                $shortened = strpos($shortened, '.') === false
+                $shortened = !str_contains($shortened, '.')
                     ? $shortened
                     : substr($shortened, 0, strpos($shortened, '.') + 1);
                 $item .= '<dd>' . $shortened . '</dd>';
