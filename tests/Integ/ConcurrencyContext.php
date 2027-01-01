@@ -32,9 +32,8 @@ class ConcurrencyContext implements
     /** @var PromiseInterface */
     private $promise;
     /** @var CommandInterface[] */
-    private $commands;
-    /** @var string */
-    private static $bucket;
+    private ?array $commands = null;
+    private static ?string $bucket = null;
 
     /**
      * @BeforeFeature @s3

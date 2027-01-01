@@ -20,9 +20,9 @@ class AesGcmEncryptingStream implements AesStreamInterface, AesStreamInterfaceV2
 
     private $keySize;
 
-    private $plaintext;
+    private StreamInterface $plaintext;
 
-    private $tag = '';
+    private string $tag = '';
 
     private $tagLength;
 

@@ -28,15 +28,15 @@ class AwsException extends \RuntimeException implements
     private $response;
     private $request;
     private $result;
-    private $command;
+    private ?CommandInterface $command = null;
     private $requestId;
     private $errorType;
     private $errorCode;
     private $errorShape;
-    private $connectionError;
+    private bool $connectionError;
     private $transferInfo;
     private $errorMessage;
-    private $maxRetriesExceeded;
+    private ?bool $maxRetriesExceeded = null;
 
 
     /**

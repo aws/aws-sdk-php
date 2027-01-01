@@ -924,7 +924,7 @@ class Sdk
     const VERSION = '3.416.2';
 
     /** @var array Arguments for creating clients */
-    private $args;
+    private array $args;
 
     /**
      * Constructs a new SDK object with an associative array of default

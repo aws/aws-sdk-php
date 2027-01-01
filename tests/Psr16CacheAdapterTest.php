@@ -4,6 +4,7 @@ namespace Aws\Test;
 use Aws\Psr16CacheAdapter;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\MockObject\MockObject;
 use Psr\SimpleCache\CacheInterface;
 use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 
@@ -11,9 +12,8 @@ use Yoast\PHPUnitPolyfills\TestCases\TestCase;
 class Psr16CacheAdapterTest extends TestCase
 {
     /** @var CacheInterface|\PHPUnit_Framework_MockObject_MockObject $wrappedCache */
-    private $wrapped;
-    /** @var Psr16CacheAdapter */
-    private $instance;
+    private ?MockObject $wrapped = null;
+    private ?Psr16CacheAdapter $instance = null;
 
     public function set_up()
     {

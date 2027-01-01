@@ -24,8 +24,7 @@ class NativeStreamContext implements
     private $callSucceeded;
     /** @var resource */
     private $handle;
-    /** @var string */
-    private static $bucket;
+    private static ?string $bucket = null;
 
     public function __destruct()
     {

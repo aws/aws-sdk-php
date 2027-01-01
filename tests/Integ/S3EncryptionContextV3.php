@@ -20,15 +20,15 @@ class S3EncryptionContextV3 implements Context, SnippetAcceptingContext
     const DEFAULT_REGION = 'us-west-2';
     const DEFAULT_BUCKET = 'aws-sdk-php-crypto-tests';
 
-    private $plaintexts;
-    private $decrypted;
-    private $operationParams;
+    private ?array $plaintexts = null;
+    private ?array $decrypted = null;
+    private ?array $operationParams = null;
     private $region;
     private $cipher;
     private $bucket;
-    private $lastException;
-    private $commitmentValidationPassed;
-    private $keyCommitmentPresent;
+    private CryptoException|\InvalidArgumentException|null $lastException = null;
+    private ?bool $commitmentValidationPassed = null;
+    private ?bool $keyCommitmentPresent = null;
 
     /**
      * @BeforeScenario

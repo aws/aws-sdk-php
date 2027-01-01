@@ -15,25 +15,16 @@ class AesDecryptingStream implements AesStreamInterface
 
     use StreamDecoratorTrait;
 
-    /**
-     * @var string
-     */
-    private $buffer = '';
+    private string $buffer = '';
 
-    /**
-     * @var CipherMethod
-     */
-    private $cipherMethod;
+    private CipherMethod $cipherMethod;
 
     /**
      * @var string
      */
     private $key;
 
-    /**
-     * @var StreamInterface
-     */
-    private $stream;
+    private StreamInterface $stream;
 
     /**
      * @param string $key

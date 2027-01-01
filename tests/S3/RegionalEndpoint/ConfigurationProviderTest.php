@@ -16,9 +16,9 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
 {
-    private static $originalEnv;
+    private static ?array $originalEnv = null;
 
-    private $iniFile = <<<EOT
+    private string $iniFile = <<<EOT
 [custom]
 s3_us_east_1_regional_endpoint = regional
 [default]
@@ -27,7 +27,7 @@ s3_us_east_1_regional_endpoint = legacy
 s3_us_east_1_regional_endpoint = ReGiOnAl
 EOT;
 
-    private $altIniFile = <<<EOT
+    private string $altIniFile = <<<EOT
 [custom]
 s3_us_east_1_regional_endpoint = legacy
 [default]

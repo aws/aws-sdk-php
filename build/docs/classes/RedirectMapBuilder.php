@@ -13,8 +13,7 @@ class RedirectMapBuilder
     /** @var string */
     private $outputDir;
 
-    /** @var ApiProvider */
-    private $apiProvider;
+    private ApiProvider $apiProvider;
 
     public function __construct(ApiProvider $provider, $outputDir)
     {

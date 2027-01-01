@@ -19,7 +19,7 @@ class BlockingContext implements Context, SnippetAcceptingContext
     /** @var AwsClient */
     private $client;
     /** @var Promise\Promise[] */
-    private $promises;
+    private ?array $promises = null;
 
     /**
      * @Given I have a :service client

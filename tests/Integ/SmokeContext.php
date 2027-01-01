@@ -55,7 +55,7 @@ class SmokeContext implements
 
     private static $cloudFrontETag;
 
-    private static $configOverrides = [
+    private static array $configOverrides = [
         'DeviceFarm' => [
             'region' => 'us-west-2',
         ],

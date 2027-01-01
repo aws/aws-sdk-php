@@ -13,8 +13,7 @@ class RulesetParameter
     /** @var string */
     private $name;
 
-    /** @var string */
-    private $type;
+    private ?string $type = null;
 
     /** @var string */
     private $builtIn;
@@ -32,7 +31,7 @@ class RulesetParameter
     private $deprecated;
 
     /** @var array<string, string> */
-    private static $typeMap = [
+    private static array $typeMap = [
         'String' => 'is_string',
         'Boolean' => 'is_bool',
         'StringArray' => 'isStringArray'

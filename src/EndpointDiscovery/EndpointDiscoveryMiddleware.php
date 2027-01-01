@@ -18,12 +18,12 @@ class EndpointDiscoveryMiddleware
      * @var CacheInterface
      */
     private static $cache;
-    private static $discoveryCooldown = 60;
+    private static int $discoveryCooldown = 60;
 
-    private $args;
+    private array $args;
     private \WeakReference $client;
     private $config;
-    private $discoveryTimes = [];
+    private array $discoveryTimes = [];
     private $nextHandler;
     private $service;
 

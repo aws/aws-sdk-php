@@ -23,7 +23,7 @@ class EndpointV2Middleware
 {
     const ACCOUNT_ID_PARAM = 'AccountId';
     const ACCOUNT_ID_ENDPOINT_MODE_PARAM = 'AccountIdEndpointMode';
-    private static $validAuthSchemes = [
+    private static array $validAuthSchemes = [
         'sigv4' => 'v4',
         'sigv4a' => 'v4a',
         'none' => 'anonymous',
@@ -34,14 +34,11 @@ class EndpointV2Middleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var EndpointProviderV2 */
-    private $endpointProvider;
+    private EndpointProviderV2 $endpointProvider;
 
-    /** @var Service */
-    private $api;
+    private Service $api;
 
-    /** @var array */
-    private $clientArgs;
+    private array $clientArgs;
 
     /** @var Closure */
     private $credentialProvider;

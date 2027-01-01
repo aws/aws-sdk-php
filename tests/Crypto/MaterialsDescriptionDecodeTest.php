@@ -20,8 +20,8 @@ class MaterialsDescriptionDecodeTest extends TestCase
 
     private const KEY_ID = '11111111-2222-3333-4444-555555555555';
 
-    private $v2DecryptionClass;
-    private $v3DecryptionClass;
+    private object $v2DecryptionClass;
+    private object $v3DecryptionClass;
 
     protected function setUp(): void
     {

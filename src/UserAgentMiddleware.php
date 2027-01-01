@@ -31,11 +31,9 @@ class UserAgentMiddleware
     /** @var callable  */
     private $nextHandler;
 
-    /** @var array */
-    private $args;
+    private array $args;
 
-    /** @var MetricsBuilder */
-    private $metricsBuilder;
+    private ?MetricsBuilder $metricsBuilder = null;
 
     /**
      * Returns a middleware wrapper function.

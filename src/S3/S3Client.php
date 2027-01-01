@@ -2426,11 +2426,9 @@ class S3Client extends AwsClient implements S3ClientInterface
                                             .'(?!.*(?:-s3alias|--ol-s3|\.mrap))$/';
     use S3ClientTrait;
 
-    /** @var array */
-    private static $mandatoryAttributes = ['Bucket', 'Key'];
+    private static array $mandatoryAttributes = ['Bucket', 'Key'];
 
-    /** @var array */
-    private static $checksumOptionEnum = [
+    private static array $checksumOptionEnum = [
         'when_supported' => true,
         'when_required' => true
     ];

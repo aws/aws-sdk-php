@@ -15,10 +15,10 @@ class TreeHash implements HashInterface
     private $algorithm;
 
     /** @var string Buffered data that has not yet been hashed. */
-    private $buffer;
+    private string $buffer;
 
     /** @var array Binary checksums from which the tree hash is derived. */
-    private $checksums = [];
+    private array $checksums = [];
 
     /** @var string Resulting hash in binary form. */
     private $hash;

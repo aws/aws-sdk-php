@@ -19,7 +19,7 @@ class Service extends AbstractModel
     private $clientContextParams = [];
 
     /** @var Operation[] */
-    private $operations = [];
+    private array $operations = [];
 
     /** @var array */
     private $paginators = null;
@@ -27,11 +27,9 @@ class Service extends AbstractModel
     /** @var array */
     private $waiters = null;
 
-    /** @var boolean */
-    private $modifiedModel = false;
+    private bool $modifiedModel = false;
 
-    /** @var string */
-    private $protocol;
+    private ?string $protocol = null;
 
     /**
      * @internal param array $definition Service description

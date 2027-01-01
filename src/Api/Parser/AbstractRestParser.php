@@ -18,8 +18,7 @@ abstract class AbstractRestParser extends AbstractParser
 {
     use PayloadParserTrait;
 
-    /** @var HttpResponseBindingPlanProvider */
-    private $bindingPlanProvider;
+    private ?HttpResponseBindingPlanProvider $bindingPlanProvider = null;
 
     public function __construct(Service $api)
     {

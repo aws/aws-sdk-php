@@ -31,8 +31,7 @@ class BucketEndpointArnMiddleware
     /** @var callable */
     private $nextHandler;
 
-    /** @var array */
-    private $nonArnableCommands = ['CreateBucket'];
+    private array $nonArnableCommands = ['CreateBucket'];
 
     /**
      * Create a middleware wrapper function.

@@ -3,8 +3,8 @@ namespace Aws\EndpointDiscovery;
 
 class Configuration implements ConfigurationInterface
 {
-    private $cacheLimit;
-    private $enabled;
+    private int|bool $cacheLimit;
+    private bool $enabled;
 
     public function __construct($enabled, $cacheLimit = 1000)
     {

@@ -15,7 +15,7 @@ class Burgomaster
     public $projectRoot;
 
     /** @var array stack of sections */
-    private $sections = [];
+    private array $sections = [];
 
     /**
      * @param string $stageDir    Staging base directory where your packaging

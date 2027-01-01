@@ -16,8 +16,7 @@ class InputValidationMiddleware
     /** @var array */
     private $mandatoryAttributeList;
 
-    /** @var Service */
-    private $service;
+    private Service $service;
 
     /**
      * Create a middleware wrapper function.

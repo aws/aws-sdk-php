@@ -12,8 +12,7 @@ use Aws\Api\Shape;
  */
 class JsonParser
 {
-    /** @var JsonDecodePlanProvider */
-    private $planProvider;
+    private JsonDecodePlanProvider $planProvider;
 
     public function __construct()
     {

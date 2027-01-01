@@ -30,10 +30,10 @@ class InstanceProfileProviderTest extends TestCase
 {
     use CreatesGuzzleExceptionsTrait;
 
-    private $originalEnv = [];
-    private $tempFiles = [];
-    private $capturedUri = null;
-    private static $originalDisableFlag;
+    private array $originalEnv = [];
+    private array $tempFiles = [];
+    private ?\Psr\Http\Message\UriInterface $capturedUri = null;
+    private static string|array $originalDisableFlag;
 
     public static function setUpBeforeClass(): void
     {

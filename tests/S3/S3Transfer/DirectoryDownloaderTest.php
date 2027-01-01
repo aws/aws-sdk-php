@@ -242,8 +242,8 @@ final class DirectoryDownloaderTest extends TestCase
         $completeCalled = false;
 
         $listener = new class($initiatedCalled, $completeCalled) extends AbstractTransferListener {
-            private $initiatedCalled;
-            private $completeCalled;
+            private ?bool $initiatedCalled = null;
+            private ?bool $completeCalled = null;
             public function __construct(&$initiatedCalled, &$completeCalled) {
                 $this->initiatedCalled = &$initiatedCalled;
                 $this->completeCalled = &$completeCalled;

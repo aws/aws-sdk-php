@@ -3,8 +3,8 @@ namespace Aws\EndpointDiscovery;
 
 class EndpointList
 {
-    private $active;
-    private $expired = [];
+    private array $active;
+    private array $expired = [];
 
     public function __construct(array $endpoints)
     {

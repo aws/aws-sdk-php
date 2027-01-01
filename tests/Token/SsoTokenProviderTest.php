@@ -20,9 +20,9 @@ class SsoTokenProviderTest extends TestCase
 {
     use UsesServiceTrait;
 
-    private $home;
-    private $homedrive;
-    private $homepath;
+    private string|bool|null $home = null;
+    private string|bool|null $homedrive = null;
+    private string|bool|null $homepath = null;
 
     private function clearEnv() {
         putenv('AWS_SHARED_CREDENTIALS_FILE');

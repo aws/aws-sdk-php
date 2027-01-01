@@ -21,8 +21,7 @@ class AwsClient implements AwsClientInterface
 {
     use AwsClientTrait;
 
-    /** @var array */
-    private $aliases;
+    private ?array $aliases = null;
 
     /** @var array */
     private $config;
@@ -33,8 +32,7 @@ class AwsClient implements AwsClientInterface
     /** @var string */
     private $signingRegionSet;
 
-    /** @var string */
-    private $endpoint;
+    private ?Uri $endpoint = null;
 
     /** @var Service */
     private $api;
@@ -51,8 +49,7 @@ class AwsClient implements AwsClientInterface
     /** @var callable */
     private $tokenProvider;
 
-    /** @var HandlerList */
-    private $handlerList;
+    private ?HandlerList $handlerList = null;
 
     /** @var array*/
     private $defaultRequestOptions;

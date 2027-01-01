@@ -16,8 +16,7 @@ class XmlBody
 {
     private readonly Service $api;
 
-    /** @var XmlEncodePlanProvider */
-    private $planProvider;
+    private XmlEncodePlanProvider $planProvider;
 
     /**
      * @param Service $api API being used to create the XML body.

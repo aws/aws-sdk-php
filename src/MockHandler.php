@@ -13,9 +13,9 @@ use Exception;
  */
 class MockHandler implements \Countable
 {
-    private $queue;
-    private $lastCommand;
-    private $lastRequest;
+    private array $queue;
+    private ?CommandInterface $lastCommand = null;
+    private ?RequestInterface $lastRequest = null;
     private $onFulfilled;
     private $onRejected;
 

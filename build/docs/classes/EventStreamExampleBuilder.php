@@ -6,12 +6,12 @@ namespace Aws\Build\Docs;
  */
 class EventStreamExampleBuilder
 {
-    private $buffer;
+    private string $buffer;
     private $shapeName;
-    private $skipLevel;
-    private $elseRequired;
-    private $closed;
-    private $tabLevel;
+    private int $skipLevel;
+    private bool $elseRequired;
+    private bool $closed;
+    private int $tabLevel;
 
     public function __construct($shapeName)
     {

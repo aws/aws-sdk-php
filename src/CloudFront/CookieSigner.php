@@ -3,10 +3,9 @@ namespace Aws\CloudFront;
 
 class CookieSigner
 {
-    /** @var Signer */
-    private $signer;
+    private Signer $signer;
 
-    private static $schemes = [
+    private static array $schemes = [
         'http' => true,
         'https' => true,
     ];

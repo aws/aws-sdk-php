@@ -6,7 +6,7 @@ use JmesPath\Env;
 class PartitionEndpointProvider
 {
     /** @var Partition[] */
-    private $partitions;
+    private array $partitions;
 
     /**
      * The 'options' parameter accepts the following arguments:

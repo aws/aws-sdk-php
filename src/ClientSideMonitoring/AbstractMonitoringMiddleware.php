@@ -17,7 +17,7 @@ use Psr\Http\Message\ResponseInterface;
 abstract class AbstractMonitoringMiddleware
     implements MonitoringMiddlewareInterface
 {
-    private static $socket;
+    private static \Socket|bool|null $socket = null;
 
     private $nextHandler;
     private $options;

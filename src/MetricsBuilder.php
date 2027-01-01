@@ -59,17 +59,13 @@ final class MetricsBuilder
     const CREDENTIALS_PROFILE_LOGIN = "AC";
     const CREDENTIALS_COGNITO = "8";
 
-    /** @var int */
-    private static $MAX_METRICS_SIZE = 1024; // 1KB or 1024 B
+    private static int $MAX_METRICS_SIZE = 1024; // 1KB or 1024 B
 
-    /** @var string */
-    private static $METRIC_SEPARATOR = ",";
+    private static string $METRIC_SEPARATOR = ",";
 
-    /** @var array $metrics */
-    private $metrics;
+    private array $metrics;
 
-    /** @var int $metricsSize */
-    private $metricsSize;
+    private int $metricsSize;
 
     public function __construct()
     {

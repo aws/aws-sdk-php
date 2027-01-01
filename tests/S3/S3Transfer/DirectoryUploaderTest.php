@@ -281,9 +281,9 @@ final class DirectoryUploaderTest extends TestCase
             $completeCalled,
             $capturedSnapshots
         ) extends AbstractTransferListener {
-            private $initiatedCalled;
-            private $completeCalled;
-            private $capturedSnapshots;
+            private ?bool $initiatedCalled = null;
+            private ?bool $completeCalled = null;
+            private ?array $capturedSnapshots = null;
             public function __construct(
                 &$initiatedCalled,
                 &$completeCalled,

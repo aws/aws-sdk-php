@@ -28,9 +28,8 @@ class EndpointArnMiddleware
 
     /**
      * Commands which do not do ARN expansion for a specific given shape name
-     * @var array
      */
-    private static $selectiveNonArnableCmds = [
+    private static array $selectiveNonArnableCmds = [
         'AccessPointName' => [
             'CreateAccessPoint',
         ],
@@ -39,9 +38,8 @@ class EndpointArnMiddleware
 
     /**
      * Commands which do not do ARN expansion at all for relevant members
-     * @var array
      */
-    private static $nonArnableCmds = [
+    private static array $nonArnableCmds = [
         'CreateBucket',
         'ListRegionalBuckets',
     ];
@@ -49,9 +47,8 @@ class EndpointArnMiddleware
     /**
      * Commands which trigger endpoint and signer redirection based on presence
      * of OutpostId
-     * @var array
      */
-    private static $outpostIdRedirectCmds = [
+    private static array $outpostIdRedirectCmds = [
         'CreateBucket',
         'ListRegionalBuckets',
     ];

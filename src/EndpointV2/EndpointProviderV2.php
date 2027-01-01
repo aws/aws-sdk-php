@@ -22,17 +22,13 @@ use Aws\LruArrayCache;
  */
 class EndpointProviderV2
 {
-    /** @var Ruleset|null */
-    private $ruleset;
+    private ?Ruleset $ruleset = null;
 
-    /** @var BddRuleset|null */
-    private $bddRuleset;
+    private ?BddRuleset $bddRuleset = null;
 
-    /** @var BddEvaluator|null */
-    private $bddEvaluator;
+    private ?BddEvaluator $bddEvaluator = null;
 
-    /** @var LruArrayCache */
-    private $cache;
+    private ?LruArrayCache $cache = null;
 
     /**
      * @param array|Ruleset|BddRuleset $ruleset A parsed ruleset instance, or

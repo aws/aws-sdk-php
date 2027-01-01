@@ -8,8 +8,8 @@ use PHPUnit\Framework\Attributes\CoversClass;
 #[CoversClass(ChangelogBuilder::class)]
 class ChangelogBuilderTest extends TestCase
 {
-    private static $resourceDir = 'tests/Build/Changelog/resources/';
-    private static $invalidResourceDir = 'tests/Build/Changelog/resources/invalid/';
+    private static string $resourceDir = 'tests/Build/Changelog/resources/';
+    private static string $invalidResourceDir = 'tests/Build/Changelog/resources/invalid/';
 
     public function testBuildChangelogNoDirectory()
     {

@@ -30,32 +30,30 @@ class DocsBuilder
     /** @var string */
     private $outputDir;
 
-    /** @var ApiProvider */
-    private $apiProvider;
+    private ApiProvider $apiProvider;
 
     /** @var \SplObjectStorage Hash of members to skip when generating shape docs. */
-    private $skipMembers;
+    private ?\SplObjectStorage $skipMembers = null;
 
     /** @var string */
     private $baseUrl;
 
     /** @var string[] */
-    private $quickLinks;
+    private array $quickLinks;
 
     /** @var string[] */
-    private $sources;
+    private array $sources;
 
     /** @var bool[][][] */
-    private $issues = [];
+    private array $issues = [];
 
     /** @var bool Enables writing of build-issues.log file when set. */
     private $issueLoggingEnabled;
 
-    /** @var Client */
-    private $guzzleClient;
+    private Client $guzzleClient;
 
     /** @var array Printable error names for build-issues.log file */
-    private static $ERROR_PRINT_NAMES =[
+    private static array $ERROR_PRINT_NAMES =[
         E_ERROR              => 'Error',
         E_WARNING            => 'Warning',
         E_PARSE              => 'Parse Error',

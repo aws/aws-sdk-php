@@ -12,10 +12,10 @@ use Aws\Api\DocModel;
  */
 class ShapeIterator implements \Iterator
 {
-    private static $keys = ['name', 'param', 'type', 'docs', 'recursive',
+    private static array $keys = ['name', 'param', 'type', 'docs', 'recursive',
         'required', 'min', 'max', 'enum', 'pattern', 'complex'];
 
-    private static $types = [
+    private static array $types = [
         'structure' => 'structure',
         'map'       => 'map',
         'list'      => 'list',
@@ -31,14 +31,11 @@ class ShapeIterator implements \Iterator
         'timestamp' => 'timestamp',
     ];
 
-    /** @var DocModel */
-    private $docs;
+    private DocModel $docs;
 
-    /** @var array */
-    private $shapes;
+    private array $shapes;
 
-    /** @var int */
-    private $index;
+    private int $index;
 
     public function __construct(StructureShape $root, DocModel $docs)
     {

@@ -12,8 +12,7 @@ use Aws\Api\StructureShape;
  */
 class XmlParser
 {
-    /** @var XmlDecodePlanProvider */
-    private $planProvider;
+    private XmlDecodePlanProvider $planProvider;
 
     public function __construct()
     {

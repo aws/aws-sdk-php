@@ -5,9 +5,9 @@ use Aws\Retry\Exception\ConfigurationException;
 
 class Configuration implements ConfigurationInterface
 {
-    private $mode;
-    private $maxAttempts;
-    private $validModes = [
+    private ?string $mode = null;
+    private ?int $maxAttempts = null;
+    private array $validModes = [
         'legacy',
         'standard',
         'adaptive'

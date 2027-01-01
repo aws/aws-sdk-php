@@ -54,12 +54,9 @@ class UserAgentMiddlewareTest extends TestCase
     use S3\Crypto\S3EncryptionClientTestingTrait;
     use UsesServiceTrait;
 
-    /** @var string */
-    private $tempDir;
-    /** @var string */
-    private $awsDir;
-    /** @var array */
-    private $envValues = [];
+    private ?string $tempDir = null;
+    private ?string $awsDir = null;
+    private array $envValues = [];
 
     protected function setUp(): void
     {

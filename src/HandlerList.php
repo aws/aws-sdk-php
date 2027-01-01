@@ -40,17 +40,15 @@ class HandlerList implements \Countable
     /** @var callable */
     private $handler;
 
-    /** @var array */
-    private $named = [];
+    private array $named = [];
 
-    /** @var array */
-    private $sorted;
+    private ?array $sorted = null;
 
     /** @var callable|null */
     private $interposeFn;
 
     /** @var array Steps (in reverse order) */
-    private $steps = [
+    private array $steps = [
         self::ATTEMPT  => [],
         self::SIGN     => [],
         self::BUILD    => [],

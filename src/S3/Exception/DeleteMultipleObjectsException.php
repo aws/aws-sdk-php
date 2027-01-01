@@ -13,8 +13,8 @@ class DeleteMultipleObjectsException extends \Exception implements
 {
     use HasMonitoringEventsTrait;
 
-    private $deleted = [];
-    private $errors = [];
+    private array $deleted = [];
+    private array $errors = [];
 
     /**
      * @param array       $deleted Array of successfully deleted keys

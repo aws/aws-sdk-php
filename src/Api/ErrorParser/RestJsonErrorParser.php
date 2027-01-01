@@ -15,7 +15,7 @@ class RestJsonErrorParser extends AbstractErrorParser
 {
     use JsonParserTrait;
 
-    private $parser;
+    private JsonParser $parser;
 
     public function __construct(?Service $api = null, ?JsonParser $parser = null)
     {

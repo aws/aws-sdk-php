@@ -11,20 +11,16 @@ class HashingStream implements StreamInterface
 {
     use StreamDecoratorTrait;
 
-    /** @var StreamInterface */
-    private $stream;
+    private StreamInterface $stream;
 
-    /** @var HashInterface */
-    private $hash;
+    private HashInterface $hash;
 
     /** @var callable|null */
     private $callback;
 
-    /** @var bool */
-    private $complete = false;
+    private bool $complete = false;
 
-    /** @var \Throwable|null */
-    private $completionException;
+    private ?\Throwable $completionException = null;
 
     /**
      * @param StreamInterface $stream     Stream that is being read.

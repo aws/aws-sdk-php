@@ -15,10 +15,9 @@ use Aws\Exception\InvalidJsonException;
  */
 class JsonBody
 {
-    private $api;
+    private Service $api;
 
-    /** @var JsonEncodePlanProvider */
-    private $planProvider;
+    private JsonEncodePlanProvider $planProvider;
 
     public function __construct(Service $api)
     {

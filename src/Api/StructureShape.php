@@ -9,7 +9,7 @@ class StructureShape extends Shape
     /**
      * @var Shape[]
      */
-    private $members;
+    private ?array $members = null;
 
     public function __construct(array $definition, ShapeMap $shapeMap)
     {

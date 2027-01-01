@@ -21,14 +21,10 @@ use Psr\Http\Message\StreamInterface;
  */
 final class S3Parser extends AbstractParser
 {
-     /** @var AbstractParser */
-    private $protocolParser;
-    /**  @var XmlErrorParser */
-    private $errorParser;
-    /** @var string */
-    private $exceptionClass;
-    /** @var array */
-    private $s3ResultMutators;
+    private ?AbstractParser $protocolParser = null;
+    private ?XmlErrorParser $errorParser = null;
+    private ?string $exceptionClass = null;
+    private ?array $s3ResultMutators = null;
 
     public function __construct(
         AbstractParser $protocolParser,

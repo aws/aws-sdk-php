@@ -74,7 +74,7 @@ class MetadataEnvelope implements ArrayAccess, IteratorAggregate, JsonSerializab
     //# - This mapkey ("x-amz-i") SHOULD be represented by a constant named "MESSAGE_ID_V3" or similar in the implementation code.
     const MESSAGE_ID_V3 = 'x-amz-i';
 
-    private static $constants = [];
+    private static array $constants = [];
 
     public static function getConstantValues()
     {

@@ -30,8 +30,7 @@ class EventParsingIteratorTest extends TestCase
     const PROTOCOL_JSON = 'JSON';
     const EVENT_STREAM_SHAPE =  __DIR__ . '/../eventstream_fixtures/eventstream_shape.json';
 
-    /** @var array */
-    private static $eventCases = [
+    private static array $eventCases = [
         [
             'shape' => self::EVENT_STREAM_SHAPE,
             'protocol' => self::PROTOCOL_XML,

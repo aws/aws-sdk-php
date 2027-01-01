@@ -18,9 +18,9 @@ use GuzzleHttp\Promise\PromiseInterface;
 #[CoversClass(ConfigurationProvider::class)]
 class ConfigurationProviderTest extends TestCase
 {
-    private static $originalEnv;
+    private static ?array $originalEnv = null;
 
-    private $iniFile = <<<EOT
+    private string $iniFile = <<<EOT
 [custom]
 endpoint_discovery_enabled = false
 [default]
@@ -29,7 +29,7 @@ endpoint_discovery_enabled = true
 endpoint_discovery_enabled = false
 EOT;
 
-    private $altIniFile = <<<EOT
+    private string $altIniFile = <<<EOT
 [custom]
 endpoint_discovery_enabled = true
 [default]

@@ -6,14 +6,12 @@ namespace Aws\Build\Docs;
  */
 class HtmlDocument
 {
-    /** @var array */
-    private $lines;
+    private array $lines;
 
     /** @var int */
-    private $currentLine;
+    private int|float $currentLine;
 
-    /** @var \SplStack */
-    private $stack;
+    private \SplStack $stack;
 
     public function __construct()
     {

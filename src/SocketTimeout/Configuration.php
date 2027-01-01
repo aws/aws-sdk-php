@@ -49,15 +49,13 @@ final class Configuration
      *
      * @var array<string,int>|null
      */
-    private static $tiers = null;
+    private static ?array $tiers = null;
 
     /**
      * Whether a load has been attempted. Needed because null is a valid loaded
      * result (a missing/corrupt file), so null alone cannot mean "unloaded".
-     *
-     * @var bool
      */
-    private static $tiersLoaded = false;
+    private static bool $tiersLoaded = false;
 
     /**
      * Resolve the inactivity timeout, in SECONDS, for a service, or null when

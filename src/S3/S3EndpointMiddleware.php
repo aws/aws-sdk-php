@@ -23,7 +23,7 @@ use Psr\Http\Message\RequestInterface;
  */
 class S3EndpointMiddleware
 {
-    private static $exclusions = [
+    private static array $exclusions = [
         'CreateBucket' => true,
         'DeleteBucket' => true,
         'ListBuckets' => true,
@@ -36,14 +36,10 @@ class S3EndpointMiddleware
     const PATH_STYLE = 4;
     const HOST_STYLE = 5;
 
-    /** @var bool */
-    private $accelerateByDefault;
-    /** @var bool */
-    private $dualStackByDefault;
-    /** @var bool */
-    private $pathStyleByDefault;
-    /** @var string */
-    private $region;
+    private bool $accelerateByDefault;
+    private bool $dualStackByDefault;
+    private bool $pathStyleByDefault;
+    private string $region;
     /** @var callable */
     private $endpointProvider;
     /** @var callable */

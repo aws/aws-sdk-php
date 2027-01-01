@@ -14,7 +14,7 @@ final class Partition implements ArrayAccess, PartitionInterface
 {
     use HasDataTrait;
 
-    private $stsLegacyGlobalRegions = [
+    private array $stsLegacyGlobalRegions = [
         'ap-northeast-1',
         'ap-south-1',
         'ap-southeast-1',

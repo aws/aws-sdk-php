@@ -15,10 +15,8 @@ class ApiCallMonitoringMiddleware extends AbstractMonitoringMiddleware
 {
     /**
      * Api Call Attempt event keys for each Api Call event key
-     *
-     * @var array
      */
-    private static $eventKeys = [
+    private static array $eventKeys = [
         'FinalAwsException' => 'AwsException',
         'FinalAwsExceptionMessage' => 'AwsExceptionMessage',
         'FinalSdkException' => 'SdkException',

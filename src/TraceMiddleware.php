@@ -19,17 +19,16 @@ class TraceMiddleware
 {
     private $prevOutput;
     private $prevInput;
-    private $config;
-    /** @var Service */
-    private $service;
+    private array $config;
+    private ?Service $service = null;
     /** @var array Memoized per operation and direction: has sensitive data, and sensitive bindings */
-    private $sensitiveOps = [];
+    private array $sensitiveOps = [];
 
-    private static $authHeaders = [
+    private static array $authHeaders = [
         'X-Amz-Security-Token' => '[TOKEN]',
     ];
 
-    private static $authStrings = [
+    private static array $authStrings = [
         // S3Signature
         '/AWSAccessKeyId=[A-Z0-9]{20}&/i' => 'AWSAccessKeyId=[KEY]&',
         // SignatureV4 Signature and S3Signature

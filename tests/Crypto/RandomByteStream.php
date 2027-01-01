@@ -14,10 +14,7 @@ class RandomByteStream implements StreamInterface
      */
     private $maxLength;
 
-    /**
-     * @var PumpStream
-     */
-    private $stream;
+    private PumpStream $stream;
 
     /**
      * @param int $maxLength

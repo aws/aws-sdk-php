@@ -10,10 +10,9 @@ class NamespaceResolverTest extends TestCase
 {
     private const SENTINEL = 'AWS Renamed Service';
 
-    private static $sdkRoot = __DIR__ . '/../..';
+    private static string $sdkRoot = __DIR__ . '/../..';
 
-    /** @var \NamespaceResolver */
-    private static $resolver;
+    private static ?\NamespaceResolver $resolver = null;
 
     public static function setUpBeforeClass(): void
     {

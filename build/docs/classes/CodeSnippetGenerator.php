@@ -12,11 +12,10 @@ use Aws\Api\StructureShape;
  */
 class CodeSnippetGenerator
 {
-    /** @var SdkService */
-    private $service;
+    private SdkService $service;
 
     /** @var bool[][] */
-    private $issues = [];
+    private array $issues = [];
 
     public function __construct(SdkService $service)
     {

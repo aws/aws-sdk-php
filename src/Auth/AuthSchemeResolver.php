@@ -21,7 +21,7 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * @var string[] Default mapping of modeled auth trait auth schemes
      *               to the SDK's supported signature versions.
      */
-    private static $defaultAuthSchemeMap = [
+    private static array $defaultAuthSchemeMap = [
         'aws.auth#sigv4' => 'v4',
         'aws.auth#sigv4a' => 'v4a',
         'smithy.api#httpBearerAuth' => 'bearer',
@@ -32,15 +32,15 @@ class AuthSchemeResolver implements AuthSchemeResolverInterface
      * @var array Mapping of auth schemes to signature versions used in
      *            resolving a signature version.
      */
-    private $authSchemeMap;
+    private array $authSchemeMap;
     private $tokenProvider;
     private $credentialProvider;
 
     /** @var bool|null Credential check result for the current selection. */
-    private $hasCredentials;
+    private ?bool $hasCredentials = null;
 
     /** @var CredentialsException|null Why the credential check failed. */
-    private $credentialsError;
+    private ?CredentialsException $credentialsError = null;
 
 
     public function __construct(

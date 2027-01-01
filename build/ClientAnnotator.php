@@ -45,11 +45,9 @@ class ClientAnnotator
         'ec2',
     ];
 
-    /** @var ReflectionClass */
-    private $reflection;
+    private \ReflectionClass $reflection;
 
-    /** @var ReflectionClass|null */
-    private $reflectionInterface;
+    private ?\ReflectionClass $reflectionInterface = null;
 
     /** @var string */
     private $endpoint;
@@ -57,8 +55,7 @@ class ClientAnnotator
     /** @var string[] */
     private $versions;
 
-    /** @var array */
-    private $methods;
+    private ?array $methods = null;
 
     /** @var array */
     private $aliases;
@@ -69,7 +66,7 @@ class ClientAnnotator
      *
      * @var array<string, PhpstanShapeFormatter>
      */
-    private $formatters = [];
+    private array $formatters = [];
 
     /**
      * Per-version cache of reverse-alias maps (SDK method name ->
@@ -78,7 +75,7 @@ class ClientAnnotator
      *
      * @var array<string, array<string, string>>
      */
-    private $reverseAliasMaps = [];
+    private array $reverseAliasMaps = [];
 
 
     public function __construct($clientClassName)

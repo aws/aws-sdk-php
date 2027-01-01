@@ -17,8 +17,8 @@ class CredentialsContext implements
 {
     use IntegUtils;
 
-    private static $credentialsFile;
-    private static $roleName;
+    private static string|bool|null $credentialsFile = null;
+    private static ?string $roleName = null;
     private static $roleArn;
     private $credentials;
     private $client;
